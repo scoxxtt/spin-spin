@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>SPIN! SPIN! v0.55.0</title>
+<title>SPIN! SPIN! v0.55.1</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#05050a"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SPIN! SPIN!">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Russo+One&display=swap" rel="stylesheet">
@@ -752,6 +752,16 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 .qBtn:disabled{border-image:url(art/ui/btnN.png) 30 32 30 32 fill stretch !important;color:#8f9bb0 !important}
 #quest>*{flex:none}#quest #questList{flex:1 1 auto;min-height:0;overflow-y:auto;width:100%;padding-bottom:.4em}
 .qRow .qp{display:none}.qRow .qr{margin-top:.1em}
+/* v0.55.1: one look everywhere — yellow-bracket frame for every panel / pop-up, stage cards for rows, octagon tiles for stats, holo frames for codex cells */
+.ipCard,#lvPop .in,#cxPop .in,.spanel,.askIn,.hmBanner{border-style:solid !important;border-color:transparent !important;border-width:.95em .9em 1.05em !important;border-image:url(art/ui/chframe.png) 64 58 74 58 fill stretch !important;background:none !important;clip-path:none !important;box-shadow:none !important;border-radius:0 !important;box-sizing:border-box}
+.ipCard,#lvPop .in,#cxPop .in{padding:.2em .45em !important}
+.hmBanner{padding:.05em .35em !important}
+.vsrow{border-style:solid !important;border-color:transparent !important;border-width:.55em .55em .55em 3em !important;border-image:url(art/ui/lvframe.png) 30 30 30 165 fill stretch !important;background:none !important;padding:.1em .3em .1em .2em !important;margin-bottom:.35em}
+.vsrow .vsNo{margin-left:-2.95em;width:2.55em;flex:none;text-align:center;font:italic 900 1.25em Rajdhani,sans-serif;color:#fcee0a;text-shadow:2px 2px 0 #05060a}
+.pfCell{border-style:solid !important;border-color:transparent !important;border-width:.5em .55em !important;border-image:url(art/ui/pill.png) 44 46 fill stretch !important;background:none !important;padding:.05em .1em !important}
+.pfSec{border-bottom:0 !important;color:#fcee0a !important;text-shadow:2px 2px 0 #05060a;padding-left:.2em;background:linear-gradient(90deg,rgba(159,232,255,.25),rgba(255,143,220,0)) !important}
+.cxT{border-style:solid !important;border-width:.4em .4em .6em !important;border-image:url(art/ui/cardframe_0.png) 50 50 76 50 fill stretch !important;background:none !important;padding:0 !important}
+.cxT.no{filter:grayscale(1) brightness(.55)}
 </style>
 </head>
 <body>
@@ -1032,7 +1042,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 */
 (() => {
 'use strict';
-const GAME_VERSION = 'v0.55.0';
+const GAME_VERSION = 'v0.55.1';
 document.getElementById('verFoot').textContent = `SPIN! SPIN! ${GAME_VERSION}`; document.title = `SPIN! SPIN! ${GAME_VERSION}`; // tab title always follows the version
 // hidden GM panel: tap the version text 7 times within 3 seconds
 (() => {
@@ -2541,7 +2551,8 @@ function renderVersus() {
     const me = collection[i], ai = aiLineup[i];
     const row = document.createElement('div'); row.className = 'vsrow';
     const L = document.createElement('div'); L.className = 'side'; L.appendChild((() => { const im = document.createElement('img'); im.className = 'face sm'; im.src = PORTRAIT_SRC[me.c]; return im; })());
-    L.insertAdjacentHTML('beforeend', `<div class="t"><b style="color:#00f0ff">第 ${i + 1} 場</b><br>${nameOf(me)}<br><span class="mini">${ARMORS[me.a].name}</span></div>`);
+    row.insertAdjacentHTML('afterbegin', `<div class="vsNo">${i + 1}</div>`); // v0.55.1: round number in the card's round slot
+    L.insertAdjacentHTML('beforeend', `<div class="t">${nameOf(me)}<br><span class="mini">${ARMORS[me.a].name}</span></div>`);
     const R2 = document.createElement('div'); R2.className = 'side r'; R2.appendChild((() => { const im = document.createElement('img'); im.className = 'face sm'; im.src = PORTRAIT_SRC[ai.c]; return im; })());
     R2.insertAdjacentHTML('beforeend', `<div class="t"><b style="color:#ff3b5c">${aiName.replace(/[<>&]/g, "")}</b><br>${nameOf(ai)}<br><span class="mini">${ARMORS[ai.a].name}</span></div>`);
     row.append(L); row.insertAdjacentHTML('beforeend', '<div class="vs">VS</div>'); row.append(R2);
