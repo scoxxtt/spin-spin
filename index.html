@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>SPIN! SPIN! v0.54.7</title>
+<title>SPIN! SPIN! v0.55.0</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#05050a"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SPIN! SPIN!">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Russo+One&display=swap" rel="stylesheet">
@@ -737,6 +737,21 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 .tvHint{font-size:max(11px,.75em);color:#94a0b6;margin:.2em 0 .6em;text-align:center;padding:0 1em}.tvBtns{display:flex;gap:.6em}.tvBtns .btn{min-width:7.5em}
 .cxZoom{text-align:center;font-size:max(11px,.7em);color:#7fdfff;margin:-.2em 0 .3em;cursor:pointer}#cxPop .cxTop{cursor:zoom-in}
 #team .slot .stop{pointer-events:auto;cursor:zoom-in}
+/* v0.55: mission page in the chapter look — vault in the yellow-bracket frame, missions as stage cards with the count in the round slot */
+.vault{border-style:solid !important;border-color:transparent !important;border-width:.95em .9em 1.05em !important;border-image:url(art/ui/chframe.png) 64 58 74 58 fill stretch !important;background:none !important;box-shadow:none !important;padding:.05em .35em !important}
+.vault .vt{text-shadow:2px 2px 0 #05060a}
+.qRow{border-style:solid !important;border-color:transparent !important;border-width:.55em .55em .55em 3em !important;border-image:url(art/ui/lvframe.png) 30 30 30 165 fill stretch !important;background:none !important;min-height:2.6em;padding:.15em .3em .15em .2em !important;margin-bottom:.35em;gap:.55em}
+.qRow .qNo{margin-left:-2.95em;width:2.55em;flex:none;text-align:center;font:italic 900 1em Rajdhani,sans-serif;color:#fcee0a;text-shadow:2px 2px 0 #05060a;line-height:1}
+.qRow .qNo small{font-size:.62em;opacity:.8}
+.qRow .qt{font-size:max(12.5px,.9em) !important;font-weight:900}
+.qRow .qp{height:.45em;border:1px solid #05060a;background:rgba(0,0,0,.45);margin-top:.3em}.qRow .qp i{background:linear-gradient(90deg,#9fe8ff,#ff8fdc)}
+.qRow.bonus{filter:drop-shadow(0 0 .35em rgba(252,238,10,.55))}.qRow.bonus .qt{color:#fcee0a}
+.qRow.got{filter:grayscale(.7) brightness(.75)}.qRow.got .qNo{color:#7fdfff;font-size:1.3em}
+.qRow.ready .qNo{color:#ff8fdc;animation:qPulse 1s ease-in-out infinite alternate}@keyframes qPulse{to{transform:scale(1.12)}}
+.qBtn{border-style:solid !important;border-color:transparent !important;border-width:.45em .5em .55em !important;border-image:url(art/ui/btnY.png) 30 33 38 33 fill stretch !important;background:none !important;color:#05060a !important;padding:0 .25em !important;min-width:4.6em;font-size:max(11px,.78em) !important}
+.qBtn:disabled{border-image:url(art/ui/btnN.png) 30 32 30 32 fill stretch !important;color:#8f9bb0 !important}
+#quest>*{flex:none}#quest #questList{flex:1 1 auto;min-height:0;overflow-y:auto;width:100%;padding-bottom:.4em}
+.qRow .qp{display:none}.qRow .qr{margin-top:.1em}
 </style>
 </head>
 <body>
@@ -1017,7 +1032,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 */
 (() => {
 'use strict';
-const GAME_VERSION = 'v0.54.7';
+const GAME_VERSION = 'v0.55.0';
 document.getElementById('verFoot').textContent = `SPIN! SPIN! ${GAME_VERSION}`; document.title = `SPIN! SPIN! ${GAME_VERSION}`; // tab title always follows the version
 // hidden GM panel: tap the version text 7 times within 3 seconds
 (() => {
@@ -3273,7 +3288,7 @@ function renderQuest() {
   document.querySelectorAll('#questTabs button').forEach(b => b.classList.toggle('on', b.dataset.q === qTab));
   const row = (name, cur, tgt, rew, claimed, onClaim, cls = '') => { const done = cur >= tgt;
     const r = rew === 'purple' ? '必出紫色補給箱 ×1' : `${ORE}${rew}`;
-    return { html: `<div class="qRow ${cls}"><div class="qm"><div class="qt">${name}　${Math.min(cur, tgt)}/${tgt}</div><div class="qr">獎勵 ${r}</div><div class="qp"><i style="width:${Math.min(1, cur / tgt) * 100}%"></i></div></div><button class="qBtn" ${done && !claimed ? '' : 'disabled'}>${claimed ? '已領取' : done ? '領取' : '進行中'}</button></div>`, onClaim }; };
+    return { html: `<div class="qRow ${cls}${claimed ? ' got' : done ? ' ready' : ''}"><div class="qNo">${claimed ? '✓' : `${Math.min(cur, tgt)}<small>/${tgt}</small>`}</div><div class="qm"><div class="qt">${name}</div><div class="qr">獎勵 ${r}</div><div class="qp"><i style="width:${Math.min(1, cur / tgt) * 100}%"></i></div></div><button class="qBtn" ${done && !claimed ? '' : 'disabled'}>${claimed ? '已領取' : done ? '領取' : '進行中'}</button></div>`, onClaim }; };
   let rows;
   if (qTab === 'd') {
     rows = DQ.map(([k, n, t, r]) => row(n, q.d[k] || 0, t, r, q.got[k], () => { q.got[k] = 1; INV.coins += r; }));
