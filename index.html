@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>SPIN! SPIN! v0.61.0</title>
+<title>SPIN! SPIN! v0.61.1</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#05050a"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SPIN! SPIN!">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Russo+One&display=swap" rel="stylesheet">
@@ -836,7 +836,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
       <h2>設定</h2>
       <div class="setTabs"><button data-st="cam" class="on">鏡頭</button><button data-st="look">畫面</button><button data-st="snd">聲音</button><button data-st="etc">其他</button></div>
       <div class="setBody">
-        <div class="stPg on" data-pg="cam"><div class="opt"><span>透視效果<small class="optS">（近大遠小，越斜越明顯；手機太卡可關掉）</small></span><button class="tog" data-k="persp"></button></div><div class="opt"><span>視角自動傾斜<small class="optS">（拉近變斜、拉遠回正圓）</small></span><button class="tog" data-k="autoTilt"></button></div><div class="opt"><span>動態運鏡<small class="optS">（鏡頭跟著陀螺，重擊時推近）</small></span><button class="tog" data-k="camFollow"></button></div><div class="opt"><span>視角傾斜（基準）<small class="optS">（對戰中雙指上下滑也能調）</small></span><input type="range" id="viewKIn" min="0" max="100" class="vRange"></div><div class="opt"><span>場地縮放<small class="optS">（雙指捏合／滾輪）</small></span><input type="range" id="viewZIn" min="0" max="100" class="vRange"></div><div class="opt"><span>視角</span><button class="sbtn" id="viewReset">重設視角</button></div></div>
+        <div class="stPg on" data-pg="cam"><div class="opt"><span>透視效果<small class="optS">（近大遠小，越斜越明顯；手機太卡可關掉）</small></span><button class="tog" data-k="persp"></button></div><div class="opt"><span>視角自動傾斜<small class="optS">（拉近變斜、拉遠回正圓）</small></span><button class="tog" data-k="autoTilt"></button></div><div class="opt"><span>動態運鏡<small class="optS">（鏡頭跟著陀螺，重擊時推近）</small></span><button class="tog" data-k="camFollow"></button></div><div class="opt"><span>視角傾斜（基準）<small class="optS">（對戰中雙指上下滑也能調）</small></span><input type="range" id="viewKIn" min="0" max="100" class="vRange"></div><div class="opt"><span>場地縮放<small class="optS">（雙指捏合／滾輪）</small></span><input type="range" id="viewZIn" min="0" max="100" class="vRange"></div><div class="opt"><span>視角<small class="optS">（3D 對戰：雙指左右滑或轉動＝旋轉場地；電腦按住滑鼠右鍵拖曳）</small></span><button class="sbtn" id="viewReset">重設視角</button></div></div>
         <div class="stPg" data-pg="look"><div class="opt"><span>3D 對戰畫面<small class="optS">（自由對戰、好友對戰；手機太卡可關掉）</small></span><button class="tog" data-k="v3d"></button></div><div class="opt"><span>3D 高畫質<small class="optS">（更銳利，也更吃效能）</small></span><button class="tog" data-k="v3dHi"></button></div><div class="opt"><span>頭上血條</span><button class="tog" data-k="hpPct"></button></div><div class="opt"><span>EX 按鈕位置</span><div class="seg"><button data-ex="left">左下</button><button data-ex="right">右下</button></div></div></div>
         <div class="stPg" data-pg="snd"><div class="opt"><span>背景音樂</span><button class="tog" data-k="music"></button></div><div class="opt"><span>音效</span><button class="tog" data-k="sfx"></button></div></div>
         <div class="stPg" data-pg="etc"><div class="opt setBtns"><button class="sbtn" id="tutBtn">玩法教學</button><button class="sbtn" id="codexBtn">圖鑑</button><button class="sbtn" id="saveOutBtn">匯出存檔</button><button class="sbtn" id="saveInBtn">匯入存檔</button><button class="sbtn warn" id="resetBtn">重置進度</button></div></div>
@@ -1074,6 +1074,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
  v0.33.3 new logo (angular sliced lettering on a black backplate, stacked into two lines); title screen uses the lobby arena art
  v0.33.2 Gemini logo (art/logo.png, white background keyed out) on the title screen (beat bounce + light sweep) and in the lobby
  v0.33.1 Gemini key visual (title) and lobby background, graded to the night palette
+ v0.61.1 3D view can be turned (two fingers sideways / twist, right mouse button) and tilted over a much wider range
  v0.61.0 real 3D view for the round arena (js/spin3d.js, three.js; tools/three), 2.5D stays as fallback and for tracks
  v0.60.0 faction traits on tracks + 10 faction levels, 15 chapter comics (js/story.js), effects for all 27 專武
  v0.59.0 專武 signature chips from BOSSes (27 effects, 5 levels), daily login, achievements, auto uses routes / traps / overcharge
@@ -1091,7 +1092,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 */
 (() => {
 'use strict';
-const GAME_VERSION = 'v0.61.0';
+const GAME_VERSION = 'v0.61.1';
 document.getElementById('verFoot').textContent = `SPIN! SPIN! ${GAME_VERSION}`; document.title = `SPIN! SPIN! ${GAME_VERSION}`; // tab title always follows the version
 // hidden GM panel: tap the version text 7 times within 3 seconds
 (() => {
@@ -1153,6 +1154,7 @@ const CAM = {
 };
 let viewK = 1; // the squash currently applied while drawing (1 for flat views like the tutorial)
 // draw text (or anything) un-squashed at a world point
+function uprightOff(g, x, y, dy, fn) { const d = T3.on ? floorDiff(0, dy) : { x: 0, y: dy }; upright(g, x + d.x, y + d.y, fn); } // dy = towards the viewer
 function upright(g, x, y, fn) { if (g.isProj) return g.upright(x, y, fn); g.save(); g.translate(x, y); g.scale(1, 1 / viewK); fn(); g.restore(); }
 // three exits on the lower wall: the wide hell gate (+3) at 6 o'clock and two narrow abyss mouths (+2) at the lower corners
 const STD_GATES = [
@@ -4187,7 +4189,7 @@ const SFX = (() => {
 const exBtn = document.getElementById('exBtn');
 const menuBtn = document.getElementById('menuBtn');
 // ---------- settings (saved per player) ----------
-const SETTINGS = Object.assign({ v3d: true, v3dHi: false, persp: true, music: true, sfx: true, camFollow: true, hpPct: true, exSide: 'right', autoLaunch: false, autoEx: false, autoMove: 'off', diff: 'normal', viewK: 0.85, viewZ: 1, autoTilt: true }, loadJSON('topSettings', {}));
+const SETTINGS = Object.assign({ v3d: true, v3dHi: false, yaw3: 0, persp: true, music: true, sfx: true, camFollow: true, hpPct: true, exSide: 'right', autoLaunch: false, autoEx: false, autoMove: 'off', diff: 'normal', viewK: 0.85, viewZ: 1, autoTilt: true }, loadJSON('topSettings', {}));
 delete SETTINGS.portFx; delete SETTINGS.camera; if (SETTINGS.lowAuto) { delete SETTINGS.lowAuto; SETTINGS.persp = true; } delete SETTINGS.perf403; // v0.41: automatic power saving removed; undo any old saved switch
 VIEW_K = clamp(+SETTINGS.viewK || 0.85, VIEW_K_MIN, VIEW_K_MAX);
 const settingsEl = document.getElementById('settings');
@@ -4586,7 +4588,7 @@ function camFollowStep(dt) {
   let tx = CX, ty = CY, tz = BASE_Z, kf = 2.6;
   if (onTrack() && a) { const ah = 120 - (G.phase === 'battle' ? clamp(a.vy * 0.14, -130, 50) : 0); ty = Math.min(G.track.y0 - 300, a.y - (PSP.on ? ah / (1 + PSP.P * ah) : ah)); tz = 1; kf = 7; } // scroll with the player, looking ahead (with perspective the near half is magnified, so the same screen spot is fewer world units away)
   else if (SETTINGS.camFollow && G.phase === 'battle' && a && b && !a.dead && !b.dead && !a.falling && !b.falling) {
-    const fit = Math.min(470 / (Math.abs(a.x - b.x) + 220), 560 / ((Math.abs(a.y - b.y) + 220) * VIEW_K));
+    const sp = camDiff(a.x - b.x, a.y - b.y), fit = Math.min(470 / (Math.abs(sp.x) + 220), 560 / ((Math.abs(sp.y) + 220) * VIEW_K));
     const edgeK = clamp((Math.max(qOf(a.x, a.y), qOf(b.x, b.y)) - 0.6) / 0.3, 0, 1);
     tz = clamp(fit, BASE_Z, FOLLOW_ZMAX); tz += (BASE_Z - tz) * edgeK;
     const pull = 0.5 * (1 - edgeK);
@@ -4606,11 +4608,13 @@ function camFollowStep(dt) {
   if (!pinching) { f.x += (tx - f.x) * k; f.y += (ty - f.y) * k; f.z += (tz - f.z) * k; } // two fingers on screen = the player drives the camera
   // auto tilt: closer camera -> lower angle; the player's tilt setting is an offset on top
   const base = clamp(+SETTINGS.viewK || 0.85, VIEW_K_MIN, VIEW_K_MAX);
-  const tgt = SETTINGS.autoTilt !== false ? clamp((onTrack() ? 0.80 - 0.08 * (G.camPitch || 0) : tiltCurve(camNow().z / BASE_Z)) + (base - 0.85) - (T3.on ? 0.17 : 0), T3.on ? 0.6 : VIEW_K_MIN, VIEW_K_MAX) : T3.on ? Math.min(base, 0.9) : base; // on the road the default view is tilted so the corridor walls stand up
-  G.vk = G.vk == null ? tgt : G.vk + (tgt - G.vk) * (1 - Math.exp(-dt * (pinching ? 14 : 3)));
+  const tgt = SETTINGS.autoTilt !== false ? clamp((onTrack() ? 0.80 - 0.08 * (G.camPitch || 0) : tiltCurve(camNow().z / BASE_Z)) + (base - 0.85), VIEW_K_MIN, VIEW_K_MAX) : base; // on the road the default view is tilted so the corridor walls stand up
+  const tg = T3.on ? clamp(tilt3() - (SETTINGS.autoTilt !== false ? (0.95 - tiltCurve(camNow().z / BASE_Z)) * 0.3 : 0), 0.4, 0.96) : tgt;
+  G.vk = G.vk == null ? tg : G.vk + (tg - G.vk) * (1 - Math.exp(-dt * (pinching ? 14 : 3)));
   VIEW_K = G.vk;
 }
 // zoom ratio (1 = whole arena) -> squash: 0.95 near top-down when wide, 0.85 while following, 0.70 in close-ups
+const tilt3 = () => 0.96 - (1 - clamp(+SETTINGS.viewK || 0.85, VIEW_K_MIN, VIEW_K_MAX)) / (1 - VIEW_K_MIN) * 0.54;
 function tiltCurve(zr) { return zr <= 1 ? 0.95 : zr <= 1.12 ? 0.95 - (zr - 1) / 0.12 * 0.10 : zr <= 1.45 ? 0.85 - (zr - 1.12) / 0.33 * 0.15 : 0.70; }
 function camNow() { const c = camGame(), uz = clamp(+SETTINGS.viewZ || 1, VIEW_Z_MIN, VIEW_Z_MAX); return uz === 1 ? c : { x: c.x, y: c.y, z: c.z * uz }; }
 function camGame() {
@@ -4624,7 +4628,7 @@ function camGame() {
   // never zoom so far that a top leaves the screen
   const a = G.tops[0], b = G.tops[1];
   let zMax = 2;
-  if (a && b && !a.dead && !b.dead) zMax = Math.max(1, Math.min(460 / (Math.abs(a.x - b.x) + 140), 500 / (Math.abs(a.y - b.y) * VIEW_K + 160)));
+  if (a && b && !a.dead && !b.dead) { const sp = camDiff(a.x - b.x, a.y - b.y); zMax = Math.max(1, Math.min(460 / (Math.abs(sp.x) + 140), 500 / (Math.abs(sp.y) * VIEW_K + 160))); }
   const z = base.z * (1 + (Math.min(c.z, zMax) - 1) * e);
   const fx = c.x * 0.6 + base.x * 0.4, fy = c.y * 0.6 + base.y * 0.4;
   return { x: base.x + (fx - base.x) * e, y: base.y + (fy - base.y) * e, z };
@@ -4678,8 +4682,10 @@ function toLogical(e) {
 const toWorld = p => { if (PSP.on) return pspToWorld(p.x, p.y); const c = camNow(); return { x: c.x + (p.x - CX) / c.z, y: c.y + (p.y - VIEW_CY) / (c.z * VIEW_K) }; };
 // ---- player camera: two fingers pinch = zoom, slide up/down together = tilt; a quick second-finger tap still charges EX ----
 const ptrs = new Map(); let two = null, viewHintT = 0;
-function setView(k, z, save) {
+const dead0 = (v, d) => Math.abs(v) < d ? 0 : v - Math.sign(v) * d;
+function setView(k, z, save, y) {
   const kk2 = clamp(k, VIEW_K_MIN, VIEW_K_MAX); SETTINGS.viewK = Math.round(kk2 * 100) / 100; if (!G || !G.tops) VIEW_K = kk2; // in a match the camera eases to it
+  if (y != null) { y = Math.atan2(Math.sin(y), Math.cos(y)); SETTINGS.yaw3 = Math.abs(y) < 0.07 ? 0 : Math.round(y * 1000) / 1000; } // clicks into place at the front
   SETTINGS.viewZ = Math.round(clamp(z, VIEW_Z_MIN, VIEW_Z_MAX) * 100) / 100; viewHintT = performance.now() + 1300;
   if (save) saveJSON('topSettings', SETTINGS); paintViewOpts();
 }
@@ -4689,22 +4695,24 @@ function paintViewOpts() {
 }
 function twoPinch() {
   const [a, b] = [...ptrs.values()]; if (!a || !b) return;
-  const d = Math.max(20, len(a.x - b.x, a.y - b.y)), my = (a.y + b.y) / 2;
-  if (two.mode === 'pending' && (Math.abs(d - two.d0) > 18 || Math.abs(my - two.my0) > 14)) { two.mode = 'pinch'; if (G) { G.joy = null; G.drag = null; } }
-  if (two.mode === 'pinch') setView(two.k0 + (my - two.my0) * 0.0022, two.z0 * d / two.d0, false);
+  const d = Math.max(20, len(a.x - b.x, a.y - b.y)), my = (a.y + b.y) / 2, mx = (a.x + b.x) / 2, an = Math.atan2(b.y - a.y, b.x - a.x) - two.a0, tw = Math.atan2(Math.sin(an), Math.cos(an));
+  if (two.mode === 'pending' && (Math.abs(d - two.d0) > 18 || Math.abs(my - two.my0) > 14 || (T3.on && (Math.abs(mx - two.mx0) > 14 || Math.abs(tw) > 0.16)))) { two.mode = 'pinch'; if (G) { G.joy = null; G.drag = null; } }
+  if (two.mode === 'pinch') setView(two.k0 + (my - two.my0) * 0.0022, two.z0 * d / two.d0, false, T3.on ? two.y0 - dead0(mx - two.mx0, 14) * 0.0075 + dead0(tw, 0.14) * 1.2 : null);
 }
 cv.addEventListener('wheel', e => {
   e.preventDefault();
   if (e.shiftKey) setView((+SETTINGS.viewK || 0.85) + Math.sign(e.deltaY || e.deltaX) * 0.02, SETTINGS.viewZ, true);
   else setView(+SETTINGS.viewK || 0.85, SETTINGS.viewZ * (e.deltaY > 0 ? 0.96 : 1.04), true);
 }, { passive: false });
+let turn = null; cv.addEventListener('contextmenu', e => e.preventDefault());
 cv.addEventListener('pointerdown', e => {
   SFX.init();
   if (!G) return;
   const p = toLogical(e);
+  if (e.button === 2) { try { cv.setPointerCapture(e.pointerId); } catch (_) {} turn = { id: e.pointerId, x: p.x, y: p.y, k0: +SETTINGS.viewK || 0.85, y0: +SETTINGS.yaw3 || 0 }; return; } // right mouse button: turn / tilt the view
   try { cv.setPointerCapture(e.pointerId); } catch (_) {}
   ptrs.set(e.pointerId, p);
-  if (ptrs.size === 2 && !two) { const [a, b] = [...ptrs.values()]; two = { mode: 'pending', t0: performance.now(), d0: Math.max(20, len(a.x - b.x, a.y - b.y)), my0: (a.y + b.y) / 2, k0: +SETTINGS.viewK || 0.85, z0: SETTINGS.viewZ || 1, ids: [...ptrs.keys()], at: p }; return; }
+  if (ptrs.size === 2 && !two) { const [a, b] = [...ptrs.values()]; two = { mode: 'pending', t0: performance.now(), d0: Math.max(20, len(a.x - b.x, a.y - b.y)), my0: (a.y + b.y) / 2, mx0: (a.x + b.x) / 2, a0: Math.atan2(b.y - a.y, b.x - a.x), y0: +SETTINGS.yaw3 || 0, k0: +SETTINGS.viewK || 0.85, z0: SETTINGS.viewZ || 1, ids: [...ptrs.keys()], at: p }; return; }
   if (ptrs.size > 2) return;
   if (G.track && G.track.ko && G.track.ko.t > 1.1) { G.track.endT = 0; return; } // tap to skip the BOSS finish
   if (G.phase === 'count') G.perfTapT = G.countT; // PERFECT LAUNCH: tap on the second SPIN!
@@ -4727,6 +4735,7 @@ cv.addEventListener('pointerdown', e => {
 cv.addEventListener('pointermove', e => {
   if (!G) return;
   const p = toLogical(e);
+  if (turn && turn.id === e.pointerId) { setView(turn.k0 + (p.y - turn.y) * 0.0014, SETTINGS.viewZ, false, T3.on ? turn.y0 - (p.x - turn.x) * 0.0075 : null); return; }
   if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, p);
   if (two && two.ids.includes(e.pointerId)) { twoPinch(); if (two.mode === 'pinch') return; }
   if (G.drag && G.drag.id === e.pointerId) { const wp = toWorld(p); G.drag.x = wp.x; G.drag.y = wp.y; }
@@ -4740,9 +4749,10 @@ cv.addEventListener('pointermove', e => {
 });
 document.getElementById('viewKIn').oninput = e => setView(1 - e.target.value / 100 * (1 - VIEW_K_MIN), SETTINGS.viewZ, true);
 document.getElementById('viewZIn').oninput = e => setView(+SETTINGS.viewK || 0.85, VIEW_Z_MIN + e.target.value / 100 * (VIEW_Z_MAX - VIEW_Z_MIN), true);
-document.getElementById('viewReset').onclick = () => { setView(0.85, 1, true); SFX.attach && SFX.attach(); };
+document.getElementById('viewReset').onclick = () => { setView(0.85, 1, true, 0); SFX.attach && SFX.attach(); };
 paintViewOpts();
 function endPointer(e) {
+  if (turn && turn.id === e.pointerId) { turn = null; saveJSON('topSettings', SETTINGS); return; }
   ptrs.delete(e.pointerId);
   if (two && two.ids.includes(e.pointerId)) {
     const t2 = two; two = null;
@@ -4865,14 +4875,14 @@ function doLaunch(dx, dy, power) {
 function playerInput(top) {
   let ux = 0, uy = 0;
   if (G.joy) {
-    const dx = G.joy.x - G.joy.sx, dy = (G.joy.y - G.joy.sy) / VIEW_K * (PSP.on ? pspQ(top.y - PSP.camy) : 1), l = len(dx, dy); // screen drag -> floor direction (far away the floor is foreshortened more)
+    const dx = G.joy.x - G.joy.sx, dy = (G.joy.y - G.joy.sy) / VIEW_K * (PSP.on ? pspQ(camDiff(top.x - PSP.camx, top.y - PSP.camy).y) : 1), l = len(dx, dy); // screen drag -> floor direction (far away the floor is foreshortened more)
     if (l > 6) { const m = clamp(l / 70, 0, 1); ux = dx / l * m; uy = dy / l * m; }
   }
   const k = G.keys;
   const kx = (k['d'] || k['arrowright'] ? 1 : 0) - (k['a'] || k['arrowleft'] ? 1 : 0);
   const ky = (k['s'] || k['arrowdown'] ? 1 : 0) - (k['w'] || k['arrowup'] ? 1 : 0);
   if (kx || ky) { const n = norm(kx, ky); ux = n.x; uy = n.y; }
-  return { x: ux, y: uy };
+  return T3.on ? floorDiff(ux, uy) : { x: ux, y: uy }; // the view may be turned: push where the finger points on screen
 }
 
 // ---------- AI ----------
@@ -6088,7 +6098,7 @@ function trackGantries(g, cam) {
     upright(g, CX, y, () => { g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = 'italic 900 19px Rajdhani, sans-serif'; g.fillStyle = Math.sin(G.time * 3 + sv) > -0.7 ? '#fcee0a' : '#fff6a0'; g.fillText(`GOAL ${left}M ▲`, 0, 1); });
     zEnd(g); g.restore(); }
 }
-function pj(x, y, z) { const u = y - PSP.camy, q = pspQ(u), f = 1 + z * PSP.zk; return [PSP.cx + (x - PSP.camx) * PSP.zs * f / q, PSP.cy + (PSP.zsK * u - z * PSP.zy) / q]; } // same projection as PG's at()
+function pj(x, y, z) { const e = camDiff(x - PSP.camx, y - PSP.camy), u = e.y, q = pspQ(u), f = 1 + z * PSP.zk; return [PSP.cx + e.x * PSP.zs * f / q, PSP.cy + (PSP.zsK * u - z * PSP.zy) / q]; } // same projection as PG's at()
 function wallFaceTex(im, x, y1, y2, WZ, sd, zb = 0, a = 1) { // map a vertical plate picture onto a face running along the road (x fixed), one short slice at a time
   const per = (WZ - zb) * 2 * im.width / im.height / 2, st = 18, R = ctx; R.save(); R.globalAlpha = a;
   for (let y = Math.floor(y1 / st) * st; y < y2; y += st) { const ya = Math.max(y, y1), yb = Math.min(y + st, y2); if (yb <= ya) continue;
@@ -7422,14 +7432,14 @@ function drawTopWorld0(g, t) {
     g.strokeStyle = '#ffa53d'; g.lineWidth = 2; const r = 46, s = G.time * 2;
     for (let i = 0; i < 4; i++) { const a0 = s + i * TAU / 4; g.beginPath(); g.arc(0, 0, r, a0, a0 + 0.6); g.stroke(); }
   }
-  if (t.stunT > 0) upright(g, 0, -46, () => { g.fillStyle = '#29e0d0'; g.font = 'bold 16px Rajdhani, sans-serif'; g.textAlign = 'center'; g.fillText('✦ ✦', 0, 0); });
+  if (t.stunT > 0) uprightOff(g, 0, 0, -46, () => { g.fillStyle = '#29e0d0'; g.font = 'bold 16px Rajdhani, sans-serif'; g.textAlign = 'center'; g.fillText('✦ ✦', 0, 0); });
   g.restore();
   // label
   g.fillStyle = t.side === 0 ? '#00f0ff' : '#ff3b5c'; g.font = 'bold 13px Rajdhani, sans-serif'; g.textAlign = 'center';
-  if (!t.falling) upright(g, t.x, t.y + (t.mob ? 48 : T3.on ? 74 : 62), () => { g.font = 'italic 900 14px Rajdhani, sans-serif'; g.lineWidth = 4; g.lineJoin = 'round'; g.strokeStyle = '#05060a'; g.strokeText(t.side === 0 ? 'YOU' : 'CPU', 0, 0); g.fillText(t.side === 0 ? 'YOU' : 'CPU', 0, 0); });
+  if (!t.falling) uprightOff(g, t.x, t.y, t.mob ? 48 : T3.on ? 74 : 62, () => { g.font = 'italic 900 14px Rajdhani, sans-serif'; g.lineWidth = 4; g.lineJoin = 'round'; g.strokeStyle = '#05060a'; g.strokeText(t.side === 0 ? 'YOU' : 'CPU', 0, 0); g.fillText(t.side === 0 ? 'YOU' : 'CPU', 0, 0); });
   if (SETTINGS.hpPct && !t.falling && t.hp > 0) { // small HP bar floating over the top
     const k = clamp(t.hp / t.s.maxHp, 0, 1), col = k > 0.6 ? '#5dff8f' : k > 0.3 ? '#fcee0a' : '#ff2a55', bw = 46, bh = 7;
-    upright(g, t.x, t.y - (T3.on ? 84 : 60), () => {
+    uprightOff(g, t.x, t.y, T3.on ? -84 : -60, () => {
       g.fillStyle = '#05060a'; g.fillRect(-bw / 2 - 2, -bh / 2 - 2, bw + 4, bh + 4);
       g.fillStyle = 'rgba(255,255,255,.12)'; g.fillRect(-bw / 2, -bh / 2, bw, bh);
       g.fillStyle = col; g.fillRect(-bw / 2, -bh / 2, bw * k, bh);
@@ -7451,17 +7461,20 @@ function drawTopWorld0(g, t) {
 // things (text, comic words, faces) are drawn flat-on at the right size. P grows with the tilt: top-down = no perspective.
 // Settings has an on/off switch (透視效果); off, or almost no tilt, uses the old renderer untouched.
 // ===================================================================================
-const PSP = { on: false, P: 0, camx: 0, camy: 0, zs: 1, zsK: 1, cx: 0, cy: 0, uTop: -600, uBot: 600, lz: 1, lK: 1 };
+const PSP = { yaw: 0, c: 1, s: 0, on: false, P: 0, camx: 0, camy: 0, zs: 1, zsK: 1, cx: 0, cy: 0, uTop: -600, uBot: 600, lz: 1, lK: 1 };
 function perspSetup(cam, sx, sy) {
   const tk = clamp((0.97 - VIEW_K) / 0.32, T3.on ? 0.25 : 0, 1), zK = cam.z * VIEW_K;
   const Ytop = VIEW_CY / zK, Ybot = (H - VIEW_CY) / zK;            // affine distances (world units) from the centre line to the screen edges
   PSP.P = SETTINGS.persp === false && !T3.on ? 0 : tk * 0.6 / Ytop;          // at full tilt the screen top sees q = 2.5 (things 40% size); default road tilt ≈ 1.5
   PSP.on = PSP.P > 1e-5;
+  { const w = T3.on ? +SETTINGS.yaw3 || 0 : 0; PSP.yaw = w; PSP.c = Math.cos(w); PSP.s = Math.sin(w); }
   PSP.camx = cam.x; PSP.camy = cam.y; PSP.zs = cam.z * scale; PSP.zsK = zK * scale; PSP.lz = cam.z; PSP.lK = zK;
   PSP.cx = scale * (CX + sx); PSP.cy = scale * (VIEW_CY + sy);
   { const v = ZV(); PSP.zy = PSP.zs * v.zy; PSP.zk = v.zk; } // height: screen px per unit and the spread away from the camera line
   PSP.uTop = -Ytop / (1 - PSP.P * Ytop); PSP.uBot = Ybot / (1 + PSP.P * Ybot); // visible world range above / below the camera
 }
+// v0.61.1: in 3D the player can walk round the arena; the floor is turned by PSP.c / PSP.s before it is projected
+const camDiff = (dx, dy) => ({ x: PSP.c * dx - PSP.s * dy, y: PSP.s * dx + PSP.c * dy }), floorDiff = (x, y) => ({ x: PSP.c * x + PSP.s * y, y: PSP.c * y - PSP.s * x });
 const pspQ = u => Math.max(0.3, 1 - PSP.P * u);
 // fake 3D heights (v0.31.2): everything with a height (walls, raised floors, tubes, the virus wall…) is drawn with zTo / zPoly.
 // With perspective on, PG lifts the point Z units and spreads it away from the camera line; with it off, the same idea is faked here.
@@ -7477,18 +7490,19 @@ function zLine(g, pts, col, lw) { g.beginPath(); pts.forEach((q, i) => zTo(g, q[
 function zBegin(g, z, ax) { if (g.isProj) { g.setZ(z); return; } const v = ZV(); g.translate((ax - CX) * z * v.zk, -z * v.zy / VIEW_K); }
 function zEnd(g) { if (g.isProj) g.setZ(0); }
 // screen (logical px) -> floor point, the inverse of the projection (touch input)
-function pspToWorld(px, py) { const Y = (py - VIEW_CY) / PSP.lK, u = Y / (1 + PSP.P * Y), q = pspQ(u); return { x: PSP.camx + (px - CX) * q / PSP.lz, y: PSP.camy + u }; }
+function pspToWorld(px, py) { const Y = (py - VIEW_CY) / PSP.lK, u = Y / (1 + PSP.P * Y), q = pspQ(u), d = floorDiff((px - CX) * q / PSP.lz, u); return { x: PSP.camx + d.x, y: PSP.camy + d.y }; }
 const PG = (() => {
   // paths are built straight in device pixels (the real canvas sits at identity while points go in); fill / stroke / text / images
   // switch the real canvas to the projection's local affine form at their point, so line widths, gradients and glyphs scale with depth
   let R = null, M = [1, 0, 0, 1, 0, 0], pass = false, lx = 0, ly = 0, ident = false, started = false, Z = 0; // Z: height above the floor (v0.31.2 fake 3D)
   const stack = [];
   const W = (x, y) => [M[0] * x + M[2] * y + M[4], M[1] * x + M[3] * y + M[5]];
-  function at(x, y) { const u = y - PSP.camy, q = pspQ(u), f = 1 + Z * PSP.zk; return [PSP.cx + (x - PSP.camx) * PSP.zs * f / q, PSP.cy + (PSP.zsK * u - Z * PSP.zy) / q, q / f]; } // a point Z above the floor rises and spreads away from the camera line (closer = bigger)
+  function at(x, y) { const ex = x - PSP.camx, ey = y - PSP.camy, u = PSP.s * ex + PSP.c * ey, q = pspQ(u), f = 1 + Z * PSP.zk; return [PSP.cx + (PSP.c * ex - PSP.s * ey) * PSP.zs * f / q, PSP.cy + (PSP.zsK * u - Z * PSP.zy) / q, q / f]; } // a point Z above the floor rises and spreads away from the camera line (closer = bigger)
   function local(x, y) {
     const [wx, wy] = W(x, y), [X, Y, q] = at(wx, wy);
-    const j11 = PSP.zs / q, j12 = (wx - PSP.camx) * PSP.zs * PSP.P / (q * q), j22 = PSP.zsK / (q * q);
-    const a = j11 * M[0] + j12 * M[1], b = j22 * M[1], c = j11 * M[2] + j12 * M[3], d = j22 * M[3];
+    const j11 = PSP.zs / q, j12 = (PSP.c * (wx - PSP.camx) - PSP.s * (wy - PSP.camy)) * PSP.zs * PSP.P / (q * q), j22 = PSP.zsK / (q * q);
+    const m0 = PSP.c * M[0] - PSP.s * M[1], m1 = PSP.s * M[0] + PSP.c * M[1], m2 = PSP.c * M[2] - PSP.s * M[3], m3 = PSP.s * M[2] + PSP.c * M[3];
+    const a = j11 * m0 + j12 * m1, b = j22 * m1, c = j11 * m2 + j12 * m3, d = j22 * m3;
     R.setTransform(a, b, c, d, X - (a * x + c * y), Y - (b * x + d * y)); ident = false;
   }
   const det = () => Math.sqrt(Math.abs(M[0] * M[3] - M[1] * M[2]));
@@ -7603,7 +7617,7 @@ function t3Top(t, i) { const b = t.build, id = baseCls(b.c), w = WEAPONS[b.w], h
 function t3Frame(cam, sx, sy) { const now = performance.now(), dt = clamp((now - T3.last) / 1000, 0, 0.05); T3.last = now; SPIN3D.quality(!!SETTINGS.v3dHi);
   const key = [GATES.map(q => q.a.toFixed(3) + q.half.toFixed(3) + q.pts), RAILS.length, CORE_Q, !!ARENA_IMG.std].join('|'); if (key !== T3.key) { T3.key = key; SPIN3D.arena({ CX, CY, floor: t3Floor(), gates: GATES, rails: RAILS.map(r => r.pts), core: CORE_Q }); }
   const s = ENV.s, hold = G.tops.filter(t => t.inCore && !t.dead), a = G.tops[0], b = G.tops[1], ch = ENV.cheer, F = G.exFreeze; let focus = null; if (F) { const q = pj(F.top.x, F.top.y, 24); focus = { x: (ENV.l + q[0] / scale * s) / ENV.vw, y: (ENV.t + q[1] / scale * s) / ENV.vh }; }
-  SPIN3D.frame({ CX, CY, vw: ENV.vw, vh: ENV.vh, dpr: window.devicePixelRatio || 1, time: G.time, dt, K: VIEW_K, P: PSP.P, zs: cam.z * s, cx: ENV.l + (CX + sx) * s, cy: ENV.t + (VIEW_CY + sy) * s, camx: cam.x, camy: cam.y, tops: G.tops.map(t3Top), particles: G.particles, waves: G.waves, decals: G.decals || [], cheer: ch && ch.t > 0 ? Math.min(1, ch.t) : 0,
+  SPIN3D.frame({ CX, CY, vw: ENV.vw, vh: ENV.vh, dpr: window.devicePixelRatio || 1, time: G.time, dt, K: VIEW_K, P: PSP.P, zs: cam.z * s, cx: ENV.l + (CX + sx) * s, cy: ENV.t + (VIEW_CY + sy) * s, camx: cam.x, camy: cam.y, yaw: PSP.yaw, tops: G.tops.map(t3Top), particles: G.particles, waves: G.waves, decals: G.decals || [], cheer: ch && ch.t > 0 ? Math.min(1, ch.t) : 0,
     coreOn: hold.length > 0, coreCol: hold.length === 1 ? (hold[0].side === 0 ? '0,240,255' : '255,59,92') : '252,238,10', hit: G.hitStop > 0 && b ? { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, k: 1 } : null, inv: G.inv > 0, rgb: G.rgb > 0 ? Math.min(1, G.rgb / 0.16) : 0, focus,
     board: [0, 1].map(i => ({ name: G.tops[i].build.c, img: PORTRAITS[G.tops[i].build.c], score: G.score ? G.score[i] : 0 })) }); }
 
@@ -7804,7 +7818,7 @@ function render() {
   if (G.track && G.track.combo >= 2) drawCombo(G.track);
   if (G.track && G.track.chips && !G.track.ko) drawChipHud(G.track);
   if (performance.now() < viewHintT) { const a = Math.min(1, (viewHintT - performance.now()) / 300); g.save(); g.globalAlpha = a; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
-    const tx = `視角 傾斜 ${Math.round((1 - VIEW_K) / (1 - VIEW_K_MIN) * 100)}%｜縮放 ${Math.round(SETTINGS.viewZ * 100)}%`;
+    const tx = `視角 傾斜 ${Math.round((1 - (T3.on ? SETTINGS.viewK : VIEW_K)) / (1 - VIEW_K_MIN) * 100)}%｜縮放 ${Math.round(SETTINGS.viewZ * 100)}%${T3.on ? `｜旋轉 ${Math.round((+SETTINGS.yaw3 || 0) * 180 / Math.PI)}°` : ''}`;
     g.font = '900 17px Rajdhani, sans-serif'; g.fillStyle = 'rgba(5,6,10,.75)'; g.fillRect(CX - 150, 238, 300, 30); g.strokeStyle = '#7fdfff'; g.lineWidth = 2; g.strokeRect(CX - 150, 238, 300, 30); g.fillStyle = '#fff'; g.fillText(tx, CX, 254); g.restore(); }
   if (G.banner) {
     const b = G.banner, k = clamp(Math.min(b.t, b.max - b.t) * 4, 0, 1);
