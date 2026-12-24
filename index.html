@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>SPIN! SPIN! v0.60.0</title>
+<title>SPIN! SPIN! v0.61.0</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#05050a"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SPIN! SPIN!">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Russo+One&display=swap" rel="stylesheet">
@@ -97,7 +97,7 @@ h1{font-size:1.9em;margin:.3em 0 .1em;letter-spacing:.08em;background:linear-gra
 /* ---- cyberpunk skin: yellow #fcee0a + cyan #00f0ff ---- */
 html,body{background:#050607}
 #wrap{background:transparent}
-#envCv{position:fixed;inset:0;width:100%;height:100%;display:block}
+#envCv,#s3Cv{position:fixed;inset:0;width:100%;height:100%;display:block}#s3Cv{display:none}
 #nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);display:flex;align-items:stretch;justify-content:space-around;box-sizing:border-box;padding:0 .3em env(safe-area-inset-bottom,0);z-index:120;
   background:linear-gradient(180deg,rgba(13,16,26,.96),#05060a);border-top:2px solid #05060a;box-shadow:0 -2px 0 rgba(0,240,255,.35),0 -10px 24px rgba(0,0,0,.5)}
 #nav button{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15em;background:none;border:0;color:#8f9bb0;font:900 1em/1 Rajdhani,"Noto Sans TC",sans-serif;padding:.3em 0 .25em;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -808,7 +808,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 </style>
 </head>
 <body>
-<canvas id="envCv"></canvas>
+<canvas id="envCv"></canvas><canvas id="s3Cv"></canvas>
 <div id="menuBg"></div>
 <nav id="nav">
   <button data-go="home"><img src="art/ui/icHome.webp" alt=""><span>大廳</span></button>
@@ -837,7 +837,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
       <div class="setTabs"><button data-st="cam" class="on">鏡頭</button><button data-st="look">畫面</button><button data-st="snd">聲音</button><button data-st="etc">其他</button></div>
       <div class="setBody">
         <div class="stPg on" data-pg="cam"><div class="opt"><span>透視效果<small class="optS">（近大遠小，越斜越明顯；手機太卡可關掉）</small></span><button class="tog" data-k="persp"></button></div><div class="opt"><span>視角自動傾斜<small class="optS">（拉近變斜、拉遠回正圓）</small></span><button class="tog" data-k="autoTilt"></button></div><div class="opt"><span>動態運鏡<small class="optS">（鏡頭跟著陀螺，重擊時推近）</small></span><button class="tog" data-k="camFollow"></button></div><div class="opt"><span>視角傾斜（基準）<small class="optS">（對戰中雙指上下滑也能調）</small></span><input type="range" id="viewKIn" min="0" max="100" class="vRange"></div><div class="opt"><span>場地縮放<small class="optS">（雙指捏合／滾輪）</small></span><input type="range" id="viewZIn" min="0" max="100" class="vRange"></div><div class="opt"><span>視角</span><button class="sbtn" id="viewReset">重設視角</button></div></div>
-        <div class="stPg" data-pg="look"><div class="opt"><span>頭上血條</span><button class="tog" data-k="hpPct"></button></div><div class="opt"><span>EX 按鈕位置</span><div class="seg"><button data-ex="left">左下</button><button data-ex="right">右下</button></div></div></div>
+        <div class="stPg" data-pg="look"><div class="opt"><span>3D 對戰畫面<small class="optS">（自由對戰、好友對戰；手機太卡可關掉）</small></span><button class="tog" data-k="v3d"></button></div><div class="opt"><span>3D 高畫質<small class="optS">（更銳利，也更吃效能）</small></span><button class="tog" data-k="v3dHi"></button></div><div class="opt"><span>頭上血條</span><button class="tog" data-k="hpPct"></button></div><div class="opt"><span>EX 按鈕位置</span><div class="seg"><button data-ex="left">左下</button><button data-ex="right">右下</button></div></div></div>
         <div class="stPg" data-pg="snd"><div class="opt"><span>背景音樂</span><button class="tog" data-k="music"></button></div><div class="opt"><span>音效</span><button class="tog" data-k="sfx"></button></div></div>
         <div class="stPg" data-pg="etc"><div class="opt setBtns"><button class="sbtn" id="tutBtn">玩法教學</button><button class="sbtn" id="codexBtn">圖鑑</button><button class="sbtn" id="saveOutBtn">匯出存檔</button><button class="sbtn" id="saveInBtn">匯入存檔</button><button class="sbtn warn" id="resetBtn">重置進度</button></div></div>
       </div>
@@ -1074,6 +1074,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
  v0.33.3 new logo (angular sliced lettering on a black backplate, stacked into two lines); title screen uses the lobby arena art
  v0.33.2 Gemini logo (art/logo.png, white background keyed out) on the title screen (beat bounce + light sweep) and in the lobby
  v0.33.1 Gemini key visual (title) and lobby background, graded to the night palette
+ v0.61.0 real 3D view for the round arena (js/spin3d.js, three.js; tools/three), 2.5D stays as fallback and for tracks
  v0.60.0 faction traits on tracks + 10 faction levels, 15 chapter comics (js/story.js), effects for all 27 專武
  v0.59.0 專武 signature chips from BOSSes (27 effects, 5 levels), daily login, achievements, auto uses routes / traps / overcharge
  v0.58.0 slimmer (WebP art, old tutorial gone, far arena not drawn), BOSS finish comic page, friend codes (SPINT1), HARD levels
@@ -1090,7 +1091,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 */
 (() => {
 'use strict';
-const GAME_VERSION = 'v0.60.0';
+const GAME_VERSION = 'v0.61.0';
 document.getElementById('verFoot').textContent = `SPIN! SPIN! ${GAME_VERSION}`; document.title = `SPIN! SPIN! ${GAME_VERSION}`; // tab title always follows the version
 // hidden GM panel: tap the version text 7 times within 3 seconds
 (() => {
@@ -4186,7 +4187,7 @@ const SFX = (() => {
 const exBtn = document.getElementById('exBtn');
 const menuBtn = document.getElementById('menuBtn');
 // ---------- settings (saved per player) ----------
-const SETTINGS = Object.assign({ persp: true, music: true, sfx: true, camFollow: true, hpPct: true, exSide: 'right', autoLaunch: false, autoEx: false, autoMove: 'off', diff: 'normal', viewK: 0.85, viewZ: 1, autoTilt: true }, loadJSON('topSettings', {}));
+const SETTINGS = Object.assign({ v3d: true, v3dHi: false, persp: true, music: true, sfx: true, camFollow: true, hpPct: true, exSide: 'right', autoLaunch: false, autoEx: false, autoMove: 'off', diff: 'normal', viewK: 0.85, viewZ: 1, autoTilt: true }, loadJSON('topSettings', {}));
 delete SETTINGS.portFx; delete SETTINGS.camera; if (SETTINGS.lowAuto) { delete SETTINGS.lowAuto; SETTINGS.persp = true; } delete SETTINGS.perf403; // v0.41: automatic power saving removed; undo any old saved switch
 VIEW_K = clamp(+SETTINGS.viewK || 0.85, VIEW_K_MIN, VIEW_K_MAX);
 const settingsEl = document.getElementById('settings');
@@ -4605,7 +4606,7 @@ function camFollowStep(dt) {
   if (!pinching) { f.x += (tx - f.x) * k; f.y += (ty - f.y) * k; f.z += (tz - f.z) * k; } // two fingers on screen = the player drives the camera
   // auto tilt: closer camera -> lower angle; the player's tilt setting is an offset on top
   const base = clamp(+SETTINGS.viewK || 0.85, VIEW_K_MIN, VIEW_K_MAX);
-  const tgt = SETTINGS.autoTilt !== false ? clamp((onTrack() ? 0.80 - 0.08 * (G.camPitch || 0) : tiltCurve(camNow().z / BASE_Z)) + (base - 0.85), VIEW_K_MIN, VIEW_K_MAX) : base; // on the road the default view is tilted so the corridor walls stand up
+  const tgt = SETTINGS.autoTilt !== false ? clamp((onTrack() ? 0.80 - 0.08 * (G.camPitch || 0) : tiltCurve(camNow().z / BASE_Z)) + (base - 0.85) - (T3.on ? 0.17 : 0), T3.on ? 0.6 : VIEW_K_MIN, VIEW_K_MAX) : T3.on ? Math.min(base, 0.9) : base; // on the road the default view is tilted so the corridor walls stand up
   G.vk = G.vk == null ? tgt : G.vk + (tgt - G.vk) * (1 - Math.exp(-dt * (pinching ? 14 : 3)));
   VIEW_K = G.vk;
 }
@@ -7116,7 +7117,7 @@ const SPR = {}; for (const n of ['boost', 'belt', 'magnet', 'turn', 'switch', 'h
 function flatImg(g, im, x, y, w, h) { const st = 6, sh = im.height / h; for (let yy = 0; yy < h; yy += st) { const hh = Math.min(st, h - yy); g.drawImage(im, 0, yy * sh, im.width, hh * sh, x, y + yy, w, hh + 0.6); } } // v0.52.1: floor art laid in thin strips so it follows the perspective (a trapezoid)
 function sprStand(g, im, x, y, w, hit) { const h = w * im.height / im.width; upright(g, x, y, () => { if (hit) g.filter = 'brightness(1.9)'; g.drawImage(im, -w / 2, -h, w, h); if (hit) g.filter = 'none'; }); }
 function drawPropsFloor(g, time, only) {
-  if (!only && G && G.decals && G.decals.length) drawDecals(g);
+  if (!only && G && G.decals && G.decals.length && !T3.on) drawDecals(g);
   if (!only && G && G.track) tfDrawFloor(g, time);
   for (const P of PROPS) {
     if (only ? P.deck !== only : P.deck) continue;
@@ -7373,17 +7374,20 @@ function drawTopWorld0(g, t) {
   if (t.falling > 0 && t.ringOut) { const u = 1 - clamp(t.falling, 0, 1); roLift = Math.sin(Math.PI * Math.min(1, u * 1.15)) * 150 + u * 40; sc = 1 - u * 0.35; g.globalAlpha = Math.min(1, t.falling * 2.5); }
   else if (t.falling > 0) { sc = clamp(t.falling / 0.7, 0, 1); g.globalAlpha = Math.sqrt(sc); }
   // shadow + owner ring lie on the floor
+  if (!T3.on) {
   g.fillStyle = 'rgba(0,0,0,.45)'; g.beginPath(); g.ellipse(3, 8, 31 * sc, 29 * sc, 0, 0, TAU); g.fill();
   if (G && !t.dead && !(t.falling > 0) && t.spin > 0.45) { const k = Math.min(1, (t.spin - 0.45) / 0.45); g.save(); g.lineCap = 'round'; for (let i = 0; i < 3; i++) { const a = G.time * (14 + 16 * k) * (t.s && t.s.w && t.s.w.dir < 0 ? -1 : 1) + i * 2.09; g.strokeStyle = `rgba(255,255,255,${0.12 + 0.28 * k})`; g.lineWidth = 2 + k * 1.5; g.beginPath(); g.ellipse(0, -4, 36 * sc, 33 * sc, 0, a, a + 0.9 + 0.5 * k); g.stroke(); } g.restore(); }
   { const tc = t.side === 0 ? '0,240,255' : '255,42,85', gr = 62 * sc; g.drawImage(teamGlow(tc), -gr, -gr, gr * 2, gr * 2); // v0.56: a pool of team colour lifts the top off the dark floor
     g.lineWidth = 3; g.strokeStyle = `rgb(${tc})`; for (let k = 0; k < 4; k++) { const a = G.time * 1.6 * (t.side === 0 ? 1 : -1) + k * TAU / 4; g.beginPath(); g.arc(0, 0, 46 * sc, a, a + 1.05); g.stroke(); } }
+  }
   // (aura below the top)
   // lift the top off the floor; tilt & bob a little as it loses spin
   const hop = (t.hopT > 0 ? Math.sin(Math.PI * (1 - t.hopT / 0.38)) * (t.hopH || 12) : 0) + (tz ? tz.a : 0);
   const hk = HK(), lift = (TOP_LIFT * hk + hop + roLift + (t.falling && !t.ringOut ? -75 * (1 - sc) * (1 - sc) : 0)) / viewK, side = TOP_SIDE * hk / viewK;
   g.translate(0, -lift);
   const painted = topSpr(t.build);
-  if (viewK < 1 && painted) { const wob = (1 - t.spin) * 0.25; if (wob > 0.01) g.rotate(Math.sin(G.time * (8 + 10 * t.spin)) * wob * 0.3);
+  if (T3.on) {} // the real 3D top is already on the canvas behind
+  else if (viewK < 1 && painted) { const wob = (1 - t.spin) * 0.25; if (wob > 0.01) g.rotate(Math.sin(G.time * (8 + 10 * t.spin)) * wob * 0.3);
     g.fillStyle = '#c9d2dc'; g.beginPath(); g.ellipse(0, side + 3 / viewK, 5, 5, 0, 0, TAU); g.fill(); g.translate(0, side * 0.45); }
   else if (viewK < 1) {
     const wob = (1 - t.spin) * 0.25;
@@ -7407,10 +7411,10 @@ function drawTopWorld0(g, t) {
   const msk = t.mob ? (t.mobSkin != null ? t.mobSkin : (t.mobSkin = (MOB_SKIN[t.mob] || MOB_SKIN.guard)[mobSkinN++ % (MOB_SKIN[t.mob] || MOB_SKIN.guard).length])) : -1, mim = msk >= 0 ? MOB_SPR[msk] : null;
   if (mim) { const vx = t.vx || 0; if (Math.abs(vx) > 20) t.mobFace = vx < 0 ? -1 : 1; const bob = Math.sin(G.time * 7 + t.x * 0.05) * 2.5, w = 92, h = w * mim.height / mim.width;
     upright(g, 0, 10 + side * 0.4, () => { if (t.mobFace < 0) g.scale(-1, 1); if (t.flash > 0) g.filter = 'brightness(2)'; g.drawImage(mim, -w / 2, -h + bob, w, h); g.filter = 'none'; }); }
-  else drawTop(g, t.build, t.angle, { spin: t.spin, faceRot: true, thick: painted && viewK < 1 ? side * 0.6 : 0 });
+  else if (!T3.on) drawTop(g, t.build, t.angle, { spin: t.spin, faceRot: true, thick: painted && viewK < 1 ? side * 0.6 : 0 });
   if (t.flash > 0) { g.fillStyle = `rgba(255,255,255,${t.flash * 3})`; g.beginPath(); g.arc(0, 0, 32, 0, TAU); g.fill(); }
   if (t.poison) { g.strokeStyle = 'rgba(134,255,143,.6)'; g.lineWidth = 2; g.beginPath(); g.arc(0, 0, 33, 0, TAU * t.poison / 3); g.stroke(); }
-  if (t.shieldT > 0) {
+  if (t.shieldT > 0 && !T3.on) {
     g.fillStyle = 'rgba(120,190,255,.18)'; g.strokeStyle = 'rgba(160,215,255,.9)'; g.lineWidth = 3;
     g.beginPath(); g.arc(0, 0, 44, 0, TAU); g.fill(); g.stroke();
   }
@@ -7422,10 +7426,10 @@ function drawTopWorld0(g, t) {
   g.restore();
   // label
   g.fillStyle = t.side === 0 ? '#00f0ff' : '#ff3b5c'; g.font = 'bold 13px Rajdhani, sans-serif'; g.textAlign = 'center';
-  if (!t.falling) upright(g, t.x, t.y + (t.mob ? 48 : 62), () => { g.font = 'italic 900 14px Rajdhani, sans-serif'; g.lineWidth = 4; g.lineJoin = 'round'; g.strokeStyle = '#05060a'; g.strokeText(t.side === 0 ? 'YOU' : 'CPU', 0, 0); g.fillText(t.side === 0 ? 'YOU' : 'CPU', 0, 0); });
+  if (!t.falling) upright(g, t.x, t.y + (t.mob ? 48 : T3.on ? 74 : 62), () => { g.font = 'italic 900 14px Rajdhani, sans-serif'; g.lineWidth = 4; g.lineJoin = 'round'; g.strokeStyle = '#05060a'; g.strokeText(t.side === 0 ? 'YOU' : 'CPU', 0, 0); g.fillText(t.side === 0 ? 'YOU' : 'CPU', 0, 0); });
   if (SETTINGS.hpPct && !t.falling && t.hp > 0) { // small HP bar floating over the top
     const k = clamp(t.hp / t.s.maxHp, 0, 1), col = k > 0.6 ? '#5dff8f' : k > 0.3 ? '#fcee0a' : '#ff2a55', bw = 46, bh = 7;
-    upright(g, t.x, t.y - 60, () => {
+    upright(g, t.x, t.y - (T3.on ? 84 : 60), () => {
       g.fillStyle = '#05060a'; g.fillRect(-bw / 2 - 2, -bh / 2 - 2, bw + 4, bh + 4);
       g.fillStyle = 'rgba(255,255,255,.12)'; g.fillRect(-bw / 2, -bh / 2, bw, bh);
       g.fillStyle = col; g.fillRect(-bw / 2, -bh / 2, bw * k, bh);
@@ -7449,9 +7453,9 @@ function drawTopWorld0(g, t) {
 // ===================================================================================
 const PSP = { on: false, P: 0, camx: 0, camy: 0, zs: 1, zsK: 1, cx: 0, cy: 0, uTop: -600, uBot: 600, lz: 1, lK: 1 };
 function perspSetup(cam, sx, sy) {
-  const tk = clamp((0.97 - VIEW_K) / 0.32, 0, 1), zK = cam.z * VIEW_K;
+  const tk = clamp((0.97 - VIEW_K) / 0.32, T3.on ? 0.25 : 0, 1), zK = cam.z * VIEW_K;
   const Ytop = VIEW_CY / zK, Ybot = (H - VIEW_CY) / zK;            // affine distances (world units) from the centre line to the screen edges
-  PSP.P = SETTINGS.persp === false ? 0 : tk * 0.6 / Ytop;          // at full tilt the screen top sees q = 2.5 (things 40% size); default road tilt ≈ 1.5
+  PSP.P = SETTINGS.persp === false && !T3.on ? 0 : tk * 0.6 / Ytop;          // at full tilt the screen top sees q = 2.5 (things 40% size); default road tilt ≈ 1.5
   PSP.on = PSP.P > 1e-5;
   PSP.camx = cam.x; PSP.camy = cam.y; PSP.zs = cam.z * scale; PSP.zsK = zK * scale; PSP.lz = cam.z; PSP.lK = zK;
   PSP.cx = scale * (CX + sx); PSP.cy = scale * (VIEW_CY + sy);
@@ -7570,16 +7574,50 @@ function drawArenaCachePersp(R) {
 }
 let koShown = false;
 const arenaFar = cam => !!(G.track && G.track.zone === 'track') && (PSP.on ? PSP.camy + PSP.uTop : cam.y - 820) > CY + AX + 170;
+// ===================================================================================
+// v0.61 real 3D battle view. js/spin3d.js (three.js, MIT) is fetched only when it is needed and paints on #s3Cv behind #cv.
+// It covers the round arena (free / friend battles); the road and its BOSS arenas still use the 2.5D painter. No WebGL -> the 2.5D view.
+// ===================================================================================
+const T3 = { on: false, state: 0, key: '', last: 0 }; // state: 0 not loaded, 1 loading, 2 script ready, 3 running, -1 not possible on this device
+const s3Cv = document.getElementById('s3Cv');
+function t3Load() { if (T3.state || !SETTINGS.v3d) return; T3.state = 1; const el = document.createElement('script'); el.src = 'js/spin3d.js'; el.onload = () => { T3.state = window.SPIN3D ? 2 : -1; }; el.onerror = () => { T3.state = 0; }; document.head.appendChild(el); }
+setTimeout(t3Load, 2500);
+function t3Ready() { // is this frame drawn in 3D?
+  const want = SETTINGS.v3d && G && G.tops && !G.track && !document.querySelector('.screen.show'); if (want && !T3.state) t3Load();
+  if (want && T3.state === 2) T3.state = SPIN3D.init(s3Cv, () => { T3.state = -1; T3.on = false; s3Cv.style.display = 'none'; }) ? 3 : -1;
+  const on = !!want && T3.state === 3; if (on !== T3.on) { T3.on = on; s3Cv.style.display = on ? 'block' : 'none'; envCv.style.visibility = on ? 'hidden' : ''; if (!on) arenaCache = null; }
+  return on; }
+function t3Floor() { const N = 1024, c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d'), k = N / 2 / AX; g.setTransform(k, 0, 0, k, N / 2 - CX * k, N / 2 - CY * k); drawArenaStatic(g, true, true);
+  for (const gt of GATES) { if (gt.door) continue; const r0 = AX * (gt.pts === 3 ? 0.74 : 0.8); g.save(); g.beginPath(); g.moveTo(CX, CY); g.arc(CX, CY, AX, gt.a - gt.half, gt.a + gt.half); g.closePath(); g.clip(); const q = g.createRadialGradient(CX, CY, AX * 0.62, CX, CY, AX); q.addColorStop(0, `rgba(${gt.col},0)`); q.addColorStop(1, `rgba(${gt.col},.75)`); g.fillStyle = q; g.fillRect(0, 0, W, H); g.restore();
+    signPlate(g, CX + Math.cos(gt.a) * r0, CY + Math.sin(gt.a) * r0, gt.a - Math.PI / 2, `${gt.name} +${gt.pts}`, gt.txt, gt.pts === 3 ? 21 : 15, 0.95); }
+  if (CORE_Q > 0) signPlate(g, CX, CY + BY * CORE_Q + 2, 0, 'CORE', '#fcee0a', 12, 0.9);
+  if (RAILS.length) signPlate(g, CX, CY - BY * 0.93, 0, 'WORMHOLE', '#fcee0a', 12, 0.95);
+  if (RAILS.length) for (let i = 0; i < 2; i++) { const y = CY - BY * 0.4 + 12 + i * 13; g.fillStyle = '#fcee0a'; g.beginPath(); g.moveTo(CX - 10, y); g.lineTo(CX, y + 9); g.lineTo(CX + 10, y); g.lineTo(CX, y + 3); g.closePath(); g.fill(); }
+  return c; }
+function t3Top(t, i) { const b = t.build, id = baseCls(b.c), w = WEAPONS[b.w], hidden = t.dead || (t.side === 1 && (G.phase === 'launch' || G.phase === 'count')) || (t.ghost > 0 && Math.sin(G.time * 34) < 0.55) || (t.invT > 0 && Math.sin(G.time * 40) < -0.3);
+  let h = t.hopT > 0 ? Math.sin(Math.PI * (1 - t.hopT / 0.38)) * (t.hopH || 12) / 16 : 0, tumble = 0, s = 1;
+  if (t.falling > 0 && t.ringOut) { const u = 1 - clamp(t.falling, 0, 1); h += Math.sin(Math.PI * Math.min(1, u * 1.15)) * 6 + u * 1.5; tumble = u * 7; s = 1 - u * 0.25; } // knocked over the wall: it really tumbles through the air
+  else if (t.falling > 0) { const u = 1 - clamp(t.falling / 0.7, 0, 1); h -= u * u * 5; tumble = u * 1.4; }
+  return { key: t.side + '|' + i + id + b.w + b.a, side: t.side, c: id, w: b.w, color: CLASSES[b.c].color, glow: ARMORS[b.a].color, img: PORTRAITS[b.c], face: FACE[b.c] || FACE[id] || [128, 100, 74], hide: hidden || !portraitOk(b.c), x: t.x, y: t.y, h, ang: t.angle, spin: t.spin, wob: (t.stunT > 0 ? 0.18 : 0) + (t.flash > 0 ? 0.12 : 0), vx: t.vx || 0, vy: t.vy || 0, tumble, s, shield: t.shieldT > 0,
+    trail: t.trail, trailCol: t.ex && t.ex.type === 'zoomies' ? '255,159,26' : t.onRing ? '0,240,255' : t.side === 0 ? '0,240,255' : '255,59,92' }; }
+function t3Frame(cam, sx, sy) { const now = performance.now(), dt = clamp((now - T3.last) / 1000, 0, 0.05); T3.last = now; SPIN3D.quality(!!SETTINGS.v3dHi);
+  const key = [GATES.map(q => q.a.toFixed(3) + q.half.toFixed(3) + q.pts), RAILS.length, CORE_Q, !!ARENA_IMG.std].join('|'); if (key !== T3.key) { T3.key = key; SPIN3D.arena({ CX, CY, floor: t3Floor(), gates: GATES, rails: RAILS.map(r => r.pts), core: CORE_Q }); }
+  const s = ENV.s, hold = G.tops.filter(t => t.inCore && !t.dead), a = G.tops[0], b = G.tops[1], ch = ENV.cheer, F = G.exFreeze; let focus = null; if (F) { const q = pj(F.top.x, F.top.y, 24); focus = { x: (ENV.l + q[0] / scale * s) / ENV.vw, y: (ENV.t + q[1] / scale * s) / ENV.vh }; }
+  SPIN3D.frame({ CX, CY, vw: ENV.vw, vh: ENV.vh, dpr: window.devicePixelRatio || 1, time: G.time, dt, K: VIEW_K, P: PSP.P, zs: cam.z * s, cx: ENV.l + (CX + sx) * s, cy: ENV.t + (VIEW_CY + sy) * s, camx: cam.x, camy: cam.y, tops: G.tops.map(t3Top), particles: G.particles, waves: G.waves, decals: G.decals || [], cheer: ch && ch.t > 0 ? Math.min(1, ch.t) : 0,
+    coreOn: hold.length > 0, coreCol: hold.length === 1 ? (hold[0].side === 0 ? '0,240,255' : '255,59,92') : '252,238,10', hit: G.hitStop > 0 && b ? { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, k: 1 } : null, inv: G.inv > 0, rgb: G.rgb > 0 ? Math.min(1, G.rgb / 0.16) : 0, focus,
+    board: [0, 1].map(i => ({ name: G.tops[i].build.c, img: PORTRAITS[G.tops[i].build.c], score: G.score ? G.score[i] : 0 })) }); }
+
 function render() {
   { const on = !!(G && G.track && G.track.ko && G.phase === 'trackEnd'); if (on !== koShown) { koShown = on; wrap.classList.toggle('koOn', on); } }
   let g = ctx;
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.clearRect(0, 0, cv.width, cv.height);
-  drawEnv(G ? G.time : performance.now() / 1000);
+  const t3 = t3Ready();
+  if (!t3) drawEnv(G ? G.time : performance.now() / 1000);
   if (!G) return;
   let sx = G.shake ? rnd(-G.shake, G.shake) : 0, sy = G.shake ? rnd(-G.shake, G.shake) : 0;
   if (G.kick && G.kick.t > 0) { const k = G.kick.t / 0.22, o = G.kick.a * k * Math.cos((1 - k) * 9); sx += G.kick.x * o; sy += G.kick.y * o; } // the picture jolts along the hit, then springs back
-  if (!arenaCache) {
+  if (!arenaCache && !t3) {
     arenaCache = document.createElement('canvas'); arenaCache.width = cv.width; arenaCache.height = cv.height;
     const ac = arenaCache.getContext('2d'); ac.setTransform(scale, 0, 0, scale, 0, 0); drawArenaStatic(ac, true, true); // walls are drawn live in 2.5D; backdrop is the stadium canvas
   }
@@ -7589,13 +7627,14 @@ function render() {
   const ex = scale * (CX - cam.x * z) + sx * scale, ey = scale * (VIEW_CY - cam.y * z * VIEW_K) + (sy + hs) * scale;
   if (G.track) trackBackdrop(g, cam);
   perspSetup(cam, sx, sy + hs);
-  if (PSP.on) { drawArenaCachePersp(ctx); PG.begin(ctx); g = PG; } // perspective: the world pass goes through the projecting stand-in
+  if (t3) t3Frame(cam, sx, sy);
+  if (PSP.on) { if (!t3) drawArenaCachePersp(ctx); PG.begin(ctx); g = PG; } // perspective: the world pass goes through the projecting stand-in
   else {
     g.setTransform(z, 0, 0, z * VIEW_K, ex, ey); g.drawImage(arenaCache, 0, 0);
     g.setTransform(scale * z, 0, 0, scale * z * VIEW_K, ex, ey);
   }
   if (G.track) drawTrack(g, G.time, cam);
-  const far = arenaFar(cam); if (far) drawPropsFloor(g, G.time); else { drawArena(g, G.time); drawFarWall(g); } // v0.58: the round arena is skipped while it is still off the top of the screen
+  const far = !t3 && arenaFar(cam); if (t3) { if (PROPS.length) drawPropsFloor(g, G.time); } else if (far) drawPropsFloor(g, G.time); else { drawArena(g, G.time); drawFarWall(g); } // v0.58: the round arena is skipped while it is still off the top of the screen
   if (G.track && G.track.gate) drawGate(g);
   if (G.rimFlash) {
     const f = G.rimFlash; g.save(); g.shadowColor = '#cfd8ff'; g.shadowBlur = 20;
@@ -7616,7 +7655,7 @@ function render() {
       upright(g, p.x, p.y - 60, () => { g.font = 'italic 900 17px Rajdhani, sans-serif'; g.textAlign = 'center'; g.fillText(`力道 ${Math.round(pw * 100)}%`, 0, 0); });
     }
   }
-  for (const t of G.tops) {
+  if (!t3) for (const t of G.tops) {
     if (t.trail.length < 2) continue;
     const col = t.ex && t.ex.type === 'zoomies' ? '255,159,26' : t.onRing ? '0,240,255' : (t.side === 0 ? '0,240,255' : '255,59,92');
     g.save(); g.lineCap = 'round'; g.shadowColor = `rgb(${col})`; g.shadowBlur = 16;
@@ -7628,7 +7667,7 @@ function render() {
     g.restore();
   }
   drawHalftones(g);
-  if (!far) drawNearWall(g); // tops ride in front of the near wall (they sit on the floor inside it, the camera looks down over the rim)
+  if (!far && !t3) drawNearWall(g); // tops ride in front of the near wall (they sit on the floor inside it, the camera looks down over the rim)
   { // tops and raised props (pillars, bars) drawn farther first
     const items = G.tops.map(t => ({ y: t.y + tfKey(t), f: () => drawTopWorld(g, t) })); tfDeckItems(items, g);
     if (G.track) { for (const m of G.track.mobs) if (!m.dead) items.push({ y: m.y + tfKey(m), f: () => drawTopWorld(g, m) }); if (G.track.zone === 'track') items.push({ y: G.track.boss.y, f: () => drawTopWorld(g, G.track.boss) }); }
@@ -7636,12 +7675,12 @@ function render() {
     items.sort((a, b) => a.y - b.y).forEach(it => it.f()); }
   if (G.track) { trackGantries(g, cam); tfDrawOver(g); drawBossFx(g); }
   drawChipFx(g);
-  for (const w of G.waves) {
+  if (!t3) for (const w of G.waves) {
     const k = w.t / w.max, r = 8 + (1 - k) * w.R1;
     g.strokeStyle = `rgba(${w.col},${k})`; g.lineWidth = w.w * k + 1; g.beginPath(); g.arc(w.x, w.y, r, 0, TAU); g.stroke();
   }
   g.lineCap = 'round';
-  for (const p of G.particles) {
+  if (!t3) for (const p of G.particles) {
     g.globalAlpha = clamp(p.t * 2.5, 0, 1);
     if (p.streak) { g.strokeStyle = p.color; g.lineWidth = p.r * 0.9; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x - p.vx * 0.035, p.y - p.vy * 0.035); g.stroke(); }
     else if (p.shard) { g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.fillStyle = p.color; g.beginPath(); g.moveTo(-p.r, -p.r * 0.5); g.lineTo(p.r, 0); g.lineTo(-p.r * 0.4, p.r * 0.7); g.closePath(); g.fill(); g.strokeStyle = 'rgba(0,0,0,.4)'; g.lineWidth = 0.8; g.stroke(); g.restore(); }
@@ -7661,8 +7700,8 @@ function render() {
   drawFocus(g); drawComics(g);
   if (G.exFreeze) {
     const F = G.exFreeze, k = 1 - F.t / F.max, tp = F.top;
-    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgba(0,0,0,${0.5 * Math.min(1, k * 6)})`; g.fillRect(0, 0, cv.width, cv.height); g.restore();
-    drawTopWorld(g, tp);
+    if (!t3) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgba(0,0,0,${0.5 * Math.min(1, k * 6)})`; g.fillRect(0, 0, cv.width, cv.height); g.restore();
+    drawTopWorld(g, tp); } // in 3D the stage lights go down around the caster instead
     drawExAnim(g, F.kind, tp, F.foe, k);
   }
   viewK = 1; g = ctx;
@@ -7680,12 +7719,12 @@ function render() {
   if (G.track) bossAlarm(g);
   if (G.weather) drawWeather(g);
   if (G.flash > 0) { g.fillStyle = `rgba(${G.flashCol || '255,255,255'},${Math.min(0.55, G.flash * 2)})`; g.fillRect(0, 0, W, H); if (G.flash <= 0.02) G.flashCol = null; }
-  if (G.rgb > 0) { // glitch: a few horizontal slices slide sideways, plus a ghost copy offset left/right
+  if (G.rgb > 0 && !t3) { // glitch: a few horizontal slices slide sideways, plus a ghost copy offset left/right
     const k = Math.min(1, G.rgb / 0.16); g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
     for (let i = 0; i < 5; i++) { const y = Math.random() * cv.height, h = (6 + Math.random() * 26) * scale, dx = (Math.random() - 0.5) * 34 * scale * k; g.drawImage(cv, 0, y, cv.width, h, dx, y, cv.width, h); }
     g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.16 * k; g.drawImage(cv, 6 * scale * k, 0); g.drawImage(cv, -6 * scale * k, 0); g.restore();
     g.save(); g.globalAlpha = 0.5 * k; g.fillStyle = '#00f0ff'; g.fillRect(0, Math.random() * H, W, 2); g.fillStyle = '#ff4fd8'; g.fillRect(0, Math.random() * H, W, 2); g.restore(); }
-  if (G.inv > 0) { g.save(); g.globalCompositeOperation = 'difference'; g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H); g.restore(); } // impact frame: one beat of negative image
+  if (G.inv > 0 && !t3) { g.save(); g.globalCompositeOperation = 'difference'; g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H); g.restore(); } // impact frame: one beat of negative image
   drawExArc(g); drawHUD(g);
   if (G.ko > 0) { const k = Math.min(1, G.ko / 0.25), bh = 74 * k; g.save(); g.fillStyle = '#05060a'; g.fillRect(0, 0, W, bh); g.fillRect(0, H - bh, W, bh); g.restore(); } // KO letterbox
   if (G.taps) for (const k of G.taps) {
