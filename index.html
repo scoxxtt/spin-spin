@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>SPIN! SPIN! v0.57.0</title>
+<title>SPIN! SPIN! v0.58.0</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#05050a"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SPIN! SPIN!">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Russo+One&display=swap" rel="stylesheet">
@@ -571,16 +571,16 @@ h1{font-style:italic;text-shadow:-2px -2px 0 #05060a,2px -2px 0 #05060a,-2px 2px
 #comicGo{padding:.6em 2.6em;opacity:.35;transform:scale(.8);pointer-events:none;transition:opacity .3s,transform .3s}
 #comicGo.on{opacity:1;transform:scale(1);pointer-events:auto}
 #comic.show~#topRight,body:has(#comic.show) #topRight{display:none}
-#home.hasBg{background:linear-gradient(rgba(5,6,10,.12),rgba(5,6,10,.25) 55%,rgba(5,6,10,.6)),url(art/bg_lobby.jpg) center 62%/cover no-repeat}
+#home.hasBg{background:linear-gradient(rgba(5,6,10,.12),rgba(5,6,10,.25) 55%,rgba(5,6,10,.6)),url(art/bg_lobby.webp) center 62%/cover no-repeat}
 .hmLogoImg{display:block;height:8em;width:auto;max-width:82%;margin:-.3em auto -.2em;align-self:center;filter:drop-shadow(0 .18em 0 rgba(0,0,0,.55))}
 /* ===== v0.37 painted UI kit (art/ui): 9-slice buttons and panels, painted icons ===== */
-.btn{border-style:solid !important;border-color:transparent !important;border-width:.42em .5em .55em !important;border-image:url(art/ui/btnY.png) 30 33 38 33 fill stretch !important;background:none !important;box-shadow:none !important;border-radius:0 !important;clip-path:none !important}
+.btn{border-style:solid !important;border-color:transparent !important;border-width:.42em .5em .55em !important;border-image:url(art/ui/btnY.webp) 30 33 38 33 fill stretch !important;background:none !important;box-shadow:none !important;border-radius:0 !important;clip-path:none !important}
 .btn:active{transform:translateY(.12em) !important;box-shadow:none !important;filter:brightness(.9)}
-.btn.ghost{border-width:.45em .5em !important;border-image:url(art/ui/btnN.png) 30 32 30 32 fill stretch !important;color:#9fe8ff !important}
-.btn.danger{border-image-source:url(art/ui/btnR.png) !important;color:#fff !important}
-.chNav .chArr{border:0 !important;border-image:none !important;background:url(art/ui/arrL.png) center/contain no-repeat !important;color:transparent !important;width:2.9em;height:2.9em;filter:none}
-.chNav #chNext{background-image:url(art/ui/arrR.png) !important}.chNav .chArr:disabled{opacity:.25}
-.chHead,.askIn{border-style:solid !important;border-color:transparent !important;border-width:.9em !important;border-image:url(art/ui/panel.png) 54 fill stretch !important;background:none !important;box-shadow:none !important;border-radius:0 !important}
+.btn.ghost{border-width:.45em .5em !important;border-image:url(art/ui/btnN.webp) 30 32 30 32 fill stretch !important;color:#9fe8ff !important}
+.btn.danger{border-image-source:url(art/ui/btnR.webp) !important;color:#fff !important}
+.chNav .chArr{border:0 !important;border-image:none !important;background:url(art/ui/arrL.webp) center/contain no-repeat !important;color:transparent !important;width:2.9em;height:2.9em;filter:none}
+.chNav #chNext{background-image:url(art/ui/arrR.webp) !important}.chNav .chArr:disabled{opacity:.25}
+.chHead,.askIn{border-style:solid !important;border-color:transparent !important;border-width:.9em !important;border-image:url(art/ui/panel.webp) 54 fill stretch !important;background:none !important;box-shadow:none !important;border-radius:0 !important}
 .chHead{padding:.1em .3em !important}
 #nav img{width:2.1em;height:2.1em;object-fit:contain;filter:saturate(.35) brightness(.7);transition:transform .12s,filter .12s}
 #nav button.on img{filter:drop-shadow(0 0 6px rgba(252,238,10,.7));transform:scale(1.15) translateY(-2px)}#nav button:active img{transform:scale(.86)}
@@ -591,7 +591,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 #cxPop .cxTop{display:block;width:7.5em;height:7.5em;margin:-3.2em auto .1em;position:relative;filter:drop-shadow(0 .5em .3em rgba(0,0,0,.6));animation:stFloat 2.6s ease-in-out infinite}
 /* v0.43 pause + settings: the game stays visible behind, tabs instead of one long list */
 #settings{background:rgba(5,6,12,.38) !important;backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px)}
-#settings .spanel{width:84%;max-width:24em;clip-path:none !important;box-shadow:none !important;background:none !important;border-style:solid !important;border-color:transparent !important;border-width:1em !important;border-image:url(art/ui/panel.png) 54 fill stretch !important;padding:.3em .4em .5em !important}
+#settings .spanel{width:84%;max-width:24em;clip-path:none !important;box-shadow:none !important;background:none !important;border-style:solid !important;border-color:transparent !important;border-width:1em !important;border-image:url(art/ui/panel.webp) 54 fill stretch !important;padding:.3em .4em .5em !important}
 #settings .spanel{display:none}#settings.pause #pausePane,#settings.set #setPane{display:flex}
 #pausePane{align-items:center !important;gap:.55em}#pausePane .btn{width:82%;font-size:1.05em}
 .pzT{font-family:Rajdhani,sans-serif;font-style:italic;font-weight:900;font-size:2.4em;color:#fcee0a;letter-spacing:.12em;text-shadow:3px 3px 0 #05060a,-2px 0 #00f0ff,2px 0 #ff2a55;line-height:1}
@@ -607,14 +607,14 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 #setPane .opt .seg{display:grid;grid-template-columns:1fr 1fr;gap:.2em}
 #setPane .setBtns{display:grid !important;grid-template-columns:1fr 1fr;gap:.5em;border:0}#setPane .setBtns .sbtn{width:100%;padding:.8em 0}
 /* v0.44 team screen: the painted holo card frame on the slots and the library tiles, even rows */
-#team .slot{clip-path:none !important;border-style:solid !important;border-color:transparent !important;border-width:.62em .6em .85em !important;border-image:url(art/ui/cardframe_0.png) 50 50 76 50 stretch !important;padding:.15em .1em .2em !important;background:linear-gradient(180deg,rgba(20,26,52,.95),rgba(8,10,22,.95)) padding-box !important;box-shadow:none !important}
+#team .slot{clip-path:none !important;border-style:solid !important;border-color:transparent !important;border-width:.62em .6em .85em !important;border-image:url(art/ui/cardframe_0.webp) 50 50 76 50 stretch !important;padding:.15em .1em .2em !important;background:linear-gradient(180deg,rgba(20,26,52,.95),rgba(8,10,22,.95)) padding-box !important;box-shadow:none !important}
 #team .slot .sface{border-bottom:2px solid #fcee0a}
 #team .slot .nm{height:2.3em;display:flex;align-items:center;justify-content:center;white-space:normal;line-height:1.15;overflow:hidden;margin:.15em 0 .1em}
 #team .slot .chips{gap:.18em}#team .slot .chip{height:1.9em}
 #team .slot .mini{height:1.3em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;width:100%}
 #team .slot .snum{left:.05em;top:.05em}
-#team .tile{clip-path:none !important;border-style:solid !important;border-color:transparent !important;border-width:.42em .4em .55em !important;border-image:url(art/ui/cardframe_0.png) 50 50 76 50 stretch !important;padding:.05em .05em .1em !important;background-color:rgba(14,18,40,.95) !important;background-clip:padding-box !important;box-shadow:none !important}
-#team .tile.r1{border-image-source:url(art/ui/cardframe_1.png) !important}#team .tile.r2{border-image-source:url(art/ui/cardframe_2.png) !important}#team .tile.r3{border-image-source:url(art/ui/cardframe_3.png) !important}
+#team .tile{clip-path:none !important;border-style:solid !important;border-color:transparent !important;border-width:.42em .4em .55em !important;border-image:url(art/ui/cardframe_0.webp) 50 50 76 50 stretch !important;padding:.05em .05em .1em !important;background-color:rgba(14,18,40,.95) !important;background-clip:padding-box !important;box-shadow:none !important}
+#team .tile.r1{border-image-source:url(art/ui/cardframe_1.webp) !important}#team .tile.r2{border-image-source:url(art/ui/cardframe_2.webp) !important}#team .tile.r3{border-image-source:url(art/ui/cardframe_3.webp) !important}
 #team .tile::before,#team .tile::after{display:none !important}
 #team .tile .tn{height:1.25em;line-height:1.25em}
 /* v0.45 draw page: featured banner, pity counter, odds behind an i button */
@@ -661,7 +661,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 .gdDemo{position:absolute;right:.4em;top:.4em;width:8em;height:8em}.gdTopPv{width:100%;height:100%;animation:stFloat 2.6s ease-in-out infinite}
 /* v0.48 faction emblems, garage background, launch pads under the floating tops */
 .facB{vertical-align:-.3em;object-fit:contain;filter:drop-shadow(1px 1px 0 #05060a)}
-#team{background:linear-gradient(rgba(5,6,12,.25),rgba(5,6,12,.55)),url(art/bg_team.jpg) center top/cover no-repeat !important}
+#team{background:linear-gradient(rgba(5,6,12,.25),rgba(5,6,12,.55)),url(art/bg_team.webp) center top/cover no-repeat !important}
 #team .slot .sfac{position:absolute;left:.1em;top:1.7em;z-index:2}
 #team .slot .spad{position:absolute;right:-.1em;bottom:53%;width:3.8em;z-index:1;pointer-events:none;filter:drop-shadow(0 .3em .3em rgba(0,0,0,.6))}
 #team .slot .stop{z-index:3;bottom:56% !important;width:4.8em !important;height:4.8em !important}
@@ -671,22 +671,22 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 .lvList{overflow:hidden !important;position:relative;display:block !important}
 .lvScroll{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:.35em;padding:1.9em 0}
 .lvPgBtn{position:absolute;left:0;right:0;z-index:2}.lvPgBtn.up{top:0}.lvPgBtn.dn{bottom:0}
-.lvPgBtn{flex:none;height:1.9em;border:0;background:url(art/ui/pill.png) center/100% 100% no-repeat;color:#fcee0a;font-weight:900;font-size:1em;margin:0 18%;display:flex;align-items:center;justify-content:center;gap:.6em}
+.lvPgBtn{flex:none;height:1.9em;border:0;background:url(art/ui/pill.webp) center/100% 100% no-repeat;color:#fcee0a;font-weight:900;font-size:1em;margin:0 18%;display:flex;align-items:center;justify-content:center;gap:.6em}
 .lvPgBtn small{font-size:.7em;color:#9fe8ff}.lvPgBtn:disabled{opacity:.25}
 .pgD{animation:pgD .25s ease-out}.pgU{animation:pgU .25s ease-out}@keyframes pgD{from{transform:translateY(12%);opacity:0}}@keyframes pgU{from{transform:translateY(-12%);opacity:0}}
-.autoTog{border:0 !important;background:url(art/ui/tgOff.png) center/100% 100% no-repeat !important;box-shadow:none !important;color:#9aa6bf !important;clip-path:none !important;min-width:3.9em;padding:.55em .6em .5em !important}
-.autoTog.on,.autoTog.move.core{background-image:url(art/ui/tgOn.png) !important;color:#05060a !important;filter:drop-shadow(0 0 .35em rgba(252,238,10,.6))}
-.autoTog.move.atk{background-image:url(art/ui/tgRed.png) !important;color:#fff !important}
-.autoTog.move.clear{background-image:url(art/ui/tgRed.png) !important;color:#fff !important;filter:hue-rotate(-70deg) saturate(1.2)}
-.autoTog.move.def{background-image:url(art/ui/tgOn.png) !important;color:#05060a !important;filter:hue-rotate(125deg)}
-#exBtn{border:0 !important;background:url(art/ui/exRing.png) center/100% 100% no-repeat !important;box-shadow:none !important}
-#exBtn.ready{background-image:url(art/ui/exRing.png) !important;color:#fcee0a !important;filter:drop-shadow(0 0 .8em #fcee0a) brightness(1.2);text-shadow:2px 2px 0 #05060a !important}
-#assistBtn::before{content:'';position:absolute;inset:-14%;background:url(art/ui/asRing.png) center/contain no-repeat;z-index:2;pointer-events:none}
-#menuBtn,#gearBtn,#codexBtn,#topRight button,.sbtn{border:0 !important;border-radius:0 !important;background:url(art/ui/pill.png) center/100% 100% no-repeat !important;color:#9fe8ff !important;padding:.45em 1em !important;clip-path:none !important;box-shadow:none !important}
-.tog{background:url(art/ui/tabOff.png) center/100% 100% no-repeat !important;color:#7f8aa3 !important;clip-path:none !important;padding:.5em .6em !important}
-.tog.on{background-image:url(art/ui/tabOn.png) !important;color:#05060a !important}
-.setTabs button,.seg button,.invTab{border:0 !important;background:url(art/ui/tabOff.png) center/100% 100% no-repeat !important;color:#7f8aa3 !important;clip-path:none !important;box-shadow:none !important}
-.setTabs button.on,.seg button.on,.invTab.on{background-image:url(art/ui/tabOn.png) !important;color:#05060a !important}
+.autoTog{border:0 !important;background:url(art/ui/tgOff.webp) center/100% 100% no-repeat !important;box-shadow:none !important;color:#9aa6bf !important;clip-path:none !important;min-width:3.9em;padding:.55em .6em .5em !important}
+.autoTog.on,.autoTog.move.core{background-image:url(art/ui/tgOn.webp) !important;color:#05060a !important;filter:drop-shadow(0 0 .35em rgba(252,238,10,.6))}
+.autoTog.move.atk{background-image:url(art/ui/tgRed.webp) !important;color:#fff !important}
+.autoTog.move.clear{background-image:url(art/ui/tgRed.webp) !important;color:#fff !important;filter:hue-rotate(-70deg) saturate(1.2)}
+.autoTog.move.def{background-image:url(art/ui/tgOn.webp) !important;color:#05060a !important;filter:hue-rotate(125deg)}
+#exBtn{border:0 !important;background:url(art/ui/exRing.webp) center/100% 100% no-repeat !important;box-shadow:none !important}
+#exBtn.ready{background-image:url(art/ui/exRing.webp) !important;color:#fcee0a !important;filter:drop-shadow(0 0 .8em #fcee0a) brightness(1.2);text-shadow:2px 2px 0 #05060a !important}
+#assistBtn::before{content:'';position:absolute;inset:-14%;background:url(art/ui/asRing.webp) center/contain no-repeat;z-index:2;pointer-events:none}
+#menuBtn,#gearBtn,#codexBtn,#topRight button,.sbtn{border:0 !important;border-radius:0 !important;background:url(art/ui/pill.webp) center/100% 100% no-repeat !important;color:#9fe8ff !important;padding:.45em 1em !important;clip-path:none !important;box-shadow:none !important}
+.tog{background:url(art/ui/tabOff.webp) center/100% 100% no-repeat !important;color:#7f8aa3 !important;clip-path:none !important;padding:.5em .6em !important}
+.tog.on{background-image:url(art/ui/tabOn.webp) !important;color:#05060a !important}
+.setTabs button,.seg button,.invTab{border:0 !important;background:url(art/ui/tabOff.webp) center/100% 100% no-repeat !important;color:#7f8aa3 !important;clip-path:none !important;box-shadow:none !important}
+.setTabs button.on,.seg button.on,.invTab.on{background-image:url(art/ui/tabOn.webp) !important;color:#05060a !important}
 .pfAva{position:relative;padding:0;border:0;background:none;flex:none}.pfAva img{display:block}.pfAva i{position:absolute;left:0;right:0;bottom:0;font-style:normal;font-size:.62em;font-weight:900;background:rgba(5,6,10,.75);color:#fcee0a;text-align:center;padding:.1em 0}
 .pfSec small{font-size:.7em;color:#94a0b6;margin-left:.6em;font-weight:400}
 .pfAvaGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:.35em;margin:.3em 0 .4em}
@@ -712,8 +712,8 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 #final.story #finalText.img img{height:min(8.5em,19vh)}
 @keyframes ftPop{0%{transform:scale(.3) rotate(-8deg);opacity:0}100%{transform:none;opacity:1}}
 /* v0.53.3: painted chapter header and stage cards (number sits in the round slot) */
-.chHead{border-image:url(art/ui/chframe.png) 64 58 74 58 fill stretch !important;border-width:.95em .9em 1.05em !important}
-.lvCard{border-style:solid !important;border-color:transparent !important;border-width:.55em .55em .55em 3em !important;border-image:url(art/ui/lvframe.png) 30 30 30 165 fill stretch !important;background:none !important;box-shadow:none !important;clip-path:none !important;border-radius:0 !important;min-height:2.6em;padding:.15em .4em .15em .2em !important}
+.chHead{border-image:url(art/ui/chframe.webp) 64 58 74 58 fill stretch !important;border-width:.95em .9em 1.05em !important}
+.lvCard{border-style:solid !important;border-color:transparent !important;border-width:.55em .55em .55em 3em !important;border-image:url(art/ui/lvframe.webp) 30 30 30 165 fill stretch !important;background:none !important;box-shadow:none !important;clip-path:none !important;border-radius:0 !important;min-height:2.6em;padding:.15em .4em .15em .2em !important}
 .lvCard .lvNo{margin-left:-2.95em;width:2.55em;min-width:0;text-align:center;font-size:1em;letter-spacing:-.02em}
 .lvCard.lock{filter:grayscale(.85) brightness(.7)}
 /* v0.53.4: readable type — nothing below ~10px on a phone; drop hints that only repeat the obvious */
@@ -738,9 +738,9 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 .cxZoom{text-align:center;font-size:max(11px,.7em);color:#7fdfff;margin:-.2em 0 .3em;cursor:pointer}#cxPop .cxTop{cursor:zoom-in}
 #team .slot .stop{pointer-events:auto;cursor:zoom-in}
 /* v0.55: mission page in the chapter look — vault in the yellow-bracket frame, missions as stage cards with the count in the round slot */
-.vault{border-style:solid !important;border-color:transparent !important;border-width:.95em .9em 1.05em !important;border-image:url(art/ui/chframe.png) 64 58 74 58 fill stretch !important;background:none !important;box-shadow:none !important;padding:.05em .35em !important}
+.vault{border-style:solid !important;border-color:transparent !important;border-width:.95em .9em 1.05em !important;border-image:url(art/ui/chframe.webp) 64 58 74 58 fill stretch !important;background:none !important;box-shadow:none !important;padding:.05em .35em !important}
 .vault .vt{text-shadow:2px 2px 0 #05060a}
-.qRow{border-style:solid !important;border-color:transparent !important;border-width:.55em .55em .55em 3em !important;border-image:url(art/ui/lvframe.png) 30 30 30 165 fill stretch !important;background:none !important;min-height:2.6em;padding:.15em .3em .15em .2em !important;margin-bottom:.35em;gap:.55em}
+.qRow{border-style:solid !important;border-color:transparent !important;border-width:.55em .55em .55em 3em !important;border-image:url(art/ui/lvframe.webp) 30 30 30 165 fill stretch !important;background:none !important;min-height:2.6em;padding:.15em .3em .15em .2em !important;margin-bottom:.35em;gap:.55em}
 .qRow .qNo{margin-left:-2.95em;width:2.55em;flex:none;text-align:center;font:italic 900 1em Rajdhani,sans-serif;color:#fcee0a;text-shadow:2px 2px 0 #05060a;line-height:1}
 .qRow .qNo small{font-size:.62em;opacity:.8}
 .qRow .qt{font-size:max(12.5px,.9em) !important;font-weight:900}
@@ -748,30 +748,30 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 .qRow.bonus{filter:drop-shadow(0 0 .35em rgba(252,238,10,.55))}.qRow.bonus .qt{color:#fcee0a}
 .qRow.got{filter:grayscale(.7) brightness(.75)}.qRow.got .qNo{color:#7fdfff;font-size:1.3em}
 .qRow.ready .qNo{color:#ff8fdc;animation:qPulse 1s ease-in-out infinite alternate}@keyframes qPulse{to{transform:scale(1.12)}}
-.qBtn{border-style:solid !important;border-color:transparent !important;border-width:.45em .5em .55em !important;border-image:url(art/ui/btnY.png) 30 33 38 33 fill stretch !important;background:none !important;color:#05060a !important;padding:0 .25em !important;min-width:4.6em;font-size:max(11px,.78em) !important}
-.qBtn:disabled{border-image:url(art/ui/btnN.png) 30 32 30 32 fill stretch !important;color:#8f9bb0 !important}
+.qBtn{border-style:solid !important;border-color:transparent !important;border-width:.45em .5em .55em !important;border-image:url(art/ui/btnY.webp) 30 33 38 33 fill stretch !important;background:none !important;color:#05060a !important;padding:0 .25em !important;min-width:4.6em;font-size:max(11px,.78em) !important}
+.qBtn:disabled{border-image:url(art/ui/btnN.webp) 30 32 30 32 fill stretch !important;color:#8f9bb0 !important}
 #quest>*{flex:none}#quest #questList{flex:1 1 auto;min-height:0;overflow-y:auto;width:100%;padding-bottom:.4em}
 .qRow .qp{display:none}.qRow .qr{margin-top:.1em}
 /* v0.55.1: one look everywhere — yellow-bracket frame for every panel / pop-up, stage cards for rows, octagon tiles for stats, holo frames for codex cells */
-.ipCard,#lvPop .in,#cxPop .in,.spanel,.askIn,.hmBanner{border-style:solid !important;border-color:transparent !important;border-width:.95em .9em 1.05em !important;border-image:url(art/ui/chframe.png) 64 58 74 58 fill stretch !important;background:none !important;clip-path:none !important;box-shadow:none !important;border-radius:0 !important;box-sizing:border-box}
+.ipCard,#lvPop .in,#cxPop .in,.spanel,.askIn,.hmBanner{border-style:solid !important;border-color:transparent !important;border-width:.95em .9em 1.05em !important;border-image:url(art/ui/chframe.webp) 64 58 74 58 fill stretch !important;background:none !important;clip-path:none !important;box-shadow:none !important;border-radius:0 !important;box-sizing:border-box}
 .ipCard,#lvPop .in,#cxPop .in{padding:.2em .45em !important}
 .hmBanner{padding:.05em .35em !important}
-.vsrow{border-style:solid !important;border-color:transparent !important;border-width:.55em .55em .55em 3em !important;border-image:url(art/ui/lvframe.png) 30 30 30 165 fill stretch !important;background:none !important;padding:.1em .3em .1em .2em !important;margin-bottom:.35em}
+.vsrow{border-style:solid !important;border-color:transparent !important;border-width:.55em .55em .55em 3em !important;border-image:url(art/ui/lvframe.webp) 30 30 30 165 fill stretch !important;background:none !important;padding:.1em .3em .1em .2em !important;margin-bottom:.35em}
 .vsrow .vsNo{margin-left:-2.95em;width:2.55em;flex:none;text-align:center;font:italic 900 1.25em Rajdhani,sans-serif;color:#fcee0a;text-shadow:2px 2px 0 #05060a}
-.pfCell{border-style:solid !important;border-color:transparent !important;border-width:.5em .55em !important;border-image:url(art/ui/pill.png) 44 46 fill stretch !important;background:none !important;padding:.05em .1em !important}
+.pfCell{border-style:solid !important;border-color:transparent !important;border-width:.5em .55em !important;border-image:url(art/ui/pill.webp) 44 46 fill stretch !important;background:none !important;padding:.05em .1em !important}
 .pfSec{border-bottom:0 !important;color:#fcee0a !important;text-shadow:2px 2px 0 #05060a;padding-left:.2em;background:linear-gradient(90deg,rgba(159,232,255,.25),rgba(255,143,220,0)) !important}
-.cxT{border-style:solid !important;border-width:.4em .4em .6em !important;border-image:url(art/ui/cardframe_0.png) 50 50 76 50 fill stretch !important;background:none !important;padding:0 !important}
+.cxT{border-style:solid !important;border-width:.4em .4em .6em !important;border-image:url(art/ui/cardframe_0.webp) 50 50 76 50 fill stretch !important;background:none !important;padding:0 !important}
 .cxT.no{filter:grayscale(1) brightness(.55)}
 /* ===== v0.56 program-drawn art pass ===== */
 #menuBg{position:fixed;inset:0;display:none;background-position:center;background-size:cover;pointer-events:none}
 #menuBg.city,#menuBg.lobby,#menuBg.garage{display:block}
-#menuBg.city{background-image:linear-gradient(rgba(6,8,22,.30),rgba(6,8,22,.58) 30%,rgba(6,8,22,.66)),url(art/bg_menu.jpg)}
-#menuBg.lobby{background-image:linear-gradient(rgba(5,6,16,.18),rgba(5,6,16,.32) 55%,rgba(5,6,16,.7)),url(art/bg_menu.jpg)}
-#menuBg.garage{background-image:linear-gradient(rgba(5,6,12,.25),rgba(5,6,12,.55)),url(art/bg_team.jpg)}
+#menuBg.city{background-image:linear-gradient(rgba(6,8,22,.30),rgba(6,8,22,.58) 30%,rgba(6,8,22,.66)),url(art/bg_menu.webp)}
+#menuBg.lobby{background-image:linear-gradient(rgba(5,6,16,.18),rgba(5,6,16,.32) 55%,rgba(5,6,16,.7)),url(art/bg_menu.webp)}
+#menuBg.garage{background-image:linear-gradient(rgba(5,6,12,.25),rgba(5,6,12,.55)),url(art/bg_team.webp)}
 #home,#home.hasBg,#team,#story,#quest,#versus,#codex{background:none !important}
-#story h1,#quest h1,#versus h1,#codex h1{align-self:flex-start;margin:.05em 0 .25em !important;padding:.42em 1.9em .34em 1.15em !important;font-size:1.5em;line-height:1.1;background:url(art/ui/header.png) center/100% 100% no-repeat !important;transform:none;letter-spacing:.1em;color:#fcee0a !important;-webkit-text-fill-color:#fcee0a;text-indent:0 !important}
+#story h1,#quest h1,#versus h1,#codex h1{align-self:flex-start;margin:.05em 0 .25em !important;padding:.42em 1.9em .34em 1.15em !important;font-size:1.5em;line-height:1.1;background:url(art/ui/header.webp) center/100% 100% no-repeat !important;transform:none;letter-spacing:.1em;color:#fcee0a !important;-webkit-text-fill-color:#fcee0a;text-indent:0 !important}
 .hmHero{border:0 !important;border-radius:0 !important;overflow:visible !important;box-shadow:none !important;isolation:isolate}
-.hmHero::after{content:"";position:absolute;inset:-.25em;border:2.9em solid transparent;border-image:url(art/ui/heroframe.png) 86 stretch;pointer-events:none;z-index:3;filter:drop-shadow(0 .3em 0 rgba(5,6,10,.7))}
+.hmHero::after{content:"";position:absolute;inset:-.25em;border:2.9em solid transparent;border-image:url(art/ui/heroframe.webp) 86 stretch;pointer-events:none;z-index:3;filter:drop-shadow(0 .3em 0 rgba(5,6,10,.7))}
 .hmHero .hmBg{inset:.55em;clip-path:polygon(1em 0,calc(100% - 1em) 0,100% 1em,100% calc(100% - 1em),calc(100% - 1em) 100%,1em 100%,0 calc(100% - 1em),0 1em)}
 .hmPicW{position:absolute;inset:.55em;overflow:hidden;clip-path:polygon(1em 0,calc(100% - 1em) 0,100% 1em,100% calc(100% - 1em),calc(100% - 1em) 100%,1em 100%,0 calc(100% - 1em),0 1em)}
 .hmName{left:1.5em !important;top:1.5em !important;z-index:4}.hmTeam{left:1.45em !important;bottom:1.45em !important;z-index:4}
@@ -787,20 +787,26 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 #nav img{filter:saturate(.75) brightness(.92) !important}#nav button.on img{filter:drop-shadow(0 0 6px rgba(252,238,10,.7)) !important}
 #nav button{color:#b4c0d4}
 #story .sub,#quest .sub,#versus .sub,#codex .sub,.chLeg,.chNav,#versus .optS{color:#dbe6f5 !important;text-shadow:0 1px 0 #05060a,0 0 6px #05060a,1px 0 0 #05060a,-1px 0 0 #05060a !important}
-#final.story .fScore{border-style:solid !important;border-color:transparent !important;border-width:.95em .9em 1.05em !important;border-image:url(art/ui/chframe.png) 64 58 74 58 fill stretch !important;background:none !important;box-shadow:none !important;padding:.05em .3em !important}
-#final.story .fStory{border-style:solid !important;border-color:transparent !important;border-width:.6em .7em !important;border-image:url(art/ui/pill.png) 44 46 fill stretch !important;background:none !important;box-shadow:none !important;padding:.1em .35em !important}
+#final.story .fScore{border-style:solid !important;border-color:transparent !important;border-width:.95em .9em 1.05em !important;border-image:url(art/ui/chframe.webp) 64 58 74 58 fill stretch !important;background:none !important;box-shadow:none !important;padding:.05em .3em !important}
+#final.story .fStory{border-style:solid !important;border-color:transparent !important;border-width:.6em .7em !important;border-image:url(art/ui/pill.webp) 44 46 fill stretch !important;background:none !important;box-shadow:none !important;padding:.1em .35em !important}
+.hdSeg{justify-content:center;margin-top:.35em}.hdSeg button{padding:.35em 1.3em !important;font-style:italic;font-weight:900}.hdSeg button.hd{color:#fff !important;background-image:url(art/ui/tgRed.webp) !important}
+.lvCard.hd .lvNo,.lvCard.hd .lvName{color:#ff8fa6 !important}.hdTag{background:#ff2a55 !important;color:#fff !important}
+#frPop{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.82);z-index:80}#frPop.show{display:flex}#frPop .in{width:88%;max-height:92%;overflow:auto;box-sizing:border-box;border-style:solid;border-color:transparent;border-width:.95em .9em 1.05em;border-image:url(art/ui/chframe.webp) 64 58 74 58 fill stretch;padding:.2em .45em}
+.frRow{display:flex;align-items:center;gap:.5em;margin:.25em 0}.frRow input{flex:1;min-width:0;font:inherit;font-size:.85em;padding:.5em .6em;background:#05060a;color:#7fdfff;border:2px solid #2f4a68;border-radius:.3em}.frS{font-size:.74em;color:#b9c6d4;line-height:1.4}.frRow .sbtn{flex:none;width:auto !important;margin:0 !important}.lvFoe{margin-top:.75em}#wrap.koOn #exBtn,#wrap.koOn #autoBar,#wrap.koOn #assistBtn,#wrap.koOn #menuBtn,#wrap.koOn ~ #topRight,#wrap.koOn #topRight{visibility:hidden}
+.frL span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:900}.frL i{font-style:normal;font-size:.8em;color:#b9c6d4;white-space:nowrap}
+.frBar{display:flex;align-items:center;justify-content:center;gap:.6em;margin:.1em 0 .4em;flex:none}.frBar span:empty{display:none}.frBar span{font-weight:900;color:#ff8fdc;text-shadow:0 1px 0 #05060a,1px 0 0 #05060a}
 </style>
 </head>
 <body>
 <canvas id="envCv"></canvas>
 <div id="menuBg"></div>
 <nav id="nav">
-  <button data-go="home"><img src="art/ui/icHome.png" alt=""><span>大廳</span></button>
-  <button data-go="team"><img src="art/ui/icTeam.png" alt=""><span>隊伍</span></button>
-  <button data-go="story"><img src="art/ui/icFlag.png" alt=""><span>章節</span><b class="ndot"></b></button>
-  <button data-go="gacha"><img src="art/ui/icBox.png" alt=""><span>抽卡</span><b class="ndot"></b></button>
-  <button data-go="quest"><img src="art/ui/icQuest.png" alt=""><span>任務</span><b class="ndot"></b></button>
-  <button data-go="me"><img src="art/ui/icUser.png" alt=""><span>狀態</span></button>
+  <button data-go="home"><img src="art/ui/icHome.webp" alt=""><span>大廳</span></button>
+  <button data-go="team"><img src="art/ui/icTeam.webp" alt=""><span>隊伍</span></button>
+  <button data-go="story"><img src="art/ui/icFlag.webp" alt=""><span>章節</span><b class="ndot"></b></button>
+  <button data-go="gacha"><img src="art/ui/icBox.webp" alt=""><span>抽卡</span><b class="ndot"></b></button>
+  <button data-go="quest"><img src="art/ui/icQuest.webp" alt=""><span>任務</span><b class="ndot"></b></button>
+  <button data-go="me"><img src="art/ui/icUser.webp" alt=""><span>狀態</span></button>
 </nav>
 <div id="wrap">
   <canvas id="cv"></canvas>
@@ -820,8 +826,8 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
       <h2>設定</h2>
       <div class="setTabs"><button data-st="cam" class="on">鏡頭</button><button data-st="look">畫面</button><button data-st="snd">聲音</button><button data-st="etc">其他</button></div>
       <div class="setBody">
-        <div class="stPg on" data-pg="cam"><div class="opt"><span>透視效果<small class="optS">（近大遠小，越斜越明顯；手機太卡可關掉）</small></span><button class="tog" data-k="persp"></button></div><div class="opt"><span>視角自動傾斜<small class="optS">（拉近變斜、拉遠回正圓）</small></span><button class="tog" data-k="autoTilt"></button></div><div class="opt"><span>動態運鏡</span><button class="tog" data-k="camFollow"></button></div><div class="opt"><span>鏡頭特效</span><button class="tog" data-k="camera"></button></div><div class="opt"><span>視角傾斜（基準）<small class="optS">（對戰中雙指上下滑也能調）</small></span><input type="range" id="viewKIn" min="0" max="100" class="vRange"></div><div class="opt"><span>場地縮放<small class="optS">（雙指捏合／滾輪）</small></span><input type="range" id="viewZIn" min="0" max="100" class="vRange"></div><div class="opt"><span>視角</span><button class="sbtn" id="viewReset">重設視角</button></div></div>
-        <div class="stPg" data-pg="look"><div class="opt"><span>頭上血條</span><button class="tog" data-k="hpPct"></button></div><div class="opt"><span>頭像統一色調<small class="optS">（所有頭像套同一套色調、網點與黑邊；重新開啟遊戲後生效）</small></span><button class="tog" data-k="portFx"></button></div><div class="opt"><span>EX 按鈕位置</span><div class="seg"><button data-ex="left">左下</button><button data-ex="right">右下</button></div></div></div>
+        <div class="stPg on" data-pg="cam"><div class="opt"><span>透視效果<small class="optS">（近大遠小，越斜越明顯；手機太卡可關掉）</small></span><button class="tog" data-k="persp"></button></div><div class="opt"><span>視角自動傾斜<small class="optS">（拉近變斜、拉遠回正圓）</small></span><button class="tog" data-k="autoTilt"></button></div><div class="opt"><span>動態運鏡<small class="optS">（鏡頭跟著陀螺，重擊時推近）</small></span><button class="tog" data-k="camFollow"></button></div><div class="opt"><span>視角傾斜（基準）<small class="optS">（對戰中雙指上下滑也能調）</small></span><input type="range" id="viewKIn" min="0" max="100" class="vRange"></div><div class="opt"><span>場地縮放<small class="optS">（雙指捏合／滾輪）</small></span><input type="range" id="viewZIn" min="0" max="100" class="vRange"></div><div class="opt"><span>視角</span><button class="sbtn" id="viewReset">重設視角</button></div></div>
+        <div class="stPg" data-pg="look"><div class="opt"><span>頭上血條</span><button class="tog" data-k="hpPct"></button></div><div class="opt"><span>EX 按鈕位置</span><div class="seg"><button data-ex="left">左下</button><button data-ex="right">右下</button></div></div></div>
         <div class="stPg" data-pg="snd"><div class="opt"><span>背景音樂</span><button class="tog" data-k="music"></button></div><div class="opt"><span>音效</span><button class="tog" data-k="sfx"></button></div></div>
         <div class="stPg" data-pg="etc"><div class="opt setBtns"><button class="sbtn" id="tutBtn">玩法教學</button><button class="sbtn" id="codexBtn">圖鑑</button><button class="sbtn" id="saveOutBtn">匯出存檔</button><button class="sbtn" id="saveInBtn">匯入存檔</button><button class="sbtn warn" id="resetBtn">重置進度</button></div></div>
       </div>
@@ -840,6 +846,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
     <h1>對手陣容</h1>
     <div class="sub">看清楚對手的出場順序，不滿意可以回去調整</div>
     <div class="diffBox"><span>對手強度</span><div class="seg diffSeg" id="diffSeg"><button data-d="easy">簡單</button><button data-d="normal">普通</button><button data-d="hard">困難</button><button data-d="hell">地獄</button></div><div class="diffInfo" id="diffInfo"></div></div>
+    <div class="frBar"><span id="frTxt"></span><button class="sbtn" id="frOpen">好友對戰</button><button class="sbtn" id="frOff">換回電腦</button></div>
     <div id="vsList"></div>
     <div class="pairBtns vsBtns"><button class="btn ghost" id="backBtn">調整陣容</button><button class="btn ghost" id="rerollBtn">↻ 換對手</button><button class="btn" id="fightBtn">開戰</button></div>
   </div>
@@ -876,17 +883,11 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
     <button class="btn" id="storyBack">返回</button>
   </div>
   <div id="lvPop"><div class="in" id="lvPopIn"></div></div>
+  <div id="frPop"><div class="in" id="frIn"></div></div>
   <div id="cxPop"><div class="in" id="cxPopIn"></div></div>
   <div id="giftPop"><div class="askIn" style="border-color:#fcee0a"><div style="font-size:1.3em;font-weight:900;color:#fcee0a">🎁 新手完成獎勵</div><div style="margin:.4em 0 .2em">第一場對戰完成！</div><div style="font-size:1.5em;font-weight:900" id="giftAmt"></div><div style="font-size:.8em;opacity:.8;margin-bottom:.3em">馬上去開補給箱吧</div><div class="askBtns" style="flex-wrap:wrap"><button class="btn ghost" id="giftNo">取消</button><button class="btn" id="gift1">單抽</button><button class="btn" id="gift10">10連抽+1</button></div></div></div>
   <div id="askBox"><div class="askIn"><div id="askText"></div><div class="askBtns"><button class="btn ghost" id="askNo">取消</button><button class="btn" id="askYes">確定</button></div></div></div>
 
-  <div id="tutorial" class="screen">
-    <div class="sub" id="tutStep"></div>
-    <h1 id="tutTitle"></h1>
-    <canvas id="tutCv" width="800" height="800"></canvas>
-    <div class="tutText" id="tutText"></div>
-    <div class="tutBtns"><button class="btn ghost" id="tutSkip">略過</button><button class="btn" id="tutNext">下一步</button></div>
-  </div>
 
   <div id="comic" class="screen">
     <canvas id="comicCv" width="1200" height="1860"></canvas>
@@ -921,6 +922,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
   <div class="gmRow"><button class="btn" data-gm="fodder">補齊升階材料</button><button class="btn" data-gm="cat">取得機甲貓咪</button></div>
   <div class="gmG">抽卡</div>
   <div class="gmRow"><button class="btn" data-gm="pyel">下次必出紫</button><button class="btn" data-gm="story">章節全部解鎖</button></div>
+  <div class="gmRow"><button class="btn" data-gm="story3">章節全三星（開 HARD）</button></div>
   <div class="gmG">任務與獎勵</div>
   <div class="gmRow"><button class="btn" data-gm="quest">任務全部完成</button><button class="btn" data-gm="vault">保險箱填滿</button></div>
   <div class="gmRow"><button class="btn" data-gm="gift">重置新手禮</button><button class="btn" data-gm="win">對戰：立即勝利</button></div>
@@ -1059,6 +1061,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
  v0.33.3 new logo (angular sliced lettering on a black backplate, stacked into two lines); title screen uses the lobby arena art
  v0.33.2 Gemini logo (art/logo.png, white background keyed out) on the title screen (beat bounce + light sweep) and in the lobby
  v0.33.1 Gemini key visual (title) and lobby background, graded to the night palette
+ v0.58.0 slimmer (WebP art, old tutorial gone, far arena not drawn), BOSS finish comic page, friend codes (SPINT1), HARD levels
  v0.57.0 fifteen chapter BOSS arena floors, 27 redrawn crowns, live crowd with penlight waves and two arena screens (tools/art/arenas.js, crowns.js)
  v0.56.0 program-drawn art pass: 12 weapon rings, glass tube, twin rails, hazard arm, road lamps, lit arena floor, night-city menu backdrop, page headers, lobby showcase frame, VS emblem; scan-line veil removed (sources in tools/art)
  v0.33.0 title screen on every launch (drawn key visual, or art/title_kv.jpg), first-launch 3-panel comic tutorial instead of the 10-page one, lobby background slot art/bg_lobby.jpg
@@ -1072,7 +1075,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 */
 (() => {
 'use strict';
-const GAME_VERSION = 'v0.57.0';
+const GAME_VERSION = 'v0.58.0';
 document.getElementById('verFoot').textContent = `SPIN! SPIN! ${GAME_VERSION}`; document.title = `SPIN! SPIN! ${GAME_VERSION}`; // tab title always follows the version
 // hidden GM panel: tap the version text 7 times within 3 seconds
 (() => {
@@ -1087,6 +1090,7 @@ document.getElementById('verFoot').textContent = `SPIN! SPIN! ${GAME_VERSION}`; 
     const k = b ? b.dataset.gm : 'close', msg = m => toast('GM：' + m);
     if (k === 'coin') { INV.coins += 10000; msg('金幣 +10000'); }
     else if (k === 'story') { const S = storyData(); for (const l of allLevels()) if (!lvCleared(l.id)) S.lv[l.id] = l.stars.map((_, i) => i ? 0 : 1); save(); msg('章節全部解鎖'); }
+    else if (k === 'story3') { const S = storyData(); for (const l of allLevels()) S.lv[l.id] = l.stars.map(() => 1); save(); msg('全部三星，HARD 全開'); }
     else if (k === 'shard') { INV.shards += 50; msg('萬能卡 +50'); }
     else if (k === 'cat') { addPart('c', 'mechcat', 0, 0); msg('已取得機甲貓咪'); }
     else if (k === 'cards') { for (const id in CLASSES) if (!Object.values(INV.c).some(e => e.id === id)) addPart('c', id, CLASSES[id].philo ? 1 : 0, 0); msg('已取得全部角色卡'); }
@@ -1258,14 +1262,14 @@ const ICON_SRC = SPIN_ASSETS.icons; // sprite sheets embedded in js/assets.js
 
 const FACE = { rex: [141, 126, 65], jack: [113, 99, 64], spam: [94, 162, 94], twins: [138, 141, 94], chrono: [126, 152, 55], cactus: [119, 118, 97], dj: [192, 105, 59], mechcat: [124, 123, 100], rider: [124, 100, 55], octo: [134, 122, 99], tesla: [148, 110, 61], theseus: [111, 135, 52], david: [144, 105, 58], host: [116, 100, 100], berserker: [150, 135, 63], guardian: [127, 84, 57], assassin: [126, 112, 66], mage: [122, 111, 61], hunter: [128, 149, 70], undead: [125, 136, 81], rat: [100, 156, 100], nova: [122, 137, 74], raven: [76, 113, 58], sheep: [108, 156, 100], maiden: [104, 133, 74], proteus: [128, 132, 100], erin: [129, 112, 62] }; // v0.54.3: centred on each portrait's eyes (from the pupil marks), mouth included
 const PORTRAITS = {}; ICONS.w.src = ICON_SRC.w; ICONS.a.src = ICON_SRC.a;
-for (const id of ['rat', 'rex', 'octo', 'rider', 'tesla', 'cactus', 'erin', 'jack', 'dj', 'spam', 'nova', 'raven', 'twins', 'chrono', 'david', 'sheep', 'maiden', 'theseus', 'proteus', 'host']) PORTRAIT_SRC[id] = `art/portraits/${id}.jpg`;
+for (const id of ['rat', 'rex', 'octo', 'rider', 'tesla', 'cactus', 'erin', 'jack', 'dj', 'spam', 'nova', 'raven', 'twins', 'chrono', 'david', 'sheep', 'maiden', 'theseus', 'proteus', 'host']) PORTRAIT_SRC[id] = `art/portraits/${id}.webp`;
 // BOSS versions of existing characters ("controlled": black forehead, red eyes — art/portraits/boss_*.jpg, made by a script from the normal portrait).
 // They are added non-enumerable so the codex, gacha pools and random line-ups never see them. eyes = pupil centres on the 256px portrait (for the live glow).
 // sig = signature move in the BOSS arena: quake3 連環重砸, bounty 全場通緝, wall 盾牆＋連續衝鋒, popups 彈窗洗版, twin 分身＋駭入, timestop 時間停止,
 //       thorns 撒刺, beat 音浪, pounce 連續撲殺, trail 火焰軌跡, grab 觸手拖拉, storm 落雷, rebuild 重組回血, sling 投石, parasite 寄生反轉＋孵化,
 //       rampage 狂暴三連衝, aegis 聖域護盾, shade/burrow/holo 背後突襲, warp 扭曲波, mark 鎖定連射, undying 回魂＋白骨, circuit 電路陷阱, dream 夢境雲, embrace 鐵之擁抱;
 //       pool = 輪流使用多種招式（mimic 擬態、第十章 BOSS）
-function defBoss(id, base, o) { Object.defineProperty(CLASSES, id, { value: Object.assign({}, CLASSES[base], o, { bossOf: base }), enumerable: false }); PORTRAIT_SRC[id] = `art/portraits/${id}.jpg`; if (FACE[base]) FACE[id] = FACE[base]; }
+function defBoss(id, base, o) { Object.defineProperty(CLASSES, id, { value: Object.assign({}, CLASSES[base], o, { bossOf: base }), enumerable: false }); PORTRAIT_SRC[id] = `art/portraits/${id}.webp`; if (FACE[base]) FACE[id] = FACE[base]; }
 defBoss('boss_rex', 'rex', { name: '暴走鐵拳・雷克斯', sig: 'quake3', eyes: [[117.5, 110.5], [165.4, 111]], lore: '被不明訊號控制的雷克斯。液壓義手失去限制，連砸三下地板。' });
 defBoss('boss_jack', 'jack', { name: '黑化獵人・傑克', sig: 'bounty', eyes: [[89.6, 88.6], [137, 79.5]], lore: '被控制的傑克。把整個場子的人都當成懸賞目標。' });
 defBoss('boss_spam', 'spam', { name: '失控彈窗・彈彈', sig: 'popups', eyes: [[24, 184], [114, 184]], lore: '被控制的彈彈。彈窗不再可愛，會把人整個圍起來。' });
@@ -1350,7 +1354,7 @@ function gradePortrait(src) { return new Promise(res => { const im = new Image()
   g.putImageData(D, 0, 0); const vg = g.createRadialGradient(N / 2, N * 0.45, N * 0.35, N / 2, N / 2, N * 0.75); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(10,6,30,.35)'); g.fillStyle = vg; g.fillRect(0, 0, N, N);
   g.strokeStyle = '#05060a'; g.lineWidth = 6; g.strokeRect(3, 3, N - 6, N - 6);
   res(cv2.toDataURL('image/jpeg', 0.9)); } catch (e) { res(null); } }; im.onerror = () => res(null); im.src = src; }); }
-async function unifyPortraits() { if (SETTINGS.portFx === false) return; const ids = Object.keys(PORTRAIT_SRC).filter(k => !PORT_FX.done.has(k));
+async function unifyPortraits() { const ids = Object.keys(PORTRAIT_SRC).filter(k => !PORT_FX.done.has(k));
   for (const k of ids) { const out = await gradePortrait(PORTRAIT_SRC[k]); if (out) { PORTRAIT_SRC[k] = out; PORT_FX.done.add(k); if (PORTRAITS[k]) { const im2 = new Image(); im2.src = out; PORTRAITS[k] = im2; } } }
   if (screens.home.classList.contains('show')) renderHome(); else if (screens.team.classList.contains('show')) renderTeam(); }
 function drawPortrait(g, c, x, y, w, h) {
@@ -1454,11 +1458,6 @@ function applyStage(def) {
   const hk = 24 / WALL_H; RO_SPEED = 650 / Math.sqrt(hk); RO_MAX = Math.min(0.85, 0.3 * hk * (S.ringOut == null ? 1 : S.ringOut));
   PROPS = (S.props || []).map(makeProp); linkPortals();
   if (typeof arenaCache !== 'undefined') arenaCache = null;
-}
-// tutorial pictures always show the standard arena, whatever stage is loaded
-function withStd(fn) {
-  const k = [STAGE, GATES, RAILS, PROPS, CORE_Q, WALL_H]; STAGE = STD_STAGE; GATES = STD_GATES; RAILS = STD_RAILS; PROPS = []; CORE_Q = 0.36; WALL_H = 24;
-  try { fn(); } finally { [STAGE, GATES, RAILS, PROPS, CORE_Q, WALL_H] = k; }
 }
 const spikesOn = (P, T) => !P.dead && (!P.on || ((T - (P.t0 || 0)) % (P.on + P.off) + (P.on + P.off)) % (P.on + P.off) < P.on);
 function moverSeg(P, T) {
@@ -1669,8 +1668,8 @@ function bladeEdge(g, shape) {
   else if (shape === 'knob') { g.arc(26.5, 0, 6.3, Math.PI * 1.1, Math.PI * 1.9); }
 }
 // v0.38 pilot: painted tops = crown (character card) over weapon ring (weapon); the armor shows as the glow underneath
-const TOP_SPR = { c: {}, w: {} }; for (const k of ['berserker', 'guardian', 'hunter', 'assassin', 'mage', 'mechcat', 'rat', 'rex', 'octo', 'rider', 'tesla', 'cactus', 'erin', 'jack', 'dj', 'spam', 'nova', 'raven', 'twins', 'chrono', 'david', 'sheep', 'maiden', 'theseus', 'proteus', 'host', 'undead']) { const im = new Image(); im.onload = () => { TOP_SPR.c[k] = im; }; im.src = `art/tops/c_${k}.png`; }
-for (const k of ['chainaxe', 'grenade', 'gatling', 'vibrosword', 'plasmascythe', 'hydrohammer', 'shotgun', 'railgun', 'smartpistol', 'missilepod', 'flamer', 'emp']) { const im = new Image(); im.onload = () => { TOP_SPR.w[k] = im; }; im.src = `art/tops/w_${k}.png`; }
+const TOP_SPR = { c: {}, w: {} }; for (const k of ['berserker', 'guardian', 'hunter', 'assassin', 'mage', 'mechcat', 'rat', 'rex', 'octo', 'rider', 'tesla', 'cactus', 'erin', 'jack', 'dj', 'spam', 'nova', 'raven', 'twins', 'chrono', 'david', 'sheep', 'maiden', 'theseus', 'proteus', 'host', 'undead']) { const im = new Image(); im.onload = () => { TOP_SPR.c[k] = im; }; im.src = `art/tops/c_${k}.webp`; }
+for (const k of ['chainaxe', 'grenade', 'gatling', 'vibrosword', 'plasmascythe', 'hydrohammer', 'shotgun', 'railgun', 'smartpistol', 'missilepod', 'flamer', 'emp']) { const im = new Image(); im.onload = () => { TOP_SPR.w[k] = im; }; im.src = `art/tops/w_${k}.webp`; }
 const SIL = new Map();
 function silOf(im, col) { // the part's silhouette in one flat colour (cached): used to extrude its own shape into a solid edge
   const key = im.src + col; let c = SIL.get(key); if (c) return c;
@@ -1825,7 +1824,7 @@ const ORE_SVG = '<svg class="ore" viewBox="0 0 32 32" aria-label="金幣"><g str
   + '<path d="M16 2 L23 10 L21 26 L16 30 L11 26 L9 10 Z" fill="#fcee0a"/><path d="M16 2 L19 11 L16 30 L13 11 Z" fill="#fff7a8"/>'
   + '<path d="M9 10 L13 11 L16 30 L11 26 Z" fill="#e0b800"/><path d="M5 24 L27 24 L24 30 L8 30 Z" fill="#3a2a4a"/></g>'
   + '<circle cx="14" cy="8" r="1.4" fill="#fff"/><path d="M26 4 l1 2.2 2.2 1 -2.2 1 -1 2.2 -1 -2.2 -2.2 -1 2.2 -1z" fill="#00f0ff"/></svg>';
-const ORE = '<img class="ore" src="art/ui/icCoin.png" alt="金幣">'; // v0.37 painted coin
+const ORE = '<img class="ore" src="art/ui/icCoin.webp" alt="金幣">'; // v0.37 painted coin
 const KIND = { c: CLASSES, w: WEAPONS, a: ARMORS }, KIND_NAME = { c: '角色卡', w: '武器', a: '鎧甲' };
 const RARITY = [{ n: '白', col: '#e8edf2' }, { n: '紫', col: '#b066ff' }, { n: '紅', col: '#ff2a55' }, { n: '金', col: '#fcee0a' }];
 const R_RATE = [0.85, 0.15, 0, 0], STAR_RATE = [0.90, 0.08, 0.018, 0.002];
@@ -2024,7 +2023,33 @@ const NAME_POOL = (() => {
     return pick2(fantasy);
   };
 })();
+// v0.58 friend codes: a line-up packed into one string; a friend pastes it and fights that team (played by the computer)
+let friendCtx = null;
+const escHtml = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const frSum = t => { let h = 7; for (const c of t) h = (h * 31 + c.codePointAt(0)) % 99991; return h; };
+function teamCode() { const t = collection.map(b => ['c', 'w', 'a'].flatMap(k => { const e = INV[k][kk(b, k)] || { r: 0, s: 0 }; return [b[k], e.r, e.s]; })), j = JSON.stringify([playerName().slice(0, 12), t]); return 'SPINT1:' + btoa(unescape(encodeURIComponent(JSON.stringify([j, frSum(j)])))); }
+function readTeamCode(txt) { // everything in a pasted code is checked: only real parts, tiers and stars inside the game's limits
+  const m = /SPINT1:([A-Za-z0-9+/=]+)/.exec(String(txt).replace(/\s/g, '')); if (!m) throw new Error('fmt'); const [j, sum] = JSON.parse(decodeURIComponent(escape(atob(m[1])))); if (typeof j !== 'string' || frSum(j) !== sum) throw new Error('sum');
+  const [nm, t] = JSON.parse(j), own = { c: Object.keys(CLASSES), w: Object.keys(WEAPONS), a: Object.keys(ARMORS) }; if (!Array.isArray(t) || t.length !== 3) throw new Error('team');
+  const team = t.map(q => { const b = {}; ['c', 'w', 'a'].forEach((k, i) => { const [id, r, st] = q.slice(i * 3, i * 3 + 3); if (!own[k].includes(id)) throw new Error('part'); const R = clamp(Math.floor(+r) || 0, 0, 3), S = clamp(Math.floor(+st) || 0, 0, 3); b[k] = id; b['b' + k] = R_BASE[R] + S * R_STEP[R]; }); return b; });
+  return { name: (String(nm).replace(/[<>&"'`]/g, '').trim() || 'PLAYER').slice(0, 12), team, code: 'SPINT1:' + m[1] }; }
+function meetFriend(F) { friendCtx = F; aiName = F.name; aiLineup = F.team.map(b => ({ ...b })); document.getElementById('frPop').classList.remove('show'); renderVersus(); show('versus'); }
+function openFriend() {
+  const L = INV.friends || [], box = document.getElementById('frIn');
+  box.innerHTML = `<div class="lvT">好友對戰</div><div class="lvH">我的隊伍代碼</div><div class="frRow"><input id="frMine" readonly><button class="sbtn" id="frCopy">複製</button></div><div class="frS">傳給朋友，他就能跟你目前的隊伍對打。換裝後要重新複製。</div>
+    <div class="lvH">挑戰朋友</div><div class="frRow"><input id="frCode" placeholder="貼上朋友的代碼" autocomplete="off" spellcheck="false"><button class="sbtn" id="frGo">挑戰</button></div><div class="frS" id="frMsg">朋友的隊伍由電腦操作，金幣 ×0.6。</div>
+    ${L.length ? `<div class="lvH">最近的對手</div>${L.map((f, i) => `<div class="frRow frL"><span>${escHtml(f.n)}</span><i>${f.w} 勝 ${f.l} 敗</i><button class="sbtn" data-i="${i}">再戰</button></div>`).join('')}` : ''}
+    <div class="askBtns" style="margin-top:.7em"><button class="btn ghost" id="frNo">關閉</button></div>`;
+  const mine = document.getElementById('frMine'), cp = document.getElementById('frCopy'), msg = t => { const e = document.getElementById('frMsg'); e.textContent = t; e.style.color = '#ff8fa6'; };
+  mine.value = teamCode(); cp.onclick = () => { const old = () => { mine.select(); document.execCommand('copy'); cp.textContent = '已複製'; }; try { navigator.clipboard.writeText(mine.value).then(() => { cp.textContent = '已複製'; }, old); } catch (e) { old(); } };
+  document.getElementById('frGo').onclick = () => { let F; try { F = readTeamCode(document.getElementById('frCode').value); } catch (e) { return msg('代碼不對，請確認整段都有貼到（開頭是 SPINT1:）。'); } meetFriend(F); };
+  box.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { try { meetFriend(readTeamCode(L[+b.dataset.i].code)); } catch (e) { msg('這筆紀錄讀不出來了，請朋友重新傳一次。'); } });
+  document.getElementById('frNo').onclick = () => document.getElementById('frPop').classList.remove('show'); document.getElementById('frPop').classList.add('show');
+}
+function friendResult(win) { const F = friendCtx, L = (INV.friends || []).filter(f => f.n !== F.name), o = (INV.friends || []).find(f => f.n === F.name) || { w: 0, l: 0 }; L.unshift({ n: F.name, w: o.w + (win ? 1 : 0), l: o.l + (win ? 0 : 1), code: F.code }); INV.friends = L.slice(0, 5); }
+const rematch = () => { if (!friendCtx) newOpponent(); };
 const newOpponent = () => {
+  friendCtx = null;
   aiLineup = [randomTop(), randomTop(), randomTop()]; aiName = NAME_POOL();
   // harder CPUs line up more of one faction: easy random, normal 50% a pair, hard a pair (35% a trio), hell a full trio
   const d = SETTINGS.diff || 'normal', f = pick(FAC3), pool = Object.keys(CLASSES).filter(k => CLASSES[k].fac === f && !CLASSES[k].hidden);
@@ -2039,7 +2064,7 @@ let invSel = null;  // {k, id} part picked in the inventory
 let invTab = 'c';
 const save = () => { INV.team = collection; saveJSON('topInv', INV); saveJSON('topWins', wins); };
 
-const screens = ['home', 'team', 'versus', 'gacha', 'final', 'tutorial', 'comic', 'codex', 'quest', 'story'].reduce((o, id) => (o[id] = document.getElementById(id), o), {});
+const screens = ['home', 'team', 'versus', 'gacha', 'final', 'comic', 'codex', 'quest', 'story'].reduce((o, id) => (o[id] = document.getElementById(id), o), {});
 function show(id) { { const m = document.getElementById('menuBg'); if (m) m.className = id === 'home' ? 'lobby' : id === 'team' ? 'garage' : ['story', 'quest', 'versus', 'codex', 'final'].includes(id) ? 'city' : ''; } // v0.56: painted backdrop fills the whole window behind the menu pages
   document.getElementById('topRight').classList.toggle('home', id === 'team'); document.getElementById('topRight').classList.toggle('menu', ['home', 'team', 'story', 'quest', 'versus'].includes(id)); if (id === 'team') paintQuestDot(); if (id !== "team") document.querySelectorAll(".tipBubble").forEach(t => t.remove()); for (const k in screens) { const was = screens[k].classList.contains('show'); screens[k].classList.toggle('show', k === id); if (k === id && !was) { screens[k].classList.remove('enter'); void screens[k].offsetWidth; screens[k].classList.add('enter'); } } }
 const anyScreen = () => Object.values(screens).some(e => e.classList.contains('show'));
@@ -2284,7 +2309,7 @@ function renderTeam() {
   const slots = document.createElement('div'); slots.className = 'slots';
   collection.slice(0, 3).forEach((b, i) => {
     const el = document.createElement('div'); el.className = 'slot' + (teamSel === i ? ' picked' : ''); el.dataset.idx = i;
-    el.insertAdjacentHTML('beforeend', `<div class="snum">${i + 1}</div><img class="sface" draggable="false" src="${PORTRAIT_SRC[b.c]}"><div class="sfac">${facBadge(CLASSES[b.c].fac, 1.5)}</div><img class="spad" src="art/ui/pad.png" alt="">`);
+    el.insertAdjacentHTML('beforeend', `<div class="snum">${i + 1}</div><img class="sface" draggable="false" src="${PORTRAIT_SRC[b.c]}"><div class="sfac">${facBadge(CLASSES[b.c].fac, 1.5)}</div><img class="spad" src="art/ui/pad.webp" alt="">`);
     const pv = previewCanvas(b, 200); pv.className = 'stop'; pv.title = '點一下放大檢視'; el.appendChild(pv); // v0.54.7: tap the floating top to inspect it full screen
     pv.addEventListener('pointerdown', e => e.stopPropagation()); pv.addEventListener('click', e => { e.stopPropagation(); openTopView(b); SFX.flip(); });
     el.insertAdjacentHTML('beforeend', `<div class="nm nm2">${nameLines(CLASSES[b.c].name)}</div>`);
@@ -2423,7 +2448,7 @@ const NAV_GO = { home: () => openHome(), team: () => openTeam(), story: () => { 
 const inBattle = () => G && !anyScreen();
 function navGo(k) {
   SFX.init(); if (screens.gacha.classList.contains('show')) return; // let a pack opening finish
-  const go = () => { { const tv = document.getElementById('topView'); if (tv) tv.classList.remove('show'); TV.on = false; } ['profilePop', 'shopPop', 'lvPop', 'cxPop'].forEach(id => { const e = document.getElementById(id); if (e) e.classList.remove('show'); }); if (G && k !== 'team' && k !== 'home') openTeam(); NAV_GO[k](); navSync(); };
+  const go = () => { { const tv = document.getElementById('topView'); if (tv) tv.classList.remove('show'); TV.on = false; } ['profilePop', 'shopPop', 'lvPop', 'cxPop', 'frPop'].forEach(id => { const e = document.getElementById(id); if (e) e.classList.remove('show'); }); if (G && k !== 'team' && k !== 'home') openTeam(); NAV_GO[k](); navSync(); };
   if (inBattle()) ask('要離開目前的戰鬥嗎？<br><small style="opacity:.75">這一場的進度不會保留</small>', go); else go();
 }
 document.querySelectorAll('#nav button').forEach(b => b.onclick = () => navGo(b.dataset.go));
@@ -2532,7 +2557,7 @@ let invDragged = false;
 function renderShop() {
   const sh = document.getElementById('shop');
   const feat = pickUpOf(), fc = CLASSES[feat], left = Math.max(1, 10 - ((INV.pity && INV.pity.r) || 0)); // v0.45: a featured purple card that rotates daily
-  sh.innerHTML = `<div class="gBan"><img class="gBanBg" src="art/gacha_bg.jpg" alt=""><img class="gBanFace" src="${PORTRAIT_SRC[feat] || ''}" alt=""><div class="gBanTx"><b>PICK UP</b><span>${fc.name.replace('・', '<br>')}</span><small>紫卡・${fc.fac}・出紫時 50% 是他</small></div><div class="gPity">再 <b>${left}</b> 抽必出紫卡</div><button class="gInfo" id="gInfo">i</button></div>
+  sh.innerHTML = `<div class="gBan"><img class="gBanBg" src="art/gacha_bg.webp" alt=""><img class="gBanFace" src="${PORTRAIT_SRC[feat] || ''}" alt=""><div class="gBanTx"><b>PICK UP</b><span>${fc.name.replace('・', '<br>')}</span><small>紫卡・${fc.fac}・出紫時 50% 是他</small></div><div class="gPity">再 <b>${left}</b> 抽必出紫卡</div><button class="gInfo" id="gInfo">i</button></div>
     <div class="gBuy"><button class="btn shopBtn" id="buy1" ${INV.coins < PRICE1 ? 'disabled' : ''}>單抽<small>${ORE}${PRICE1}</small></button><button class="btn shopBtn ten" id="buy10" ${INV.coins < PRICE10 ? 'disabled' : ''}>10連抽+1<small>${ORE}${PRICE10}・保底紫</small></button></div>`;
   document.getElementById('gInfo').onclick = e => { e.stopPropagation(); document.querySelector('.shopNote').classList.toggle('open'); };
   document.getElementById('buy1').onclick = () => buy(1); document.getElementById('buy10').onclick = () => buy(10);
@@ -2599,7 +2624,8 @@ function teamTap(idx) {
 })();
 
 function renderVersus() {
-  paintDiff();
+  paintDiff(); const FR = !!friendCtx; document.querySelector('#versus .diffBox').style.display = FR ? 'none' : ''; document.getElementById('rerollBtn').style.display = FR ? 'none' : ''; document.getElementById('frOff').style.display = FR ? '' : 'none';
+  document.getElementById('frTxt').textContent = FR ? `好友對戰：${friendCtx.name}（金幣 ×0.6）` : '';
   const list = document.getElementById('vsList'); list.innerHTML = '';
   for (let i = 0; i < 3; i++) {
     const me = collection[i], ai = aiLineup[i];
@@ -2609,7 +2635,7 @@ function renderVersus() {
     L.insertAdjacentHTML('beforeend', `<div class="t">${nameOf(me)}<br><span class="mini">${ARMORS[me.a].name}</span></div>`);
     const R2 = document.createElement('div'); R2.className = 'side r'; R2.appendChild((() => { const im = document.createElement('img'); im.className = 'face sm'; im.src = PORTRAIT_SRC[ai.c]; return im; })());
     R2.insertAdjacentHTML('beforeend', `<div class="t"><b style="color:#ff3b5c">${aiName.replace(/[<>&]/g, "")}</b><br>${nameOf(ai)}<br><span class="mini">${ARMORS[ai.a].name}</span></div>`);
-    row.append(L); row.insertAdjacentHTML('beforeend', '<div class="vs"><img src="art/ui/vs.png" alt="VS"></div>'); row.append(R2);
+    row.append(L); row.insertAdjacentHTML('beforeend', '<div class="vs"><img src="art/ui/vs.webp" alt="VS"></div>'); row.append(R2);
     list.appendChild(row);
   }
 }
@@ -2707,8 +2733,8 @@ okBtn.onclick = () => {
 function roundRectP(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 // supply crate: front panel, lid, three clamps across the seam; the seam leaks light in the colour of the best pull inside
 const CRATE_GLOW = ['0,240,255', '176,102,255', '255,42,85', '252,238,10', '255,215,90'];
-const CRATE_IMG = new Image(); CRATE_IMG.onload = () => { CRATE_IMG.ok = true; }; CRATE_IMG.src = 'art/ui/crate.png';
-const GACHA_BG = new Image(); GACHA_BG.onload = () => { GACHA_BG.ok = true; }; GACHA_BG.src = 'art/gacha_bg.jpg';
+const CRATE_IMG = new Image(); CRATE_IMG.onload = () => { CRATE_IMG.ok = true; }; CRATE_IMG.src = 'art/ui/crate.webp';
+const GACHA_BG = new Image(); GACHA_BG.onload = () => { GACHA_BG.ok = true; }; GACHA_BG.src = 'art/gacha_bg.webp';
 const CRATE_CLAMPS = [[0.47, 0.44], [0.67, 0.41], [0.86, 0.37]], CRATE_SEAM = [[-0.02, 0.276], [0.02, 0.282], [0.06, 0.302], [0.1, 0.328], [0.14, 0.358], [0.18, 0.384], [0.2, 0.421], [0.24, 0.447], [0.32, 0.453], [0.37, 0.451], [0.4, 0.425], [0.44, 0.416], [0.52, 0.399], [0.58, 0.395], [0.62, 0.386], [0.72, 0.358], [0.8, 0.339], [0.9, 0.321], [0.96, 0.311], [0.98, 0.302], [1.02, 0.296]]; // latch centres / the lid seam (the cyan line) traced on the picture, as fractions
 function drawCrateSpr(g, cx, cy, time, tear, lidOff, lidRot, alpha) { // v0.45: the painted crate; the lid half lifts off on the burst
   const im = CRATE_IMG, w = 330, h = w * im.height / im.width, x0 = cx - w / 2, y0 = cy - h / 2, P = CRATE_SEAM.map(([fx, fy]) => [x0 + w * fx, y0 + h * fy]);
@@ -2789,14 +2815,14 @@ function resTag(g, res, x, y, w) {
   g.save(); g.font = `900 ${Math.round(w * 0.07)}px Rajdhani, sans-serif`; g.textAlign = 'right'; g.textBaseline = 'top';
   const tw = g.measureText(T[0]).width + 6; g.fillStyle = T[1]; g.fillRect(x - tw, y, tw, w * 0.09); g.fillStyle = T[2]; g.fillText(T[0], x - 3, y + 1); g.restore();
 }
-const UI_PANEL = new Image(); UI_PANEL.onload = () => { UI_PANEL.ok = true; }; UI_PANEL.src = 'art/ui/panel.png';
-const CARD_FRAME = new Image(); CARD_FRAME.onload = () => { CARD_FRAME.ok = true; }; CARD_FRAME.src = 'art/ui/cardframe.png'; // v0.43.5: painted frame around the card face
+const UI_PANEL = new Image(); UI_PANEL.onload = () => { UI_PANEL.ok = true; }; UI_PANEL.src = 'art/ui/panel.webp';
+const CARD_FRAME = new Image(); CARD_FRAME.onload = () => { CARD_FRAME.ok = true; }; CARD_FRAME.src = 'art/ui/cardframe.webp'; // v0.43.5: painted frame around the card face
 const CARD_FRAMES = {};
 const frameBox = (w, h) => { const k2 = Math.min(w / CARD_FRAME.width, h / CARD_FRAME.height) * 1.06, fw = CARD_FRAME.width * k2, fh = CARD_FRAME.height * k2; return { fw, fh, s: Math.min(fw * 0.764 / w, fh * 0.767 / h), oy: -fh * 0.026, ww: fw * 0.79, wh: fh * 0.79 }; };
 function cardFrameOf(r) { if (CARD_FRAMES[r]) return CARD_FRAMES[r]; const im = CARD_FRAME, c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d');
   x.drawImage(im, 0, 0); const tint = [null, '#b066ff', '#ff2a55', '#fcb80a'][r]; if (tint) { x.globalCompositeOperation = 'color'; x.globalAlpha = 0.7; x.fillStyle = tint; x.fillRect(0, 0, c.width, c.height); x.globalAlpha = 1; x.globalCompositeOperation = 'destination-in'; x.drawImage(im, 0, 0); }
   return (CARD_FRAMES[r] = c); }
-const CARD_BACK = new Image(); CARD_BACK.onload = () => { CARD_BACK.ok = true; }; CARD_BACK.src = 'art/ui/cardback.png'; // v0.43.3: the holographic star card as the card back
+const CARD_BACK = new Image(); CARD_BACK.onload = () => { CARD_BACK.ok = true; }; CARD_BACK.src = 'art/ui/cardback.webp'; // v0.43.3: the holographic star card as the card back
 const CARD_BACKS = {};
 function cardBackOf(r) { // the purple star card recoloured per rarity: white = silver-cyan, purple = as painted, red, gold
   if (CARD_BACKS[r]) return CARD_BACKS[r];
@@ -2997,19 +3023,7 @@ function drawPack(dt) {
 }
 
 // ---------- how-to-play tutorial ----------
-const tutCv = document.getElementById('tutCv'), tg2 = tutCv.getContext('2d');
-let tutArena = null, tutIdx = 0, tutT = 0, tutDone = null;
 const TA = { w: 'chainaxe', a: 'hover', c: 'assassin' }, TB = { w: 'grenade', a: 'exoskeleton', c: 'guardian' }, TC = { w: 'gatling', a: 'forcefield', c: 'mage' };
-const TK = 400 / (2 * (AX + 34));
-function tutArenaBg(g) {
-  if (!tutArena) {
-    tutArena = document.createElement('canvas'); tutArena.width = tutArena.height = 800;
-    const a = tutArena.getContext('2d'); a.setTransform(2 * TK, 0, 0, 2 * TK, 2 * (200 - CX * TK), 2 * (200 - CY * TK)); drawArenaStatic(a);
-  }
-  g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(tutArena, 0, 0);
-  g.setTransform(2 * TK, 0, 0, 2 * TK, 2 * (200 - CX * TK), 2 * (200 - CY * TK));
-  drawArena(g, performance.now() / 1000);
-}
 // a top seen from 45 degrees (ground shadow, side drum, squashed face) for menus, tutorial and cards
 function drawTop45(g, b, ang, spin) {
   g.fillStyle = 'rgba(0,0,0,.45)'; g.beginPath(); g.ellipse(4, 20, 32, 11, 0, 0, TAU); g.fill();
@@ -3023,131 +3037,19 @@ function tTop(g, b, x, y, ang, sc) { g.save(); g.translate(x, y); g.scale(sc || 
 function tLabel(g, txt, x, y, col, size) { g.font = `italic 900 ${size || 22}px Rajdhani, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 5; g.strokeStyle = 'rgba(0,0,0,.8)'; g.strokeText(txt, x, y); g.fillStyle = col || '#fff'; g.fillText(txt, x, y); }
 function tFinger(g, x, y, press) { g.fillStyle = `rgba(255,255,255,${press ? 0.55 : 0.3})`; g.beginPath(); g.arc(x, y, press ? 15 : 18, 0, TAU); g.fill(); g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 2.5; g.stroke(); }
 function tWave(g, x, y, k, col) { if (k < 0 || k > 1) return; g.strokeStyle = `rgba(${col},${1 - k})`; g.lineWidth = 8 * (1 - k) + 1; g.beginPath(); g.arc(x, y, 10 + k * 80, 0, TAU); g.stroke(); }
-const TUT = [
-  { title: '抽陀螺・組隊伍', text: '開局打開<b>補給箱</b>抽 3 顆陀螺，零件收進<b>零件庫</b>。陀螺分三層：<b>武器・鎧甲・角色卡</b>，把零件拖到出戰格換裝，再排好 1・2・3 的出場順序。打完第一場送 <b>10000 金幣</b>，盡情開箱！', draw(g, t) {
-      g.setTransform(2, 0, 0, 2, 0, 0); const bg = g.createLinearGradient(0, 0, 0, 400); bg.addColorStop(0, '#10232a'); bg.addColorStop(1, '#07090c'); g.fillStyle = bg; g.fillRect(0, 0, 400, 400);
-      const ph = (t % 3.4) / 3.4, swapped = ph > 0.55;
-      const A = { ...TA, w: swapped ? TB.w : TA.w }, B = { ...TB, w: swapped ? TA.w : TB.w };
-      [[A, 80], [TC, 200], [B, 320]].forEach(([b, x], i) => { tTop(g, b, x, 150, t * 5, 1.45); tLabel(g, String(i + 1), x, 225, '#00f0ff', 22); });
-      if (ph > 0.2 && ph < 0.55) { const k = easeOut((ph - 0.2) / 0.35), y = 300 - Math.sin(k * Math.PI) * 50;
-        const chip = (txt, x) => { roundRectP(g, x - 34, y - 15, 68, 30, 4); g.fillStyle = '#00f0ff'; g.fill(); g.fillStyle = '#10101c'; g.font = '700 15px Rajdhani, sans-serif'; g.textAlign = 'center'; g.fillText(txt, x, y); };
-        chip(WEAPONS[TA.w].name, 80 + 240 * k); chip(WEAPONS[TB.w].name, 320 - 240 * k); }
-      if (swapped) tLabel(g, '武器互換！', 200, 300, '#fcee0a', 24);
-      tLabel(g, '武器　鎧甲　角色', 200, 360, 'rgba(255,255,255,.55)', 15);
-  } },
-  { title: '選落點・彈射開場', text: '在場上<b>按下的位置就是落點</b>，往後拉決定方向和力道，放開發射。電腦的落點是秘密，放開後會喊「3、2、1、SPIN! SPIN!」，雙方同時發射！', draw(g, t) {
-      tutArenaBg(g);
-      const P = { x: CX - 130, y: CY + 30 }, E = { x: CX + 80, y: CY - 30 }, d = norm(E.x - P.x, E.y - P.y), dist = len(E.x - P.x, E.y - P.y) - 54;
-      const ph = t % 3.4;
-      let px = P.x, py = P.y, ex = E.x, ey = E.y;
-      if (ph < 1.3) {
-        const k = easeOut(ph / 1.3), fx = P.x - d.x * 90 * k, fy = P.y - d.y * 90 * k, L = 40 + 120 * k;
-        g.setLineDash([10, 8]); g.strokeStyle = 'rgba(0,240,255,.9)'; g.lineWidth = 5; g.beginPath(); g.moveTo(P.x, P.y); g.lineTo(P.x + d.x * L, P.y + d.y * L); g.stroke(); g.setLineDash([]);
-        tTop(g, TA, px, py, t * 4); tFinger(g, fx, fy, true); tLabel(g, `力道 ${Math.round(30 + 70 * k)}%`, P.x, P.y - 52, '#00f0ff', 20);
-      } else {
-        const k = clamp((ph - 1.3) / 0.45, 0, 1); px = P.x + d.x * dist * easeOut(k) * 1; py = P.y + d.y * dist * easeOut(k);
-        if (ph > 1.75) { const m = easeOut(clamp((ph - 1.75) / 0.8, 0, 1)); ex = E.x + d.x * 85 * m; ey = E.y + d.y * 85 * m; tWave(g, (px + E.x) / 2 + d.x * 27, (py + E.y) / 2 + d.y * 27, (ph - 1.75) / 0.5, '252,238,10'); if (ph < 2.6) tLabel(g, '開場一擊！', CX, CY + 130, '#fcee0a', 30); }
-        tTop(g, TA, px, py, t * 20);
-      }
-      if (ph > 1.3) { tTop(g, TB, ex, ey, -t * 4); tLabel(g, 'CPU', ex, ey + 50, '#ff3b5c', 16); } else tLabel(g, '?', E.x, E.y, '#ff3b5c', 40);
-      if (ph > 1.0 && ph < 1.4) tLabel(g, 'SPIN! SPIN!', CX, CY - 120, '#fcee0a', 36);
-  } },
-  { title: '移動與充能', text: '<b style="color:#00f0ff">按住拖曳＝移動</b>：手指按住畫面任何地方往外拉，會出現 DRIVE 搖桿，陀螺往那個方向衝。<b style="color:#fcee0a">快速點一下＝充能 EX</b>：每點一下累積 EX；移動時用<b>另一隻手指</b>點，就能邊跑邊充能。中央 CORE 圈裡 EX 累積更快、撞擊更痛！', draw(g, t) {
-      tutArenaBg(g);
-      const a = t * 1.6, px = CX + Math.cos(a) * 130, py = CY + Math.sin(a * 2) * 55;
-      for (let i = 8; i > 0; i--) { const b = a - i * 0.06; g.fillStyle = `rgba(0,240,255,${0.05 * (8 - i)})`; g.beginPath(); g.arc(CX + Math.cos(b) * 130, CY + Math.sin(b * 2) * 55, 22, 0, TAU); g.fill(); }
-      tTop(g, TA, px, py, t * 18);
-      g.setTransform(2, 0, 0, 2, 0, 0);
-      const jx = 300, jy = 330, vx = -Math.sin(a) * 130 * 1.6, vy = Math.cos(a * 2) * 2 * 55 * 1.6, n = norm(vx, vy);
-      g.strokeStyle = 'rgba(0,240,255,.8)'; g.lineWidth = 3; g.beginPath(); g.arc(jx, jy, 46, 0, TAU); g.stroke();
-      g.strokeStyle = 'rgba(252,238,10,.9)'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(jx, jy); g.lineTo(jx + n.x * 32, jy + n.y * 32); g.stroke();
-      tFinger(g, jx + n.x * 32, jy + n.y * 32, true); tLabel(g, 'DRIVE', jx, jy + 66, '#00f0ff', 16);
-      const tp = (t * 1.4) % 1; tFinger(g, 96, 330, tp < 0.18);
-      if (tp < 0.55) { g.strokeStyle = `rgba(252,238,10,${1 - tp * 1.8})`; g.lineWidth = 4; g.beginPath(); g.arc(96, 330, 10 + tp * 70, 0, TAU); g.stroke(); tLabel(g, '⚡+EX', 96, 290 - tp * 20, '#fcee0a', 18); }
-      tLabel(g, '點一下', 96, 380, '#fcee0a', 15);
-  } },
-  { title: '光環軌道・EX', text: '上半圈牆邊有兩段像貓耳的<b>加速軌道 WORMHOLE</b>：陀螺貼牆滑過去會被吸上去高速衝刺並累積 EX，衝到 12 點鐘的<b>開口會直衝場地中心</b>，在中間的對手會被正面撞上。也可以<b>連點畫面任何地方</b>充能，集滿再按 EX 按鈕發動角色技能。', draw(g, t) {
-      tutArenaBg(g);
-      const ph = t % 2.6; let x, y;
-      const RL = RAILS[0];
-      if (ph < 1.4) {
-        const k = Math.pow(ph / 1.4, 1.5), s0 = RL.L * (0.1 + 0.9 * k), P = railAt(RL, s0); x = P.x; y = P.y;
-        g.save(); g.shadowColor = '#00f0ff'; g.shadowBlur = 16; g.lineCap = 'round';
-        for (let i = 1; i < 12; i++) { const a = railAt(RL, s0 - i * 9 * (0.4 + k)), b = railAt(RL, s0 - (i - 1) * 9 * (0.4 + k)); g.strokeStyle = `rgba(0,240,255,${0.5 * (1 - i / 12)})`; g.lineWidth = 26 * (1 - i / 12); g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke(); }
-        g.restore();
-        if (k > 0.25) tLabel(g, '貼牆加速！', CX, CY + 20, '#00f0ff', 24);
-      } else { const k = easeOut((ph - 1.4) / 0.8), P = railAt(RL, RL.L - 1), d = norm(CX - P.x, CY - P.y); x = P.x + d.x * 120 * k; y = P.y + d.y * 120 * k; tWave(g, P.x, P.y, (ph - 1.4) / 0.4, '0,240,255'); tLabel(g, '從開口直衝中心！', CX, CY + 60, '#fcee0a', 22); }
-      tTop(g, TC, x, y, t * 22);
-      g.setTransform(2, 0, 0, 2, 0, 0);
-      const e = (t % 2.6) / 2.6, bx = 338, by = 338;
-      g.fillStyle = '#2a1f0a'; g.beginPath(); g.arc(bx, by, 40, 0, TAU); g.fill();
-      g.strokeStyle = '#fcee0a'; g.lineWidth = 6; g.beginPath(); g.arc(bx, by, 40, -Math.PI / 2, -Math.PI / 2 + TAU * e); g.stroke();
-      tLabel(g, `${Math.round(e * 100)}%`, bx, by - 4, '#fcee0a', 18); g.fillStyle = '#fcee0a'; g.font = '700 10px Rajdhani, sans-serif'; g.fillText('EX', bx, by + 15);
-      tFinger(g, bx + 8, by + 6, (t * 6) % 1 < 0.5);
-  } },
-  { title: '場地說明 STAGE', text: '<b style="color:#fcee0a">WORMHOLE</b>：上方兩段加速軌道，衝上去高速前進並累積 EX，出口直衝中心。<b style="color:#fcee0a">CORE</b>：中央圈，待在裡面 EX 累積更快、撞擊 +20%。<b style="color:#ff4fd8">BLOOD +2</b>：左右兩個窄出口。<b style="color:#ff2a55">DEAD +3</b>：正下方的寬出口。出口前有台階，被撞飛才會掉進去！<b style="color:#7fdfff">牆壁</b>：剛被重擊的陀螺高速撞牆，有機會飛過牆頂 <b style="color:#7fdfff">RING OUT +2</b>！<br><span style="opacity:.8">章節賽道上有彈力柱、加速帶、移動擋板、地刺區、陷阱洞，牆的缺口會出界；第二章起還有冰面（很滑）、傳送門（WARP 進、EXIT 出）、防火牆（有血條，撞破才過得去）；第三章起有強風（一直把你往箭頭方向吹）、炸藥桶（一撞就爆、會連鎖）；第四章起有磁鐵（MAGNET 吸、REPEL 推）、雷射柵欄（亮的時候撞到會被彈開扣血，旁邊留有缺口）；每條賽道藏 3 個資料晶片（◆，放在危險位置旁）；連續撞柱子、敵人、防火牆會累積 COMBO 回轉速，重重撞到側牆會中斷；BOSS 預告顏色：紅＝衝撞、黃＝範圍爆炸、紫＝抓取、青＝麻痺暈眩、粉＝減速睡著；BOSS 衝撞撞牆會暈眩</span>', draw(g, t) {
-      tutArenaBg(g); drawArena(g, t);
-      const Z = [['WORMHOLE', CX, CY - BY + 40, 120, '#fcee0a'], ['CORE', CX, CY, AX * CORE_Q + 10, '#fcee0a'], ['BLOOD +2', GATES[1].x, GATES[1].y - 10, 46, '#ff4fd8'], ['DEAD +3', GATES[0].x, GATES[0].y - 16, 62, '#ff2a55']];
-      const i = Math.floor(t / 1.6) % Z.length, [txt, x, y, r, col] = Z[i], k = (t % 1.6) / 1.6;
-      g.save(); g.strokeStyle = col; g.lineWidth = 5; g.setLineDash([12, 8]); g.lineDashOffset = -t * 40; g.globalAlpha = 0.5 + 0.5 * Math.sin(k * Math.PI);
-      g.beginPath(); g.arc(x, y, r * (0.9 + 0.1 * Math.sin(t * 6)), 0, TAU); g.stroke(); g.restore();
-      tLabel(g, txt, x, y + (i === 3 ? -80 : i === 2 ? -70 : i === 0 ? 70 : 0), col, 34);
-  } },
-  { title: '武器三型與相剋', text: '武器分三型：<b style="color:#ff2a55">近戰</b>傷害高、會連擊；<b style="color:#fcee0a">中距</b>擊退最強，適合把人炸出場；<b style="color:#00f0ff">遠距</b>衝越快打越痛。鎧甲分<b>衣服・護具・外甲</b>：近戰剋護具、中距剋外甲、遠距剋衣服（+30%），被剋則 −20%。排陣容前先看對手！', draw(g, t) {
-      g.setTransform(2, 0, 0, 2, 0, 0); const bg = g.createLinearGradient(0, 0, 0, 400); bg.addColorStop(0, '#10232a'); bg.addColorStop(1, '#07090c'); g.fillStyle = bg; g.fillRect(0, 0, 400, 400);
-      const W3 = [['melee', 200, 70], ['gun', 330, 290], ['blast', 70, 290]];
-      const A3 = { energy: [265, 180], light: [200, 320], heavy: [135, 180] };
-      // arrows weapon -> armor it beats
-      const pulse = 0.5 + 0.5 * Math.sin(t * 4);
-      for (const [f, x, y] of W3) {
-        const tgt = A3[FAMILY[f].beats]; g.strokeStyle = FAMILY[f].col; g.globalAlpha = 0.5 + 0.5 * pulse; g.lineWidth = 4;
-        g.beginPath(); g.moveTo(x, y); g.lineTo(tgt[0], tgt[1]); g.stroke(); g.globalAlpha = 1;
-        const d = norm(tgt[0] - x, tgt[1] - y), ax = tgt[0] - d.x * 26, ay = tgt[1] - d.y * 26;
-        g.fillStyle = FAMILY[f].col; g.beginPath(); g.moveTo(ax + d.x * 12, ay + d.y * 12); g.lineTo(ax - d.y * 8, ay + d.x * 8); g.lineTo(ax + d.y * 8, ay - d.x * 8); g.fill();
-      }
-      for (const [f, x, y] of W3) {
-        g.fillStyle = '#0b0f12'; g.strokeStyle = FAMILY[f].col; g.lineWidth = 4; g.beginPath(); g.arc(x, y, 40, 0, TAU); g.fill(); g.stroke();
-        tLabel(g, FAMILY[f].name, x, y - 4, FAMILY[f].col, 22); g.font = '700 11px Rajdhani, sans-serif'; g.fillStyle = '#cfd8dc'; g.fillText('武器', x, y + 18);
-      }
-      for (const k in A3) {
-        const [x, y] = A3[k]; g.fillStyle = 'rgba(0,0,0,.6)'; g.strokeStyle = ARMOR_CLASS[k].col; g.lineWidth = 2; g.beginPath(); g.rect(x - 34, y - 16, 68, 32); g.fill(); g.stroke();
-        tLabel(g, ARMOR_CLASS[k].name, x, y, ARMOR_CLASS[k].col, 13);
-      }
-      tLabel(g, '箭頭＝剋制 +30%', 200, 380, '#fcee0a', 14);
-  } },
-  { title: '玩法總覽', text: '<div class="tutRules">・<b>PERFECT 發射</b>：倒數喊第二聲 SPIN! 的瞬間點一下畫面，轉速、速度、EX 都有加成（開 AUTO 也可以自己點）<br>・<b>零件庫</b>：角色卡、武器、鎧甲分開收藏，拖到出戰格換裝<br>・<b>同種裝備</b>：同一種武器／鎧甲隊伍裡只能用一次（稀有度不同除外）<br>・<b>升星</b>：抽到同名累積素材，按「合成」升星（最多 3 星），滿星後再抽到變萬能卡<br>・<b>稀有度</b>：白＜紫＜紅＜金，補給箱只出白或紫（10連抽+1 必出 1 紫）。3 星後按<b>「升階」</b>，挑 2 張同陣營、同品階的 3 星當素材（武器鎧甲吃同類型）；零件庫的<b>「一鍵培養」</b>會先把能升星的全部升星，再列出可升階的讓你勾選，素材自動挑<br>・<b>陣營羈絆</b>：同陣營 2 隻以上有加成，異哲團算任一陣營<br>・<b>ASSIST</b>：2、3 號上場時，前一棒開打 3 秒後可支援一次，同陣營變<b>連攜</b><br>・<b>金幣</b>：贏 +60、輸 +15、每日首勝 +150，任務和保險箱也能領<br>・<b>自動</b>：AUTO 發射、EX 放技能、MOVE 移動（攻擊／清敵／防禦／佔點；清敵＝賽道上把路上敵人全部追到打爆才往前，適合拿「打爆 N 敵」的星星）<br>・<b>視角</b>：雙指捏合縮放、上下滑傾斜（電腦：滾輪／Shift＋滾輪）<br>・<b>章節</b>：直條賽道關。<b>往後拉、放開發射</b>，自動彈牆，飛行中拖曳微調。排陣的 3 隻陀螺＝<b>3 條命</b>，倒下就換下一隻在原地重新發射。終點是圓形闖關場：<b>撞破最上面的門</b>衝進去就過關（撞越快扣越多，門會放衝擊波、有守衛）；每章第 5、9、10 關改成 <b>BOSS</b>，要打到爆甲<br>・<b>賽道機關</b>：跳台（夠快才飛得起來）、高台 2F～4F（從斜坡上去，邊緣會掉回下一層）、蟲洞管道、滑軌、深淵與獨木橋（掉下去算一條命）、輸送帶、旋轉圓盤、開關門、崩塌地板、升降台、黑暗區、低重力。每章第 8 關有<b>病毒牆</b>從後面追上來，被追到就損失一隻陀螺。第一次遇到會跳出說明</div>', draw(g, t) {
-      g.setTransform(2, 0, 0, 2, 0, 0); const bg = g.createLinearGradient(0, 0, 0, 400); bg.addColorStop(0, '#10232a'); bg.addColorStop(1, '#07090c'); g.fillStyle = bg; g.fillRect(0, 0, 400, 400);
-      tTop(g, TA, 90, 210, t * 9, 1.1); tTop(g, TB, 200, 180, -t * 9, 1.3); tTop(g, TC, 310, 210, t * 9, 1.1);
-      tLabel(g, 'SPIN! SPIN!', 200, 70, '#fcee0a', 44);
-  } },
-  { title: '得分方式', text: '把對手血量打到 0 會<b>爆甲：+1 分</b>；比對手轉得久，對手先停下來是 <b>SURVIVE：+1 分</b>（同時停才算平手）；重擊把對手撞飛過牆是 <b>RING OUT：+2 分</b>。下方有三個出口：左右兩個窄的 <b>BLOOD 出口 +2 分</b>，正中間寬的 <b>DEAD 出口 +3 分</b>，都要把對手撞過台階才會掉進去。三場總分高的贏，贏了拿更多金幣去開補給箱！', draw(g, t) {
-      tutArenaBg(g);
-      const ph = t % 3.6, Ax = CX, B0 = { x: CX + 6, y: CY + 92 };
-      let ay = CY - 40, bx = B0.x, by = B0.y, bs = 1;
-      if (ph < 0.7) ay = CY - 40 + (B0.y - 54 - (CY - 40)) * easeOut(ph / 0.7);
-      else { ay = B0.y - 54 - 10 * easeOut(clamp((ph - 0.7) / 0.4, 0, 1)); const m = clamp((ph - 0.7) / 0.6, 0, 1); by = B0.y + (BY + 8 - 92) * easeOut(m); bx = B0.x + 4 * m; if (m >= 1) bs = Math.max(0, 1 - (ph - 1.3) / 0.4); tWave(g, CX, B0.y - 27, (ph - 0.7) / 0.5, '252,238,10'); }
-      if (bs > 0) tTop(g, TB, bx, by, -t * 6, bs);
-      tTop(g, TA, Ax, ay, t * 18);
-      if (ph > 1.3) { tWave(g, GATE.x, GATE.y, (ph - 1.3) / 0.6, '255,90,40'); tLabel(g, 'DEAD +3', CX, CY + 40, '#ff6a4a', 34); }
-      if (ph > 2.1) tLabel(g, '爆甲 +1', CX, CY - 40, '#fcee0a', 30);
-      if (ph > 2.5) tLabel(g, 'SURVIVE +1', CX, CY - 88, '#ffffff', 24);
-      if (ph > 2.9) tLabel(g, 'RING OUT +2', CX, CY - 130, '#7fdfff', 24);
-  } },
-];
-function showTutorialOld(done) { tutIdx = 0; tutT = 0; tutDone = done; renderTutStep(); show('tutorial'); }
-// v0.47: the 10-page tutorial is now a 6-panel comic hosted by the guide robot (art/ui/guide_1..6.png)
-const SPR_ROW = (...ns) => `<div class="gdRow">${ns.map(n => `<img src="art/props/${n}.png" alt="">`).join('')}</div>`;
+// v0.47: the 10-page tutorial is now a 6-panel comic hosted by the guide robot (art/ui/guide_1..6.webp)
+const SPR_ROW = (...ns) => `<div class="gdRow">${ns.map(n => `<img src="art/props/${n}.webp" alt="">`).join('')}</div>`;
 const GUIDE = [
   { t: '這就是你的陀螺', b: '每顆陀螺由三層組成：<b>頂冠＝角色卡</b>（決定能力與 EX 大招）、<b>武裝環＝武器</b>（撞擊力道與招式系別）、<b>核心＝鎧甲</b>（底下的光圈顏色，決定耐打程度）。隊伍排 3 顆，依 1→2→3 號上場。', x: 'top' },
   { t: '拉、放、發射！', b: '<b>按住往後拉、放開</b>就發射，拉越長越快。倒數喊到<b>第二聲 SPIN!</b> 的瞬間點一下畫面＝<b>PERFECT</b>，速度和轉速都加成！', x: 'launch' },
   { t: '飛行中也能控制', b: '<b>按住拖曳</b>調整方向追著對手撞；<b>點畫面</b>充能 EX，滿了按 EX 放大招。右上的 <b>AUTO／EX／MOVE</b> 可以交給電腦，MOVE 還有「清敵」模式專門打小兵。', x: 'move' },
   { t: '賽道關卡', b: '3 顆陀螺＝<b>3 條命</b>，衝到終點撞破大門或打倒 BOSS 就過關。路上有加速帶、跳台、彈力柱，也有陷阱洞、地刺、深淵——<b>窄窄的跳台和高台是捷徑</b>，可能在左、中、右，選好路線再衝！把敵人<b>撞進陷阱、地刺、雷射</b>能直接打爆；連撞 3 根彈力柱會<b>充能</b>，下一擊傷害 ×2；踩路邊的<b>開關</b>能收起地刺、打開隱藏加速帶。' + SPR_ROW('boost', 'bumper', 'hole', 'spikes', 'barrel'), x: '' },
-  { t: '拿星星、衝高分', b: '每關 3 顆星。沿路撿 <b>資料晶片</b>、連續撞擊累積 <b>COMBO</b>，結算時算總分與 <b>S／A／B／C</b> 評價。章節清單上的「差 N★」就是還沒拿滿的關卡。' + SPR_ROW('chip'), x: '' },
+  { t: '拿星星、衝高分', b: '每關 3 顆星。沿路撿 <b>資料晶片</b>、連續撞擊累積 <b>COMBO</b>，結算時算總分與 <b>S／A／B／C</b> 評價。章節清單上的「差 N★」就是還沒拿滿的關卡，<b>拿滿三星會解鎖 HARD 版</b>。' + SPR_ROW('chip'), x: '' },
   { t: '抽卡與成長', b: '金幣拿去<b>抽補給箱</b>，PICK UP 角色每天換一位。重複的零件拿來<b>升星</b>，3★ 後吃同陣營素材<b>升階</b>（白→紫→紅→金）。同陣營排在一起還有<b>羈絆加成</b>！', x: '' },
 ];
 let gdIdx = 0, gdDone = null;
 function gdRender() {
-  const P = GUIDE[gdIdx], pose = `art/ui/guide_${gdIdx + 1}.png`;
+  const P = GUIDE[gdIdx], pose = `art/ui/guide_${gdIdx + 1}.webp`;
   document.getElementById('gdNo').textContent = `HOW TO PLAY　${gdIdx + 1} / ${GUIDE.length}`;
   document.getElementById('gdPanel').innerHTML = `<div class="gdBot"><img src="${pose}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'gdBotX',textContent:'🤖'}))"></div><div class="gdBub"><div class="gdT">${P.t}</div><div class="gdB">${P.b}</div></div>${P.x === 'top' ? '<div class="gdDemo" id="gdDemo"></div>' : ''}`;
   if (P.x === 'top') { const pv = previewCanvas(collection[0] || { c: 'berserker', w: 'chainaxe', a: 'hover' }, 260); pv.className = 'gdTopPv'; document.getElementById('gdDemo').appendChild(pv); }
@@ -3160,28 +3062,11 @@ function gdClose() { document.getElementById('guide').classList.remove('show'); 
 document.getElementById('gdNext').onclick = () => { if (gdIdx < GUIDE.length - 1) { gdIdx++; gdRender(); SFX.flip && SFX.flip(); } else gdClose(); };
 document.getElementById('gdPrev').onclick = () => { if (gdIdx > 0) { gdIdx--; gdRender(); } };
 document.getElementById('gdX').onclick = gdClose;
-// strategy pages reuse the drag / lineup animations
-TUT.push(
-  { title: '攻略①・拖曳追擊', text: '<div class="tutRules">・<b>別站著不動</b>：開場後馬上<b>按住拖曳</b>追著對手跑，速度就是傷害<br>・<b>從側面撞</b>：繞到對手側後方，朝<b>出口方向</b>撞，最容易撞出 BLOOD／DEAD<br>・<b>對手靠近出口</b>：從反方向全速衝過去補一下<br>・<b>撞牆大招</b>：對手貼牆時全速重擊，有機會直接撞飛過牆 <b>RING OUT +2</b><br>・<b>耐力也能贏</b>：對手先停轉，你就拿 <b>SURVIVE +1</b><br>・<b>被逼到牆邊</b>：往中央 CORE 拖回來，CORE 裡撞擊 +20%、EX 累積更快<br>・<b>EX 留著用</b>：等對手靠近出口或剛撞完牆再放<br>・<b>另一隻手</b>點畫面充能，邊追邊集 EX</div>', draw: TUT[2].draw },
-  { title: '攻略②・角色配置', text: '<div class="tutRules">・<b>1 號先鋒</b>：狂戰士或刺客，配<b>近戰武器</b>，開場搶攻拿分<br>・<b>2 號主力</b>：獵人或術士，配<b>遠距武器＋衣服</b>，速度快、追得上人<br>・<b>3 號壓軸</b>：守護者或不死者，配<b>中距武器＋外甲</b>，耐打又能把人炸出場<br>・<b>同陣營排一起</b>：2 隻以上有羈絆，前一棒還能 ASSIST 支援下一棒<br>・<b>看對手換裝</b>：對手外甲多帶中距、衣服多帶遠距、護具多帶近戰<br>・<b>集中培養</b>：先把一顆主力升到 3 星，比平均培養更容易贏<br>・<b>打不贏？</b>先降低對手強度，或開 MOVE 攻擊模式看電腦怎麼走位</div>', draw: TUT[5].draw },
-);
-function renderTutStep() {
-  const st = TUT[tutIdx];
-  document.getElementById('tutStep').textContent = `玩法教學 ${tutIdx + 1} / ${TUT.length}`;
-  document.getElementById('tutTitle').textContent = st.title;
-  document.getElementById('tutText').innerHTML = st.text;
-  document.getElementById('tutNext').textContent = tutIdx === TUT.length - 1 ? '開始！' : '下一步';
-  tutT = 0;
-}
-function drawTutorial(dt) { tutT += dt; withStd(() => TUT[tutIdx].draw(tg2, tutT)); }
-function endTutorial() { saveJSON('topTutSeen', true); const d = tutDone; tutDone = null; d && d(); }
-document.getElementById('tutNext').onclick = () => { SFX.init(); if (tutIdx < TUT.length - 1) { tutIdx++; renderTutStep(); } else endTutorial(); };
-document.getElementById('tutSkip').onclick = () => { SFX.init(); endTutorial(); };
 // ---------- v0.33 title screen (every launch) + 3-panel comic tutorial (first launch) ----------
-// Optional art: art/title_kv.jpg (key visual, 9:16) and art/bg_lobby.jpg (lobby background). Without them everything is drawn here.
-const LOGO_IMG = new Image(); let logoOk = false; LOGO_IMG.onload = () => { logoOk = true; }; LOGO_IMG.src = 'art/logo.png'; // v0.33.2 the Gemini logo (transparent PNG)
-const KV_IMG = new Image(); let kvOk = false; KV_IMG.onload = () => { kvOk = true; }; KV_IMG.src = 'art/bg_lobby.jpg'; // v0.33.3 trial: the lobby arena art doubles as the title background (title_kv.jpg kept for a later swap)
-{ const lb = new Image(); lb.onload = () => document.getElementById('home').classList.add('hasBg'); lb.src = 'art/bg_lobby.jpg'; }
+// Optional art: art/title_kv.webp (key visual, 9:16) and art/bg_lobby.webp (lobby background). Without them everything is drawn here.
+const LOGO_IMG = new Image(); let logoOk = false; LOGO_IMG.onload = () => { logoOk = true; }; LOGO_IMG.src = 'art/logo.webp'; // v0.33.2 the Gemini logo (transparent PNG)
+const KV_IMG = new Image(); let kvOk = false; KV_IMG.onload = () => { kvOk = true; }; KV_IMG.src = 'art/bg_lobby.webp'; // v0.33.3 trial: the lobby arena art doubles as the title background (title_kv.webp kept for a later swap)
+{ const lb = new Image(); lb.onload = () => document.getElementById('home').classList.add('hasBg'); lb.src = 'art/bg_lobby.webp'; }
 const tiRand = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
 const TI_CITY = [0, 1, 2].map(L => { const out = []; let x = -40; while (x < 640) { const w = 26 + tiRand() * (50 - L * 8), h = (90 + tiRand() * 170) * (1 - L * 0.22); out.push({ x, w, h, win: Array.from({ length: 14 }, () => tiRand() < 0.3) }); x += w + 4 + tiRand() * 10; } return out; });
 // logo: two stacked SPIN! with black outline, cyan / pink offset shadows and a halftone shine
@@ -3412,7 +3297,7 @@ const FAC_SVG = {
   '異哲團': '<circle cx="20" cy="20" r="17"/><path d="M6 20 Q20 7 34 20 Q20 33 6 20 Z"/><circle cx="20" cy="20" r="4"/>',
 };
 const FAC_IMG = { 鐵心幫: 'iron', 元森域: 'wild', 虛駭組: 'hack', 異哲團: 'philo' }; // v0.48 painted faction emblems
-const facBadge = (f, em = 1.2) => FAC_IMG[f] ? `<img class="facB" src="art/ui/fac_${FAC_IMG[f]}.png" alt="${f}" style="width:${em * 1.25}em;height:${em * 1.25}em">` : FAC_SVG[f] ? `<svg viewBox="0 0 40 40" style="width:${em}em;height:${em}em;vertical-align:-.25em;fill:#0b0f14;stroke:${facCol(f)};stroke-width:2.6;stroke-linejoin:round">${FAC_SVG[f]}</svg>` : '';
+const facBadge = (f, em = 1.2) => FAC_IMG[f] ? `<img class="facB" src="art/ui/fac_${FAC_IMG[f]}.webp" alt="${f}" style="width:${em * 1.25}em;height:${em * 1.25}em">` : FAC_SVG[f] ? `<svg viewBox="0 0 40 40" style="width:${em}em;height:${em}em;vertical-align:-.25em;fill:#0b0f14;stroke:${facCol(f)};stroke-width:2.6;stroke-linejoin:round">${FAC_SVG[f]}</svg>` : '';
 const facCol = f => (FACTIONS.find(x => x[0] === f) || [0, '#cfd8e6'])[1];
 let cxFilter = 'all';
 const CH_COL = ['#fcee0a', '#00f0ff', '#7fff9e', '#ff8a3d', '#b066ff', '#29e0d0', '#ff9ae6', '#ff2a55', '#ffd166', '#ff4fd8'];
@@ -3434,7 +3319,7 @@ function cxEntries(k) { // [{id, name, tag, col, has, soon, pic(html), d}]
       d = `${P.desc}<br>防禦 ${P.thick}・閃避 ${P.facets}<br>怕 ${by ? by.name + '系' : '—'}，擋得住 ${vs ? vs.name + '系' : '—'}`; }
     return { id, name: P.name, tag, col, has, soon: false, src: k === 'c' ? PORTRAIT_SRC[id] : null, icon: k === 'c' ? '' : iconHTML(k, id, 'xl'), d };
   });
-  if (k === 'c') for (const [id, name, fac] of CX_FUTURE) out.push({ id, name, tag: fac, col: facCol(fac), has: false, soon: true, src: `art/portraits/${id}.jpg`, icon: '', d: '新角色卡，即將登場！' });
+  if (k === 'c') for (const [id, name, fac] of CX_FUTURE) out.push({ id, name, tag: fac, col: facCol(fac), has: false, soon: true, src: `art/portraits/${id}.webp`, icon: '', d: '新角色卡，即將登場！' });
   return out;
 }
 function renderCodex() {
@@ -3482,8 +3367,8 @@ function renderHome() {
   const got = L.reduce((t, l) => t + lvStars(l.id).filter(Boolean).length, 0), max = L.length * 3, lead = collection[0], hc = myAva(), C = CLASSES[hc], own = hc !== lead.c; // v0.52.2: lobby hero follows the chosen avatar
   const pill = (ic, v, col) => `<div class="hmPill" style="--pc:${col}">${ic}<b>${v}</b></div>`;
   document.getElementById('homeIn').innerHTML = `
-    <div class="hmTop">${pill(ORE, INV.coins, '#fcee0a')}${pill('<img src="art/ui/icCard.png" alt="">', INV.shards || 0, '#b066ff')}${pill('<span class="hmIc">⚡</span>', '+' + Math.round(teamPower() * 100) + '%', '#00f0ff')}</div>
-    <img class="hmLogoImg" src="art/logo.png" alt="SPIN! SPIN!" onerror="this.outerHTML='<div class=hmLogo>SPIN! SPIN!</div>'">
+    <div class="hmTop">${pill(ORE, INV.coins, '#fcee0a')}${pill('<img src="art/ui/icCard.webp" alt="">', INV.shards || 0, '#b066ff')}${pill('<span class="hmIc">⚡</span>', '+' + Math.round(teamPower() * 100) + '%', '#00f0ff')}</div>
+    <img class="hmLogoImg" src="art/logo.webp" alt="SPIN! SPIN!" onerror="this.outerHTML='<div class=hmLogo>SPIN! SPIN!</div>'">
     <div class="hmHero" id="hmHero"><div class="hmBg"></div><div class="hmPicW"><img class="hmPic" src="${PORTRAIT_SRC[hc]}" alt=""></div>
       <div class="hmName"><small>${facBadge(C.fac, 1)} ${C.fac}${own ? '' : '・出戰 1 號'}</small><b>${C.name.split('・').join('<br>')}</b></div><div class="hmTopV" id="hmTopV"></div>
       <div class="hmTeam">${collection.map((b, i) => `<img src="${PORTRAIT_SRC[b.c]}" alt="" title="${i + 1}">`).join('')}<span>隊伍編成 ▶</span></div></div>
@@ -3493,7 +3378,7 @@ function renderHome() {
   { const b = own ? { ...lead, c: hc } : lead, pv = previewCanvas(b, 300); pv.title = '點一下放大檢視'; pv.onclick = e => { e.stopPropagation(); openTopView(b); }; document.getElementById('hmTopV').appendChild(pv); } // v0.56: the hero's own top floats in the showcase
   document.getElementById('hmHero').onclick = () => openTeam();
   document.getElementById('hmStory').onclick = document.getElementById('hmGoStory').onclick = () => { swapSel = null; openStory(); };
-  document.getElementById('hmFree').onclick = () => { openTeam(); document.getElementById('startBtn').click(); };
+  document.getElementById('hmFree').onclick = () => { friendCtx = null; openTeam(); document.getElementById('startBtn').click(); };
 }
 function openTeam() {
   G = null; swapSel = null; storyCtx = null; applyStage(null); document.getElementById('lvPop').classList.remove('show');
@@ -3512,7 +3397,7 @@ function openTeam() {
 }
 document.getElementById('startBtn').onclick = () => {
   SFX.init(); swapSel = null;
-  newOpponent();
+  rematch();
   renderVersus(); show('versus');
 };
 document.getElementById('backBtn').onclick = () => { show('team'); renderTeam(); };
@@ -3533,10 +3418,14 @@ document.querySelectorAll('#diffSeg [data-d]').forEach(b => b.onclick = () => { 
 function fight() {
   storyCtx = null; applyStage(null);
   SFX.init(); const pw = teamPower(), D = curDiff();
+  if (friendCtx) { newMatch(collection.map(withBonus), friendCtx.team.map(b => ({ ...b }))); G.friend = friendCtx; G.aiSkill = DIFF.hard.skill; G.diff = 'normal'; return; }
   newMatch(collection.map(withBonus), aiLineup.map(b => { const x = Math.max(-0.2, (pw * D.mul + D.add) * rnd(0.9, 1.05) + (D.add < 0 ? 0 : 0)); return { ...b, bc: x, bw: x, ba: x }; }));
   G.aiSkill = D.skill + Math.min(0.08, wins * 0.01); G.diff = SETTINGS.diff || 'normal';
 }
 document.getElementById('fightBtn').onclick = fight;
+document.getElementById('frOpen').onclick = () => { SFX.init(); openFriend(); };
+document.getElementById('frOff').onclick = () => { newOpponent(); renderVersus(); };
+document.getElementById('frPop').addEventListener('click', e => { if (e.target.id === 'frPop') e.target.classList.remove('show'); });
 
 // ===================================================================================
 // 章節／關卡資料（CHAPTERS）— 新增關卡只要照格式複製一筆、改數字。完整說明見專案文件「怎麼新增關卡」。
@@ -3577,6 +3466,11 @@ const CHAPTERS = SPIN_CHAPTERS; // chapter / level data lives in js/chapters.js 
 const storyData = () => { const S = INV.story = INV.story || {}; S.lv = S.lv || {}; S.ch = S.ch || {}; S.boxes = S.boxes || []; if (S.v !== 3) { S.lv = {}; S.ch = {}; S.v = 3; } return S; }; // v3: chapter 1 rebuilt as 10 levels, old stars reset
 const allLevels = () => CHAPTERS.flatMap(c => c.levels);
 const lvStars = id => storyData().lv[id] || [0, 0, 0];
+// v0.58 HARD: a level opens its HARD version once it has all three stars; stars and best scores are kept apart
+let storyHard = false;
+const hardStars = id => (storyData().hard || {})[id] || [0, 0, 0];
+const hardOpen = lv => !!lv && full3(lvStars(lv.id));
+const hardReward = lv => { const R = lv.reward || {}, up = r => r && r.coins ? { coins: Math.round(r.coins * 1.5) } : null, f = up(R.first) || { coins: 500 }; if (lv.boss) f.box = 'purple'; return { first: f, star3: up(R.star3) }; };
 const lvCleared = id => !!lvStars(id)[0];
 const full3 = a => a.length > 0 && a.every(Boolean);
 function lvUnlocked(lv) { const L = allLevels(), i = L.indexOf(lv); return i <= 0 || lvCleared(L[i - 1].id); }
@@ -3614,11 +3508,11 @@ function openRewardBox() {
 document.getElementById('boxBtn').onclick = openRewardBox;
 document.getElementById('storyBoxBtn').onclick = openRewardBox;
 function openStory() {
-  G = null; storyCtx = null; applyStage(null);
+  const back = storyHard && storyCtx ? chapterOf(storyCtx) : null; G = null; storyCtx = null; applyStage(null);
   exBtn.style.display = 'none'; menuBtn.style.display = 'none'; autoBar.style.display = 'none'; exMeter.style.display = 'none'; document.getElementById('assistBtn').style.display = 'none';
   SFX.music('menu');
   const L = allLevels(), cur = L.find(l => lvUnlocked(l) && !lvCleared(l.id)); // open on the chapter you are working on
-  if (cur) storyCh = CHAPTERS.indexOf(chapterOf(cur));
+  if (back) storyCh = CHAPTERS.indexOf(back); else if (cur && !storyHard) storyCh = CHAPTERS.indexOf(chapterOf(cur));
   show('story'); renderStory();
 }
 function renderStory() {
@@ -3627,12 +3521,13 @@ function renderStory() {
   const chState = c => { if (!chUnlocked(c)) return 'lock'; const g2 = c.levels.reduce((t, l) => t + lvStars(l.id).filter(Boolean).length, 0); return g2 >= c.levels.length * 3 ? 'full' : c.levels.every(l => lvCleared(l.id)) ? 'ok' : ''; };
   tabs.innerHTML = n > 1 ? `<button class="btn ghost chArr" id="chPrev" ${storyCh <= 0 ? 'disabled' : ''}>‹</button><div class="chMid"><div class="chNo">CHAPTER ${String(ch.no).padStart(2, '0')}${chUnlocked(ch) ? '' : ' 🔒'}<small>${storyCh + 1} / ${n}</small></div><div class="chDots">${CHAPTERS.map((c, i) => { const stt = chState(c), miss = chUnlocked(c) && stt !== 'full'; return `<i data-k="${i}" class="${stt}${i === storyCh ? ' on' : ''}${miss && c.levels.some(l => lvCleared(l.id)) ? ' miss' : ''}"></i>`; }).join('')}</div><div class="chLeg"><span class="lg full"></span>全三星　<span class="lg ok"></span>全過關　<span class="lg miss"></span>還有星星沒拿</div></div><button class="btn ghost chArr" id="chNext" ${storyCh >= n - 1 ? 'disabled' : ''}>›</button>` : '';
   if (n > 1) { document.getElementById('chPrev').onclick = () => storyGo(-1); document.getElementById('chNext').onclick = () => storyGo(1); tabs.querySelectorAll('.chDots i').forEach(el => el.onclick = () => { const k = +el.dataset.k; if (k !== storyCh) storyGo(k - storyCh); }); }
-  const got = ch.levels.reduce((t, l) => t + lvStars(l.id).filter(Boolean).length, 0), max = ch.levels.length * 3;
-  document.getElementById('storyHead').innerHTML = `<div class="t">${ch.name}</div><div class="s">${ch.desc}</div><div class="s">★ <b>${got} / ${max}</b>・全三星獎勵：${rewardText(ch.bonus)}${S.ch[ch.id] ? '（已領取）' : ''}</div>${ch.id === 'c10' && lvCleared('10-10') ? '<button class="sbtn" id="endAgain">▶ 再看一次結局</button>' : ''}`;
+  const HS = storyHard, sOf = HS ? hardStars : lvStars, got = ch.levels.reduce((t, l) => t + sOf(l.id).filter(Boolean).length, 0), max = ch.levels.length * 3;
+  document.getElementById('storyHead').innerHTML = `<div class="t">${ch.name}</div><div class="s">${ch.desc}</div><div class="s">★ <b>${got} / ${max}</b>${HS ? '・HARD：一般版拿滿三星的關卡才會解鎖' : `・全三星獎勵：${rewardText(ch.bonus)}${S.ch[ch.id] ? '（已領取）' : ''}`}</div><div class="seg hdSeg"><button data-h="0" class="${HS ? '' : 'on'}">NORMAL</button><button data-h="1" class="${HS ? 'on hd' : ''}">HARD</button></div>${ch.id === 'c10' && lvCleared('10-10') ? '<button class="sbtn" id="endAgain">▶ 再看一次結局</button>' : ''}`;
+  document.querySelectorAll('.hdSeg button').forEach(b => b.onclick = () => { storyHard = b.dataset.h === '1'; storyPg.ch = -1; SFX.flip(); renderStory(); });
   const ea = document.getElementById('endAgain'); if (ea) ea.onclick = showEnding;
   const list = document.getElementById('storyList'), order = ch.levels.map((l, i) => i).reverse(); // v0.51.1: newest stage on top, one smooth scrolling strip (no scrollbar), ▲▼ glide it
-  list.innerHTML = `<div class="lvScroll" id="lvScroll">` + order.map(i => { const l = ch.levels[i], st = lvStars(l.id), open = lvUnlocked(l);
-    return `<div class="lvCard${open ? '' : ' lock'}${l.boss ? ' boss' : ''}" data-i="${i}"><div class="lvNo">${l.id}</div><div class="lvMid"><div class="lvName">${open ? '' : '🔒 '}${l.name}${l.boss ? '<span class="bossTag">BOSS</span>' : ''}</div><div class="lvTags">${levelTags(l).join('・')}</div></div><div class="lvStar">${st.map(x => x ? '★' : '<i>★</i>').join('')}${open && st[0] && st.filter(Boolean).length < 3 ? `<em class="lvMiss">差 ${3 - st.filter(Boolean).length}★</em>` : ''}</div></div>`; }).join('');
+  list.innerHTML = `<div class="lvScroll" id="lvScroll">` + order.map(i => { const l = ch.levels[i], st = sOf(l.id), open = HS ? hardOpen(l) : lvUnlocked(l);
+    return `<div class="lvCard${HS ? ' hd' : ''}${open ? '' : ' lock'}${l.boss ? ' boss' : ''}" data-i="${i}"><div class="lvNo">${l.id}</div><div class="lvMid"><div class="lvName">${open ? '' : '🔒 '}${l.name}${l.boss ? '<span class="bossTag">BOSS</span>' : ''}</div><div class="lvTags">${HS && !open ? `一般版還差 ${3 - lvStars(l.id).filter(Boolean).length} 顆星` : levelTags(l).join('・')}</div></div><div class="lvStar">${st.map(x => x ? '★' : '<i>★</i>').join('')}${open && st[0] && st.filter(Boolean).length < 3 ? `<em class="lvMiss">差 ${3 - st.filter(Boolean).length}★</em>` : ''}</div></div>`; }).join('');
   list.insertAdjacentHTML('beforeend', `</div><button class="lvPgBtn up" id="lvUp">▲</button><button class="lvPgBtn dn" id="lvDn">▼</button>`);
   const sc = document.getElementById('lvScroll'), arrows = () => { document.getElementById('lvUp').disabled = sc.scrollTop < 4; document.getElementById('lvDn').disabled = sc.scrollTop > sc.scrollHeight - sc.clientHeight - 4; };
   sc.onscroll = arrows; document.getElementById('lvUp').onclick = () => sc.scrollBy({ top: -sc.clientHeight * 0.8, behavior: 'smooth' }); document.getElementById('lvDn').onclick = () => sc.scrollBy({ top: sc.clientHeight * 0.8, behavior: 'smooth' });
@@ -3649,13 +3544,13 @@ function storyGo(d) { // flip to the previous / next chapter (locked ones can be
   scr.addEventListener('touchstart', e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = performance.now(); }, { passive: true });
   scr.addEventListener('touchend', e => { const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; if (performance.now() - st > 600) return; if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.6) storyGo(dx < 0 ? 1 : -1); }, { passive: true }); }
 function openLevel(lv) {
-  if (!lvUnlocked(lv)) { toast('先過前一關才能挑戰'); return; }
+  const HS = storyHard; if (HS ? !hardOpen(lv) : !lvUnlocked(lv)) { toast(HS ? '一般版拿滿三顆星才能挑戰 HARD' : '先過前一關才能挑戰'); return; }
   SFX.flip();
-  const F = levelFoe(lv), st = lvStars(lv.id), D = DIFF[F.diff || 'normal'], R = lv.reward || {};
-  document.getElementById('lvPopIn').innerHTML = `<div class="lvT"><b>${lv.id}</b>${lv.name}${lv.boss ? '<span class="bossTag">BOSS</span>' : ''}</div>
-    <div class="lvD">${(lv.desc || '').split(/。|！/)[0]}${(lv.desc || '').match(/[。！]/) ? (lv.desc.match(/[。！]/)[0]) : ''}${lv.track ? `　<span style="color:#7fdfff">◆ 晶片 ${chipsOf(lv.id)}/3</span>` : ''}</div><div class="lvTagRow">${levelTags(lv).map(x => `<span>${x}</span>`).join('')}</div>
+  const F = levelFoe(lv), st = (HS ? hardStars : lvStars)(lv.id), D = DIFF[F.diff || 'normal'], R = HS ? hardReward(lv) : lv.reward || {};
+  document.getElementById('lvPopIn').innerHTML = `<div class="lvT"><b>${lv.id}</b>${lv.name}${HS ? '<span class="bossTag hdTag">HARD</span>' : ''}${lv.boss ? '<span class="bossTag">BOSS</span>' : ''}</div>
+    ${HS ? `<div class="lvD" style="color:#ff8fa6">${lv.boss ? 'BOSS 一進場就暴走、血量 ×1.3、出招更快' : '終點門血量 ×1.3、衝擊波更頻繁'}；敵人更強，路上多幾片地刺。</div>` : ''}<div class="lvD">${(lv.desc || '').split(/。|！/)[0]}${(lv.desc || '').match(/[。！]/) ? (lv.desc.match(/[。！]/)[0]) : ''}${lv.track ? `　<span style="color:#7fdfff">◆ 晶片 ${chipsOf(lv.id)}/3</span>` : ''}</div><div class="lvTagRow">${levelTags(lv).map(x => `<span>${x}</span>`).join('')}</div>
     <div class="lvH">${lv.boss ? 'BOSS：' + F.name + '・' + D.name : lv.track ? '途中敵人' : '對手：' + F.name + '・' + D.name}</div>
-    <div class="lvFoe">${F.team.map((b, i) => `<div><span class="pfw"><img src="${PORTRAIT_SRC[b.c]}" alt="">${pfKey(b.c) ? `<img class="pfF" src="art/ui/pf_${pfKey(b.c)}.png" alt="">` : ''}</span><i>${F.tags ? F.tags[i] : (i + 1) + ' 號'}</i><i>${CLASSES[b.c].name}</i></div>`).join('')}</div>
+    <div class="lvFoe">${F.team.map((b, i) => `<div><span class="pfw"><img src="${PORTRAIT_SRC[b.c]}" alt="">${pfKey(b.c) ? `<img class="pfF" src="art/ui/pf_${pfKey(b.c)}.webp" alt="">` : ''}</span><i>${F.tags ? F.tags[i] : (i + 1) + ' 號'}</i><i>${CLASSES[b.c].name}</i></div>`).join('')}</div>
     <div class="lvH">星星條件</div>${lv.stars.map((x, i) => `<div class="lvRow${st[i] ? ' ok' : ''}">${st[i] ? '★' : '☆'} ${starText(x)}</div>`).join('')}
     <div class="lvH">獎勵</div><div class="lvRow${st[0] ? ' ok' : ''}">首次過關：${rewardText(R.first)}${st[0] ? '（已領）' : ''}</div>${R.star3 ? `<div class="lvRow${full3(st) ? ' ok' : ''}">三顆星：${rewardText(R.star3)}${full3(st) ? '（已領）' : ''}</div>` : ''}
     <div class="askBtns" style="margin-top:.7em"><button class="btn ghost" id="lvNo">返回</button><button class="btn" id="lvGo">出戰！</button></div>`;
@@ -3667,7 +3562,8 @@ document.getElementById('lvPop').addEventListener('click', e => { if (e.target.i
 let storyNext = null;
 function startLevel(lv) {
   SFX.init(); stopNext(); document.getElementById('lvPop').classList.remove('show');
-  if (lv.track) { storyCtx = lv; storyNext = null; return startTrack(lv); }
+  if (storyHard && !hardOpen(lv)) storyHard = false;
+  if (lv.track) { storyCtx = lv; storyNext = null; return startTrack(lv, storyHard); }
   const f = lv.foe, D = DIFF[f.diff || 'normal'], pw = teamPower();
   applyStage(lv.stage); storyCtx = lv; storyNext = null;
   aiName = f.name; aiLineup = f.team.map(b => ({ ...b }));
@@ -3689,25 +3585,25 @@ function showEnding() {
 }
 document.getElementById('endClose').onclick = () => { document.getElementById('ending').classList.remove('show'); openStory(); };
 function storyFinal(win) {
-  const lv = G.level, S = storyData(), old = lvStars(lv.id).slice(), now = lv.stars.map((x, i) => old[i] || (win && starMet(x) ? 1 : 0)), rew = [];
-  S.lv[lv.id] = now;
-  const R = lv.reward || {};
-  if (now[0] && !old[0]) grant(R.first, rew, '首次過關');
-  if (full3(now) && !full3(old)) grant(R.star3, rew, '三顆星');
+  const lv = G.level, S = storyData(), HS = !!(G.track && G.track.hard), old = (HS ? hardStars : lvStars)(lv.id).slice(), now = lv.stars.map((x, i) => old[i] || (win && starMet(x) ? 1 : 0)), rew = [];
+  if (HS) (S.hard = S.hard || {})[lv.id] = now; else S.lv[lv.id] = now;
+  const R = HS ? hardReward(lv) : lv.reward || {}, bk = lv.id + (HS ? 'H' : '');
+  if (now[0] && !old[0]) grant(R.first, rew, HS ? 'HARD 首次過關' : '首次過關');
+  if (full3(now) && !full3(old)) grant(R.star3, rew, HS ? 'HARD 三顆星' : '三顆星');
   const ch = chapterOf(lv);
   if (ch.bonus && !S.ch[ch.id] && ch.levels.every(l => full3(lvStars(l.id)))) { S.ch[ch.id] = 1; grant(ch.bonus, rew, `${ch.name} 全三星`); }
   save();
   let scoreHtml = ''; if (G.track) { const T = G.track, left = Math.max(0, G.lineup.length - T.idx), chips = (T.chips || []).filter(c => c.now).length, t = G.time || 0, par = T.len / 220 + (lv.boss ? 40 : 25);
     const rows = [['過關', win ? 1 : 0, 1000], ['剩餘陀螺', win ? left : 0, 500], ['打爆敵人', T.kills || 0, 150], ['COMBO', T.maxCombo || 0, 40], ['資料晶片', chips, 300], ['高台捷徑', Math.round((T.sky || 0) / 100), 60], ['飛躍', T.airs || 0, 120], ['機關擊殺', T.trapKills || 0, 250], ['時間獎勵', win ? Math.max(0, Math.round(par - t)) : 0, 20]];
     const total = rows.reduce((a, r) => a + r[1] * r[2], 0), rank = !win ? 'C' : left >= G.lineup.length && chips >= 3 ? 'S' : left >= 2 ? 'A' : 'B';
-    S.best = S.best || {}; const prev = S.best[lv.id] || 0, nb = total > prev; if (nb) { S.best[lv.id] = total; save(); }
+    S.best = S.best || {}; const prev = S.best[bk] || 0, nb = total > prev; if (nb) { S.best[bk] = total; save(); }
     scoreHtml = `<div class="fScore"><div class="fsRank r${rank}">${rank}</div><div class="fsRows">${rows.map((r, i) => `<div class="fsR" style="animation-delay:${0.15 + i * 0.18}s"><span>${r[0]}${r[0] === '時間獎勵' ? '' : ` ×${r[1]}`}</span><b>+${r[1] * r[2]}</b></div>`).join('')}</div><div class="fsTot"><span>SCORE</span><b data-to="${total}">0</b>${nb ? '<em>NEW BEST!</em>' : `<small>最佳 ${prev}</small>`}</div></div>`;
     setTimeout(() => { const el = document.querySelector('.fsTot b'); if (!el) return; const t0 = performance.now(); const step = () => { const k = Math.min(1, (performance.now() - t0) / 900); el.textContent = Math.round(total * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); else SFX.ex && SFX.ex(); }; step(); }, 150 + rows.length * 180); }
   const stars = lv.stars.map((x, i) => `<div class="fStar${now[i] ? ' ok' : ''}">${now[i] ? '★' : '☆'} ${starText(x)}${now[i] && !old[i] ? ' <b>NEW!</b>' : ''}</div>`).join('');
-  document.getElementById('finalScore').insertAdjacentHTML('beforeend', scoreHtml + `<div class="fStory"><div class="fsT">STAGE ${lv.id}・${lv.name}${now[0] && !old[0] ? '　CLEAR!' : ''}</div>${stars}${rew.length ? `<div class="fRew">${rew.join('<br>')}</div>` : ''}</div>`);
+  document.getElementById('finalScore').insertAdjacentHTML('beforeend', scoreHtml + `<div class="fStory"><div class="fsT">STAGE ${lv.id}${HS ? ' HARD' : ''}・${lv.name}${now[0] && !old[0] ? '　CLEAR!' : ''}</div>${stars}${rew.length ? `<div class="fRew">${rew.join('<br>')}</div>` : ''}</div>`);
   const L = allLevels(), nx = L[L.indexOf(lv) + 1];
-  if (win && (lv.id === '10-10' || lv.id === '15-10') && !old[0]) setTimeout(showEnding, 2600); // first clear of the final stage: roll the ending
-  storyNext = win && nx && lvUnlocked(nx) ? nx : null;
+  if (win && !HS && (lv.id === '10-10' || lv.id === '15-10') && !old[0]) setTimeout(showEnding, 2600); // first clear of the final stage: roll the ending
+  storyNext = win && nx && (HS ? hardOpen(nx) : lvUnlocked(nx)) ? nx : null;
   document.getElementById('nextBtn').textContent = storyNext ? `下一關 ${storyNext.id} ▶` : '回到章節';
   document.getElementById('autoNextBtn').style.display = 'none';
   document.getElementById('retryBtn').textContent = win && !full3(now) ? '再挑戰（補星）' : '再挑戰';
@@ -3724,12 +3620,12 @@ function armNext() {
   let n = 4; const el = document.getElementById('nextCount'); el.textContent = `${n} 秒後自動開始下一局`;
   nextTimer = setInterval(() => {
     n--; if (!screens.final.classList.contains('show')) return stopNext();
-    if (n <= 0) { stopNext(); newOpponent(); fight(); }
+    if (n <= 0) { stopNext(); rematch(); fight(); }
     else el.textContent = `${n} 秒後自動開始下一局`;
   }, 1000);
 }
 function paintNext() { const b = document.getElementById('autoNextBtn'); b.classList.toggle('on', !!SETTINGS.autoNext); b.querySelector('i').textContent = SETTINGS.autoNext ? 'ON' : 'OFF'; }
-document.getElementById('nextBtn').onclick = () => { stopNext(); if (storyCtx) { const nx = storyNext; return nx ? startLevel(nx) : openStory(); } newOpponent(); fight(); };
+document.getElementById('nextBtn').onclick = () => { stopNext(); if (storyCtx) { const nx = storyNext; return nx ? startLevel(nx) : openStory(); } rematch(); fight(); };
 document.getElementById('autoNextBtn').onclick = () => { SETTINGS.autoNext = !SETTINGS.autoNext; saveJSON('topSettings', SETTINGS); paintNext(); armNext(); SFX.attach(); };
 { const gp = document.getElementById('giftPop'), close = () => gp.classList.remove('show');
   document.getElementById('giftNo').onclick = close;
@@ -3761,7 +3657,7 @@ document.getElementById('saveInBtn').onclick = () => saveBox('in');
 document.getElementById('sbClose').onclick = () => document.getElementById('saveBox').classList.remove('show');
 function resetAll() { INV = { c: {}, w: {}, a: {}, coins: 0, shards: 0, pity: { r: 0, y: 0 }, day: '', team: [], profile: INV.profile, stats: { matches: 0, wins: 0, losses: 0, streak: 0, best: 0, coins: 0, draws: 0, use: {} } }; collection = []; wins = 0; save(); openTeam(); }
 document.getElementById('drawBtn').onclick = () => { stopNext(); buy(1); };
-document.getElementById('retryBtn').onclick = () => { stopNext(); if (storyCtx) return startLevel(storyCtx); newOpponent(); renderVersus(); show('versus'); };
+document.getElementById('retryBtn').onclick = () => { stopNext(); if (storyCtx) return startLevel(storyCtx); rematch(); renderVersus(); show('versus'); };
 document.getElementById('toTeamBtn').onclick = () => { stopNext(); if (storyCtx) openStory(); else openTeam(); };
 
 // ---------- sound (synthesised with Web Audio, no files) ----------
@@ -4108,8 +4004,8 @@ const SFX = (() => {
 const exBtn = document.getElementById('exBtn');
 const menuBtn = document.getElementById('menuBtn');
 // ---------- settings (saved per player) ----------
-const SETTINGS = Object.assign({ portFx: true, persp: true, music: true, sfx: true, camera: true, camFollow: true, hpPct: true, exSide: 'right', autoLaunch: false, autoEx: false, autoMove: 'off', diff: 'normal', viewK: 0.85, viewZ: 1, autoTilt: true }, loadJSON('topSettings', {}));
-if (SETTINGS.lowAuto) { delete SETTINGS.lowAuto; SETTINGS.persp = true; } delete SETTINGS.perf403; // v0.41: automatic power saving removed; undo any old saved switch
+const SETTINGS = Object.assign({ persp: true, music: true, sfx: true, camFollow: true, hpPct: true, exSide: 'right', autoLaunch: false, autoEx: false, autoMove: 'off', diff: 'normal', viewK: 0.85, viewZ: 1, autoTilt: true }, loadJSON('topSettings', {}));
+delete SETTINGS.portFx; delete SETTINGS.camera; if (SETTINGS.lowAuto) { delete SETTINGS.lowAuto; SETTINGS.persp = true; } delete SETTINGS.perf403; // v0.41: automatic power saving removed; undo any old saved switch
 VIEW_K = clamp(+SETTINGS.viewK || 0.85, VIEW_K_MIN, VIEW_K_MAX);
 const settingsEl = document.getElementById('settings');
 let settingsOpen = false;
@@ -4125,7 +4021,7 @@ settingsEl.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => { SETTIN
 const inMatch = () => !!(inBattle() && G.phase !== 'final');
 function openSettings(mode) { settingsEl.classList.remove('pause', 'set'); settingsEl.classList.add(mode); }
 document.getElementById('gearBtn').onclick = () => { SFX.unlock(); document.querySelectorAll('.tipBubble').forEach(t => t.remove()); document.getElementById('codexBtn').style.display = G && G.phase !== 'final' ? 'none' : ''; settingsOpen = true;
-  const m = inMatch(); if (m) { const T = G.track; document.getElementById('pzSub').textContent = (G.level ? `STAGE ${G.level.id}　` : '自由對戰　') + (T ? `進度 ${Math.round(clamp((T.y0 - G.tops[0].y) / Math.max(1, T.len - TRK.FUN), 0, 1) * 100)}%` : ''); }
+  const m = inMatch(); if (m) { const T = G.track; document.getElementById('pzSub').textContent = (G.level ? `STAGE ${G.level.id}${G.track && G.track.hard ? ' HARD' : ''}　` : '自由對戰　') + (T ? `進度 ${Math.round(clamp((T.y0 - G.tops[0].y) / Math.max(1, T.len - TRK.FUN), 0, 1) * 100)}%` : ''); }
   openSettings(m ? 'pause' : 'set'); settingsEl.classList.add('show'); if (G) G.joy = null; };
 document.getElementById('pzGo').onclick = () => { settingsOpen = false; settingsEl.classList.remove('show'); };
 document.getElementById('pzSet').onclick = () => openSettings('set');
@@ -4228,6 +4124,33 @@ function drawBossCut(bc) {
   g.font = '900 15px Rajdhani, sans-serif'; const sub = '招式：' + sigText(bc.c) + (bc.lives > 1 ? `　血條 ×${bc.lives}` : ''); g.lineWidth = 5; g.strokeStyle = '#ffffff'; g.strokeText(sub, tx, 56, mw); g.fillStyle = '#b0003a'; g.fillText(sub, tx, 56, mw);
   g.restore(); g.restore();
 }
+// v0.58 BOSS finish: chain blasts on the arena, then a three-panel comic page (your last hit / the control shatters / the real character wakes up)
+const KO_LEN = 5.4, KO_IN = 1, KO_LINES = { host: '訊號……中斷……', mechcat: '喵……喵？', sheep: '咩……好長的夢。', rat: '吱！誰動了我的螺絲？', spam: '叮咚！您有 1 封道歉信。', octo: '我的手……終於聽話了。', dj: '呼，換一首歌吧。', chrono: '我好像弄丟了一段時間。', undead: '又活過來了，謝啦。', david: '我站了多久？', theseus: '這次……我還是我嗎？', nova: '重新開機，完成。', erin: '這次換我保護你。', jack: '這筆賞金算你的。', rex: '好拳頭！下次再來！', tesla: '電量恢復正常。' };
+function koStep(K, dt) {
+  K.t += dt; const at = [0.12, 0.34, 0.54, 0.72];
+  while (K.n < at.length && K.t > at[K.n]) { const i = K.n++, x = K.x + rnd(-46, 46), y = K.y + rnd(-40, 40), last = i === 3; shards(x, y, i % 2 ? '#fcee0a' : '#ff2a55', last ? 30 : 12); sparks(x, y, last ? 60 : 22, i % 2 ? '#fcee0a' : '#ff8fa6', last ? 560 : 360, true); wave(x, y, i % 2 ? '252,238,10' : '255,42,85', last ? 300 : 130, last ? 18 : 10, 0.5); comicPop(x, y - 40, ['BAM!', 'KRAK!', 'BOOM!', 'KA-BOOOM!!'][i], last ? 62 : 34, '#fcee0a', '#ff2a55', last ? 0.7 : 0.4); G.shake = Math.max(G.shake, last ? 18 : 9); if (last) { G.flash = 0.35; G.flashCol = '255,255,255'; SFX.burst(); ENV.cheer = { t: 4, side: 0 }; } else SFX.wall(900); }
+  for (const [k, t] of [['s1', KO_IN], ['s2', KO_IN + 0.55], ['s3', KO_IN + 1.35], ['s4', KO_IN + 2.05]]) if (!K[k] && K.t > t) { K[k] = 1; if (k === 's2') { SFX.gate(); G.shake = 10; } else if (k === 's4') { SFX.round(); G.shake = 8; } else SFX.flip(); }
+}
+function drawBossKO(K) {
+  const u = K.t - KO_IN; if (u <= 0) return; const g = ctx, base = baseCls(K.c), hx = H / 960, X0 = 22, X1 = W - 22;
+  const txt = (t, x, y, z, c, al = 'left', mw = 300) => { g.font = `italic 900 ${z}px Rajdhani, "Arial Black", sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = z * 0.26; g.strokeStyle = '#05060a'; g.strokeText(t, x + 2, y + 3, mw); g.strokeText(t, x, y, mw); g.fillStyle = c; g.fillText(t, x, y, mw); };
+  g.save(); g.globalAlpha = Math.min(1, u * 6) * 0.86; g.fillStyle = '#05060a'; g.fillRect(0, 0, W, H); g.globalAlpha = 1;
+  const panel = (t0, y0, y1, dy, from, bgA, bgB, f) => { const k = easeOut(clamp((u - t0) / 0.24, 0, 1)); if (k <= 0) return; g.save(); g.translate((1 - k) * from * W, 0); const p = () => { g.beginPath(); g.moveTo(X0, y0 + dy); g.lineTo(X1, y0 - dy); g.lineTo(X1, y1 + dy); g.lineTo(X0, y1 - dy); g.closePath(); };
+    p(); g.fillStyle = bgA; g.fill(); g.save(); p(); g.clip(); const cx = from > 0 ? X1 - 110 : X0 + 110, cy = (y0 + y1) / 2; g.fillStyle = bgB; for (let i = 0; i < 26; i++) { const a = i / 26 * TAU + 0.1; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a) * 700, cy + Math.sin(a) * 700); g.lineTo(cx + Math.cos(a + 0.11) * 700, cy + Math.sin(a + 0.11) * 700); g.closePath(); g.fill(); }
+    f(u - t0, cx, cy); const w = clamp(1 - (u - t0 - 0.12) / 0.14, 0, 1); if (w > 0) { g.fillStyle = `rgba(255,255,255,${w})`; g.fillRect(0, y0 - 40, W, y1 - y0 + 80); } g.restore(); p(); g.lineJoin = 'miter'; g.lineWidth = 11; g.strokeStyle = '#05060a'; g.stroke(); g.lineWidth = 4; g.strokeStyle = '#ffffff'; g.stroke(); g.restore(); };
+  const A = 168 * hx, B = 378 * hx, C = 596 * hx, D = 822 * hx, R = Math.min(104, (B - A) * 0.56);
+  panel(0, A, B - 8, 9, -1, '#1c4c86', 'rgba(159,232,255,.34)', (v, cx, cy) => { const z = R * (1.1 + 0.12 * Math.min(1, v)); drawPortrait(g, K.me, cx - z, cy - z, z * 2, z * 2); txt('最後一擊！', X1 - 18, cy - 14, 46, '#fcee0a', 'right', 250); txt((CLASSES[K.me].name.split('・')[1] || CLASSES[K.me].name), X1 - 20, cy + 32, 24, '#ffffff', 'right', 230); });
+  panel(0.55, B + 8, C - 8, -9, 1, '#5a0d22', 'rgba(255,42,85,.4)', (v, cx, cy) => { const z = R * 1.15, sh = 7 * Math.max(0, 1 - v / 0.7), br = clamp((v - 0.3) / 0.35, 0, 1); drawPortrait(g, K.c, cx - z + rnd(-sh, sh), cy - z + rnd(-sh, sh), z * 2, z * 2);
+    g.lineCap = 'round'; for (let i = 0; i < 9; i++) { const a = i / 9 * TAU + 0.3; g.beginPath(); g.moveTo(cx, cy); for (let j = 1; j <= 4; j++) { const r = z * 1.25 * j / 4 * br, b = a + Math.sin(i * 7 + j * 3) * 0.16; g.lineTo(cx + Math.cos(b) * r, cy + Math.sin(b) * r); } g.lineWidth = 7; g.strokeStyle = '#05060a'; g.stroke(); g.lineWidth = 3; g.strokeStyle = '#ffffff'; g.stroke(); }
+    if (br >= 1) for (let i = 0; i < 16; i++) { const a = i * 2.4, r = z * 0.5 + (v - 0.65) * (150 + i * 14), x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r + (v - 0.65) * (v - 0.65) * 60; g.save(); g.translate(x, y); g.rotate(a + v * 4); g.beginPath(); g.moveTo(-9, -6); g.lineTo(10, -2); g.lineTo(-2, 9); g.closePath(); g.fillStyle = i % 2 ? '#ff2a55' : '#05060a'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#fff'; g.stroke(); g.restore(); }
+    txt('CONTROL', X0 + 18, cy - 24, 42, '#ffffff', 'left', 260); txt('BROKEN!!', X0 + 18, cy + 22, 48, '#ff2a55', 'left', 270); });
+  panel(1.35, C + 8, D, 9, -1, '#6c5bb8', 'rgba(255,190,235,.4)', (v, cx, cy) => { const z = R * 1.12, line = KO_LINES[base] || '……我剛剛怎麼了？'; drawPortrait(g, base, cx - z, cy - z, z * 2, z * 2);
+    const k = easeOut(clamp((v - 0.25) / 0.2, 0, 1)), bx = X0 + 224, bw = X1 - 18 - bx; if (k > 0) { g.save(); g.translate(bx, cy - 22); g.scale(k, k); g.beginPath(); g.moveTo(0, -34); g.lineTo(bw, -34); g.lineTo(bw, 34); g.lineTo(22, 34); g.lineTo(-20, 46); g.lineTo(0, 16); g.closePath(); g.lineJoin = 'round'; g.lineWidth = 8; g.strokeStyle = '#05060a'; g.stroke(); g.fillStyle = '#ffffff'; g.fill(); g.font = '900 23px Rajdhani, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#05060a'; g.fillText(line, bw / 2, 1, bw - 20); g.restore(); }
+    txt(base === 'host' ? '訊號消失' : `${CLASSES[base].name.split('・')[1] || CLASSES[base].name} 恢復正常`, X1 - 20, cy + 54, 24, '#fcee0a', 'right', 250); });
+  const s = clamp((u - 2.05) / 0.18, 0, 1); if (s > 0) { const z = 1 + (1 - s) * 1.6; g.save(); g.globalAlpha = s; g.translate(CX, 104 * hx); g.rotate(-0.05); g.scale(z, z); txt('STAGE CLEAR!', 0, 0, 66, '#fcee0a', 'center', W - 50); g.restore(); }
+  if (u > 2.4 && Math.sin(K.t * 6) > -0.4) txt('點一下繼續', CX, 868 * hx, 20, '#dbe6f5', 'center');
+  g.restore();
+}
 // first time a prop type comes into view on a track: one short tip card (seen tips are remembered)
 const PROP_TIPS = { bumper: ['彈力柱', '撞到會被大力彈開，可以拿來借力轉彎。'], boost: ['加速帶', '踩上去往箭頭方向衝刺，撞門、撞牆前先踩它。'], mover: ['移動擋板', '會轉或來回推，等它過去再衝。'], spikes: ['地刺', '待在上面會掉轉速；閃黃光代表快冒出來了。'],
   pit: ['陷阱洞', '掉進去直接損失一隻陀螺，一定要繞開。'], ice: ['冰面', '在上面拖曳幾乎沒用，進去前先對好方向。'], portal: ['傳送門', '從 WARP 進、EXIT 出，速度方向不變，常常是捷徑。'], crack: ['防火牆', '有血條的牆，用加速帶衝過去撞破它。'],
@@ -4280,7 +4203,7 @@ function drawDecals(g) { for (const d of G.decals) { const k = Math.min(1, d.lif
 // chapter floor textures (drawn under the lane shading, inside the track clip)
 // v0.34: painted floor textures (art/floor_*.jpg, one tile = the road width), chosen per chapter; the old line patterns stay as the fallback
 const FLOOR_TEX_OF = { 1: 'asphalt', 2: 'circuit', 3: 'asphalt', 4: 'steel', 5: 'hex', 6: 'circuit', 7: 'hex', 8: 'asphalt', 9: 'asphalt', 10: 'hex', 11: 'circuit', 12: 'steel', 13: 'asphalt', 14: 'hex', 15: 'steel' };
-const FLOOR_TEX = {}; for (const k of ['asphalt', 'circuit', 'hex', 'steel']) { const im = new Image(); im.onload = () => { FLOOR_TEX[k] = im; }; im.src = `art/floor_${k}.jpg`; }
+const FLOOR_TEX = {}; for (const k of ['asphalt', 'circuit', 'hex', 'steel']) { const im = new Image(); im.onload = () => { FLOOR_TEX[k] = im; }; im.src = `art/floor_${k}.webp`; }
 function drawFloorTex(g, T, ya, yb, HW) { // returns false when the picture is not ready
   const im = FLOOR_TEX[FLOOR_TEX_OF[+T.lv.id.split('-')[0]]]; if (!im) return false;
   const P = HW * 2, st = 6, x0 = CX - HW; // 6-unit bands: plenty smooth, a third fewer draws than 4
@@ -4456,7 +4379,7 @@ function shards(x, y, color, n) {
 }
 // camera: push toward a point, then ease back. Both tops are kept on screen.
 function camPunch(kind, x, y) {
-  if (!G || !SETTINGS.camera || (two && two.mode === 'pinch')) return;
+  if (!G || !SETTINGS.camFollow || (two && two.mode === 'pinch')) return;
   const k = CAM[kind], c = G.cam;
   if (c && c.t < c.end && c.prio > k.prio) return;
   if (c && kind === 'hit' && G.time - (c.at || -9) < CAM.cooldown) return;
@@ -4514,13 +4437,12 @@ function camGame() {
   return { x: base.x + (fx - base.x) * e, y: base.y + (fy - base.y) * e, z };
 }
 // heavy hits: impact frame (negative flash), RGB glitch, a kick of the whole picture along the hit, scorch mark, metal debris, sub-bass, music dip, vibration
-const FX_HI = () => true;
 function heavyFx(x, y, dx, dy, lvl) { // lvl 1 = heavy hit, 2 = BREAK / KO
   if (!G) return; const n = norm(dx || 0.01, dy || 0.01);
   G.inv = Math.max(G.inv || 0, lvl > 1 ? 0.09 : 0.055); G.rgb = Math.max(G.rgb || 0, lvl > 1 ? 0.32 : 0.16);
   G.kick = { x: n.x, y: n.y, t: 0.22, a: lvl > 1 ? 16 : 10 };
   (G.decals = G.decals || []).push({ x, y, r: lvl > 1 ? 46 : 30, a: rnd(0, TAU), life: 9, max: 9 }); if (G.decals.length > 24) G.decals.shift();
-  if (FX_HI()) { shards(x, y, '#8a919c', lvl > 1 ? 14 : 7); shards(x, y, '#c9ced6', lvl > 1 ? 6 : 3); }
+  { shards(x, y, '#8a919c', lvl > 1 ? 14 : 7); shards(x, y, '#c9ced6', lvl > 1 ? 6 : 3); }
   SFX.thump(lvl > 1 ? 1 : 0.7); SFX.duck(lvl > 1 ? 0.8 : 0.45);
   if (navigator.vibrate) navigator.vibrate(lvl > 1 ? [40, 30, 80] : 28);
 }
@@ -4591,6 +4513,7 @@ cv.addEventListener('pointerdown', e => {
   ptrs.set(e.pointerId, p);
   if (ptrs.size === 2 && !two) { const [a, b] = [...ptrs.values()]; two = { mode: 'pending', t0: performance.now(), d0: Math.max(20, len(a.x - b.x, a.y - b.y)), my0: (a.y + b.y) / 2, k0: +SETTINGS.viewK || 0.85, z0: SETTINGS.viewZ || 1, ids: [...ptrs.keys()], at: p }; return; }
   if (ptrs.size > 2) return;
+  if (G.track && G.track.ko && G.track.ko.t > 1.1) { G.track.endT = 0; return; } // tap to skip the BOSS finish
   if (G.phase === 'count') G.perfTapT = G.countT; // PERFECT LAUNCH: tap on the second SPIN!
   else if (G.phase === 'battle' && G.perfLate > 0) { G.perfLate = 0; perfLaunch(1); }
   if (G.phase === 'launch' && G.banner && G.banner.t > 0.4 && /^(ROUND|SUDDEN)/.test(G.banner.text)) G.banner.t = 0.4;
@@ -5049,7 +4972,7 @@ const trkHalf = (T, sv) => sv <= T.len - TRK.FUN ? TRK.HW : TRK.HW + (T.gw - TRK
 const LOSE_TEXT = { BREAK: '爆甲', SURVIVE: '停轉', '停轉': '停轉', OUT: '出界', TRAP: '掉進陷阱', DEAD: '掉進 DEAD', BLOOD: '掉進 BLOOD', 'RING OUT': 'RING OUT', CAUGHT: '被病毒牆吞掉' };
 
 function makeMob(def, lv, x, y) {
-  if (G && G.level) lv = easeLv(G.level, lv);
+  if (G && G.level) lv = easeLv(G.level, lv) + (G.track && G.track.hard ? 0.1 : 0);
   const t = makeTop({ c: def.c, w: def.w, a: def.a, bc: lv, bw: lv, ba: lv }, 1);
   t.mob = def.type || 'guard'; t.s.maxHp *= def.hp || 0.4; t.hp = t.s.maxHp; t.hitCap = 0.6; t.rad = 24;
   t.x = t.hx = x; t.y = t.hy = y; t.cd = rnd(0.5, 1.5); t.ph = rnd(0, TAU); t.range = def.range || 110;
@@ -5095,7 +5018,14 @@ function chipGot(P) {
 const EASE_CAP = [0, 0.12, 0.32, 0.42, 0.5, 0.56, 0.6, 0.63, 0.66, 0.68, 0.7, 0.72, 0.74, 0.76, 0.78, 0.8], EASE_HP = [1, 1, 1, 0.95, 0.86, 0.78, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8];
 const easeLv = (lv, x) => { const c = +String(lv.id).split('-')[0] || 1; return Math.min(x || 0, EASE_CAP[Math.min(15, c)]); };
 const easeHp = lv => EASE_HP[Math.min(15, +String(lv.id).split('-')[0] || 1)];
-function startTrack(lv) {
+function hardSpikes(T) { // HARD: extra spike patches on plain road (same places every time); each one leaves the rest of the road free
+  const ch = +T.lv.id.split('-')[0] || 1, n = Math.min(7, 3 + Math.floor(ch / 4)), rr = k => { const v = Math.sin(k * 12.9898 + T.len) * 43758.5453; return v - Math.floor(v); };
+  for (let i = 0; i < n; i++) for (let k = 0; k < 14; k++) { const sv = 700 + (T.len - 1300) * (i + rr(i * 31 + k)) / n, x = CX + (Math.floor(rr(i * 17 + k * 7) * 3) - 1) * 0.6 * TRK.HW, y = T.y0 - sv;
+    if (!tfSafeAt(x, y) || (T.chasms || []).some(c => sv > c.y - 220 && sv < c.y + c.l + 260) || T.gaps.some(gp => sv > gp.from - 60 && sv < gp.to + 60) || PROPS.some(P => len(x - P.x, y - P.y) < 130 || (P.ex != null && len(x - P.ex, y - P.ey) < 130)) || PROPS.some(P => P.type === 'crack' && Math.abs(P.y - y) < 160)) continue;
+    PROPS.push(makeProp({ type: 'spikes', px: x, py: y, r: 42, on: 1.8, off: 2, phase: rr(i) * 3 })); break; }
+}
+function hardRage(b) { if (!b.base) b.base = [b.s.accel, b.s.maxSpeed]; b.s.accel = b.base[0] * 1.3; b.s.maxSpeed = b.base[1] * 1.2; b.enraged = true; }
+function startTrack(lv, hard) {
   const tr = lv.track, m0 = (tr.mobs || [])[0] || { c: 'rat', w: 'gatling', a: 'hover' };
   const bs = lv.boss || { name: '途中敵人', c: m0.c, w: m0.w, a: m0.a, diff: lv.diff || 'easy', lv: tr.mobLv || 0 }; // no boss: the far end is a goal ring; this stand-in only feeds the HUD
   const D = DIFF[bs.diff || 'normal'];
@@ -5104,7 +5034,7 @@ function startTrack(lv) {
   applyStage(Object.assign({}, bs.stage, { exits: [], rails: false, core: 0, ringOut: 0, props: [] }));
   newMatch(collection.map(withBonus), aiLineup);
   G.aiSkill = D.skill; G.diff = bs.diff || 'normal'; G.level = lv; G.aBond = bondOf([bb]);
-  const T = G.track = { lv, len: tr.len, y0: TRK.ENT_Y + tr.len, gw: GW, signs: tr.signs || [], floor: tr.floor || ['#3d4f86', '#2b3766', '#1a2144'],
+  const T = G.track = { lv, hard: !!hard, len: tr.len, y0: TRK.ENT_Y + tr.len, gw: GW, signs: tr.signs || [], floor: tr.floor || ['#3d4f86', '#2b3766', '#1a2144'],
     gaps: (tr.gaps || []).map(gp => ({ side: gp.side === 'L' ? -1 : 1, from: gp.from, to: gp.to })),
     noBoss: !lv.boss, zone: 'track', idx: 0, started: false, mobs: [], phase: 1, bossLives: bs.lives || 1, best: 0, safe: null, kills: 0 };
   GATES = [{ door: true, a: Math.PI / 2, half: GATE_HALF, pts: 0, name: 'GATE', col: '0,240,255', txt: '#00f0ff', x: CX, y: CY + BY }];
@@ -5113,8 +5043,8 @@ function startTrack(lv) {
   { const got = (storyData().chip || {})[lv.id] || 0; T.chips = chipSpots(lv).map((q, i) => ({ had: !!(got >> i & 1), now: false })); chipSpots(lv).forEach((q, i) => { const Q = makeProp({ type: 'chip', px: CX + q.x * TRK.HW, py: T.y0 - q.y }); Q.idx = i; Q.had = T.chips[i].had; PROPS.push(Q); }); }
   arenaCache = null;
   T.mobs = (tr.mobs || []).map(m => makeMob(m, tr.mobLv || 0, CX + (m.x || 0) * TRK.HW, T.y0 - m.y));
-  tfInit(T, tr);
-  const b = T.boss = makeTop(bb, 1); b.boss = true; b.rad = TR * (bs.size || 1.6); b.s.maxHp *= (bs.hp || 3) * easeHp(lv); b.hp = b.s.maxHp; b.s.mass *= 1.5; b.kbOut = 0.5; b.dmgOut = bs.dmg || 0.62; b.s.decay = 0; b.s.accel *= 0.85; // heavy, but its hits push less than its size suggests so one bump is not a ring-out
+  tfInit(T, tr); if (hard) hardSpikes(T);
+  const b = T.boss = makeTop(bb, 1); b.boss = true; b.rad = TR * (bs.size || 1.6); b.s.maxHp *= (bs.hp || 3) * easeHp(lv) * (hard ? 1.3 : 1); b.hp = b.s.maxHp; b.s.mass *= 1.5; b.kbOut = 0.5; b.dmgOut = bs.dmg || 0.62; b.s.decay = 0; b.s.accel *= 0.85; // heavy, but its hits push less than its size suggests so one bump is not a ring-out
   b.x = CX; b.y = CY - 50; b.dead = T.noBoss; b.chargeCD = 4; b.sig = CLASSES[bs.c].sig || null; b.pool = CLASSES[bs.c].pool || null; b.mimic = !!CLASSES[bs.c].mimic; b.undying = b.sig === 'undying'; b.revived = false; b.sigCD = 6; b.chain = 0;
   const gh = T.ghost = makeTop(bb, 1); gh.dead = true; gh.ghost = true; // stand-in "foe" while no enemy is near
   const p = G.tops[0]; p.x = CX; p.y = T.y0 - 110; gh.x = p.x; gh.y = p.y - 150; G.tops[1] = gh;
@@ -5277,7 +5207,7 @@ function bossBrain(b, p, h) {
     if (b.wasCh) { b.wasCh = false; if (b.chain > 0 && !p.dead && !p.falling) { b.chain--; b.teleT = 0.45; if (b.ramp) b.dmgOut = (b.dmgOut || 1) * 1.15; addText(b.x, b.y - 84, b.ramp ? '越撞越痛！' : '還沒完！', '#ff2a55', 20); wave(b.x, b.y, '255,42,85', 120, 6, 0.45); return; } }
     if (b.ramp && !(b.chain > 0) && !(b.teleT > 0)) { b.ramp = false; b.dmgOut = b.dmgOut0; }
     const ok = !p.dead && !p.falling && !b.onRing && !b.ex;
-    b.chargeCD -= h; b.sigCD -= h;
+    b.chargeCD -= h; b.sigCD -= T.hard ? h * 1.2 : h;
     if (b.sigCD <= 0 && ok && b.pool) { b.poolI = ((b.poolI || 0) + 1) % b.pool.length; b.sig = b.pool[b.poolI]; if (b.mimic) comicPop(b.x, b.y - 118, 'MIMIC!', 28, '#ff9ae6', '#05060a', 0.6); }
     if (b.sigCD <= 0 && ok && b.sig === 'rampage') { b.sigCD = b.enraged ? 7 : 9; b.teleT = 0.55; b.chain = 2; if (!b.ramp) b.dmgOut0 = b.dmgOut; b.ramp = true; b.dmgOut = (b.dmgOut0 || 1) * 1.2; b.chargeCD = Math.max(b.chargeCD, 3); // 狂暴衝鋒: three charges, each hurts more
       comicPop(b.x, b.y - 80, 'RAMPAGE!!', 36, '#ffffff', '#ff2a55', 0.8); addText(p.x, p.y - 58, '狂暴衝鋒！連撞三次', '#ff2a55', 20); SFX.round(); }
@@ -5389,7 +5319,8 @@ function trackEnterGate() {
   const T = G.track, p = G.tops[0], gl = T.lv.goal;
   T.zone = 'gate'; T.best = T.len; T.mobs = []; T.gateAt = G.time;
   applyStage(Object.assign({ exits: [], rails: false, core: 0, ringOut: 0, floor: T.floor }, gl.stage));
-  T.gate = { a: -Math.PI / 2, half: Math.asin((gl.w || 56) / AX), hp: gl.hp, max: gl.hp, x: CX, y: CY - BY, cd: gl.wave || 5, wave: gl.wave || 5, flash: 0, hitCD: 0, open: false };
+  const gh = Math.round(gl.hp * (T.hard ? 1.3 : 1)), gw = (gl.wave || 5) - (T.hard ? 0.5 : 0);
+  T.gate = { a: -Math.PI / 2, half: Math.asin((gl.w || 56) / AX), hp: gh, max: gh, x: CX, y: CY - BY, cd: gw, wave: gw, flash: 0, hitCD: 0, open: false };
   T.gdefs = gl.guards || []; T.gslot = T.gdefs.map(() => null); T.respT = gl.respawn || 8;
   T.gdefs.forEach((q, i) => gateGuard(i));
   T.safe = { x: CX, y: CY + 90 }; p.spin = Math.min(1, p.spin + 0.5); p.hitT = 0; p.ringCD = Math.max(p.ringCD, 0.6);
@@ -5469,7 +5400,7 @@ function trackEnterBoss() {
   const T = G.track, p = G.tops[0], b = T.boss;
   T.zone = 'boss'; T.best = T.len; T.mobs = []; SFX.music('boss');
   applyStage(Object.assign({ exits: 'std' }, T.lv.boss.stage));
-  G.tops[1] = b; T.safe = { x: CX, y: CY + 90 };
+  G.tops[1] = b; T.safe = { x: CX, y: CY + 90 }; if (T.hard) hardRage(b);
   p.spin = Math.min(1, p.spin + 0.4); p.hitT = 0; p.ringCD = Math.max(p.ringCD, 0.6);
   const d = norm(p.x - b.x, p.y - b.y); b.vx = d.x * 420; b.vy = d.y * 420; b.launchedT = 0.6;
   b.sigCD = Math.max(b.sigCD, 7.5); b.chargeCD = Math.max(b.chargeCD, 4); // the intro card plays first: no move lands while the player is still reading
@@ -5487,8 +5418,8 @@ function trackEnd(winner, pts, reason) {
         shards(b.x, b.y, '#ff2a55', 28); shards(b.x, b.y, '#05060a', 18); sparks(b.x, b.y, 60, '#ff2a55', 520, true); wave(b.x, b.y, '255,42,85', 260, 16, 0.8); wave(b.x, b.y, '255,255,255', 160, 8, 0.5);
         comicPop(b.x, b.y - 110, 'CONTROL BROKEN!!', 44, '#ffffff', '#ff2a55', 1.6); G.flash = 0.4; G.flashCol = '255,42,85'; heavyFx(b.x, b.y, 0, -1, 2); G.ko = 1.6; }
       if (b.undying && !b.revived) { b.revived = true; b.dead = false; b.hp = b.s.maxHp * 0.25; b.stunT = 1.2; b.chargeCD = 3; G.slowT = 0; comicPop(b.x, b.y - 80, 'RISE AGAIN!!', 42, '#e9f2ff', '#05060a', 1.1); addText(b.x, b.y - 120, '亡者回魂！兩成半血復活', '#e9f2ff', 22); sparks(b.x, b.y, 40, '#e9f2ff', 360, true); G.shake = 12; return; }
-      if (--T.bossLives > 0) { b.dead = false; b.hp = b.s.maxHp; b.stunT = 1.2; T.phase = 1; b.enraged = false; if (b.base) { b.s.accel = b.base[0]; b.s.maxSpeed = b.base[1]; } PROPS = PROPS.filter(P => !P.ph); for (const m of T.mobs) m.dead = true; G.slowT = 0; b.chargeT = 0; b.teleT = 0; b.chargeCD = 3; b.q = null; b.chain = 0; b.sigCD = 5; T.bountyT = 0; T.hack = null; T.tsf = null; if (b.sig === 'twin') T.twinInit = 0; T.rings = T.beatQ = T.bolts = T.grab = T.rebuild = T.aim = null; T.shots = []; T.amb = T.hug = T.clouds = T.traps = T.volley = null; T.warpT = 0; b.aegisT = 0; b.aegOn = false; b.ghost = 0; b.hugArm = 0; b.revived = false; if (b.ramp) { b.ramp = false; b.dmgOut = b.dmgOut0; } sparks(b.x, b.y, 40, '#ff2a55', 420, true); p.spin = Math.min(1, p.spin + 0.3); comicPop(CX, CY - 60, 'ONE MORE!', 46, '#ff2a55', '#fcee0a', 1.2); addText(b.x, b.y - 80, `BOSS 還有 ${T.bossLives} 條血！`, '#ff2a55', 22); return; }
-      G.score = [1, 0]; G.phase = 'trackEnd'; T.endT = 2.4; G.joy = null; showBanner('BOSS BREAK!! STAGE CLEAR', 2.4, '#fcee0a'); updateExBtn(); return;
+      if (--T.bossLives > 0) { b.dead = false; b.hp = b.s.maxHp; b.stunT = 1.2; T.phase = 1; b.enraged = false; if (b.base) { b.s.accel = b.base[0]; b.s.maxSpeed = b.base[1]; } if (T.hard) hardRage(b); PROPS = PROPS.filter(P => !P.ph); for (const m of T.mobs) m.dead = true; G.slowT = 0; b.chargeT = 0; b.teleT = 0; b.chargeCD = 3; b.q = null; b.chain = 0; b.sigCD = 5; T.bountyT = 0; T.hack = null; T.tsf = null; if (b.sig === 'twin') T.twinInit = 0; T.rings = T.beatQ = T.bolts = T.grab = T.rebuild = T.aim = null; T.shots = []; T.amb = T.hug = T.clouds = T.traps = T.volley = null; T.warpT = 0; b.aegisT = 0; b.aegOn = false; b.ghost = 0; b.hugArm = 0; b.revived = false; if (b.ramp) { b.ramp = false; b.dmgOut = b.dmgOut0; } sparks(b.x, b.y, 40, '#ff2a55', 420, true); p.spin = Math.min(1, p.spin + 0.3); comicPop(CX, CY - 60, 'ONE MORE!', 46, '#ff2a55', '#fcee0a', 1.2); addText(b.x, b.y - 80, `BOSS 還有 ${T.bossLives} 條血！`, '#ff2a55', 22); return; }
+      G.score = [1, 0]; G.phase = 'trackEnd'; T.endT = KO_LEN; G.joy = null; G.slowT = 0.5; T.ko = { c: T.lv.boss.c, me: G.pb.c, x: b.x, y: b.y, t: 0, n: 0 }; updateExBtn(); return;
     }
     for (const m of T.mobs) if (m.dead && !m.counted) { m.counted = true; if (!m.decoy) comboAdd(2, m.x, m.y); if (m.decoy) { comicPop(m.x, m.y - 70, 'FAKE!', 40, '#29e0d0', '#05060a', 0.9); addText(m.x, m.y - 40, '是分身！', '#29e0d0', 20); } T.kills++; p.spin = Math.min(1, p.spin + 0.2); if (p.markT <= 0) p.energy = Math.min(100, p.energy + 20); addText(p.x, p.y - 66, '轉速回復！', '#7fdfff', 18); }
     G.slowT = 0; return; // an enemy on the road is not a round: keep rolling
@@ -5506,7 +5437,7 @@ function trackEnd(winner, pts, reason) {
   updateExBtn();
 }
 function trackWait(dt) {
-  const T = G.track; T.endT -= dt;
+  const T = G.track; T.endT -= dt; if (T.ko) koStep(T.ko, dt);
   for (const t of [G.tops[1], ...T.mobs]) if (t && !t.dead) t.angle += t.s.w.dir * 14 * dt;
   if (T.endT > 0) return;
   if (G.phase === 'trackEnd') return finish();
@@ -5729,7 +5660,7 @@ function tfDrawFloor(g, time) {
     const sh = c.st === 1 ? Math.sin(time * 70) * 2 : 0; g.fillStyle = c.st === 1 ? '#5a2a36' : '#39415e'; g.fillRect(x + sh, y, w, l); g.strokeStyle = '#05060a'; g.lineWidth = 2; g.strokeRect(x + sh, y, w, l);
     g.strokeStyle = c.st === 1 ? '#ff2a55' : 'rgba(168,251,255,.35)'; g.lineWidth = c.st === 1 ? 2.5 : 1.5; g.beginPath(); g.moveTo(x + w * 0.2 + sh, y + l * 0.3); g.lineTo(x + w * 0.5 + sh, y + l * 0.5); g.lineTo(x + w * 0.8 + sh, y + l * 0.35); g.moveTo(x + w * 0.5 + sh, y + l * 0.5); g.lineTo(x + w * 0.45 + sh, y + l * 0.85); g.stroke(); }
 }
-const RAMP_TEX = {}; for (const k of ['top', 'side']) { const im = new Image(); im.onload = () => { RAMP_TEX[k] = im; }; im.src = `art/props/ramp_${k}.jpg`; }
+const RAMP_TEX = {}; for (const k of ['top', 'side']) { const im = new Image(); im.onload = () => { RAMP_TEX[k] = im; }; im.src = `art/props/ramp_${k}.webp`; }
 function tfDrawProp(g, P, time) {
   if (P.type === 'ramp' && RAMP_TEX.top) { const x = P.x - P.w / 2, y = P.y - P.l / 2, x1 = x + P.w, yb = y + P.l, RZ = 34; // v0.40.1: a proper steel wedge
     g.fillStyle = 'rgba(0,0,0,.55)'; g.fillRect(x - 4, y - 70, P.w + 8, P.l + 70); // shadow thrown past the lip
@@ -6487,21 +6418,22 @@ function afterRound() {
 function finish() {
   G.phase = 'final';
   const win = G.score[0] > G.score[1];
-  { const ft = document.getElementById('finalText'), tr = !!G.track, src = `art/ui/t_${tr ? (win ? 'clear' : 'over') : (win ? 'victory' : 'defeat')}.png`; // v0.53.3: painted comic title
+  { const ft = document.getElementById('finalText'), tr = !!G.track, src = `art/ui/t_${tr ? (win ? 'clear' : 'over') : (win ? 'victory' : 'defeat')}.webp`; // v0.53.3: painted comic title
     ft.textContent = win ? 'VICTORY!' : 'DEFEAT...'; ft.classList.remove('img'); const im = new Image(); im.onload = () => { ft.innerHTML = ''; ft.appendChild(im); ft.classList.add('img'); }; im.src = src; }
   document.getElementById('finalText').style.color = win ? '#fcee0a' : '#ff2a55';
   const today = new Date().toDateString(), daily = win && INV.day !== today;
-  const D = DIFF[G.diff] || DIFF.normal, got = Math.round((win ? WIN_COIN : LOSE_COIN) * D.coin) + (daily ? DAILY_COIN : 0);
+  const D = G.friend ? { name: '好友對戰', coin: 0.6 } : DIFF[G.diff] || DIFF.normal, got = Math.round((win ? WIN_COIN : LOSE_COIN) * D.coin) + (daily ? DAILY_COIN : 0);
   INV.coins += got; if (daily) INV.day = today; if (win) wins++;
   qAdd('m'); if (win) qAdd('win');
   let gift = 0; if (!INV.gift1) { INV.gift1 = 1; gift = 10000; INV.coins += gift; } // one-time starter gift after the first finished match
   { const S = INV.stats; S.matches++; if (win) { S.wins++; S.streak++; S.best = Math.max(S.best, S.streak); } else { S.losses++; S.streak = 0; } S.coins += got;
     for (const b of collection) S.use[b.c] = (S.use[b.c] || 0) + 1; }
+  if (G.friend) friendResult(win);
   save();
-  document.getElementById('finalScore').innerHTML = `${G.track ? '' : `<b class="fsc">YOU ${G.score[0]} : ${G.score[1]} CPU</b><br>`}<span class="coinGot">${ORE} +${got}${daily ? `（含每日首勝 +${DAILY_COIN}）` : ''}${D.coin !== 1 ? `（${D.name} ×${D.coin}）` : ''}</span><br><span style="font-size:.6em;opacity:.7">持有 ${ORE}${INV.coins}・${win ? '100 金幣可以抽一次' : '輸了也有金幣，調整零件再試試'}</span>`;
+  document.getElementById('finalScore').innerHTML = `${G.track ? '' : `<b class="fsc">YOU ${G.score[0]} : ${G.score[1]} ${G.friend ? escHtml(G.friend.name) : 'CPU'}</b><br>`}<span class="coinGot">${ORE} +${got}${daily ? `（含每日首勝 +${DAILY_COIN}）` : ''}${D.coin !== 1 ? `（${D.name} ×${D.coin}）` : ''}</span><br><span style="font-size:.6em;opacity:.7">持有 ${ORE}${INV.coins}・${win ? '100 金幣可以抽一次' : '輸了也有金幣，調整零件再試試'}</span>`;
   if (gift) document.getElementById('finalScore').insertAdjacentHTML('beforeend', `<div class="coinGot" style="margin-top:.4em;color:#fcee0a;font-weight:900">🎁 新手禮：${ORE} +10000，快去抽補給箱！</div>`);
   const db = document.getElementById('drawBtn'); db.innerHTML = `立即單抽（${ORE}${PRICE1}）`; db.style.display = INV.coins >= PRICE1 ? '' : 'none';
-  const rb = document.getElementById('retryBtn'); rb.style.display = ''; rb.textContent = win ? '再戰一場（換新對手）' : '再挑戰（換新對手）'; document.getElementById('toTeamBtn').textContent = '回到陣容';
+  const rb = document.getElementById('retryBtn'); rb.style.display = ''; rb.textContent = G.friend ? '再跟這位好友打一場' : win ? '再戰一場（換新對手）' : '再挑戰（換新對手）'; document.getElementById('toTeamBtn').textContent = '回到陣容';
   document.getElementById('toTeamBtn').style.display = '';
   document.getElementById('nextBtn').textContent = '開始下一局 ▶'; document.getElementById('autoNextBtn').style.display = '';
   document.getElementById('final').classList.toggle('story', !!G.level);
@@ -6587,11 +6519,11 @@ function update(dt) {
 }
 
 // ---------- render ----------
-const ARENA_IMG = {}; for (const k of ['std', 'boss']) { const im = new Image(); im.onload = () => { ARENA_IMG[k] = im; arenaCache = null; }; im.src = `art/arena_${k}.jpg`; }
+const ARENA_IMG = {}; for (const k of ['std', 'boss']) { const im = new Image(); im.onload = () => { ARENA_IMG[k] = im; arenaCache = null; }; im.src = `art/arena_${k}.webp`; }
 // v0.57: every chapter's BOSS has its own arena floor (tools/art/arenas.js), loaded when that chapter is played; two light colours each
 const BOSS_LIT = { 1: ['70,150,255', '255,110,210'], 2: ['60,230,210', '255,110,210'], 3: ['255,190,120', '90,240,170'], 4: ['120,170,230', '255,140,60'], 5: ['190,160,255', '255,205,110'], 6: ['90,120,255', '190,90,255'], 7: ['120,190,255', '255,130,215'], 8: ['255,214,150', '120,170,230'], 9: ['255,90,140', '255,200,90'], 10: ['255,60,90', '255,60,90'], 11: ['60,210,255', '255,110,210'], 12: ['255,150,80', '120,160,200'], 13: ['150,240,120', '90,200,160'], 14: ['110,150,255', '240,120,210'], 15: ['255,90,200', '150,90,255'] };
 const bossChap = () => { const T = G && G.track; return T && !T.noBoss ? parseInt(T.lv.id) || 0 : 0; };
-function bossFloor(n) { const k = 'c' + n; if (n && ARENA_IMG[k] === undefined) { ARENA_IMG[k] = null; const im = new Image(); im.onload = () => { ARENA_IMG[k] = im; arenaCache = null; }; im.src = `art/arena/boss_${n}.jpg`; } return ARENA_IMG[k]; }
+function bossFloor(n) { const k = 'c' + n; if (n && ARENA_IMG[k] === undefined) { ARENA_IMG[k] = null; const im = new Image(); im.onload = () => { ARENA_IMG[k] = im; arenaCache = null; }; im.src = `art/arena/boss_${n}.webp`; } return ARENA_IMG[k]; }
 function drawArenaStatic(g, noWall, noBack) {
   if (!noBack) {
   // backdrop: deep vignette + star dust
@@ -6851,7 +6783,7 @@ function drawExArc(g) {
   g.restore();
 }
 // v0.49: faction portrait frames (art/ui/pf_*.png, window ≈ 16%–84%) and the painted panel behind the HUD
-const PF = {}; for (const k of ['iron', 'wild', 'hack', 'philo']) { const im = new Image(); im.onload = () => { PF[k] = im; }; im.src = `art/ui/pf_${k}.png`; }
+const PF = {}; for (const k of ['iron', 'wild', 'hack', 'philo']) { const im = new Image(); im.onload = () => { PF[k] = im; }; im.src = `art/ui/pf_${k}.webp`; }
 const pfKey = id => { const c = CLASSES[baseCls(id)]; return c ? FAC_IMG[c.fac] : null; };
 function framedFace(g, id, x, y, s, dim) { // portrait of size s at (x, y) with its faction frame around it
   g.save(); g.beginPath(); g.rect(x, y, s, s); g.fillStyle = '#000'; g.fill(); g.clip(); drawPortrait(g, id, x, y, s, s); if (dim) { g.fillStyle = 'rgba(0,0,0,.65)'; g.fillRect(x, y, s, s); } g.restore();
@@ -6876,7 +6808,7 @@ function drawHUD(g) {
   const nameAt = (txt, x, align, col) => { g.textAlign = align; const tw = Math.min(150, g.measureText(txt).width); g.save(); g.translate(x, T + 16); if (g.measureText(txt).width > 150) g.scale(150 / g.measureText(txt).width, 1); g.strokeText(txt, 0, 0); g.fillStyle = col; g.fillText(txt, 0, 0); g.restore(); };
   nameAt(playerName(), 24, 'left', '#00f0ff'); nameAt(aiName, W - 24, 'right', '#ff3b5c');
   g.textAlign = 'center'; g.font = 'italic 900 13px Rajdhani, sans-serif'; g.fillStyle = 'rgba(255,255,255,.75)';
-  g.fillText(G.track ? `STAGE ${G.level.id}` : G.sudden ? 'SUDDEN DEATH' : `ROUND ${G.round} / 3`, CX, T + 16);
+  g.fillText(G.track ? `STAGE ${G.level.id}${G.track.hard ? ' HARD' : ''}` : G.sudden ? 'SUDDEN DEATH' : `ROUND ${G.round} / 3`, CX, T + 16);
   // score plate
   g.beginPath(); g.moveTo(CX - 48, T + 40); g.lineTo(CX + 56, T + 40); g.lineTo(CX + 48, T + 108); g.lineTo(CX - 56, T + 108); g.closePath();
   g.fillStyle = '#0b0e14'; g.fill(); g.strokeStyle = '#05060a'; g.lineWidth = 4; g.stroke(); g.strokeStyle = 'rgba(252,238,10,.7)'; g.lineWidth = 1.5; g.stroke();
@@ -6963,9 +6895,9 @@ function drawRim(g, A0, A1) {
 }
 // ---------- props drawing (floor space, squashed by the 2.5D view) ----------
 // v0.35: painted prop sprites (art/props/*.png, cut from two generated sheets); each draw falls back to the old vector art until loaded
-const MOB_SPR = []; for (let i = 0; i < 9; i++) { const im = new Image(); im.onload = () => { MOB_SPR[i] = im; }; im.src = `art/mobs/m${i}.png`; } // v0.53.3: track enemies are machines / bio-creatures, not tops
+const MOB_SPR = []; for (let i = 0; i < 9; i++) { const im = new Image(); im.onload = () => { MOB_SPR[i] = im; }; im.src = `art/mobs/m${i}.webp`; } // v0.53.3: track enemies are machines / bio-creatures, not tops
 const MOB_SKIN = { guard: [0, 6, 8, 3], rush: [2, 4, 7, 1, 5] }; let mobSkinN = 0;
-const SPR = {}; for (const n of ['boost', 'belt', 'magnet', 'turn', 'switch', 'hole', 'spikes', 'ice', 'chip', 'bumper', 'barrel', 'laser', 'lamp', 'crates', 'drone', 'fw', 'fw_dmg', 'door', 'portal']) { const im = new Image(); im.onload = () => { SPR[n] = im; }; im.src = `art/props/${n}.png`; }
+const SPR = {}; for (const n of ['boost', 'belt', 'magnet', 'turn', 'switch', 'hole', 'spikes', 'ice', 'chip', 'bumper', 'barrel', 'laser', 'lamp', 'crates', 'drone', 'fw', 'fw_dmg', 'door', 'portal']) { const im = new Image(); im.onload = () => { SPR[n] = im; }; im.src = `art/props/${n}.webp`; }
 function flatImg(g, im, x, y, w, h) { const st = 6, sh = im.height / h; for (let yy = 0; yy < h; yy += st) { const hh = Math.min(st, h - yy); g.drawImage(im, 0, yy * sh, im.width, hh * sh, x, y + yy, w, hh + 0.6); } } // v0.52.1: floor art laid in thin strips so it follows the perspective (a trapezoid)
 function sprStand(g, im, x, y, w, hit) { const h = w * im.height / im.width; upright(g, x, y, () => { if (hit) g.filter = 'brightness(1.9)'; g.drawImage(im, -w / 2, -h, w, h); if (hit) g.filter = 'none'; }); }
 function drawPropsFloor(g, time, only) {
@@ -7419,7 +7351,10 @@ function drawArenaCachePersp(R) {
   }
   R.restore();
 }
+let koShown = false;
+const arenaFar = cam => !!(G.track && G.track.zone === 'track') && (PSP.on ? PSP.camy + PSP.uTop : cam.y - 820) > CY + AX + 170;
 function render() {
+  { const on = !!(G && G.track && G.track.ko && G.phase === 'trackEnd'); if (on !== koShown) { koShown = on; wrap.classList.toggle('koOn', on); } }
   let g = ctx;
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.clearRect(0, 0, cv.width, cv.height);
@@ -7443,8 +7378,7 @@ function render() {
     g.setTransform(scale * z, 0, 0, scale * z * VIEW_K, ex, ey);
   }
   if (G.track) drawTrack(g, G.time, cam);
-  drawArena(g, G.time);
-  drawFarWall(g);
+  const far = arenaFar(cam); if (far) drawPropsFloor(g, G.time); else { drawArena(g, G.time); drawFarWall(g); } // v0.58: the round arena is skipped while it is still off the top of the screen
   if (G.track && G.track.gate) drawGate(g);
   if (G.rimFlash) {
     const f = G.rimFlash; g.save(); g.shadowColor = '#cfd8ff'; g.shadowBlur = 20;
@@ -7477,7 +7411,7 @@ function render() {
     g.restore();
   }
   drawHalftones(g);
-  drawNearWall(g); // tops ride in front of the near wall (they sit on the floor inside it, the camera looks down over the rim)
+  if (!far) drawNearWall(g); // tops ride in front of the near wall (they sit on the floor inside it, the camera looks down over the rim)
   { // tops and raised props (pillars, bars) drawn farther first
     const items = G.tops.map(t => ({ y: t.y + tfKey(t), f: () => drawTopWorld(g, t) })); tfDeckItems(items, g);
     if (G.track) { for (const m of G.track.mobs) if (!m.dead) items.push({ y: m.y + tfKey(m), f: () => drawTopWorld(g, m) }); if (G.track.zone === 'track') items.push({ y: G.track.boss.y, f: () => drawTopWorld(g, G.track.boss) }); }
@@ -7528,7 +7462,7 @@ function render() {
   if (G.track) bossAlarm(g);
   if (G.weather) drawWeather(g);
   if (G.flash > 0) { g.fillStyle = `rgba(${G.flashCol || '255,255,255'},${Math.min(0.55, G.flash * 2)})`; g.fillRect(0, 0, W, H); if (G.flash <= 0.02) G.flashCol = null; }
-  if (G.rgb > 0 && FX_HI()) { // glitch: a few horizontal slices slide sideways, plus a ghost copy offset left/right
+  if (G.rgb > 0) { // glitch: a few horizontal slices slide sideways, plus a ghost copy offset left/right
     const k = Math.min(1, G.rgb / 0.16); g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
     for (let i = 0; i < 5; i++) { const y = Math.random() * cv.height, h = (6 + Math.random() * 26) * scale, dx = (Math.random() - 0.5) * 34 * scale * k; g.drawImage(cv, 0, y, cv.width, h, dx, y, cv.width, h); }
     g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.16 * k; g.drawImage(cv, 6 * scale * k, 0); g.drawImage(cv, -6 * scale * k, 0); g.restore();
@@ -7608,9 +7542,10 @@ function render() {
   }
   if (G.acut) drawAssistCut(G.acut);
   if (G.bcut) drawBossCut(G.bcut);
+  if (G.track && G.track.ko) drawBossKO(G.track.ko);
   if (G.tip) drawTip(G.tip);
   if (G.track && G.track.combo >= 2) drawCombo(G.track);
-  if (G.track && G.track.chips) drawChipHud(G.track);
+  if (G.track && G.track.chips && !G.track.ko) drawChipHud(G.track);
   if (performance.now() < viewHintT) { const a = Math.min(1, (viewHintT - performance.now()) / 300); g.save(); g.globalAlpha = a; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
     const tx = `視角 傾斜 ${Math.round((1 - VIEW_K) / (1 - VIEW_K_MIN) * 100)}%｜縮放 ${Math.round(SETTINGS.viewZ * 100)}%`;
     g.font = '900 17px Rajdhani, sans-serif'; g.fillStyle = 'rgba(5,6,10,.75)'; g.fillRect(CX - 150, 238, 300, 30); g.strokeStyle = '#7fdfff'; g.lineWidth = 2; g.strokeRect(CX - 150, 238, 300, 30); g.fillStyle = '#fff'; g.fillText(tx, CX, 254); g.restore(); }
@@ -7636,7 +7571,6 @@ function frame(now) {
   // v0.41: the automatic power saving (switching perspective off when the frame rate dipped) is gone; the settings toggle is the only switch
   if (anyScreen()) drawPreviews(dt);
   if (screens.gacha.classList.contains('show')) drawPack(dt);
-  if (screens.tutorial.classList.contains('show')) drawTutorial(dt);
   if (screens.comic.classList.contains('show')) drawComic(dt);
   if (G && G.phase !== 'final' && !settingsOpen) update(dt);
   // fast-forward: extra fixed steps while the tops are fighting (launch / countdown stay real-time)
@@ -7652,7 +7586,7 @@ requestAnimationFrame(frame);
 // installable / offline (PWA): only on a real web host — opening the file directly skips it
 if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 // test hook (used for automated checks; harmless in play)
-window.__topGame = { propsNow: () => PROPS, SFX, PK, drawTop, drawTop45, pj, CXv: () => CX, tfAuto, trackAuto, gradePortrait, PSP, pspToWorld, TRK, CHAPTERS, startLevel, applyStage, storyData, openStory, get STAGE() { return STAGE; }, get PROPS() { return PROPS; }, CLASSES, rankUp: (k, key) => rankUp(k, key), get INV() { return INV; }, SETTINGS, buy, PK, addPart, equip, get G() { return G; }, newMatch, doLaunch: (dx, dy, p) => G && G.phase === 'launch' && doLaunch(dx, dy, p), update: dt => G && update(dt), BUILDS, randomTop, railNearest, RAILS, SFX, get collection() { return collection; } };
+window.__topGame = { teamCode, readTeamCode, meetFriend, setHard: v => { storyHard = v; }, propsNow: () => PROPS, SFX, PK, drawTop, drawTop45, pj, CXv: () => CX, tfAuto, trackAuto, gradePortrait, PSP, pspToWorld, TRK, CHAPTERS, startLevel, applyStage, storyData, openStory, get STAGE() { return STAGE; }, get PROPS() { return PROPS; }, CLASSES, rankUp: (k, key) => rankUp(k, key), get INV() { return INV; }, SETTINGS, buy, PK, addPart, equip, get G() { return G; }, newMatch, doLaunch: (dx, dy, p) => G && G.phase === 'launch' && doLaunch(dx, dy, p), update: dt => G && update(dt), BUILDS, randomTop, railNearest, RAILS, SFX, get collection() { return collection; } };
 openHome();
 showTitle();
 setTimeout(unifyPortraits, 300);

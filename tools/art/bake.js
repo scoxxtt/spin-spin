@@ -1,3 +1,4 @@
+// After this run: python3 tools/webp.py && python3 tools/make_sw.py (the game loads .webp)
 // node tools/art/bake.js  -> repaints art/tops (rings.js, crowns.js), art/arena/ (arenas.js) and the menu art (scenes.js) (needs playwright + chrome)
 const fs = require('fs'), path = require('path'); const { chromium } = require(process.env.PW || '/opt/npm-tools/node_modules/playwright');
 (async () => { const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome' }), p = await b.newPage(); await p.setContent('<canvas id=c></canvas>'); await p.addScriptTag({ path: path.join(__dirname, 'rings.js') });
