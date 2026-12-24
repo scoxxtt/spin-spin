@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>SPIN! SPIN! v0.61.1</title>
+<title>SPIN! SPIN! v0.62.0</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#05050a"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SPIN! SPIN!">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Russo+One&display=swap" rel="stylesheet">
@@ -837,7 +837,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
       <div class="setTabs"><button data-st="cam" class="on">鏡頭</button><button data-st="look">畫面</button><button data-st="snd">聲音</button><button data-st="etc">其他</button></div>
       <div class="setBody">
         <div class="stPg on" data-pg="cam"><div class="opt"><span>透視效果<small class="optS">（近大遠小，越斜越明顯；手機太卡可關掉）</small></span><button class="tog" data-k="persp"></button></div><div class="opt"><span>視角自動傾斜<small class="optS">（拉近變斜、拉遠回正圓）</small></span><button class="tog" data-k="autoTilt"></button></div><div class="opt"><span>動態運鏡<small class="optS">（鏡頭跟著陀螺，重擊時推近）</small></span><button class="tog" data-k="camFollow"></button></div><div class="opt"><span>視角傾斜（基準）<small class="optS">（對戰中雙指上下滑也能調）</small></span><input type="range" id="viewKIn" min="0" max="100" class="vRange"></div><div class="opt"><span>場地縮放<small class="optS">（雙指捏合／滾輪）</small></span><input type="range" id="viewZIn" min="0" max="100" class="vRange"></div><div class="opt"><span>視角<small class="optS">（3D 對戰：雙指左右滑或轉動＝旋轉場地；電腦按住滑鼠右鍵拖曳）</small></span><button class="sbtn" id="viewReset">重設視角</button></div></div>
-        <div class="stPg" data-pg="look"><div class="opt"><span>3D 對戰畫面<small class="optS">（自由對戰、好友對戰；手機太卡可關掉）</small></span><button class="tog" data-k="v3d"></button></div><div class="opt"><span>3D 高畫質<small class="optS">（更銳利，也更吃效能）</small></span><button class="tog" data-k="v3dHi"></button></div><div class="opt"><span>頭上血條</span><button class="tog" data-k="hpPct"></button></div><div class="opt"><span>EX 按鈕位置</span><div class="seg"><button data-ex="left">左下</button><button data-ex="right">右下</button></div></div></div>
+        <div class="stPg" data-pg="look"><div class="opt"><span>3D 對戰畫面<small class="optS">（所有對戰與章節賽道；手機太卡可關掉）</small></span><button class="tog" data-k="v3d"></button></div><div class="opt"><span>3D 高畫質<small class="optS">（更銳利，也更吃效能）</small></span><button class="tog" data-k="v3dHi"></button></div><div class="opt"><span>頭上血條</span><button class="tog" data-k="hpPct"></button></div><div class="opt"><span>EX 按鈕位置</span><div class="seg"><button data-ex="left">左下</button><button data-ex="right">右下</button></div></div></div>
         <div class="stPg" data-pg="snd"><div class="opt"><span>背景音樂</span><button class="tog" data-k="music"></button></div><div class="opt"><span>音效</span><button class="tog" data-k="sfx"></button></div></div>
         <div class="stPg" data-pg="etc"><div class="opt setBtns"><button class="sbtn" id="tutBtn">玩法教學</button><button class="sbtn" id="codexBtn">圖鑑</button><button class="sbtn" id="saveOutBtn">匯出存檔</button><button class="sbtn" id="saveInBtn">匯入存檔</button><button class="sbtn warn" id="resetBtn">重置進度</button></div></div>
       </div>
@@ -1074,6 +1074,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
  v0.33.3 new logo (angular sliced lettering on a black backplate, stacked into two lines); title screen uses the lobby arena art
  v0.33.2 Gemini logo (art/logo.png, white background keyed out) on the title screen (beat bounce + light sweep) and in the lobby
  v0.33.1 Gemini key visual (title) and lobby background, graded to the night palette
+ v0.62.0 the chapter roads, every gimmick, the goal arenas and the 15 BOSS arenas in real 3D (tools/three/track.js)
  v0.61.1 3D view can be turned (two fingers sideways / twist, right mouse button) and tilted over a much wider range
  v0.61.0 real 3D view for the round arena (js/spin3d.js, three.js; tools/three), 2.5D stays as fallback and for tracks
  v0.60.0 faction traits on tracks + 10 faction levels, 15 chapter comics (js/story.js), effects for all 27 專武
@@ -1092,7 +1093,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 */
 (() => {
 'use strict';
-const GAME_VERSION = 'v0.61.1';
+const GAME_VERSION = 'v0.62.0';
 document.getElementById('verFoot').textContent = `SPIN! SPIN! ${GAME_VERSION}`; document.title = `SPIN! SPIN! ${GAME_VERSION}`; // tab title always follows the version
 // hidden GM panel: tap the version text 7 times within 3 seconds
 (() => {
@@ -4609,7 +4610,7 @@ function camFollowStep(dt) {
   // auto tilt: closer camera -> lower angle; the player's tilt setting is an offset on top
   const base = clamp(+SETTINGS.viewK || 0.85, VIEW_K_MIN, VIEW_K_MAX);
   const tgt = SETTINGS.autoTilt !== false ? clamp((onTrack() ? 0.80 - 0.08 * (G.camPitch || 0) : tiltCurve(camNow().z / BASE_Z)) + (base - 0.85), VIEW_K_MIN, VIEW_K_MAX) : base; // on the road the default view is tilted so the corridor walls stand up
-  const tg = T3.on ? clamp(tilt3() - (SETTINGS.autoTilt !== false ? (0.95 - tiltCurve(camNow().z / BASE_Z)) * 0.3 : 0), 0.4, 0.96) : tgt;
+  const tg = T3.on ? clamp(tilt3() - (SETTINGS.autoTilt !== false ? (onTrack() ? 0.08 * (G.camPitch || 0) + 0.02 : (0.95 - tiltCurve(camNow().z / BASE_Z)) * 0.3) : 0), 0.4, 0.96) : tgt;
   G.vk = G.vk == null ? tg : G.vk + (tg - G.vk) * (1 - Math.exp(-dt * (pinching ? 14 : 3)));
   VIEW_K = G.vk;
 }
@@ -5589,23 +5590,23 @@ function gateAuto(me) {
   const u = norm(tx - me.x, ty - me.y); return propAvoid(me, { x: u.x, y: u.y });
 }
 function drawGate(g) {
-  const T = G.track, gt = T.gate, dz = (WALL_H + 30) * HK() / VIEW_K, a0 = gt.a - gt.half, a1 = gt.a + gt.half, R0 = AX + 2;
+  const T = G.track, gt = T.gate, d3 = T3.on, dz = d3 ? 0 : (WALL_H + 30) * HK() / VIEW_K, a0 = gt.a - gt.half, a1 = gt.a + gt.half, R0 = AX + 2;
   const shape = () => { g.beginPath(); g.arc(CX, CY, R0, a0, a1); g.arc(CX, CY - dz, R0, a1, a0, true); g.closePath(); };
   g.save();
   if (!gt.open && gt.cd < 0.8) { const k = 1 - gt.cd / 0.8; g.fillStyle = `rgba(255,42,85,${0.08 + 0.16 * k})`; g.beginPath(); g.arc(gt.x, gt.y + 20, GATE_WAVE_R, 0, TAU); g.fill(); g.strokeStyle = '#ff2a55'; g.lineWidth = 4; g.setLineDash([14, 10]); g.lineDashOffset = -G.time * 60; g.stroke(); g.setLineDash([]); }
   if (gt.open) { const pu = 0.5 + 0.5 * Math.sin(G.time * 8);
-    shape(); g.fillStyle = '#05060a'; g.fill(); g.fillStyle = `rgba(0,240,255,${0.35 + 0.35 * pu})`; g.fill(); g.strokeStyle = '#fcee0a'; g.lineWidth = 5; g.stroke();
+    if (!d3) { shape(); g.fillStyle = '#05060a'; g.fill(); g.fillStyle = `rgba(0,240,255,${0.35 + 0.35 * pu})`; g.fill(); g.strokeStyle = '#fcee0a'; g.lineWidth = 5; g.stroke(); }
     g.fillStyle = `rgba(0,240,255,${0.5 + 0.5 * pu})`; for (let i = 0; i < 3; i++) { const y = gt.y + 96 - i * 20 - pu * 6; g.beginPath(); g.moveTo(CX - 14, y); g.lineTo(CX, y - 12); g.lineTo(CX + 14, y); g.lineTo(CX, y - 5); g.closePath(); g.fill(); }
     signPlate(g, CX, gt.y + 124, 0, 'GOAL', '#7fdfff', 18, 0.95);
   } else { const f = gt.hp / gt.max;
-    shape(); g.fillStyle = gt.flash > 0 ? '#ffffff' : '#262e35'; g.fill();
+    if (!d3) { shape(); g.fillStyle = gt.flash > 0 ? '#ffffff' : '#262e35'; g.fill();
     g.save(); shape(); g.clip(); if (!(gt.flash > 0)) { g.fillStyle = '#fcee0a'; for (let k = -8; k <= 8; k++) { const x = CX + k * 22; g.beginPath(); g.moveTo(x, gt.y - dz - 10); g.lineTo(x + 9, gt.y - dz - 10); g.lineTo(x - 13, gt.y + 30); g.lineTo(x - 22, gt.y + 30); g.closePath(); g.fill(); }
       g.fillStyle = 'rgba(5,6,10,.55)'; g.fillRect(CX - 200, gt.y - dz * 0.62, 400, dz * 0.3);
       g.strokeStyle = '#05060a'; g.lineWidth = 2.5; let seed = 5; const rr = () => (seed = (seed * 16807) % 2147483647) / 2147483647; // cracks spread as the door weakens
       for (let i = 0; i < Math.round((1 - f) * 9); i++) { let x = CX + (rr() - 0.5) * 90, y = gt.y - dz * rr(); g.beginPath(); g.moveTo(x, y); for (let j = 0; j < 4; j++) { x += (rr() - 0.5) * 26; y += rr() * 14; g.lineTo(x, y); } g.stroke(); } }
-    g.restore(); shape(); g.strokeStyle = '#05060a'; g.lineWidth = 4; g.stroke();
-    upright(g, CX, gt.y - dz - 12, () => { const w = 92; g.fillStyle = '#05060a'; g.fillRect(-w / 2 - 3, -8, w + 6, 14); g.fillStyle = '#3a1016'; g.fillRect(-w / 2, -5, w, 8); g.fillStyle = f > 0.35 ? '#fcee0a' : '#ff2a55'; g.fillRect(-w / 2, -5, w * f, 8);
-      g.font = 'italic 900 13px Rajdhani, sans-serif'; g.textAlign = 'center'; g.lineWidth = 4; g.strokeStyle = '#05060a'; g.strokeText('GATE', 0, -13); g.fillStyle = '#fcee0a'; g.fillText('GATE', 0, -13); });
+    g.restore(); shape(); g.strokeStyle = '#05060a'; g.lineWidth = 4; g.stroke(); }
+    if (d3) g.setZ(74); upright(g, CX, gt.y - dz - 12, () => { const w = 92; g.fillStyle = '#05060a'; g.fillRect(-w / 2 - 3, -8, w + 6, 14); g.fillStyle = '#3a1016'; g.fillRect(-w / 2, -5, w, 8); g.fillStyle = f > 0.35 ? '#fcee0a' : '#ff2a55'; g.fillRect(-w / 2, -5, w * f, 8);
+      g.font = 'italic 900 13px Rajdhani, sans-serif'; g.textAlign = 'center'; g.lineWidth = 4; g.strokeStyle = '#05060a'; g.strokeText('GATE', 0, -13); g.fillStyle = '#fcee0a'; g.fillText('GATE', 0, -13); }); if (d3) g.setZ(0);
   }
   g.restore();
 }
@@ -6019,14 +6020,14 @@ function drawGlassTube(g, P) {
 }
 function tfDrawOver(g) {
   const T = G.track; if (!T || !T.decks || T.zone !== 'track') return; const p = G.tops[0], XL = CX - TRK.HW - 300, XW = (TRK.HW + 300) * 2, Y = sv => T.y0 - sv;
-  for (const P of PROPS) if (P.type === 'tube') { // the glass tube runs overhead (real height: it rises out of the mouth and comes down at the exit)
+  if (!T3.on) for (const P of PROPS) if (P.type === 'tube') { // the glass tube runs overhead (real height: it rises out of the mouth and comes down at the exit)
     drawGlassTube(g, P); }
   if (p && !p.dead) for (const r of T.dark) { const y0 = Y(r.to), y1 = Y(r.from), sv = T.y0 - p.y, inside = sv > r.from - 200 && sv < r.to + 200;
     g.save(); g.beginPath(); g.rect(XL, y0, XW, y1 - y0); g.clip();
     for (const [rad, a] of [[140, 0.4], [185, 0.45], [235, 0.6], [300, 0.7]]) { g.beginPath(); g.rect(XL, y0, XW, y1 - y0); if (inside) { g.moveTo(p.x + rad, p.y); g.ellipse(p.x, p.y, rad, rad, 0, 0, TAU); } g.fillStyle = `rgba(3,4,10,${a})`; g.fill('evenodd'); }
     g.restore(); g.strokeStyle = '#ff4fd8'; g.lineWidth = 3; g.setLineDash([16, 10]); g.beginPath(); g.moveTo(XL, y1); g.lineTo(XL + XW, y1); g.stroke(); g.setLineDash([]);
     signPlate(g, CX, y1 + 20, 0, 'BLACKOUT 黑暗區', '#ff4fd8', 12, 1); }
-  const C = T.chase; if (C) { const y = C.y, sh = Math.sin(G.time * 30) * 4, WH = 150, XR = XL + XW; // a towering wall of red static, with the ground behind it already eaten
+  const C = T.chase; if (C && !T3.on) { const y = C.y, sh = Math.sin(G.time * 30) * 4, WH = 150, XR = XL + XW; // a towering wall of red static, with the ground behind it already eaten
     g.fillStyle = 'rgba(255,42,85,.45)'; g.fillRect(XL, y, XW, 900);
     zFill(g, [[XL, y, 0], [XR, y, 0], [XR, y, WH], [XL, y, WH]], 'rgba(255,42,85,.62)');
     for (let k = 0; k < 9; k++) { const z = ((k * 17 + G.time * 60) % WH); zLine(g, [[XL, y, z], [XR, y, z]], 'rgba(5,6,10,.45)', 5); }
@@ -6098,7 +6099,7 @@ function trackGantries(g, cam) {
     upright(g, CX, y, () => { g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = 'italic 900 19px Rajdhani, sans-serif'; g.fillStyle = Math.sin(G.time * 3 + sv) > -0.7 ? '#fcee0a' : '#fff6a0'; g.fillText(`GOAL ${left}M ▲`, 0, 1); });
     zEnd(g); g.restore(); }
 }
-function pj(x, y, z) { const e = camDiff(x - PSP.camx, y - PSP.camy), u = e.y, q = pspQ(u), f = 1 + z * PSP.zk; return [PSP.cx + e.x * PSP.zs * f / q, PSP.cy + (PSP.zsK * u - z * PSP.zy) / q]; } // same projection as PG's at()
+function pj(x, y, z) { const e = camDiff(x - PSP.camx, y - PSP.camy), u = e.y, q = Math.max(0.2, pspQ(u) - z * PSP.zq), f = 1 + z * PSP.zk; return [PSP.cx + e.x * PSP.zs * f / q, PSP.cy + (PSP.zsK * u - z * PSP.zy) / q]; } // same projection as PG's at()
 function wallFaceTex(im, x, y1, y2, WZ, sd, zb = 0, a = 1) { // map a vertical plate picture onto a face running along the road (x fixed), one short slice at a time
   const per = (WZ - zb) * 2 * im.width / im.height / 2, st = 18, R = ctx; R.save(); R.globalAlpha = a;
   for (let y = Math.floor(y1 / st) * st; y < y2; y += st) { const ya = Math.max(y, y1), yb = Math.min(y + st, y2); if (yb <= ya) continue;
@@ -6198,7 +6199,7 @@ function drawBossFx(g) {
     g.save(); g.fillStyle = `rgba(252,238,10,${0.1 + 0.16 * pr})`; g.beginPath(); g.arc(b.x, b.y, R0, 0, TAU); g.fill();
     g.strokeStyle = '#fcee0a'; g.lineWidth = 4; g.setLineDash([14, 10]); g.lineDashOffset = -G.time * 60; g.stroke(); g.setLineDash([]);
     g.strokeStyle = `rgba(252,238,10,${0.5 + 0.5 * pr})`; g.lineWidth = 5; g.beginPath(); g.arc(b.x, b.y, R0 * pr, 0, TAU); g.stroke(); g.restore(); }
-  if (b.shA != null) { const R0 = (b.rad || TR) + 10, off = b.stunT > 0 || b.holdT > 0;
+  if (b.shA != null && !T3.on) { const R0 = (b.rad || TR) + 10, off = b.stunT > 0 || b.holdT > 0;
     g.save(); g.globalAlpha = off ? 0.25 : 1; g.lineCap = 'round';
     g.strokeStyle = '#05060a'; g.lineWidth = 13; g.beginPath(); g.arc(b.x, b.y, R0, b.shA - 1.13, b.shA + 1.13); g.stroke();
     g.strokeStyle = b.shHit > 0 ? '#ffffff' : '#fcee0a'; g.lineWidth = 7; g.stroke();
@@ -6212,16 +6213,16 @@ function drawBossFx(g) {
   if (b.aegisT > 0) { g.save(); const R0 = (b.rad || TR) + 22, pul = 0.5 + 0.5 * Math.sin(G.time * 10); g.fillStyle = `rgba(252,238,10,${0.12 + 0.08 * pul})`; g.beginPath(); g.arc(b.x, b.y, R0, 0, TAU); g.fill(); g.strokeStyle = '#05060a'; g.lineWidth = 9; g.stroke(); g.strokeStyle = '#fcee0a'; g.lineWidth = 5; g.stroke();
     for (let i = 0; i < 6; i++) { const a = i * TAU / 6 + G.time; g.strokeStyle = '#ffffff'; g.lineWidth = 2; g.beginPath(); g.moveTo(b.x + Math.cos(a) * R0 * 0.55, b.y + Math.sin(a) * R0 * 0.55); g.lineTo(b.x + Math.cos(a + TAU / 6) * R0 * 0.55, b.y + Math.sin(a + TAU / 6) * R0 * 0.55); g.stroke(); } g.restore(); }
   if (T.volley && T.volley.t < 0.35) { g.save(); g.strokeStyle = '#ff2a55'; g.lineWidth = 2; g.setLineDash([8, 8]); g.beginPath(); g.moveTo(b.x, b.y); g.lineTo(p.x, p.y); g.stroke(); g.setLineDash([]); g.restore(); }
-  if (T.rings) for (const R of T.rings) { g.save(); g.strokeStyle = '#05060a'; g.lineWidth = 12; g.beginPath(); g.arc(R.x, R.y, R.r, 0, TAU); g.stroke(); g.strokeStyle = R.col || '#ff4fd8'; g.lineWidth = 7; g.stroke(); g.strokeStyle = '#ffffff'; g.lineWidth = 2; g.stroke(); g.restore(); }
+  if (T.rings && !T3.on) for (const R of T.rings) { g.save(); g.strokeStyle = '#05060a'; g.lineWidth = 12; g.beginPath(); g.arc(R.x, R.y, R.r, 0, TAU); g.stroke(); g.strokeStyle = R.col || '#ff4fd8'; g.lineWidth = 7; g.stroke(); g.strokeStyle = '#ffffff'; g.lineWidth = 2; g.stroke(); g.restore(); }
   if (T.bolts) for (const Z of T.bolts) { g.save();
     if (Z.t > 0) { const k = 1 - Z.t / 1.05; g.fillStyle = `rgba(127,223,255,${0.1 + 0.2 * k})`; g.beginPath(); g.arc(Z.x, Z.y, Z.r, 0, TAU); g.fill(); g.strokeStyle = Math.sin(G.time * 30) > 0 ? '#ffffff' : '#7fdfff'; g.lineWidth = 3; g.setLineDash([8, 6]); g.stroke(); g.setLineDash([]); g.strokeStyle = '#fcee0a'; g.lineWidth = 4; g.beginPath(); g.arc(Z.x, Z.y, Z.r * (1 - k), 0, TAU); g.stroke(); }
-    else { g.strokeStyle = `rgba(255,255,255,${Z.fx / 0.35})`; g.lineWidth = 6; g.beginPath(); let x = Z.x, y = Z.y - 420; g.moveTo(x, y); for (let i = 0; i < 8; i++) { x = Z.x + rnd(-22, 22); y += 420 / 8; g.lineTo(x, y); } g.stroke(); g.strokeStyle = `rgba(127,223,255,${Z.fx / 0.35})`; g.lineWidth = 14; g.globalAlpha = 0.4; g.stroke(); }
+    else if (!T3.on) { g.strokeStyle = `rgba(255,255,255,${Z.fx / 0.35})`; g.lineWidth = 6; g.beginPath(); let x = Z.x, y = Z.y - 420; g.moveTo(x, y); for (let i = 0; i < 8; i++) { x = Z.x + rnd(-22, 22); y += 420 / 8; g.lineTo(x, y); } g.stroke(); g.strokeStyle = `rgba(127,223,255,${Z.fx / 0.35})`; g.lineWidth = 14; g.globalAlpha = 0.4; g.stroke(); }
     g.restore(); }
   if (T.grab) { const pr = T.grab.t > 0 ? 1 - T.grab.t / 0.9 : 1, ex = b.x + (p.x - b.x) * pr, ey = b.y + (p.y - b.y) * pr;
     g.save(); g.lineCap = 'round'; g.strokeStyle = '#05060a'; g.lineWidth = 16; const wig = k => Math.sin(G.time * 12 + k * 6) * 10 * (1 - pr * 0.5); g.beginPath(); for (let i = 0; i <= 12; i++) { const k = i / 12, x = b.x + (ex - b.x) * k, y = b.y + (ey - b.y) * k, n = norm(-(ey - b.y), ex - b.x); i ? g.lineTo(x + n.x * wig(k), y + n.y * wig(k)) : g.moveTo(x, y); } g.stroke(); g.strokeStyle = '#b84fff'; g.lineWidth = 10; g.stroke(); g.strokeStyle = '#ff9ae6'; g.lineWidth = 3; g.stroke(); g.restore(); }
   if (T.rebuild) { g.save(); g.strokeStyle = '#7fff9e'; g.lineWidth = 4; g.setLineDash([10, 8]); g.lineDashOffset = -G.time * 60; g.beginPath(); g.arc(b.x, b.y, (b.rad || TR) + 16, 0, TAU); g.stroke(); g.setLineDash([]); g.restore(); }
   if (T.aim) { g.save(); g.strokeStyle = Math.sin(G.time * 30) > 0 ? '#ff2a55' : '#fcee0a'; g.lineWidth = 3; g.setLineDash([12, 8]); g.beginPath(); g.moveTo(b.x, b.y); const a = Math.atan2(T.aim.y - b.y, T.aim.x - b.x); g.lineTo(b.x + Math.cos(a) * 520, b.y + Math.sin(a) * 520); g.stroke(); g.setLineDash([]); g.restore(); }
-  if (T.shots) for (const S of T.shots) { g.save(); g.fillStyle = 'rgba(0,0,0,.4)'; g.beginPath(); g.arc(S.x + 3, S.y + 5, 13, 0, TAU); g.fill(); g.fillStyle = '#8a919c'; g.strokeStyle = '#05060a'; g.lineWidth = 3; g.beginPath(); g.arc(S.x, S.y - 10, 13, 0, TAU); g.fill(); g.stroke(); g.fillStyle = '#c9ced6'; g.beginPath(); g.arc(S.x - 4, S.y - 14, 4, 0, TAU); g.fill(); g.restore(); }
+  if (T.shots && !T3.on) for (const S of T.shots) { g.save(); g.fillStyle = 'rgba(0,0,0,.4)'; g.beginPath(); g.arc(S.x + 3, S.y + 5, 13, 0, TAU); g.fill(); g.fillStyle = '#8a919c'; g.strokeStyle = '#05060a'; g.lineWidth = 3; g.beginPath(); g.arc(S.x, S.y - 10, 13, 0, TAU); g.fill(); g.stroke(); g.fillStyle = '#c9ced6'; g.beginPath(); g.arc(S.x - 4, S.y - 14, 4, 0, TAU); g.fill(); g.restore(); }
   if (p.invCtl > 0 && !p.dead) upright(g, p.x, p.y - 58, () => { g.font = 'italic 900 14px Rajdhani, sans-serif'; g.textAlign = 'center'; g.lineWidth = 4; g.strokeStyle = '#05060a'; g.strokeText(`REVERSED ${Math.ceil(p.invCtl)}`, 0, 0); g.fillStyle = '#7fff9e'; g.fillText(`REVERSED ${Math.ceil(p.invCtl)}`, 0, 0); });
   if (T.tsf) { const F = T.tsf, warn = F.t > 0, k = warn ? 1 - F.t / 1.25 : 1;
     g.save(); g.fillStyle = warn ? `rgba(127,223,255,${0.08 + 0.14 * k})` : 'rgba(127,223,255,.22)'; g.beginPath(); g.arc(F.x, F.y, F.r, 0, TAU); g.fill();
@@ -7419,7 +7420,8 @@ function drawTopWorld0(g, t) {
   g.scale(sc, sc);
   if (t.chip && AURA[t.chip.id] && !(t.falling > 0)) { g.save(); AURA[t.chip.id](g, t, G.time); g.restore(); }
   const msk = t.mob ? (t.mobSkin != null ? t.mobSkin : (t.mobSkin = (MOB_SKIN[t.mob] || MOB_SKIN.guard)[mobSkinN++ % (MOB_SKIN[t.mob] || MOB_SKIN.guard).length])) : -1, mim = msk >= 0 ? MOB_SPR[msk] : null;
-  if (mim) { const vx = t.vx || 0; if (Math.abs(vx) > 20) t.mobFace = vx < 0 ? -1 : 1; const bob = Math.sin(G.time * 7 + t.x * 0.05) * 2.5, w = 92, h = w * mim.height / mim.width;
+  if (mim && T3.on) { const vx = t.vx || 0; if (Math.abs(vx) > 20) t.mobFace = vx < 0 ? -1 : 1; }
+  else if (mim) { const vx = t.vx || 0; if (Math.abs(vx) > 20) t.mobFace = vx < 0 ? -1 : 1; const bob = Math.sin(G.time * 7 + t.x * 0.05) * 2.5, w = 92, h = w * mim.height / mim.width;
     upright(g, 0, 10 + side * 0.4, () => { if (t.mobFace < 0) g.scale(-1, 1); if (t.flash > 0) g.filter = 'brightness(2)'; g.drawImage(mim, -w / 2, -h + bob, w, h); g.filter = 'none'; }); }
   else if (!T3.on) drawTop(g, t.build, t.angle, { spin: t.spin, faceRot: true, thick: painted && viewK < 1 ? side * 0.6 : 0 });
   if (t.flash > 0) { g.fillStyle = `rgba(255,255,255,${t.flash * 3})`; g.beginPath(); g.arc(0, 0, 32, 0, TAU); g.fill(); }
@@ -7436,10 +7438,10 @@ function drawTopWorld0(g, t) {
   g.restore();
   // label
   g.fillStyle = t.side === 0 ? '#00f0ff' : '#ff3b5c'; g.font = 'bold 13px Rajdhani, sans-serif'; g.textAlign = 'center';
-  if (!t.falling) uprightOff(g, t.x, t.y, t.mob ? 48 : T3.on ? 74 : 62, () => { g.font = 'italic 900 14px Rajdhani, sans-serif'; g.lineWidth = 4; g.lineJoin = 'round'; g.strokeStyle = '#05060a'; g.strokeText(t.side === 0 ? 'YOU' : 'CPU', 0, 0); g.fillText(t.side === 0 ? 'YOU' : 'CPU', 0, 0); });
+  if (!t.falling) uprightOff(g, t.x, t.y, t.mob ? 48 : T3.on ? 74 * Math.max(1, (t.rad || TR) / TR) : 62, () => { g.font = 'italic 900 14px Rajdhani, sans-serif'; g.lineWidth = 4; g.lineJoin = 'round'; g.strokeStyle = '#05060a'; g.strokeText(t.side === 0 ? 'YOU' : 'CPU', 0, 0); g.fillText(t.side === 0 ? 'YOU' : 'CPU', 0, 0); });
   if (SETTINGS.hpPct && !t.falling && t.hp > 0) { // small HP bar floating over the top
     const k = clamp(t.hp / t.s.maxHp, 0, 1), col = k > 0.6 ? '#5dff8f' : k > 0.3 ? '#fcee0a' : '#ff2a55', bw = 46, bh = 7;
-    uprightOff(g, t.x, t.y, T3.on ? -84 : -60, () => {
+    uprightOff(g, t.x, t.y, T3.on ? (t.mob ? -96 : -84 * Math.max(1, (t.rad || TR) / TR)) : -60, () => {
       g.fillStyle = '#05060a'; g.fillRect(-bw / 2 - 2, -bh / 2 - 2, bw + 4, bh + 4);
       g.fillStyle = 'rgba(255,255,255,.12)'; g.fillRect(-bw / 2, -bh / 2, bw, bh);
       g.fillStyle = col; g.fillRect(-bw / 2, -bh / 2, bw * k, bh);
@@ -7467,10 +7469,11 @@ function perspSetup(cam, sx, sy) {
   const Ytop = VIEW_CY / zK, Ybot = (H - VIEW_CY) / zK;            // affine distances (world units) from the centre line to the screen edges
   PSP.P = SETTINGS.persp === false && !T3.on ? 0 : tk * 0.6 / Ytop;          // at full tilt the screen top sees q = 2.5 (things 40% size); default road tilt ≈ 1.5
   PSP.on = PSP.P > 1e-5;
-  { const w = T3.on ? +SETTINGS.yaw3 || 0 : 0; PSP.yaw = w; PSP.c = Math.cos(w); PSP.s = Math.sin(w); }
+  { const w = T3.on ? (onTrack() ? clamp(+SETTINGS.yaw3 || 0, -0.6, 0.6) : +SETTINGS.yaw3 || 0) : 0; // on the road the view may lean to a side but always looks ahead
+    PSP.yaw = w; PSP.c = Math.cos(w); PSP.s = Math.sin(w); }
   PSP.camx = cam.x; PSP.camy = cam.y; PSP.zs = cam.z * scale; PSP.zsK = zK * scale; PSP.lz = cam.z; PSP.lK = zK;
   PSP.cx = scale * (CX + sx); PSP.cy = scale * (VIEW_CY + sy);
-  { const v = ZV(); PSP.zy = PSP.zs * v.zy; PSP.zk = v.zk; } // height: screen px per unit and the spread away from the camera line
+  { const v = ZV(); PSP.zy = PSP.zs * v.zy; PSP.zk = v.zk; PSP.zq = T3.on ? VIEW_K * PSP.P / v.zy : 0; } // zq: a raised point is that much nearer to the 3D camera // height: screen px per unit and the spread away from the camera line
   PSP.uTop = -Ytop / (1 - PSP.P * Ytop); PSP.uBot = Ybot / (1 + PSP.P * Ybot); // visible world range above / below the camera
 }
 // v0.61.1: in 3D the player can walk round the arena; the floor is turned by PSP.c / PSP.s before it is projected
@@ -7481,7 +7484,7 @@ const pspQ = u => Math.max(0.3, 1 - PSP.P * u);
 const WALL_VIS = 1.7; // v0.53: arena wall drawn 1.7x taller than its physics height (looks like a real stadium wall)
 const BASIN_D = () => 15 * HK() / VIEW_K; // depth of the centre basin, drawn
 const HK = () => 0.8 + 0.9 * clamp((0.97 - VIEW_K) / 0.32, 0, 1); // fake-3D height boost: things stand taller the more the camera tilts
-const ZV = () => { const tk = clamp((0.97 - VIEW_K) / 0.32, 0, 1); return { tk, zy: 0.4 + 0.6 * tk, zk: 0.0012 + 0.0022 * tk }; };
+const ZV = () => { if (T3.on) return { tk: clamp((0.97 - VIEW_K) / 0.32, 0, 1), zy: Math.sqrt(1 - VIEW_K * VIEW_K), zk: 0 }; const tk = clamp((0.97 - VIEW_K) / 0.32, 0, 1); return { tk, zy: 0.4 + 0.6 * tk, zk: 0.0012 + 0.0022 * tk }; };
 function zTo(g, x, y, z, move) { if (g.isProj) { g.setZ(z); move ? g.moveTo(x, y) : g.lineTo(x, y); return; } const v = ZV(), X = CX + (x - CX) * (1 + z * v.zk), Y = y - z * v.zy / VIEW_K; move ? g.moveTo(X, Y) : g.lineTo(X, Y); }
 function zPoly(g, pts) { g.beginPath(); pts.forEach((q, i) => zTo(g, q[0], q[1], q[2], i === 0)); g.closePath(); }
 function zFill(g, pts, fill, lw, col = '#05060a') { zPoly(g, pts); if (fill) { g.fillStyle = fill; g.fill(); } if (lw) { g.strokeStyle = col; g.lineWidth = lw; g.stroke(); } if (g.isProj) g.setZ(0); }
@@ -7497,7 +7500,7 @@ const PG = (() => {
   let R = null, M = [1, 0, 0, 1, 0, 0], pass = false, lx = 0, ly = 0, ident = false, started = false, Z = 0; // Z: height above the floor (v0.31.2 fake 3D)
   const stack = [];
   const W = (x, y) => [M[0] * x + M[2] * y + M[4], M[1] * x + M[3] * y + M[5]];
-  function at(x, y) { const ex = x - PSP.camx, ey = y - PSP.camy, u = PSP.s * ex + PSP.c * ey, q = pspQ(u), f = 1 + Z * PSP.zk; return [PSP.cx + (PSP.c * ex - PSP.s * ey) * PSP.zs * f / q, PSP.cy + (PSP.zsK * u - Z * PSP.zy) / q, q / f]; } // a point Z above the floor rises and spreads away from the camera line (closer = bigger)
+  function at(x, y) { const ex = x - PSP.camx, ey = y - PSP.camy, u = PSP.s * ex + PSP.c * ey, q = Math.max(0.2, pspQ(u) - Z * PSP.zq), f = 1 + Z * PSP.zk; return [PSP.cx + (PSP.c * ex - PSP.s * ey) * PSP.zs * f / q, PSP.cy + (PSP.zsK * u - Z * PSP.zy) / q, q / f]; } // a point Z above the floor rises and spreads away from the camera line (closer = bigger)
   function local(x, y) {
     const [wx, wy] = W(x, y), [X, Y, q] = at(wx, wy);
     const j11 = PSP.zs / q, j12 = (PSP.c * (wx - PSP.camx) - PSP.s * (wy - PSP.camy)) * PSP.zs * PSP.P / (q * q), j22 = PSP.zsK / (q * q);
@@ -7590,14 +7593,14 @@ let koShown = false;
 const arenaFar = cam => !!(G.track && G.track.zone === 'track') && (PSP.on ? PSP.camy + PSP.uTop : cam.y - 820) > CY + AX + 170;
 // ===================================================================================
 // v0.61 real 3D battle view. js/spin3d.js (three.js, MIT) is fetched only when it is needed and paints on #s3Cv behind #cv.
-// It covers the round arena (free / friend battles); the road and its BOSS arenas still use the 2.5D painter. No WebGL -> the 2.5D view.
+// v0.62: the chapter roads, goal and BOSS arenas too (tools/three/track.js). No WebGL, or the switch off -> the 2.5D painter below.
 // ===================================================================================
 const T3 = { on: false, state: 0, key: '', last: 0 }; // state: 0 not loaded, 1 loading, 2 script ready, 3 running, -1 not possible on this device
 const s3Cv = document.getElementById('s3Cv');
 function t3Load() { if (T3.state || !SETTINGS.v3d) return; T3.state = 1; const el = document.createElement('script'); el.src = 'js/spin3d.js'; el.onload = () => { T3.state = window.SPIN3D ? 2 : -1; }; el.onerror = () => { T3.state = 0; }; document.head.appendChild(el); }
 setTimeout(t3Load, 2500);
 function t3Ready() { // is this frame drawn in 3D?
-  const want = SETTINGS.v3d && G && G.tops && !G.track && !document.querySelector('.screen.show'); if (want && !T3.state) t3Load();
+  const want = SETTINGS.v3d && G && G.tops && !document.querySelector('.screen.show'); if (want && !T3.state) t3Load();
   if (want && T3.state === 2) T3.state = SPIN3D.init(s3Cv, () => { T3.state = -1; T3.on = false; s3Cv.style.display = 'none'; }) ? 3 : -1;
   const on = !!want && T3.state === 3; if (on !== T3.on) { T3.on = on; s3Cv.style.display = on ? 'block' : 'none'; envCv.style.visibility = on ? 'hidden' : ''; if (!on) arenaCache = null; }
   return on; }
@@ -7608,18 +7611,38 @@ function t3Floor() { const N = 1024, c = document.createElement('canvas'); c.wid
   if (RAILS.length) signPlate(g, CX, CY - BY * 0.93, 0, 'WORMHOLE', '#fcee0a', 12, 0.95);
   if (RAILS.length) for (let i = 0; i < 2; i++) { const y = CY - BY * 0.4 + 12 + i * 13; g.fillStyle = '#fcee0a'; g.beginPath(); g.moveTo(CX - 10, y); g.lineTo(CX, y + 9); g.lineTo(CX + 10, y); g.lineTo(CX, y + 3); g.closePath(); g.fill(); }
   return c; }
-function t3Top(t, i) { const b = t.build, id = baseCls(b.c), w = WEAPONS[b.w], hidden = t.dead || (t.side === 1 && (G.phase === 'launch' || G.phase === 'count')) || (t.ghost > 0 && Math.sin(G.time * 34) < 0.55) || (t.invT > 0 && Math.sin(G.time * 40) < -0.3);
-  let h = t.hopT > 0 ? Math.sin(Math.PI * (1 - t.hopT / 0.38)) * (t.hopH || 12) / 16 : 0, tumble = 0, s = 1;
+function t3Top(t, i) { const b = t.build, id = baseCls(b.c), w = WEAPONS[b.w], hidden = t.dead || (t.side === 1 && !G.track && (G.phase === 'launch' || G.phase === 'count')) || (t.ghost > 0 && Math.sin(G.time * 34) < 0.55) || (t.invT > 0 && Math.sin(G.time * 40) < -0.3);
+  const z = tfZ(t); let h = (z ? (z.z + z.a) / 22.8 : 0) + (t.hopT > 0 ? Math.sin(Math.PI * (1 - t.hopT / 0.38)) * (t.hopH || 12) / 16 : 0), tumble = 0, s = 1; const big = t.rad ? t.rad / TR : 1;
   if (t.falling > 0 && t.ringOut) { const u = 1 - clamp(t.falling, 0, 1); h += Math.sin(Math.PI * Math.min(1, u * 1.15)) * 6 + u * 1.5; tumble = u * 7; s = 1 - u * 0.25; } // knocked over the wall: it really tumbles through the air
   else if (t.falling > 0) { const u = 1 - clamp(t.falling / 0.7, 0, 1); h -= u * u * 5; tumble = u * 1.4; }
-  return { key: t.side + '|' + i + id + b.w + b.a, side: t.side, c: id, w: b.w, color: CLASSES[b.c].color, glow: ARMORS[b.a].color, img: PORTRAITS[b.c], face: FACE[b.c] || FACE[id] || [128, 100, 74], hide: hidden || !portraitOk(b.c), x: t.x, y: t.y, h, ang: t.angle, spin: t.spin, wob: (t.stunT > 0 ? 0.18 : 0) + (t.flash > 0 ? 0.12 : 0), vx: t.vx || 0, vy: t.vy || 0, tumble, s, shield: t.shieldT > 0,
+  return { key: t.side + '|' + i + b.c + b.w + b.a, boss: !!t.boss || b.c !== id, fz: z ? z.z / 22.8 : 0, road: !!(z), side: t.side, c: id, w: b.w, color: CLASSES[b.c].color, glow: ARMORS[b.a].color, img: PORTRAITS[b.c], face: FACE[b.c] || FACE[id] || [128, 100, 74], hide: hidden || !portraitOk(b.c), x: t.x, y: t.y, h, ang: t.angle, spin: t.spin, wob: (t.stunT > 0 ? 0.18 : 0) + (t.flash > 0 ? 0.12 : 0), vx: t.vx || 0, vy: t.vy || 0, tumble, s: s * big, shield: t.shieldT > 0,
     trail: t.trail, trailCol: t.ex && t.ex.type === 'zoomies' ? '255,159,26' : t.onRing ? '0,240,255' : t.side === 0 ? '0,240,255' : '255,59,92' }; }
+const t3Tops = () => !G.track ? G.tops : [G.tops[0], ...new Set([G.tops[1], G.track.zone === 'gate' ? null : G.track.boss, ...G.track.mobs.filter(m => !m.mob)])].filter((t, i) => t && t !== G.track.ghost && !(t.mob));
+function t3Road(T, im) { let grp = 0, py = null; const cells = T.cells; cells.forEach(c => { if (py != null && Math.abs(c.y - py) > 400) grp++; py = c.y; c.grp = grp; });
+  return { CX, CY, y0: T.y0, len: T.len, fun: TRK.FUN, top: TRK.ENT_Y, HW: TRK.HW, gw: T.gw, noBoss: T.noBoss, gaps: T.gaps, signs: T.signs, decks: T.decks, chasms: T.chasms, cells, chase: T.chase, lowg: T.lowg, floorCol: T.floor[0], tubePt, img: { floor: im, top: RAMP_TEX.top, side: RAMP_TEX.side, belt: SPR.belt } }; }
+function t3Live(T, road) { // what moves this frame: gimmicks, painted enemies, BOSS attacks
+  const mobs = T ? [...T.mobs, G.tops[1]].filter((m, i, A) => m && m.mob && !m.dead && A.indexOf(m) === i).map(m => { if (m.mobSkin == null) { const L = MOB_SKIN[m.mob] || MOB_SKIN.guard; m.mobSkin = L[mobSkinN++ % L.length]; } const z = tfZ(m); return { img: MOB_SPR[m.mobSkin], x: m.x, y: m.y, z: z ? z.z + z.a : 0, face: m.mobFace || 1, flash: m.flash > 0, k: m.falling > 0 ? clamp(m.falling / 0.7, 0.05, 1) : 1 }; }).filter(m => m.img) : [];
+  const b = T && T.zone === 'boss' ? T.boss : null;
+  return { road, py: G.tops[0].y, props: PROPS, mobs, chase: road ? T.chase : null, lv: i => deckLv(T.decks[i]), seg: moverSeg, laserOn, tubeOpen, spikesOn: P => spikesOn(P, G.time),
+    boss: b && !b.dead ? { shots: T.shots || [], rings: T.rings || [], bolts: T.bolts || [], shield: b.shA != null ? { x: b.x, y: b.y, r: (b.rad || TR) * 1.9 + 10, a: b.shA, off: b.stunT > 0 || b.holdT > 0, hit: b.shHit > 0 } : null } : null }; }
+function t3Labels(g) { // words and small bars that belong to the gimmicks (the bodies are 3D)
+  const say = (x, y, z, tx, col, sz = 13) => { g.setZ(z); upright(g, x, y, () => { g.font = `italic 900 ${sz}px Rajdhani, sans-serif`; g.textAlign = 'center'; g.lineJoin = 'round'; g.lineWidth = 4; g.strokeStyle = '#05060a'; g.strokeText(tx, 0, 0); g.fillStyle = col; g.fillText(tx, 0, 0); }); g.setZ(0); };
+  for (const P of PROPS) { if (P.dead) continue; const v = camDiff(P.x - PSP.camx, P.y - PSP.camy).y; if (v < -1300 || v > 520) continue; const z = P.deck ? deckLv(P.deck) * FLOOR_Z : 0;
+    if (P.type === 'switch') say(P.x, P.y, z + 34, P.on ? (P.time ? `${Math.ceil(P.offT)}s` : 'OPEN') : 'SWITCH', '#fcee0a');
+    else if (P.type === 'magnet') say(P.x, P.y, z + 58, P.power > 0 ? 'MAGNET' : 'REPEL', P.power > 0 ? '#ff9ae6' : '#7fdfff', 12);
+    else if (P.type === 'portal') say(P.x, P.y, z + 52, P.dst ? 'WARP' : 'EXIT', P.dst ? '#7fdfff' : '#ff9ae6', 12);
+    else if (P.type === 'tube') say(P.x, P.y, z + 74, tubeOpen(P) ? 'TUBE' : 'CLOSED', tubeOpen(P) ? '#ff9ae6' : '#8a90a0', 12);
+    else if (P.type === 'wind') say(P.x, P.y, z + 26, 'WIND', '#d8fff6', 13);
+    else if (P.type === 'mover' && P.skin === 'door') say(P.x, P.y, z + 74, 'LOCKED', '#fcee0a', 14);
+    else if (P.type === 'mover' && P.hp != null) { const f = clamp(P.hp / P.hp0, 0, 1); g.setZ(z + 72); upright(g, P.x, P.y, () => { const w = 48; g.fillStyle = '#05060a'; g.fillRect(-w / 2 - 2, -5, w + 4, 8); g.fillStyle = '#3a1016'; g.fillRect(-w / 2, -3, w, 4); g.fillStyle = f > 0.35 ? '#00f0ff' : '#ff2a55'; g.fillRect(-w / 2, -3, w * f, 4); }); g.setZ(0); } } }
 function t3Frame(cam, sx, sy) { const now = performance.now(), dt = clamp((now - T3.last) / 1000, 0, 0.05); T3.last = now; SPIN3D.quality(!!SETTINGS.v3dHi);
-  const key = [GATES.map(q => q.a.toFixed(3) + q.half.toFixed(3) + q.pts), RAILS.length, CORE_Q, !!ARENA_IMG.std].join('|'); if (key !== T3.key) { T3.key = key; SPIN3D.arena({ CX, CY, floor: t3Floor(), gates: GATES, rails: RAILS.map(r => r.pts), core: CORE_Q }); }
+  const T = G.track, bc = bossChap(), road = onTrack(), goal = T && T.gate ? [{ a: T.gate.a, half: T.gate.half, col: '0,240,255', goal: true }] : [];
+  if (T3.trk !== T) { const im = T && FLOOR_TEX[FLOOR_TEX_OF[+T.lv.id.split('-')[0]]]; if (!T) { T3.trk = T; SPIN3D.track(null); } else if (im && RAMP_TEX.top && RAMP_TEX.side) { T3.trk = T; SPIN3D.track(t3Road(T, im)); } } // the whole road is modelled once per stage
+  const key = [GATES.map(q => q.a.toFixed(3) + q.half.toFixed(3) + q.pts + !!q.door), RAILS.length, CORE_Q, !!ARENA_IMG.std, !!ARENA_IMG.boss, bc, !!(bc && bossFloor(bc)), road, goal.length && goal[0].half.toFixed(3), WALL_H, (STAGE.floor || []).join()].join('|'); if (key !== T3.key) { T3.key = key; SPIN3D.arena({ CX, CY, floor: t3Floor(), gates: GATES.concat(goal), rails: RAILS.map(r => r.pts), core: CORE_Q, wallH: WALL_H, road, lit: bc && BOSS_LIT[bc] ? BOSS_LIT[bc].map(c => { const q = c.split(',').map(Number); return q[0] << 16 | q[1] << 8 | q[2]; }) : null }); }
   const s = ENV.s, hold = G.tops.filter(t => t.inCore && !t.dead), a = G.tops[0], b = G.tops[1], ch = ENV.cheer, F = G.exFreeze; let focus = null; if (F) { const q = pj(F.top.x, F.top.y, 24); focus = { x: (ENV.l + q[0] / scale * s) / ENV.vw, y: (ENV.t + q[1] / scale * s) / ENV.vh }; }
-  SPIN3D.frame({ CX, CY, vw: ENV.vw, vh: ENV.vh, dpr: window.devicePixelRatio || 1, time: G.time, dt, K: VIEW_K, P: PSP.P, zs: cam.z * s, cx: ENV.l + (CX + sx) * s, cy: ENV.t + (VIEW_CY + sy) * s, camx: cam.x, camy: cam.y, yaw: PSP.yaw, tops: G.tops.map(t3Top), particles: G.particles, waves: G.waves, decals: G.decals || [], cheer: ch && ch.t > 0 ? Math.min(1, ch.t) : 0,
+  SPIN3D.frame({ CX, CY, vw: ENV.vw, vh: ENV.vh, dpr: window.devicePixelRatio || 1, time: G.time, dt, K: VIEW_K, P: PSP.P, zs: cam.z * s, cx: ENV.l + (CX + sx) * s, cy: ENV.t + (VIEW_CY + sy) * s, camx: cam.x, camy: cam.y, yaw: PSP.yaw, tops: t3Tops().map(t3Top), tr: t3Live(T, road), gate: T && T.gate ? { open: T.gate.open, f: clamp(T.gate.hp / T.gate.max, 0, 1), flash: T.gate.flash } : null, noScreens: !!(T && (road || T.noBoss)), zAt: road ? (x, y) => { const d = deckUnder(T, x, y); return d && G.tops[0] && (G.tops[0].lvl || 0) > d.b ? d.h * FLOOR_Z : 0; } : null, particles: G.particles, waves: G.waves, decals: G.decals || [], cheer: ch && ch.t > 0 ? Math.min(1, ch.t) : 0,
     coreOn: hold.length > 0, coreCol: hold.length === 1 ? (hold[0].side === 0 ? '0,240,255' : '255,59,92') : '252,238,10', hit: G.hitStop > 0 && b ? { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, k: 1 } : null, inv: G.inv > 0, rgb: G.rgb > 0 ? Math.min(1, G.rgb / 0.16) : 0, focus,
-    board: [0, 1].map(i => ({ name: G.tops[i].build.c, img: PORTRAITS[G.tops[i].build.c], score: G.score ? G.score[i] : 0 })) }); }
+    board: [0, 1].map(i => ({ name: G.tops[i].build.c, img: PORTRAITS[G.tops[i].build.c], tag: T ? (i ? 'BOSS' : 'YOU') : null, score: T ? '' : G.score ? G.score[i] : 0 })) }); }
 
 function render() {
   { const on = !!(G && G.track && G.track.ko && G.phase === 'trackEnd'); if (on !== koShown) { koShown = on; wrap.classList.toggle('koOn', on); } }
@@ -7639,16 +7662,16 @@ function render() {
   viewK = VIEW_K;
   const cam = camNow(), z = cam.z, hs = G.track ? (G.camH || 0) * ZV().zy * z : 0; // camera height: the world slides down as the top climbs
   const ex = scale * (CX - cam.x * z) + sx * scale, ey = scale * (VIEW_CY - cam.y * z * VIEW_K) + (sy + hs) * scale;
-  if (G.track) trackBackdrop(g, cam);
+  if (G.track && !t3) trackBackdrop(g, cam);
   perspSetup(cam, sx, sy + hs);
-  if (t3) t3Frame(cam, sx, sy);
+  if (t3) t3Frame(cam, sx, sy + hs);
   if (PSP.on) { if (!t3) drawArenaCachePersp(ctx); PG.begin(ctx); g = PG; } // perspective: the world pass goes through the projecting stand-in
   else {
     g.setTransform(z, 0, 0, z * VIEW_K, ex, ey); g.drawImage(arenaCache, 0, 0);
     g.setTransform(scale * z, 0, 0, scale * z * VIEW_K, ex, ey);
   }
-  if (G.track) drawTrack(g, G.time, cam);
-  const far = !t3 && arenaFar(cam); if (t3) { if (PROPS.length) drawPropsFloor(g, G.time); } else if (far) drawPropsFloor(g, G.time); else { drawArena(g, G.time); drawFarWall(g); } // v0.58: the round arena is skipped while it is still off the top of the screen
+  if (G.track && !t3) drawTrack(g, G.time, cam);
+  const far = !t3 && arenaFar(cam); if (t3) t3Labels(g); else if (far) drawPropsFloor(g, G.time); else { drawArena(g, G.time); drawFarWall(g); } // v0.58: the round arena is skipped while it is still off the top of the screen
   if (G.track && G.track.gate) drawGate(g);
   if (G.rimFlash) {
     const f = G.rimFlash; g.save(); g.shadowColor = '#cfd8ff'; g.shadowBlur = 20;
@@ -7683,11 +7706,11 @@ function render() {
   drawHalftones(g);
   if (!far && !t3) drawNearWall(g); // tops ride in front of the near wall (they sit on the floor inside it, the camera looks down over the rim)
   { // tops and raised props (pillars, bars) drawn farther first
-    const items = G.tops.map(t => ({ y: t.y + tfKey(t), f: () => drawTopWorld(g, t) })); tfDeckItems(items, g);
+    const items = G.tops.map(t => ({ y: t.y + tfKey(t), f: () => drawTopWorld(g, t) })); if (!t3) tfDeckItems(items, g);
     if (G.track) { for (const m of G.track.mobs) if (!m.dead) items.push({ y: m.y + tfKey(m), f: () => drawTopWorld(g, m) }); if (G.track.zone === 'track') items.push({ y: G.track.boss.y, f: () => drawTopWorld(g, G.track.boss) }); }
-    for (const P of PROPS) if ((P.type === 'bumper' || P.type === 'mover' || P.type === 'barrel') && !P.dead) { const S = P.type === 'mover' ? moverSeg(P, G.time) : null; items.push({ y: S ? (S.y1 + S.y2) / 2 : P.y, f: () => drawPropRaised(g, P) }); }
+    if (!t3) for (const P of PROPS) if ((P.type === 'bumper' || P.type === 'mover' || P.type === 'barrel') && !P.dead) { const S = P.type === 'mover' ? moverSeg(P, G.time) : null; items.push({ y: S ? (S.y1 + S.y2) / 2 : P.y, f: () => drawPropRaised(g, P) }); }
     items.sort((a, b) => a.y - b.y).forEach(it => it.f()); }
-  if (G.track) { trackGantries(g, cam); tfDrawOver(g); drawBossFx(g); }
+  if (G.track) { if (!t3) trackGantries(g, cam); tfDrawOver(g); drawBossFx(g); }
   drawChipFx(g);
   if (!t3) for (const w of G.waves) {
     const k = w.t / w.max, r = 8 + (1 - k) * w.R1;
