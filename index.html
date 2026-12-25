@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>SPIN! SPIN! v0.71.0</title>
+<title>SPIN! SPIN! v0.72.0</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#05050a"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SPIN! SPIN!">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Russo+One&display=swap" rel="stylesheet">
@@ -1142,6 +1142,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
  v0.69.0 part balance (armour gap 32-70% -> 43-58%), first-steps guide with staged unlocks, 3-step 3D quality, no hidden drawing behind menus
  v0.70.0 road enemies as moving 3D models, first three kinds (crab walker, spiked wheel, jellyfish drone)
  v0.71.0 tops get an uneven layer of forged blades (12 sets), slimmer faceted bodies, notched crowns; codex cells show the 3D part
+ v0.72.0 tops drawn at real-life proportions (arena about 6 tops wide), closer follow camera, angular arena: ramparts, armour wings, faceted keel
  v0.68.0 the rest goes 3D: small tops, versus page, title clash, thick track enemies, solid lettering, perspective card flips, drum stage list
  v0.67.0 solid battle HUD, supply crate opened in 3D on the stage, winner on the podium on the result page
  v0.66.0 3D lobby showroom (SPIN3D.stage), raised buttons / panels / cards, depth: parallax, leaning cards, push-in pages
@@ -1167,7 +1168,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 */
 (() => {
 'use strict';
-const GAME_VERSION = 'v0.71.0';
+const GAME_VERSION = 'v0.72.0';
 document.getElementById('verFoot').textContent = `SPIN! SPIN! ${GAME_VERSION}`; document.title = `SPIN! SPIN! ${GAME_VERSION}`; // tab title always follows the version
 // hidden GM panel: tap the version text 7 times within 3 seconds
 (() => {
@@ -1221,7 +1222,7 @@ const GW = 60; // hell gate half-width (px) at the bottom of the ellipse
 let VIEW_K = 0.85; const VIEW_K_MIN = 0.65, VIEW_K_MAX = 1, VIEW_Z_MIN = 0.85, VIEW_Z_MAX = 1.4; // VIEW_K is player-adjustable (pinch / settings)
 let WALL_H = 24; const TOP_LIFT = 7, TOP_SIDE = 7; // WALL_H changes per stage (applyStage)
 // framing: the arena is drawn BASE_Z times bigger, centred on screen y VIEW_CY; the follow camera may push in up to FOLLOW_ZMAX
-const BASE_Z = 1.03, VIEW_CY = 488, FOLLOW_ZMAX = 1.32;
+const BASE_Z = 1.03, VIEW_CY = 488, FOLLOW_ZMAX = 1.72;
 // auto camera: push-in amounts and timing (seconds). Tune here.
 const CAM = {
   hit: { z: 1.15, inT: 0.08, hold: 0.05, outT: 0.4, prio: 1 },
@@ -4751,12 +4752,12 @@ function camFollowStep(dt) {
   if (!G.fcam) G.fcam = { x: CX, y: CY, z: BASE_Z };
   const f = G.fcam, a = G.tops[0], b = G.tops[1];
   let tx = CX, ty = CY, tz = BASE_Z, kf = 2.6;
-  if (onTrack() && a) { const ah = 120 - (G.phase === 'battle' ? clamp(a.vy * 0.14, -130, 50) : 0); ty = Math.min(G.track.y0 - 300, a.y - (PSP.on ? ah / (1 + PSP.P * ah) : ah)); tz = 1; kf = 7; } // scroll with the player, looking ahead (with perspective the near half is magnified, so the same screen spot is fewer world units away)
+  if (onTrack() && a) { const ah = 120 - (G.phase === 'battle' ? clamp(a.vy * 0.14, -130, 50) : 0); ty = Math.min(G.track.y0 - 300, a.y - (PSP.on ? ah / (1 + PSP.P * ah) : ah)); tz = 1.1; kf = 7; } // scroll with the player, looking ahead (with perspective the near half is magnified, so the same screen spot is fewer world units away)
   else if (SETTINGS.camFollow && G.phase === 'battle' && a && b && !a.dead && !b.dead && !a.falling && !b.falling) {
-    const sp = camDiff(a.x - b.x, a.y - b.y), fit = Math.min(470 / (Math.abs(sp.x) + 220), 560 / ((Math.abs(sp.y) + 220) * VIEW_K));
+    const sp = camDiff(a.x - b.x, a.y - b.y), fit = Math.min(470 / (Math.abs(sp.x) + 200), 540 / ((Math.abs(sp.y) + 220) * VIEW_K));
     const edgeK = clamp((Math.max(qOf(a.x, a.y), qOf(b.x, b.y)) - 0.6) / 0.3, 0, 1);
     tz = clamp(fit, BASE_Z, FOLLOW_ZMAX); tz += (BASE_Z - tz) * edgeK;
-    const pull = 0.5 * (1 - edgeK);
+    const pull = 0.8 * (1 - edgeK);
     tx = CX + ((a.x + b.x) / 2 - CX) * pull; ty = CY + ((a.y + b.y) / 2 - CY) * pull;
   }
   const pinching = two && two.mode === 'pinch';
@@ -7566,6 +7567,7 @@ function drawTopWorld0(g, t) {
   let roLift = 0;
   if (t.falling > 0 && t.ringOut) { const u = 1 - clamp(t.falling, 0, 1); roLift = Math.sin(Math.PI * Math.min(1, u * 1.15)) * 150 + u * 40; sc = 1 - u * 0.35; g.globalAlpha = Math.min(1, t.falling * 2.5); }
   else if (t.falling > 0) { sc = clamp(t.falling / 0.7, 0, 1); g.globalAlpha = Math.sqrt(sc); }
+  if (!T3.on) sc *= 0.74; // v0.72: drawn at real-life proportions, like the 3D tops
   // shadow + owner ring lie on the floor
   if (!T3.on) {
   g.fillStyle = 'rgba(0,0,0,.45)'; g.beginPath(); g.ellipse(3, 8, 31 * sc, 29 * sc, 0, 0, TAU); g.fill();
@@ -7620,10 +7622,10 @@ function drawTopWorld0(g, t) {
   g.restore();
   // label
   g.fillStyle = t.side === 0 ? '#00f0ff' : '#ff3b5c'; g.font = 'bold 13px Rajdhani, sans-serif'; g.textAlign = 'center';
-  if (!t.falling && !(t.mob && T3.on)) uprightOff(g, t.x, t.y, t.mob ? 48 : T3.on ? 74 * Math.max(1, (t.rad || TR) / TR) : 62, () => { g.font = 'italic 900 14px Rajdhani, sans-serif'; g.lineWidth = 4; g.lineJoin = 'round'; g.strokeStyle = '#05060a'; g.strokeText(t.side === 0 ? 'YOU' : 'CPU', 0, 0); g.fillText(t.side === 0 ? 'YOU' : 'CPU', 0, 0); });
+  if (!t.falling && !(t.mob && T3.on)) uprightOff(g, t.x, t.y, t.mob ? 48 : T3.on ? 66 * Math.max(1, (t.rad || TR) / TR) : 62, () => { g.font = 'italic 900 14px Rajdhani, sans-serif'; g.lineWidth = 4; g.lineJoin = 'round'; g.strokeStyle = '#05060a'; g.strokeText(t.side === 0 ? 'YOU' : 'CPU', 0, 0); g.fillText(t.side === 0 ? 'YOU' : 'CPU', 0, 0); });
   if (SETTINGS.hpPct && !t.falling && t.hp > 0) { // small HP bar floating over the top
     const k = clamp(t.hp / t.s.maxHp, 0, 1), col = k > 0.6 ? '#5dff8f' : k > 0.3 ? '#fcee0a' : '#ff2a55', bw = 46, bh = 7;
-    uprightOff(g, t.x, t.y, T3.on ? (t.mob ? -96 : -84 * Math.max(1, (t.rad || TR) / TR)) : -60, () => {
+    uprightOff(g, t.x, t.y, T3.on ? (t.mob ? -80 : -74 * Math.max(1, (t.rad || TR) / TR)) : -60, () => {
       roundRect(g, -bw / 2 - 2, -bh / 2 - 1, bw + 4, bh + 7, 4); g.fillStyle = '#05060a'; g.fill(); roundRect(g, -bw / 2 - 2, -bh / 2 - 2, bw + 4, bh + 5, 4); g.fillStyle = '#39436a'; g.fill(); drawBar(g, -bw / 2, -bh / 2, bw, bh, k, shade(col, -0.2), col);
       g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(-bw / 2, -bh / 2, bw * k, 2);
       g.strokeStyle = t.side === 0 ? '#00f0ff' : '#ff3b5c'; g.lineWidth = 1.5; g.strokeRect(-bw / 2 - 2, -bh / 2 - 2, bw + 4, bh + 4);
