@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>SPIN! SPIN! v0.64.0</title>
+<title>SPIN! SPIN! v0.65.0</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#05050a"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SPIN! SPIN!">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Russo+One&display=swap" rel="stylesheet">
@@ -571,7 +571,6 @@ h1{font-style:italic;text-shadow:-2px -2px 0 #05060a,2px -2px 0 #05060a,-2px 2px
 #comicGo{padding:.6em 2.6em;opacity:.35;transform:scale(.8);pointer-events:none;transition:opacity .3s,transform .3s}
 #comicGo.on{opacity:1;transform:scale(1);pointer-events:auto}
 #comic.show~#topRight,body:has(#comic.show) #topRight,body:has(#comic.show) #autoBar{display:none !important}
-#home.hasBg{background:linear-gradient(rgba(5,6,10,.12),rgba(5,6,10,.25) 55%,rgba(5,6,10,.6)),url(art/bg_lobby.webp) center 62%/cover no-repeat}
 .hmLogoImg{display:block;height:8em;width:auto;max-width:82%;margin:-.3em auto -.2em;align-self:center;filter:drop-shadow(0 .18em 0 rgba(0,0,0,.55))}
 /* ===== v0.37 painted UI kit (art/ui): 9-slice buttons and panels, painted icons ===== */
 .btn{border-style:solid !important;border-color:transparent !important;border-width:.42em .5em .55em !important;border-image:url(art/ui/btnY.webp) 30 33 38 33 fill stretch !important;background:none !important;box-shadow:none !important;border-radius:0 !important;clip-path:none !important}
@@ -661,7 +660,6 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 .gdDemo{position:absolute;right:.4em;top:.4em;width:8em;height:8em}.gdTopPv{width:100%;height:100%;animation:stFloat 2.6s ease-in-out infinite}
 /* v0.48 faction emblems, garage background, launch pads under the floating tops */
 .facB{vertical-align:-.3em;object-fit:contain;filter:drop-shadow(1px 1px 0 #05060a)}
-#team{background:linear-gradient(rgba(5,6,12,.25),rgba(5,6,12,.55)),url(art/bg_team.webp) center top/cover no-repeat !important}
 #team .slot .sfac{position:absolute;left:.1em;top:1.7em;z-index:2}
 #team .slot .spad{position:absolute;right:-.1em;bottom:59%;width:3.8em;z-index:1;pointer-events:none;filter:drop-shadow(0 .3em .3em rgba(0,0,0,.6))}
 #team .slot .stop{z-index:3;bottom:56% !important;width:4.8em !important;height:4.8em !important}
@@ -763,12 +761,11 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 .cxT{border-style:solid !important;border-width:.4em .4em .6em !important;border-image:url(art/ui/cardframe_0.webp) 50 50 76 50 fill stretch !important;background:none !important;padding:0 !important}
 .cxT.no{filter:grayscale(1) brightness(.55)}
 /* ===== v0.56 program-drawn art pass ===== */
-#menuBg{position:fixed;inset:0;display:none;background-position:center;background-size:cover;pointer-events:none}
+#menuBg{position:fixed;inset:0;display:none;pointer-events:none;overflow:hidden;background:#080420}
 #menuBg.city,#menuBg.lobby,#menuBg.garage{display:block}
-#menuBg.city{background-image:linear-gradient(rgba(6,8,22,.30),rgba(6,8,22,.58) 30%,rgba(6,8,22,.66)),url(art/bg_menu.webp)}
-#menuBg.lobby{background-image:linear-gradient(rgba(5,6,16,.18),rgba(5,6,16,.32) 55%,rgba(5,6,16,.7)),url(art/bg_menu.webp)}
-#menuBg.garage{background-image:linear-gradient(rgba(5,6,12,.25),rgba(5,6,12,.55)),url(art/bg_team.webp)}
-#home,#home.hasBg,#team,#story,#quest,#versus,#codex{background:none !important}
+#menuBg canvas{position:absolute;inset:0;width:100%;height:100%}
+#menuBg.city::after,#menuBg.garage::after{content:'';position:absolute;inset:0;background:rgba(5,4,18,.36)}
+#home,#team,#story,#quest,#versus,#codex{background:none !important}
 #story h1,#quest h1,#versus h1,#codex h1{align-self:flex-start;margin:.05em 0 .25em !important;padding:.42em 1.9em .34em 1.15em !important;font-size:1.5em;line-height:1.1;background:url(art/ui/header.webp) center/100% 100% no-repeat !important;transform:none;letter-spacing:.1em;color:#fcee0a !important;-webkit-text-fill-color:#fcee0a;text-indent:0 !important}
 .hmHero{border:0 !important;border-radius:0 !important;overflow:visible !important;box-shadow:none !important;isolation:isolate}
 .hmHero::after{content:"";position:absolute;inset:-.25em;border:2.9em solid transparent;border-image:url(art/ui/heroframe.webp) 86 stretch;pointer-events:none;z-index:3;filter:drop-shadow(0 .3em 0 rgba(5,6,10,.7))}
@@ -809,7 +806,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 </head>
 <body>
 <canvas id="envCv"></canvas><canvas id="s3Cv"></canvas>
-<div id="menuBg"></div>
+<div id="menuBg"><canvas></canvas></div>
 <nav id="nav">
   <button data-go="home"><img src="art/ui/icHome.webp" alt=""><span>大廳</span></button>
   <button data-go="team"><img src="art/ui/icTeam.webp" alt=""><span>隊伍</span></button>
@@ -1074,6 +1071,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
  v0.33.3 new logo (angular sliced lettering on a black backplate, stacked into two lines); title screen uses the lobby arena art
  v0.33.2 Gemini logo (art/logo.png, white background keyed out) on the title screen (beat bounce + light sweep) and in the lobby
  v0.33.1 Gemini key visual (title) and lobby background, graded to the night palette
+ v0.65.0 glowing grid floors in 3D, moving neon-grid backdrop for the menus and the title, lower default 3D camera
  v0.64.0 3D world restyled: starry night, glowing horizon and an endless neon grid under arenas and roads
  v0.63.0 3D: BOSS warning areas as light walls, orbit camera for EX and knock-outs, broken tops fly apart, 3D top viewer
  v0.62.0 the chapter roads, every gimmick, the goal arenas and the 15 BOSS arenas in real 3D (tools/three/track.js)
@@ -1095,7 +1093,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 */
 (() => {
 'use strict';
-const GAME_VERSION = 'v0.64.0';
+const GAME_VERSION = 'v0.65.0';
 document.getElementById('verFoot').textContent = `SPIN! SPIN! ${GAME_VERSION}`; document.title = `SPIN! SPIN! ${GAME_VERSION}`; // tab title always follows the version
 // hidden GM panel: tap the version text 7 times within 3 seconds
 (() => {
@@ -3167,12 +3165,9 @@ document.getElementById('gdNext').onclick = () => { if (gdIdx < GUIDE.length - 1
 document.getElementById('gdPrev').onclick = () => { if (gdIdx > 0) { gdIdx--; gdRender(); } };
 document.getElementById('gdX').onclick = gdClose;
 // ---------- v0.33 title screen (every launch) + 3-panel comic tutorial (first launch) ----------
-// Optional art: art/title_kv.webp (key visual, 9:16) and art/bg_lobby.webp (lobby background). Without them everything is drawn here.
+// The title screen is drawn here in the same style as the 3D world: starry night, glowing horizon, neon grid
 const LOGO_IMG = new Image(); let logoOk = false; LOGO_IMG.onload = () => { logoOk = true; }; LOGO_IMG.src = 'art/logo.webp'; // v0.33.2 the Gemini logo (transparent PNG)
-const KV_IMG = new Image(); let kvOk = false; KV_IMG.onload = () => { kvOk = true; }; KV_IMG.src = 'art/bg_lobby.webp'; // v0.33.3 trial: the lobby arena art doubles as the title background (title_kv.webp kept for a later swap)
-{ const lb = new Image(); lb.onload = () => document.getElementById('home').classList.add('hasBg'); lb.src = 'art/bg_lobby.webp'; }
-const tiRand = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
-const TI_CITY = [0, 1, 2].map(L => { const out = []; let x = -40; while (x < 640) { const w = 26 + tiRand() * (50 - L * 8), h = (90 + tiRand() * 170) * (1 - L * 0.22); out.push({ x, w, h, win: Array.from({ length: 14 }, () => tiRand() < 0.3) }); x += w + 4 + tiRand() * 10; } return out; });
+const tiRand = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })(), TI_STAR = Array.from({ length: 110 }, () => [tiRand(), tiRand(), 0.5 + tiRand() ** 3 * 1.7, tiRand() * 6]);
 // logo: two stacked SPIN! with black outline, cyan / pink offset shadows and a halftone shine
 function drawLogo(g, cx, cy, s, t) {
   g.save(); g.translate(cx, cy); g.rotate(-0.06); g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -3184,22 +3179,18 @@ function drawLogo(g, cx, cy, s, t) {
     g.globalAlpha = 0.25; g.fillStyle = '#ffffff'; g.fillText('SPIN!', -2 * s, -3 * s); g.globalAlpha = 1; g.restore(); });
   g.restore();
 }
-// key visual drawn in code: night city with a pastel blue→pink sky, synthwave grid floor, two tops clashing
+// key visual drawn in code: starry night, glowing horizon, neon grid floor rushing toward the player, two tops clashing
+function drawNeonWorld(g, W, H, t, hz, step) {
+  { const sky = g.createLinearGradient(0, 0, 0, hz); for (const [k, c] of [[0, '#03020c'], [0.45, '#0b0634'], [0.8, '#2a1288'], [0.97, '#8a35c4'], [1, '#ff9aec']]) sky.addColorStop(k, c); g.fillStyle = sky; g.fillRect(0, 0, W, hz + 1);
+    for (const [x, y, r, p] of TI_STAR) { g.globalAlpha = (0.55 + 0.45 * Math.sin(t * 2 + p)) * (1 - y * 0.6); g.fillStyle = '#ffeefc'; g.beginPath(); g.arc(x * W, y * hz * 0.95, r, 0, TAU); g.fill(); } g.globalAlpha = 1;
+    const fl = g.createLinearGradient(0, hz, 0, H); for (const [k, c] of [[0, '#ff9aec'], [0.02, '#5a22b0'], [0.25, '#241068'], [1, '#080420']]) fl.addColorStop(k, c); g.fillStyle = fl; g.fillRect(0, hz, W, H - hz);
+    const D = H - hz, n = Math.ceil(W / 2 / step / 0.03) + 1, line = f => { for (const [w, c] of [[7, 'rgba(255,79,216,.16)'], [1.8, '#ffb0ec']]) { g.lineWidth = w; g.strokeStyle = c; g.beginPath(); f(); g.stroke(); } };
+    line(() => { for (let k = -n; k <= n; k++) { g.moveTo(W / 2 + k * step * 0.03, hz + D * 0.03); g.lineTo(W / 2 + k * step, H); } }); line(() => { for (let k = 0; k < 30; k++) { const y = hz + D / (1 + (k + 1 - (t * 1.6) % 1) * 0.42); if (y > hz + D * 0.05) { g.moveTo(0, y); g.lineTo(W, y); } } });
+    const hg = g.createLinearGradient(0, hz, 0, hz + D * 0.16); hg.addColorStop(0, 'rgba(214,110,226,1)'); hg.addColorStop(0.2, 'rgba(120,48,190,.9)'); hg.addColorStop(1, 'rgba(60,24,140,0)'); g.fillStyle = hg; g.fillRect(0, hz, W, D * 0.16); } }
 function drawTitle(g, W, H, t) {
-  if (kvOk) { const r = Math.max(W / KV_IMG.width, H / KV_IMG.height), w = KV_IMG.width * r, h = KV_IMG.height * r; g.drawImage(KV_IMG, (W - w) / 2, (H - h) / 2, w, h); }
-  else {
-    const hz = H * 0.56, sky = g.createLinearGradient(0, 0, 0, hz); sky.addColorStop(0, '#070a1c'); sky.addColorStop(0.45, '#25205a'); sky.addColorStop(0.8, '#7a6fd0'); sky.addColorStop(1, '#ff9ae6'); g.fillStyle = sky; g.fillRect(0, 0, W, hz);
-    g.fillStyle = 'rgba(255,154,230,.9)'; g.beginPath(); g.arc(W / 2, hz - 20, W * 0.2, Math.PI, 0); g.fill(); // setting sun
-    g.fillStyle = '#25205a'; for (let k = 0; k < 6; k++) g.fillRect(W * 0.28, hz - 34 - k * 15, W * 0.44, 3 + k * 0.6);
-    TI_CITY.forEach((row, L) => { const sc = W / 600, drift = (t * (6 + L * 6)) % 700; g.fillStyle = ['#2a2350', '#171633', '#0a0b1a'][L];
-      for (const b of row) { const x = ((b.x - drift + 700) % 700 - 40) * sc, h = b.h * sc * (H / 1000) * 1.3, w = b.w * sc; g.fillRect(x, hz - h, w, h);
-        if (L === 2) b.win.forEach((on, i) => { if (!on) return; g.fillStyle = i % 3 ? 'rgba(0,240,255,.8)' : 'rgba(252,238,10,.8)'; g.fillRect(x + 4 + (i % 2) * (w / 2 - 2), hz - h + 10 + Math.floor(i / 2) * 18, 5, 7); g.fillStyle = '#0a0b1a'; }); } });
-    const fl = g.createLinearGradient(0, hz, 0, H); fl.addColorStop(0, '#1b1440'); fl.addColorStop(1, '#05060a'); g.fillStyle = fl; g.fillRect(0, hz, W, H - hz);
-    g.strokeStyle = 'rgba(255,79,216,.75)'; g.lineWidth = 2;
-    for (let k = -12; k <= 12; k++) { g.beginPath(); g.moveTo(W / 2 + k * 14, hz); g.lineTo(W / 2 + k * W * 0.2, H); g.stroke(); }
-    for (let k = 0; k < 12; k++) { const u = ((k + (t * 1.2) % 1) / 12), y = hz + (H - hz) * u * u; g.globalAlpha = 0.3 + u * 0.7; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); } g.globalAlpha = 1;
+  { drawNeonWorld(g, W, H, t, H * 0.47, W * 0.26);
     // two tops crash into each other in the middle, on a loop
-    const ph = (t % 1.6) / 1.6, cy = H * 0.66, gap = ph < 0.55 ? (1 - easeOut(ph / 0.55)) * W * 0.32 : ph < 0.7 ? 0 : easeOut((ph - 0.7) / 0.3) * W * 0.16, sc = W / 260;
+    const ph = (t % 1.6) / 1.6, cy = H * 0.68, gap = ph < 0.55 ? (1 - easeOut(ph / 0.55)) * W * 0.32 : ph < 0.7 ? 0 : easeOut((ph - 0.7) / 0.3) * W * 0.16, sc = W / 260;
     if (ph > 0.53 && ph < 0.8) { const k = (ph - 0.53) / 0.27; g.fillStyle = `rgba(255,255,255,${0.6 * (1 - k)})`; g.fillRect(0, 0, W, H); tWave(g, W / 2, cy, k, '252,238,10'); tWave(g, W / 2, cy, k * 0.7, '0,240,255');
       g.save(); g.translate(W / 2, cy - 70 * sc / 2); g.rotate(-0.12); tLabel(g, 'CLASH!!', 0, 0, '#ffffff', 40 * sc / 2); g.restore(); }
     tTop(g, TA, W / 2 - 34 * sc / 1.3 - gap, cy, t * 16, sc); tTop(g, TB, W / 2 + 34 * sc / 1.3 + gap, cy, -t * 16, sc);
@@ -3219,6 +3210,10 @@ function drawTitle(g, W, H, t) {
   const bl = 0.55 + 0.45 * Math.sin(t * 4); g.globalAlpha = bl; g.font = `italic 900 ${W * 0.07}px Rajdhani, sans-serif`; g.lineWidth = 7; g.strokeText('TAP TO START', W / 2, H * 0.88); g.fillStyle = '#fcee0a'; g.fillText('TAP TO START', W / 2, H * 0.88); g.globalAlpha = 1;
   g.font = `700 ${W * 0.028}px Rajdhani, sans-serif`; g.fillStyle = 'rgba(255,255,255,.55)'; g.fillText('SPIN! SPIN! ' + GAME_VERSION, W / 2, H * 0.955);
 }
+// the same world, slower, behind every menu page: runs only while a menu is on screen
+{ const box = document.getElementById('menuBg'), mc = box.firstElementChild, mg = mc.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)').matches; let last = 0, sz = '';
+  const loop = now => { requestAnimationFrame(loop); if (!box.className || now - last < 32 || document.getElementById('titleScr')) return; const W = innerWidth, H = innerHeight, d = Math.min(devicePixelRatio || 1, 1.5), k = W + 'x' + H + 'x' + d; if (still && k === sz) return; last = now; if (k !== sz) { sz = k; mc.width = Math.round(W * d); mc.height = Math.round(H * d); }
+    mg.setTransform(d, 0, 0, d, 0, 0); drawNeonWorld(mg, W, H, still ? 1 : now / 2600, H * 0.24, Math.max(110, Math.min(W * 0.3, 230))); }; requestAnimationFrame(loop); }
 let titleT = 0, tiShine = null;
 function showTitle() {
   if (navigator.webdriver || /[?&]notitle/.test(location.search)) return; // automated checks skip it
@@ -4622,7 +4617,7 @@ function camFollowStep(dt) {
   VIEW_K = G.vk;
 }
 // zoom ratio (1 = whole arena) -> squash: 0.95 near top-down when wide, 0.85 while following, 0.70 in close-ups
-const tilt3 = () => 0.96 - (1 - clamp(+SETTINGS.viewK || 0.85, VIEW_K_MIN, VIEW_K_MAX)) / (1 - VIEW_K_MIN) * 0.54;
+const tilt3 = () => { const q = (1 - clamp(+SETTINGS.viewK || 0.85, VIEW_K_MIN, VIEW_K_MAX)) / (1 - VIEW_K_MIN), m = 0.15 / (1 - VIEW_K_MIN), d = onTrack() ? 0.66 : 0.50; return q < m ? 0.96 - (0.96 - d) * q / m : d - (d - 0.42) * (q - m) / (1 - m); }; // slider 0 = from above, default = low enough to see the horizon, 100% = lowest
 function tiltCurve(zr) { return zr <= 1 ? 0.95 : zr <= 1.12 ? 0.95 - (zr - 1) / 0.12 * 0.10 : zr <= 1.45 ? 0.85 - (zr - 1.12) / 0.33 * 0.15 : 0.70; }
 function camNow() { const c = camGame(), uz = clamp(+SETTINGS.viewZ || 1, VIEW_Z_MIN, VIEW_Z_MAX); return uz === 1 ? c : { x: c.x, y: c.y, z: c.z * uz }; }
 function camGame() {

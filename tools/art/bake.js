@@ -12,6 +12,6 @@ const fs = require('fs'), path = require('path'); const { chromium } = require(p
     const ad = path.join(__dirname, '../../art/arena'); fs.mkdirSync(ad, { recursive: true }); for (const [n, u] of ar) fs.writeFileSync(path.join(ad, `boss_${n}.jpg`), Buffer.from(u.split(',')[1], 'base64')); }
   await p.addScriptTag({ path: path.join(__dirname, 'scenes.js') });
   const ui = await p.evaluate(() => { const o = {}, mk = (n, f, W, H, k, type) => { const c = document.createElement('canvas'); c.width = W * k; c.height = H * k; const g = c.getContext('2d'); g.scale(k, k); f(g, W, H); o[n] = c.toDataURL(type || 'image/png', 0.84); };
-    mk('bg_menu.jpg', menuBg, 760, 1480, 1, 'image/jpeg'); mk('ui/header.png', header, 560, 120, 1); mk('ui/heroframe.png', heroFrame, 420, 420, 1); mk('ui/vs.png', vsMark, 300, 240, 1); return o; });
+    mk('ui/header.png', header, 560, 120, 1); mk('ui/heroframe.png', heroFrame, 420, 420, 1); mk('ui/vs.png', vsMark, 300, 240, 1); return o; });
   for (const k in ui) fs.writeFileSync(path.join(__dirname, '../../art', k), Buffer.from(ui[k].split(',')[1], 'base64'));
   await b.close(); console.log(Object.keys(out).length); })();
