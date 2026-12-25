@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>SPIN! SPIN! v0.74.0</title>
+<title>SPIN! SPIN! v0.75.0</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#05050a"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SPIN! SPIN!">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Russo+One&display=swap" rel="stylesheet">
@@ -901,6 +901,8 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 #nav img{filter:saturate(.8) brightness(.95) drop-shadow(0 .1em 0 #2a3350) drop-shadow(0 .08em 0 #05060a) !important}#nav button.on img{filter:drop-shadow(0 .1em 0 #a88c00) drop-shadow(0 .08em 0 #3d2e00) drop-shadow(0 0 7px rgba(252,238,10,.7)) !important}
 #nav button.lk img{filter:grayscale(1) brightness(.4) !important}
 #home.d3 .hmLogoImg{opacity:0}
+#final.d3 #finalText,#final.d3 #finalText *{color:transparent !important;text-shadow:none !important;background:none !important;-webkit-text-stroke:0 !important}#final.d3 #finalText.img img{opacity:0 !important;animation:none !important}
+#cxPop .big3{width:78%;aspect-ratio:1;display:block;margin:-.4em auto -.2em;touch-action:none;cursor:grab}
 @media (prefers-reduced-motion:reduce){.t3d,.t3d::after{animation:none}}
 </style>
 </head>
@@ -1042,6 +1044,8 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 <script src="js/assets.js"></script>
 <script src="js/chapters.js"></script>
 <script src="js/story.js"></script>
+<script src="js/card3d.js"></script>
+<script src="js/sfxmap.js"></script>
 <script>
 /* SPIN! SPIN! (formerly 旋刃對決) — version history (one step per update in the design chat)
  v0.01 first prototype: arena, aura ring, 12 o'clock launch, hell gate, 3 rounds, 6 builds, EX, AI
@@ -1180,6 +1184,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
  v0.72.0 tops drawn at real-life proportions (arena about 6 tops wide), closer follow camera, angular arena: ramparts, armour wings, faceted keel
  v0.72.1 deeper basin in the middle of every round arena (looks only); props and enemies stand on the sunken floor
  v0.73.0 living things: six creature enemies, enemy kinds follow the chapter, infected chapters 8-13, void chapters 14-15, living crowns for two factions
+ v0.75.0 portraits with depth (js/card3d.js), every EX / chip / BOSS aura as solid pieces (tools/three/fx3.js), 3D result words, 3D weather, flat cel look, recorded sound effects, rendered synthwave soundtrack (tools/music)
  v0.74.0 solid moving logo (logo3d.js), heavy cut lettering and thicker buttons, deep background with a hand-held camera, codex and comics show the battle tops
  v0.68.0 the rest goes 3D: small tops, versus page, title clash, thick track enemies, solid lettering, perspective card flips, drum stage list
  v0.67.0 solid battle HUD, supply crate opened in 3D on the stage, winner on the podium on the result page
@@ -1206,7 +1211,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 */
 (() => {
 'use strict';
-const GAME_VERSION = 'v0.74.0';
+const GAME_VERSION = 'v0.75.0';
 document.getElementById('verFoot').textContent = `SPIN! SPIN! ${GAME_VERSION}`; document.title = `SPIN! SPIN! ${GAME_VERSION}`; // tab title always follows the version
 // hidden GM panel: tap the version text 7 times within 3 seconds
 (() => {
@@ -2045,7 +2050,7 @@ const FXP = { // burst painters: e = effect, u = 0..1; origin at the effect
   ghost: (g, e, u) => { for (const s of [-1, 1]) { g.lineWidth = 6; g.strokeStyle = s < 0 ? '#29e0d0' : '#ffffff'; g.beginPath(); g.arc(s * (10 + u * 44), 0, 34, 0, TAU); g.stroke(); } },
 };
 function drawChipFx(g) { const L = G.cfx; if (!L || !L.length) return; const now = G.time, dt = clamp(now - (G.cfxAt || now), 0, 0.1); G.cfxAt = now;
-  for (const e of L) { e.t += dt; const u = clamp(e.t / e.d, 0, 1), o = e.at || e, tz = G.track && e.at ? tfZ(e.at) : null; e.x = o.x; e.y = o.y; g.save(); if (tz && tz.z) zBegin(g, tz.z, e.x); g.translate(e.x, e.y); g.globalAlpha = Math.min(1, (1 - u) * 2.2); FXP[e.k](g, e, u); if (tz && tz.z) zEnd(g); g.restore(); } G.cfx = L.filter(e => e.t < e.d); }
+  for (const e of L) { e.t += dt; const u = clamp(e.t / e.d, 0, 1), o = e.at || e, tz = G.track && e.at ? tfZ(e.at) : null; e.x = o.x; e.y = o.y; g.save(); if (tz && tz.z) zBegin(g, tz.z, e.x); g.translate(e.x, e.y); g.globalAlpha = Math.min(1, (1 - u) * 2.2); if (!T3.on) FXP[e.k](g, e, u); else if (e.k === 'popup') upright(g, 0, -46 - u * 14, () => { g.font = '900 20px SpinTC, "Noto Sans TC", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#05060a'; g.fillText('擋！', 0, 6); }); if (tz && tz.z) zEnd(g); g.restore(); } G.cfx = L.filter(e => e.t < e.d); }
 function chipStart(s, t) { const v = id => chipV(t, id); s.maxHp *= 1 + v('david'); s.accel *= 1 + v('rider'); s.maxSpeed *= 1 + v('rider'); s.decay *= 1 - v('sheep'); s.gain *= 1 + v('nova'); s.evade += v('twins'); }
 function chipHit(att, def, dmg) { // damage changes on a collision
   if (att.chip) { const c = att.chip.id, v = chipV(att, c);
@@ -3253,7 +3258,7 @@ function drawPack(dt) {
       veil = `rgba(5,6,12,${0.72 * a})`; g.save(); g.globalCompositeOperation = 'source-atop'; g.fillStyle = veil; g.fillRect(0, 0, PW, PH); g.restore();
       const tr = Math.max(c.b.r.c, c.b.r.w, c.b.r.a); g.save(); g.globalAlpha = a; g.translate(PW / 2, 400); g.rotate(time * 0.4);
       for (let i = 0; i < 18; i++) { g.fillStyle = i % 2 ? `${RARITY[tr].col}55` : 'rgba(255,255,255,.12)'; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 520, i * TAU / 18, (i + 0.5) * TAU / 18); g.closePath(); g.fill(); } g.restore();
-      g.save(); g.globalAlpha = a; drawCard(g, c, { x: PW / 2, y: 400, w: 230 * z, h: 330 * z }, time, 1);
+      g.save(); g.globalAlpha = a; drawCard(g, c, { x: PW / 2, y: 400, w: 230 * z, h: 330 * z }, time, 1); { const q = SETTINGS.v3d ? card3(c.b.c, sp.t, { yaw: 0.3 * Math.sin(sp.t * 3.1) }) : null; if (q) { const w = 238 * z; g.drawImage(q, PW / 2 - w / 2, 400 - 92 * z - w / 2, w, w); } }
       g.font = 'italic 900 46px Rajdhani, SpinTC, sans-serif'; g.lineWidth = 9; g.strokeStyle = '#05060a'; const tt = ['', 'RARE!', 'SUPER RARE!!', 'LEGEND!!!'][tr]; g.strokeText(tt, PW / 2, 175); g.fillStyle = RARITY[tr].col; g.fillText(tt, PW / 2, 175); g.restore();
       if (sp.t > 2.2) PK.spot = null; }
   }
@@ -3699,8 +3704,13 @@ function cxShow(e) {
   const c0 = collection[0] || {}, cxB = e.has && e.id ? (cxTab === 'w' ? { c: c0.c || 'berserker', w: e.id, a: c0.a || 'hover' } : cxTab === 'a' ? { c: c0.c || 'berserker', w: c0.w || 'vibrosword', a: e.id } : { c: e.id, w: c0.w || 'vibrosword', a: c0.a || 'hover' }) : null, cxM = cxTab === 'b' ? 'c' : cxTab;
   inn.innerHTML = `${pic}<div class="t">${e.has ? e.name : (e.soon ? e.name : '？？？')}</div><div class="tg" style="color:${e.col}">${cxTab === 'c' ? facBadge(e.tag, 1.4) + ' ' : ''}${e.tag}・${e.has ? '已取得' : e.soon ? '即將登場' : '未取得'}</div><div class="d">${e.has ? e.d : e.soon ? e.d : '還沒抽到，打開補給箱收集它！'}</div>`;
   if (cxB && CLASSES[cxB.c] && WEAPONS[cxB.w] && ARMORS[cxB.a]) { const pv = previewCanvas(cxB, 220, cxM); pv.className = 'cxTop'; pv.title = '點一下放大檢視'; pv.onclick = e => { e.stopPropagation(); openTopView(cxB, cxM); }; inn.insertBefore(pv, inn.children[1]); const hz = document.createElement('div'); hz.className = 'cxZoom'; hz.textContent = '⤢ 點一下放大'; hz.onclick = pv.onclick; inn.insertBefore(hz, pv.nextSibling); }
+  if (e.src && e.has && window.CARD3D && SETTINGS.v3d) cxCard(inn.querySelector('.big'), e.id);
   pop.classList.add('show'); SFX.flip();
 }
+// v0.75: the big codex portrait leans left and right by itself; drag to turn it
+function cxCard(im, id) { if (!im) return; const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = c.height = 640; c.className = 'big3'; let yaw = 0, drag = null, moved = 0, was = 0; const pop = document.getElementById('cxPop'), t0 = performance.now();
+  c.onpointerdown = e => { drag = { x: e.clientX, y: yaw }; moved = 0; try { c.setPointerCapture(e.pointerId); } catch (_) {} }; c.onpointermove = e => { if (!drag) return; moved = Math.max(moved, Math.abs(e.clientX - drag.x)); drag.w = clamp(drag.y + (e.clientX - drag.x) * 0.005, -0.42, 0.42); }; c.onpointerup = c.onpointercancel = () => { drag = null; }; c.onclick = e => { if (moved > 8) e.stopPropagation(); };
+  const step = now => { if (!im.isConnected && !c.isConnected) return; if (!pop.classList.contains('show') && now - t0 > 400) return; if (!TV.on) { const t = (now - t0) / 1000, want = drag && drag.w != null ? drag.w : CARD3D.sway(t); yaw += (want - yaw) * (drag ? 0.4 : 0.12); const q = card3(id, t, { yaw, pit: CARD3D.nod(t) }); if (q) { g.clearRect(0, 0, 640, 640); g.drawImage(q, 0, 0); if (!was) { was = 1; im.replaceWith(c); } } } requestAnimationFrame(step); }; requestAnimationFrame(step); }
 document.getElementById('cxPop').onclick = () => document.getElementById('cxPop').classList.remove('show');
 document.querySelectorAll('#codexTabs button').forEach(b => b.onclick = () => { cxTab = b.dataset.t; cxFilter = 'all'; renderCodex(); SFX.flip(); });
 document.getElementById('codexBack').onclick = () => { const f = cxBack || openTeam; cxBack = null; f(); };
@@ -3721,7 +3731,9 @@ function showLogin() { if (!loginDue() || !screens.home.classList.contains('show
   document.getElementById('loginPop').classList.add('show'); }
 let hmLB = null; const hmLogoBox = () => { const e = document.querySelector('.hmLogoImg'); if (!e) return hmLB; const q = e.getBoundingClientRect(); if (q.width > 8 && (LB.in > 0.6 || !hmLB)) hmLB = { x: q.left - q.width * 0.04, y: q.top - q.height * 0.02, w: q.width * 1.08, h: q.height * 1.04 }; return hmLB && { ...hmLB, t: LB.t }; };
 const LB = { on: false, b: null, ang: 0, t: 0, in: 0, last: 0, m: 0, drag: false }; // v0.66 lobby showroom: the whole window is a 3D scene (SPIN3D.stage), the page floats in front of it
+const card3 = (c, t, o) => window.CARD3D && portraitOk(c) ? CARD3D.draw({ key: c, base: baseCls(c), img: PORTRAITS[c], yaw: CARD3D.sway(t) + PX.x * 0.12, pit: CARD3D.nod(t), ...o }) : null; // v0.75: the portrait with depth, or null while it is not ready
 // v0.67: the same stage also carries the crate opening and the result screen. One loop decides which page is on it.
+const fsWord = () => { const e = document.getElementById('finalText'), q = e.getBoundingClientRect(); if (q.height < 20) return null; const h = q.height * 1.02, w = FS.story ? q.width : Math.min(innerWidth * 0.94, h * 2.9); return { key: FS.track ? (FS.win ? 'STAGE/CLEAR!|win' : 'GAME/OVER|lose') : FS.win ? 'VICTORY!|win' : 'DEFEAT|lose', x: q.left + q.width / 2 - w / 2, y: q.top + q.height / 2 - h / 2, w, h, t: FS.t }; };
 let FS = null; // result screen: { b: build on the podium, win, foe, fall, story, t }
 { const el = { home: document.getElementById('home'), gacha: document.getElementById('gacha'), final: document.getElementById('final'), versus: document.getElementById('versus'), title: null }, mb = document.getElementById('menuBg'); let was = null;
   const topOf = topOf3, vsBox = document.getElementById('vsStage');
@@ -3736,9 +3748,9 @@ let FS = null; // result screen: { b: build on the podium, win, foe, fall, story
     const ref = k === 'versus' ? vsBox : document.getElementById(k === 'home' ? 'hmHero' : k === 'gacha' ? 'packCv' : 'fsStage'); if (!ref) return; const q = ref.getBoundingClientRect(), same = LB.vw === innerWidth && LB.vh === innerHeight; if (q.width < 8 || q.height < 8) return; // not laid out yet
     if (!(el[k].classList.contains('enter') && LB.in < 0.6 && LB.box && same)) { LB.box = k === 'gacha' ? { x: q.left, y: q.top + q.height * 0.24, w: q.width, h: q.height * 0.5 } : { x: q.left, y: q.top, w: q.width, h: q.height }; LB.vw = innerWidth; LB.vh = innerHeight; } // while a page flies in keep the last place
     const o = { w: innerWidth, h: innerHeight, dpr: devicePixelRatio || 1, time: LB.t, dt, in: LB.in, ang: LB.ang, px: PX.x, py: PX.y, box: LB.box }; SPIN3D.quality(q3());
-    if (k === 'versus') SPIN3D.stage({ ...o, in: 1, fit: { w: 10.6, h: 4.6, ty: 0.8 }, duel: { t: LB.t, a: topOf(collection[0]), b: { ...topOf(aiLineup[0]), side: 1 } } });
-    else if (k === 'home') SPIN3D.stage({ ...o, logo: hmLogoBox(), fit: { w: 6.9, h: 8.3, ty: 2.85, cx: 0.54 }, face: PORTRAITS[LB.b.c], top: topOf(LB.b) });
-    else if (k === 'final') SPIN3D.stage({ ...o, in: 1, drop: FS.t, red: !FS.win, fall: FS.fall, fit: FS.story ? { w: 6.7, h: 4.3, ty: 0.75 } : { w: 6.9, h: 8.3, ty: 2.85 }, face: FS.story ? null : PORTRAITS[FS.b.c], top: topOf(FS.b) });
+    if (k === 'versus') SPIN3D.stage({ ...o, in: 1, fit: { w: 10.6, h: 4.6, ty: 0.8 }, word: { key: 'VS|vs', x: LB.box.x + LB.box.w * 0.3, y: LB.box.y + 2, w: LB.box.w * 0.4, h: LB.box.h * 0.34, t: LB.t }, duel: { t: LB.t, a: topOf(collection[0]), b: { ...topOf(aiLineup[0]), side: 1 } } });
+    else if (k === 'home') SPIN3D.stage({ ...o, logo: hmLogoBox(), fit: { w: 6.9, h: 8.3, ty: 2.85, cx: 0.54 }, face: PORTRAITS[LB.b.c], card: card3(LB.b.c, LB.t), top: topOf(LB.b) });
+    else if (k === 'final') SPIN3D.stage({ ...o, in: 1, drop: FS.t, red: !FS.win, fall: FS.fall, fit: FS.story ? { w: 6.7, h: 4.3, ty: 0.75 } : { w: 6.9, h: 8.3, ty: 2.85 }, face: FS.story ? null : PORTRAITS[FS.b.c], card: FS.story ? null : card3(FS.b.c, LB.t, { red: FS.win ? 0 : 1 }), word: fsWord(), top: topOf(FS.b) });
     else { const st = PK.st, B = st === 'burst', after = st === 'cards' || st === 'done'; SPIN3D.stage({ ...o, in: 1, fit: { w: 6.6, h: 5.6, ty: 1.5 }, crate: { open: PK.taps, lid: B || after ? 1 : 0, y: st === 'drop' ? (1 - easeBack(Math.min(1, PK.t / 0.7))) * 9 : 0, sink: after ? 13 : B ? Math.max(0, PK.t - 0.4) ** 2 * 26 : 0, shake: st === 'pack' ? Math.max(0, PK.shake) / 0.3 : 0, rattle: PK.tease ? 1 : 0, glow: CRATE_GLOW[PK.tease ? PK.teaseC : B || after ? PK.best || 0 : 0] } }); } }; requestAnimationFrame(loop); }
 function renderHome() {
   const S = storyData(), L = allLevels(), nx = L.find(l => lvUnlocked(l) && !lvCleared(l.id)) || L[L.length - 1], ch = CHAPTERS.find(c => c.levels.includes(nx));
@@ -4071,7 +4083,7 @@ document.getElementById('drawBtn').onclick = () => { stopNext(); buy(1); };
 document.getElementById('retryBtn').onclick = () => { stopNext(); if (storyCtx) return startLevel(storyCtx); rematch(); renderVersus(); show('versus'); };
 document.getElementById('toTeamBtn').onclick = () => { stopNext(); if (storyCtx) openStory(); else openTeam(); };
 
-// ---------- sound (synthesised with Web Audio, no files) ----------
+// ---------- sound: recorded one-shots (art/audio/sfx.mp3, built by tools/music/sfx.py) and rendered music loops (tools/music) ----------
 // voices load late on some phones: ask early so an English voice is ready by the first match
 try { if ('speechSynthesis' in window) { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices(); } } catch (e) {}
 // countdown voice: the director's own recording ("Three, two, one, spin! spin!"), tightened and processed (tools/voice_count.py), mp3 inside the page
@@ -4091,151 +4103,24 @@ const SFX = (() => {
       ac = new AC(); master = ac.createGain(); master.gain.value = muted ? 0 : 0.6;
       try { const bin = atob(VO_COUNT_B64), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); ac.decodeAudioData(u8.buffer, b => { voBuf = b; }, () => {}); } catch (e) {}
       const comp = ac.createDynamicsCompressor(); master.connect(comp); comp.connect(ac.destination);
-      // music bus with a tempo-synced echo for the arpeggios
-      musicGain = ac.createGain(); musicGain.gain.value = 0; pumpG = ac.createGain(); pumpG.connect(musicGain); duckG = ac.createGain(); musicGain.connect(duckG); duckG.connect(comp); // duckG: music dips under big hits
-      delayIn = ac.createDelay(1); const fb = ac.createGain(), wet = ac.createGain();
-      fb.gain.value = 0.32; wet.gain.value = 0.45; delayIn.connect(fb); fb.connect(delayIn); delayIn.connect(wet); wet.connect(musicGain);
-      setInterval(schedule, 30);
+      musicGain = ac.createGain(); musicGain.gain.value = 0; duckG = ac.createGain(); musicGain.connect(duckG); duckG.connect(comp); // duckG: music dips under big hits
+      if (sfxRaw) sfxRaw.then(decodeSfx); else loadSfx();
       if (want) { const w = want; want = null; setTrack(w); }
     } catch (e) { ac = null; }
   }
-  // ---------- background music: two step-sequenced Cyberpunk loops, synthesized live ----------
-  let duckG = null;
-  let musicGain = null, delayIn = null, musicOn = true, track = null, want = 'menu', nextStep = 0, stepIdx = 0, fadeT = null;
-  // v0.53: music rewritten as 80s French-house / filter-disco loops, synthesized live (no files).
-  // Four-on-the-floor kick, everything else "pumps" under it (sidechain), a filter that slowly opens and closes over 8 bars,
-  // square-wave arps, chord stabs, an octave bass, and a lead motif in the second half. Each chapter has its own key, tempo and colour.
-  let pumpG = null; // instruments go through this; the kick ducks it
-  const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
-  // preset: bpm, key (midi of the tonic, minor), prog (scale degrees per bar of 0..6 in natural minor), bass pattern, arp, lead seed, colours
-  const MINOR = [0, 2, 3, 5, 7, 8, 10];
-  const P = (bpm, key, prog, o) => Object.assign({ bpm: (o && o.tron === 0) ? bpm : Math.min(140, bpm + 10), tron: 1, key, prog, vol: 0.55, bass: 'oct', arp: 1, lead: 1, stab: 'saw', cut: [400, 3200], swing: 0, seed: key * 7 + bpm }, o || {});
-  const TRACKS = {
-    menu: P(108, 57, [0, 5, 2, 6], { tron: 0, bass: 'walk', arp: 0, lead: 0, stab: 'keys', cut: [700, 2600], vol: 0.5 }),
-    battle: P(124, 52, [0, 5, 6, 4], {}),
-    boss: P(128, 50, [0, 1, 0, 6], { bass: 'drive', stab: 'brass', cut: [300, 2400], vol: 0.6 }),
-    ch1: P(120, 57, [0, 5, 2, 6], { bass: 'oct' }),                       // A minor, classic filter-house loop
-    ch2: P(122, 59, [0, 3, 5, 4], { stab: 'keys', bass: 'funk' }),        // B minor, glassy keys
-    ch3: P(118, 55, [0, 6, 5, 6], { bass: 'funk', swing: 0.08 }),         // G minor, a little swing (desert disco)
-    ch4: P(126, 52, [0, 0, 5, 6], { bass: 'drive', stab: 'brass' }),      // E minor, factory drive
-    ch5: P(120, 54, [0, 5, 3, 4], { stab: 'organ' }),                     // F# minor, temple organ
-    ch6: P(124, 49, [0, 3, 0, 5], { bass: 'drive', arp: 2 }),            // C# minor, dark net
-    ch7: P(112, 56, [0, 5, 2, 6], { stab: 'keys', bass: 'walk', cut: [600, 2400] }), // G# minor, dreamy and slower
-    ch8: P(124, 53, [0, 6, 5, 4], { bass: 'funk', stab: 'brass' }),       // F minor, old arena
-    ch9: P(126, 58, [0, 2, 5, 6], { arp: 2 }),                            // A# minor, the road of kings
-    ch10: P(128, 50, [0, 5, 1, 6], { bass: 'drive', stab: 'brass', arp: 2, vol: 0.6 }), // D minor, the core
-    ch11: P(122, 55, [0, 3, 6, 5], { stab: 'keys', arp: 2 }),             // G minor, echoes
-    ch12: P(126, 52, [0, 5, 0, 6], { bass: 'drive', stab: 'organ' }),     // E minor, scrapyard
-    ch13: P(118, 57, [0, 6, 5, 6], { bass: 'funk', swing: 0.08, stab: 'keys' }), // A minor, wild forest
-    ch14: P(114, 54, [0, 5, 2, 4], { stab: 'organ', bass: 'walk', cut: [600, 2600] }), // F# minor, void temple
-    ch15: P(130, 50, [0, 1, 5, 6], { bass: 'drive', stab: 'brass', arp: 2, vol: 0.62 }), // D minor, final
-  };
-  const deg = (T, d, oct) => T.key + MINOR[((d % 7) + 7) % 7] + 12 * (Math.floor(d / 7) + (oct || 0));
-  const chordOf = (T, d) => [deg(T, d), deg(T, d + 2), deg(T, d + 4), deg(T, d + 6)]; // minor 7th-ish stacks
-  // a short original 2-bar motif per track, built from its seed (scale steps), repeated with a variation
-  const motifCache = {};
-  function hookOf(name, T) { // v0.54.1: a one-bar riff (16ths) that loops all the way through, like a film-score ostinato
-    const k = 'h' + name; if (motifCache[k]) return motifCache[k];
-    let r = T.seed * 7919 + 104729; const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
-    const RH = [[0, 3, 6, 8, 10, 12, 14], [0, 2, 3, 6, 8, 11, 14], [0, 3, 6, 9, 12, 14], [0, 2, 4, 7, 8, 10, 12, 15]][Math.floor(rnd() * 4)];
-    const steps = [0, 2, 4, 7, 4, 2, 9, 7, 6, 4], h = {}; let j = Math.floor(rnd() * 3);
-    RH.forEach((st, q) => { h[st] = steps[(j + q * (1 + Math.floor(rnd() * 2))) % steps.length]; });
-    return (motifCache[k] = h);
-  }
-  function motifOf(name, T) {
-    if (motifCache[name]) return motifCache[name];
-    let r = T.seed * 9301 + 49297; const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
-    const m = {}; let d = 7 + Math.floor(rnd() * 3);
-    for (let st = 0; st < 32; ) { const len = [2, 2, 3, 1, 4][Math.floor(rnd() * 5)]; if (rnd() < 0.78) m[st] = [d, Math.min(len, 32 - st)]; st += len; d += [-2, -1, 1, 2, 0, -3, 3][Math.floor(rnd() * 7)]; d = Math.max(4, Math.min(12, d)); }
-    return (motifCache[name] = m);
-  }
-  function mNote(t, f, dur, type, vol, cutoff, echo, att) {
-    const o = ac.createOscillator(), fl = ac.createBiquadFilter(), g = ac.createGain();
-    o.type = type; o.frequency.value = f; fl.type = 'lowpass'; fl.frequency.value = cutoff;
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + (att || 0.008)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(fl); fl.connect(g); g.connect(pumpG || musicGain); if (echo) g.connect(delayIn);
-    o.start(t); o.stop(t + dur + 0.05);
-  }
-  function mPad(t, notes, dur, vol) {
-    for (const n of notes) for (const det of [-8, 8]) {
-      const o = ac.createOscillator(), fl = ac.createBiquadFilter(), g = ac.createGain();
-      o.type = 'sawtooth'; o.frequency.value = mtof(n); o.detune.value = det; fl.type = 'lowpass'; fl.frequency.value = 900;
-      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.4); g.gain.setValueAtTime(vol, t + dur - 0.3); g.gain.linearRampToValueAtTime(0.0001, t + dur + 0.4);
-      o.connect(fl); fl.connect(g); g.connect(pumpG || musicGain); o.start(t); o.stop(t + dur + 0.5);
-    }
-  }
-  function mKick(t, v) { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.12); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2); o.connect(g); g.connect(musicGain); o.start(t); o.stop(t + 0.25); }
-  function mNoise(t, v, type, freq, dur) {
-    if (!noiseBuf) { noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
-    const s2 = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s2.buffer = noiseBuf; f.type = type; f.frequency.value = freq;
-    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); s2.connect(f); f.connect(g); g.connect(musicGain); s2.start(t); s2.stop(t + dur + 0.02);
-  }
-  function mClap(t, v) { for (const k of [0, 0.011, 0.023]) mNoise(t + k, v * (k ? 0.6 : 1), 'bandpass', 1300, 0.12); }
-  function mStab(t, T, notes, dur, cut) {
-    const kind = T.stab;
-    for (const n of notes) {
-      if (kind === 'keys') { mNote(t, mtof(n + 12), dur, 'sine', 0.03, 5000); mNote(t, mtof(n + 24), dur * 0.4, 'triangle', 0.01, 6000); continue; }
-      if (kind === 'organ') { mNote(t, mtof(n + 12), dur, 'square', 0.014, cut * 0.8); mNote(t, mtof(n + 24), dur, 'sine', 0.012, 4000); continue; }
-      for (const det of [-11, 11]) { const o = ac.createOscillator(), fl = ac.createBiquadFilter(), g = ac.createGain(); o.type = 'sawtooth'; o.frequency.value = mtof(n + 12); o.detune.value = det; fl.type = 'lowpass'; fl.frequency.value = cut; fl.Q.value = kind === 'brass' ? 2 : 6;
-        const v = kind === 'brass' ? 0.022 : 0.016; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + (kind === 'brass' ? 0.03 : 0.005)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-        o.connect(fl); fl.connect(g); g.connect(pumpG || musicGain); o.start(t); o.stop(t + dur + 0.05); }
-    }
-  }
-  function playStep(name, i, t, spb) {
-    const T = TRACKS[name] || TRACKS.battle, s = i % 16, bar = Math.floor(i / 16), d = T.prog[bar % T.prog.length], ch = chordOf(T, d), root = deg(T, d, -2);
-    const sweep = 0.5 - 0.5 * Math.cos(Math.PI * 2 * (i % 128) / 128), cut = T.cut[0] + (T.cut[1] - T.cut[0]) * sweep; // the filter breathes over 8 bars
-    const second = bar % 8 >= 4, beat = spb * 4;
-    if (s % 2 && T.swing) t += spb * T.swing;
-    // drums: four on the floor, claps on 2 and 4, open hats on the off-beats, a fill every 8 bars
-    if (s % 4 === 0) { mKick(t, name === 'menu' ? 0.42 : 0.6); if (pumpG) { pumpG.gain.cancelScheduledValues(t); pumpG.gain.setValueAtTime(0.28, t); pumpG.gain.linearRampToValueAtTime(1, t + beat * 0.7); } }
-    if (s === 4 || s === 12) mClap(t, name === 'menu' ? 0.12 : 0.2);
-    if (s % 4 === 2) mNoise(t, 0.07, 'highpass', 7500, spb * 1.6);
-    else if (name !== 'menu') mNoise(t, 0.018, 'highpass', 9500, 0.03);
-    if (bar % 8 === 7 && s >= 12) mClap(t, 0.12);
-    if (T.tron) { // v0.54.1: driving 16th-note pulse bass (gallop accents), the looping hook, a wide brass pad under it
-      const acc = s % 4 === 0 ? 1 : s % 4 === 3 ? 0.8 : 0.55, pn = root + (s % 8 === 6 ? 12 : 0);
-      mNote(t, mtof(pn), spb * 0.85, 'sawtooth', 0.075 * acc, 380 + cut * 0.35);
-      if (s % 2 === 0) mNote(t, mtof(pn - 12), spb * 1.6, 'square', 0.04, 260);
-      const H = hookOf(name, T), hd = H[s]; if (hd != null) { const n = deg(T, d + hd + (bar % 4 === 3 && s >= 12 ? 1 : 0), 1); const lv = second ? 0.05 : 0.036;
-        mNote(t, mtof(n), spb * 1.7, 'sawtooth', lv, 1800 + cut * 0.6, true, 0.006); mNote(t, mtof(n + 12), spb * 0.9, 'square', lv * 0.35, 3200); }
-      if (s === 0) for (const n of ch.slice(0, 3)) for (const det of [-9, 9]) { const o = ac.createOscillator(), fl = ac.createBiquadFilter(), g = ac.createGain(); o.type = 'sawtooth'; o.frequency.value = mtof(n); o.detune.value = det; fl.type = 'lowpass'; fl.frequency.value = 700 + cut * 0.4;
-        g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.012, t + 0.25); g.gain.setValueAtTime(0.012, t + spb * 14); g.gain.linearRampToValueAtTime(0.0001, t + spb * 16); o.connect(fl); fl.connect(g); g.connect(pumpG || musicGain); o.start(t); o.stop(t + spb * 16 + 0.05); }
-    } else {
-    // bass
-    const BP = { oct: { 0: 0, 2: 12, 4: 0, 6: 12, 8: 0, 10: 12, 12: 0, 14: 12 }, funk: { 0: 0, 3: 12, 6: 0, 7: 10, 10: 12, 12: 0, 14: 7 }, drive: { 0: 0, 1: 0, 2: 12, 3: 0, 4: 0, 5: 0, 6: 12, 7: 0, 8: 0, 9: 0, 10: 12, 11: 0, 12: 0, 13: 0, 14: 12, 15: 0 }, walk: { 0: 0, 4: 7, 8: 12, 10: 10, 12: 7, 14: 3 } }[T.bass];
-    if (s in BP) mNote(t, mtof(root + BP[s]), spb * (T.bass === 'drive' ? 0.8 : 1.5), T.bass === 'walk' ? 'triangle' : 'square', T.bass === 'drive' ? 0.07 : 0.09, 500 + cut * 0.25);
-    }
-    // chord stabs on the off-beat pushes (keys/organ hold longer)
-    const STAB = T.stab === 'keys' || T.stab === 'organ' ? [0, 6, 10] : [2, 6, 10, 14];
-    if (STAB.includes(s) && !(T.tron && s % 4 === 2 && bar % 2)) mStab(t, T, ch.slice(0, 3), T.stab === 'keys' || T.stab === 'organ' ? spb * 3.5 : spb * 1.3, cut);
-    // arp: 16ths up the chord, an octave jump on 2-bar boundaries (arp 2 = always on, arp 1 = second half only)
-    if (T.arp === 2 || (T.arp === 1 && second)) { const n = ch[s % 4] + 24 + (s >= 8 && bar % 2 ? 12 : 0); mNote(t, mtof(n), spb * 0.9, 'square', 0.016, 1200 + cut, true); }
-    // lead motif in the second half (and the whole loop for the menu pad)
-    if (T.lead && second && !T.tron) { const M = motifOf(name, T), L = M[i % 32]; if (L) { const n = deg(T, L[0] + (bar % 4 === 3 ? 1 : 0), 1); mNote(t, mtof(n), spb * L[1] * 0.92, 'sawtooth', 0.04, 2600, true, 0.02); mNote(t, mtof(n + 12), spb * L[1] * 0.6, 'square', 0.012, 3000); } }
-    if (name === 'menu' && s === 0) mPad(t, ch.slice(0, 3), spb * 16, 0.026);
-    // riser into the top of each 8-bar loop
-    if (bar % 8 === 7 && s === 0) { const o = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.setValueAtTime(mtof(T.key), t); o.frequency.exponentialRampToValueAtTime(mtof(T.key + 24), t + beat * 4); f.type = 'bandpass'; f.frequency.setValueAtTime(400, t); f.frequency.exponentialRampToValueAtTime(5000, t + beat * 4); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.03, t + beat * 3.8); g.gain.exponentialRampToValueAtTime(0.0001, t + beat * 4); o.connect(f); f.connect(g); g.connect(musicGain); o.start(t); o.stop(t + beat * 4 + 0.05); }
-  }
-  function schedule() {
-    if (!ac || !track || ac.state !== 'running') return;
-    if (!musicOn) { nextStep = ac.currentTime + 0.05; return; }
-    const spb = 60 / (TRACKS[track] || TRACKS.battle).bpm / 4;
-    if (nextStep < ac.currentTime) nextStep = ac.currentTime + 0.05;
-    while (nextStep < ac.currentTime + 0.15) { playStep(track, stepIdx, nextStep, spb); nextStep += spb; stepIdx = (stepIdx + 1) % 128; }
-  }
-  function setTrack(name) {
-    if (!ac || !musicGain) { want = name; return; }
-    if (track === name) return;
-    const now = ac.currentTime;
-    musicGain.gain.cancelScheduledValues(now); musicGain.gain.setValueAtTime(musicGain.gain.value, now); musicGain.gain.linearRampToValueAtTime(0, now + 0.5);
-    clearTimeout(fadeT);
-    fadeT = setTimeout(() => {
-      track = name; stepIdx = 0; nextStep = ac.currentTime + 0.05;
-      delayIn.delayTime.value = 60 / (TRACKS[name] || TRACKS.battle).bpm * 0.75;
-      const t2 = ac.currentTime; musicGain.gain.cancelScheduledValues(t2); musicGain.gain.setValueAtTime(0, t2);
-      musicGain.gain.linearRampToValueAtTime(musicOn ? (TRACKS[name] || TRACKS.battle).vol : 0, t2 + 0.8);
-    }, track ? 520 : 0);
-  }
+  // ---------- one-shots: one file, cut up by the marker click at its start (decoders add a different delay on every phone)
+  let bank = null, sfxRaw = null; const lastN = {};
+  const decodeSfx = u8 => { if (!u8 || bank || !ac) return; ac.decodeAudioData(u8.slice(0), b => { const d = b.getChannelData(0), n = Math.floor(b.sampleRate * 0.24); let m = 0, at = 0; for (let i = 0; i < n; i++) { const v = Math.abs(d[i]); if (v > m) { m = v; at = i; } } bank = { b, t0: at / b.sampleRate }; }, () => {}); };
+  const loadSfx = () => { sfxRaw = fetch('art/audio/sfx.mp3').then(r => r.ok ? r.arrayBuffer() : null).catch(() => null); sfxRaw.then(u => { if (!u) sfxRaw = null; else if (ac) decodeSfx(u); }); }; setTimeout(loadSfx, 600);
+  function play(name, vol, rate, delay, pan) { if (!ac || !bank || muted || ac.state !== 'running') return; const L = SFX_MAP[name]; if (!L) return; let k = Math.floor(Math.random() * L.length); if (L.length > 1 && k === lastN[name]) k = (k + 1) % L.length; lastN[name] = k; // never the same take twice in a row
+    const s = ac.createBufferSource(), g = ac.createGain(), t = ac.currentTime + (delay || 0); s.buffer = bank.b; s.playbackRate.value = rate || 1; g.gain.value = vol; s.connect(g); if (pan && ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = pan; g.connect(p); p.connect(master); } else g.connect(master); s.start(t, bank.t0 + L[k][0], L[k][1]); }
+  // ---------- music: rendered 32-bar loops; a file holds the loop plus half a second either side, so it can repeat without a seam
+  let duckG = null, musicGain = null, musicOn = true, track = null, want = 'menu', cur = null, reqId = 0; const MUS = { menu: 92, battle: 116, boss: 124, ch1: 108, ch2: 110, ch3: 106, ch4: 118, ch5: 108, ch6: 114, ch7: 98, ch8: 116, ch9: 112, ch10: 122, ch11: 110, ch12: 118, ch13: 104, ch14: 96, ch15: 126 }, songs = new Map();
+  const volOf = n => n === 'menu' ? 0.42 : n === 'boss' || n === 'ch10' || n === 'ch15' ? 0.56 : 0.5;
+  function song(name) { let q = songs.get(name); if (!q) { q = fetch(`art/audio/m_${name}.mp3`).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(u => new Promise((ok, no) => ac.decodeAudioData(u, ok, no))).catch(() => { songs.delete(name); return null; }); } else songs.delete(name); songs.set(name, q); while (songs.size > 2) songs.delete(songs.keys().next().value); return q; }
+  function setTrack(name) { if (!MUS[name]) name = 'battle'; if (!ac || !musicGain) { want = name; return; } if (track === name) return; track = name; const id = ++reqId;
+    song(name).then(b => { if (id !== reqId) return; const t = ac.currentTime; if (cur) { const o = cur; o.g.gain.cancelScheduledValues(t); o.g.gain.setValueAtTime(o.g.gain.value, t); o.g.gain.linearRampToValueAtTime(0, t + 0.7); o.s.stop(t + 0.8); cur = null; } if (!b) { track = null; return; }
+      const s = ac.createBufferSource(), g = ac.createGain(), at = t + 0.05; s.buffer = b; s.loop = true; s.loopStart = 0.25; s.loopEnd = 0.25 + 7680 / MUS[name]; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(1, at + 0.25); s.connect(g); g.connect(musicGain); s.start(at, 0.5); cur = { s, g }; musicGain.gain.cancelScheduledValues(t); musicGain.gain.setTargetAtTime(musicOn ? volOf(name) : 0, t, 0.15); }); }
   // Mobile unlock. iOS only lets audio start from a "finished" tap (touchend / click / pointerup), not from
   // pointerdown, and the ring/silent switch mutes Web Audio unless the page is in the media "playback" session.
   function unlock() {
@@ -4251,88 +4136,26 @@ const SFX = (() => {
   }
   for (const ev of ['touchend', 'pointerup', 'click', 'keydown']) document.addEventListener(ev, unlock, { capture: true, passive: true });
   document.addEventListener('visibilitychange', () => { if (!document.hidden && ac && ac.state !== 'running') ac.resume().catch(() => {}); });
-  function tone(f0, f1, dur, type, vol, delay) {
-    if (!ac) return; const t = ac.currentTime + (delay || 0);
-    const o = ac.createOscillator(), g = ac.createGain();
-    o.type = type || 'sine'; o.frequency.setValueAtTime(f0, t);
-    if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.03);
-  }
-  // a one-shot engine rev: chopped sawtooth sweeping up, then dropping with pops
-  function rev(dur, f0, f1, vol, delay) {
-    if (!ac) return; const t = ac.currentTime + (delay || 0);
-    const o = ac.createOscillator(), o2 = ac.createOscillator(), sh = ac.createWaveShaper(), lp = ac.createBiquadFilter(), amp = ac.createGain(), lfo = ac.createOscillator(), dep = ac.createGain();
-    const c = new Float32Array(512); for (let k = 0; k < 512; k++) { const x = k / 256 - 1; c[k] = Math.tanh(x * 3.5); } sh.curve = c;
-    o.type = 'sawtooth'; o2.type = 'square'; lfo.type = 'square'; lp.type = 'lowpass'; lp.Q.value = 4;
-    const up = dur * 0.55;
-    for (const [osc, m] of [[o, 1], [o2, 0.5], [lfo, 0.5]]) { osc.frequency.setValueAtTime(f0 * m, t); osc.frequency.exponentialRampToValueAtTime(f1 * m, t + up); osc.frequency.exponentialRampToValueAtTime(f1 * 0.45 * m, t + dur); }
-    lp.frequency.setValueAtTime(300, t); lp.frequency.exponentialRampToValueAtTime(3200, t + up); lp.frequency.exponentialRampToValueAtTime(500, t + dur);
-    amp.gain.setValueAtTime(0.0001, t); amp.gain.exponentialRampToValueAtTime(vol, t + 0.05); amp.gain.setValueAtTime(vol, t + up); amp.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    dep.gain.setValueAtTime(vol * 0.6, t);
-    const g2 = ac.createGain(); g2.gain.value = 0.5;
-    o.connect(sh); o2.connect(g2); g2.connect(sh); sh.connect(lp); lp.connect(amp); amp.connect(master); lfo.connect(dep); dep.connect(amp.gain);
-    [o, o2, lfo].forEach(x => { x.start(t); x.stop(t + dur + 0.05); });
-    for (let k = 0; k < 3; k++) { noise(0.05, vol * 1.1, 'lowpass', 1500, 300, (delay || 0) + up + 0.08 + k * 0.08 + Math.random() * 0.03); }
-  }
-  function noise(dur, vol, type, f0, f1, delay) {
-    if (!ac) return; const t = ac.currentTime + (delay || 0);
-    if (!noiseBuf) { noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
-    const s = ac.createBufferSource(); s.buffer = noiseBuf;
-    const f = ac.createBiquadFilter(); f.type = type || 'bandpass'; f.frequency.setValueAtTime(f0 || 1500, t);
-    if (f1) f.frequency.exponentialRampToValueAtTime(f1, t + dur); f.Q.value = 0.8;
-    const g = ac.createGain(); g.gain.setValueAtTime(Math.max(0.0002, vol), t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + dur + 0.03);
-  }
   return {
     init, unlock,
     get state() { return ac ? ac.state : 'none'; },
     get muted() { return muted; },
     toggle() { muted = !muted; if (master) master.gain.value = muted ? 0 : 0.6; },
     setSfx(on) { muted = !on; if (master) master.gain.value = muted ? 0 : 0.6; },
-    setMusic(on) { musicOn = on; if (ac && musicGain && track) { const t = ac.currentTime; musicGain.gain.cancelScheduledValues(t); musicGain.gain.setValueAtTime(musicGain.gain.value, t); musicGain.gain.linearRampToValueAtTime(on ? TRACKS[track].vol : 0, t + 0.4); } },
+    setMusic(on) { musicOn = on; if (ac && musicGain && track) { const t = ac.currentTime; musicGain.gain.cancelScheduledValues(t); musicGain.gain.setValueAtTime(musicGain.gain.value, t); musicGain.gain.linearRampToValueAtTime(on ? volOf(track) : 0, t + 0.4); } },
     music(name) { setTrack(name); },
     get track() { return track; },
-    hit(power, crit) {
-      if (!ac) return; const now = ac.currentTime; if (now - lastHit < 0.05) return; lastHit = now;
-      const v = Math.min(0.5, 0.12 + power * 0.012), b = crit ? 1.25 : 1;
-      tone(1300 * b * rnd(0.9, 1.1), 700, 0.18, 'square', v * 0.3);
-      tone(2100 * b * rnd(0.9, 1.1), 1200, 0.25, 'triangle', v * 0.4);
-      noise(0.08, v, 'highpass', 2500);
-      if (crit) tone(180, 60, 0.18, 'sine', v);
-    },
-    evade() { noise(0.15, 0.15, 'bandpass', 3000, 800); },
-    shield() { tone(600, 900, 0.25, 'sine', 0.25); tone(900, 1350, 0.25, 'sine', 0.15); },
-    wall(v) { const k = Math.min(1, v / 600); tone(170, 70, 0.12, 'triangle', 0.12 + 0.3 * k); tone(900 + 600 * k, 500, 0.08, 'square', 0.05 + 0.08 * k); noise(0.07, 0.1 + 0.25 * k, 'bandpass', 1800); },
-    launch() { rev(0.75, 55, 260, 0.2); noise(0.35, 0.18, 'bandpass', 500, 2500); },
-    rev(d, f0, f1, v) { rev(d, f0, f1, v); },
-    attach() { tone(520, 780, 0.12, 'sine', 0.12); },
-    tear(n) { tone(260 + n * 70, 110, 0.12, 'square', 0.16); tone(1800 + n * 300, 1200, 0.06, 'triangle', 0.12); noise(0.08, 0.3, 'bandpass', 3200, 1800); noise(0.25, 0.12, 'highpass', 5000, 9000, 0.06); },
-    flip() { noise(0.12, 0.2, 'bandpass', 1200, 4000); },
-    reveal() { [784, 988, 1175, 1568].forEach((f, i) => tone(f, f, 0.35, 'triangle', 0.13, i * 0.07)); noise(0.5, 0.15, 'highpass', 3000, 8000); },
-    rail() { tone(300, 1600, 0.45, 'sawtooth', 0.09); noise(0.5, 0.25, 'bandpass', 600, 5000); tone(880, 1320, 0.12, 'square', 0.06); },
-    charge(e) { tone(400 + e * 6, 420 + e * 6, 0.05, 'square', 0.05); },
-    boost() { rev(0.5, 120, 300, 0.16); noise(0.3, 0.15, 'bandpass', 800, 4000); },
-    ex() { [523, 659, 784, 1046].forEach((f, i) => tone(f, f, 0.22, 'square', 0.1, i * 0.06)); noise(0.4, 0.2, 'highpass', 1000, 6000); },
-    revive() { [392, 330, 523, 784].forEach((f, i) => tone(f, f * 1.01, 0.3, 'triangle', 0.18, i * 0.1)); },
-    gate() { tone(420, 50, 0.9, 'sawtooth', 0.25); noise(0.9, 0.3, 'lowpass', 1200, 100); },
-    thump(k) { tone(95, 32, 0.32, 'sine', 0.6 * k); tone(190, 60, 0.12, 'triangle', 0.25 * k); noise(0.16, 0.35 * k, 'lowpass', 900, 120); }, // big-hit low end
+    hit(power, crit) { if (!ac) return; const now = ac.currentTime; if (now - lastHit < 0.05) return; lastHit = now; const v = Math.min(1, 0.28 + power * 0.03); play('clash', v * (crit ? 0.7 : 0.95), rnd(0.92, 1.1) * (1.06 - 0.12 * v), 0, rnd(-0.25, 0.25)); if (crit || power > 16) play('crash', crit ? 0.95 : 0.55, rnd(0.93, 1.05)); },
+    evade() { play('evade', 0.5, rnd(0.95, 1.15)); }, shield() { play('shield', 0.55, 1); },
+    wall(v) { const k = Math.min(1, v / 600); play('wall', 0.22 + 0.6 * k, 1.15 - 0.25 * k + rnd(-0.05, 0.05), 0, rnd(-0.3, 0.3)); },
+    launch() { play('launch', 0.85, 1); }, rev(d, f0, f1, v) { play('boost', Math.min(0.8, (v || 0.15) * 4), clamp(0.7 + (f1 || 260) / 900, 0.7, 1.4)); },
+    attach() { play('attach', 0.4, rnd(0.96, 1.05)); }, tear(n) { play('latch', 0.8, 0.92 + n * 0.07); }, flip() { play('flip', 0.42, rnd(0.95, 1.08)); }, tap() { play('tap', 0.5, 1); },
+    reveal() { play('reveal', 0.6, 1); }, rail() { play('rail', 0.55, 1); }, charge(e) { play('tick', 0.3, 0.9 + e * 0.006); }, boost() { play('boost', 0.6, rnd(0.95, 1.05)); },
+    ex() { play('ex', 0.9, 1); }, revive() { play('revive', 0.7, 1); }, gate() { play('gate', 0.85, 1); }, thump(k) { play('thump', Math.min(1, 0.9 * k), rnd(0.93, 1.04)); }, // big-hit low end
     duck(d) { if (!ac || !duckG) return; const t = ac.currentTime, gn = duckG.gain; gn.cancelScheduledValues(t); gn.setValueAtTime(0.28, t); gn.linearRampToValueAtTime(1, t + (d || 0.5)); },
-    burst() { noise(0.6, 0.6, 'lowpass', 4000, 200); tone(120, 40, 0.5, 'sine', 0.5); tone(1800, 300, 0.3, 'square', 0.1); },
-    round() { tone(660, 660, 0.1, 'square', 0.1); tone(990, 990, 0.18, 'square', 0.1, 0.12); },
-    // countdown: kick + snare + rising stab, each beat higher
-    countHit(n) {
-      tone(160, 42, 0.28, 'sine', 0.55); noise(0.12, 0.35, 'highpass', 1800, 6000);
-      const f = [392, 494, 587][n] || 587; tone(f, f, 0.16, 'sawtooth', 0.12); tone(f * 1.5, f * 1.5, 0.16, 'square', 0.06);
-    },
-    // SPIN! SPIN!: air-horn chord, big boom, crowd roar, and the announcer
-    spinCall() {
-      if (!ac) return;
-      [233, 294, 349, 466].forEach((f, i) => { tone(f, f * 0.98, 0.32, 'sawtooth', 0.09); tone(f, f * 0.97, 0.5, 'sawtooth', 0.08, 0.38); });
-      tone(120, 35, 0.6, 'sine', 0.6); noise(0.5, 0.45, 'lowpass', 3000, 150);
-      noise(1.6, 0.22, 'bandpass', 900, 2600, 0.1); noise(1.2, 0.12, 'bandpass', 2400, 1200, 0.3);
-      rev(0.8, 70, 300, 0.16, 0.05);
-    },
+    burst() { play('burst', 0.95, rnd(0.95, 1.04)); }, round() { play('bell', 0.55, 1); play('bell', 0.4, 1, 0.16); },
+    countHit(n) { const L = SFX_MAP.beat; if (!ac || !bank || muted || ac.state !== 'running') return; const q = L[Math.min(n, 2)] || L[2], s = ac.createBufferSource(), g = ac.createGain(); s.buffer = bank.b; g.gain.value = 0.85; s.connect(g); g.connect(master); s.start(ac.currentTime, bank.t0 + q[0], q[1]); }, // each beat has its own, higher take
+    spinCall() { play('spin', 1, 1); },
     // a synthesized announcer voice through the browser's built-in speech (free, works offline on most phones)
     // one quick phrase; reports when speech starts and which word (0..4) is being spoken
     // play the recorded countdown; false = not ready or sound is off (the caller falls back to the phone's speech / a timer)
@@ -4364,50 +4187,11 @@ const SFX = (() => {
         speechSynthesis.speak(u);
       } catch (e) {}
     },
-    draw() { tone(440, 330, 0.35, 'triangle', 0.15); },
-    win() { [523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, f, 0.3, 'square', 0.1, i * 0.1)); },
-    lose() { [392, 349, 311, 262].forEach((f, i) => tone(f, f * 0.98, 0.35, 'triangle', 0.15, i * 0.16)); },
-    // engine note, one voice per top: sawtooth + sub square through a soft-clipper and a lowpass,
-    // amplitude chopped at half the firing rate for that lumpy twin-cylinder "potato" idle
-    humUpdate(list) {
-      if (!ac) return;
-      const t = ac.currentTime;
-      list.forEach((q, i) => {
-        let e = engines[i];
-        if (!e) {
-          const o1 = ac.createOscillator(), o2 = ac.createOscillator(), o3 = ac.createOscillator(), mix = ac.createGain();
-          o1.type = 'sawtooth'; o2.type = 'square'; o3.type = 'sawtooth';
-          const g2 = ac.createGain(); g2.gain.value = 0.55; const g3 = ac.createGain(); g3.gain.value = 0.35;
-          o1.connect(mix); o2.connect(g2); g2.connect(mix); o3.connect(g3); g3.connect(mix);
-          const sh = ac.createWaveShaper(), curve = new Float32Array(1024);
-          for (let k = 0; k < 1024; k++) { const x = k / 512 - 1; curve[k] = Math.tanh(x * 3.2); }
-          sh.curve = curve;
-          const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 3.5;
-          const body = ac.createBiquadFilter(); body.type = 'peaking'; body.frequency.value = 160; body.gain.value = 7; body.Q.value = 1.2;
-          const amp = ac.createGain(); amp.gain.value = 0;
-          const lfo = ac.createOscillator(), dep = ac.createGain(); lfo.type = 'square'; lfo.connect(dep); dep.connect(amp.gain);
-          mix.connect(sh); sh.connect(lp); lp.connect(body); body.connect(amp);
-          let out = amp;
-          if (ac.createStereoPanner) { const pn = ac.createStereoPanner(); pn.pan.value = i ? 0.35 : -0.15; amp.connect(pn); out = pn; }
-          out.connect(master);
-          [o1, o2, o3, lfo].forEach(o => o.start());
-          e = engines[i] = { o1, o2, o3, lfo, dep, amp, lp, last: 0, pop: 0 };
-        }
-        const base = i ? 0.82 : 1, vol = i ? 0.02 : 0.04; // v0.52.3: engine about half as loud
-        const F = (34 + 150 * q.spd + 22 * q.spin + (q.onRing ? 70 : 0)) * base;
-        e.o1.frequency.setTargetAtTime(F, t, 0.06); e.o2.frequency.setTargetAtTime(F / 2, t, 0.06); e.o3.frequency.setTargetAtTime(F * 1.008, t, 0.06);
-        e.lfo.frequency.setTargetAtTime(F / 2, t, 0.06);
-        e.lp.frequency.setTargetAtTime(260 + 2400 * q.spd + 300 * q.spin, t, 0.08);
-        const lv = q.on ? vol * (0.55 + 0.45 * q.spin) : 0;
-        e.amp.gain.setTargetAtTime(lv, t, 0.08); e.dep.gain.setTargetAtTime(lv * (0.75 - 0.4 * q.spd), t, 0.08);
-        // throttle off: a few backfire pops
-        if (q.on && e.last - q.spd > 0.05 && e.last > 0.35 && t - e.pop > 0.12 && Math.random() < 0.6) {
-          e.pop = t; const n = 1 + Math.floor(Math.random() * 3);
-          for (let k = 0; k < n; k++) { noise(0.05, (i ? 0.12 : 0.22), 'lowpass', 1400, 300, k * 0.07 + Math.random() * 0.03); tone(130, 55, 0.06, 'sine', i ? 0.1 : 0.18, k * 0.07); }
-        }
-        e.last = q.spd;
-      });
-    },
+    draw() { play('bell', 0.4, 0.75); }, win() { play('win', 0.8, 1); }, lose() { play('lose', 0.75, 1); },
+    // each top's own running noise: a recorded-style loop of a heavy disc cutting the air with its tip on steel; faster = higher, brighter, louder
+    humUpdate(list) { if (!ac || !bank) return; const t = ac.currentTime, w = SFX_MAP.whir[0];
+      list.forEach((q, i) => { let e = engines[i]; if (!e) { const s = ac.createBufferSource(), lp = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = bank.b; s.loop = true; s.loopStart = bank.t0 + w[0] + 0.002; s.loopEnd = bank.t0 + w[0] + w[1] - 0.002; lp.type = 'lowpass'; g.gain.value = 0; s.connect(lp); lp.connect(g); let out = g; if (ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = i ? 0.35 : -0.15; g.connect(p); out = p; } out.connect(master); s.start(t, s.loopStart + i * 0.7); e = engines[i] = { s, lp, g }; }
+        const sp = clamp(q.spd, 0, 1.2); e.s.playbackRate.setTargetAtTime((0.55 + 0.85 * sp + 0.25 * q.spin + (q.onRing ? 0.35 : 0)) * (i ? 0.88 : 1), t, 0.07); e.lp.frequency.setTargetAtTime(500 + 5200 * sp + 700 * q.spin, t, 0.08); e.g.gain.setTargetAtTime(q.on ? (i ? 0.075 : 0.13) * (0.35 + 0.35 * q.spin + 0.5 * sp) : 0, t, 0.08); }); },
   };
 })();
 
@@ -5203,6 +4987,7 @@ function autoLaunchStep(dt) {
   startCount(d.x * Math.cos(r) - d.y * Math.sin(r), d.x * Math.sin(r) + d.y * Math.cos(r), rnd(0.65, 1));
 }
 function canEx(t) { return t.energy >= 100 && t.s.c.ex !== 'revive' && !t.dead && !t.falling && !t.ex; }
+const exShow = (t, foe, kind) => { (G.xs = G.xs || []).push({ kind, top: t, foe, at: performance.now(), x0: t.x, y0: t.y, s: Math.random() * 9 }); };
 function useEx(t) {
   if (!G || G.phase !== 'battle' || !canEx(t)) return;
   if (t.side === 0) { qAdd('ex'); G.log.ex++; }
@@ -5211,7 +4996,7 @@ function useEx(t) {
   const name = t.s.c.exName;
   addText(t.x, t.y - 40, name, '#fcee0a', 22);
   G.cutin = { c: t.s.c, cls: t.build.c, side: t.side, t: 0.95, max: 0.95 };
-  G.exFreeze = { t: CAM.exFreeze, max: CAM.exFreeze, top: t, foe, kind: t.s.c.ex };
+  G.exFreeze = { t: CAM.exFreeze, max: CAM.exFreeze, top: t, foe, kind: t.s.c.ex }; exShow(t, foe, t.s.c.ex);
   camPunch('ex', t.x, t.y);
   SFX.ex();
   G.shake = Math.max(G.shake, 6);
@@ -5376,7 +5161,7 @@ function hitResolve(att, def, nx, ny, vrel, sameDir, attN) {
   if (def.hp <= 0 && !chipRevive(def)) {
     if (def.s.c.ex === 'revive' && !def.revived) {
       def.revived = true; def.hp = def.s.maxHp * 0.3;
-      G.exFreeze = { t: CAM.exFreeze, max: CAM.exFreeze, top: def, foe: att, kind: 'revive' }; camPunch('ex', def.x, def.y);
+      G.exFreeze = { t: CAM.exFreeze, max: CAM.exFreeze, top: def, foe: att, kind: 'revive' }; exShow(def, att, 'revive'); camPunch('ex', def.x, def.y);
       G.cutin = { c: def.s.c, cls: def.build.c, side: def.side, t: 0.95, max: 0.95 };
       addText(def.x, def.y - 46, '亡者回魂！', '#d0d6dd', 24); SFX.revive(); sparks(def.x, def.y, 30, '#d0d6dd', 260);
       updateExBtn();
@@ -6897,7 +6682,7 @@ function finish() {
   const rb = document.getElementById('retryBtn'); rb.style.display = ''; rb.textContent = G.friend ? '再跟這位好友打一場' : win ? '再戰一場（換新對手）' : '再挑戰（換新對手）'; document.getElementById('toTeamBtn').textContent = '回到陣容';
   document.getElementById('toTeamBtn').style.display = '';
   document.getElementById('nextBtn').textContent = '開始下一局 ▶'; document.getElementById('autoNextBtn').style.display = '';
-  { const fl = (win || !!G.track), t = fl ? G.tops[0] : G.tops[1], b = { c: t.build.c, w: t.build.w, a: t.build.a }; FS = { b, win, fall: !win && !!G.track, story: !!G.level, t: 0 }; const st = document.getElementById('fsStage'); st.innerHTML = ''; st.appendChild(previewCanvas(b, 300)); } // the winner on the podium; a failed stage shows your fallen top
+  { const fl = (win || !!G.track), t = fl ? G.tops[0] : G.tops[1], b = { c: t.build.c, w: t.build.w, a: t.build.a }; FS = { b, win, fall: !win && !!G.track, track: !!G.track, story: !!G.level, t: 0 }; const st = document.getElementById('fsStage'); st.innerHTML = ''; st.appendChild(previewCanvas(b, 300)); } // the winner on the podium; a failed stage shows your fallen top
   document.getElementById('final').classList.toggle('story', !!G.level); document.getElementById('final').classList.remove('nonext');
   if (G.level) storyFinal(win);
   paintBoxBtn();
@@ -7668,7 +7453,7 @@ function drawTopWorld0(g, t) {
     g.beginPath(); g.arc(0, 0, 34 * sc, 0, TAU); g.stroke(); g.restore();
   }
   g.scale(sc, sc);
-  if (t.chip && AURA[t.chip.id] && !(t.falling > 0)) { g.save(); AURA[t.chip.id](g, t, G.time); g.restore(); }
+  if (!T3.on && t.chip && AURA[t.chip.id] && !(t.falling > 0)) { g.save(); AURA[t.chip.id](g, t, G.time); g.restore(); }
   const msk = t.mob ? (t.mobSkin != null ? t.mobSkin : (t.mobSkin = mobSkins(t.mob)[mobSkinN++ % mobSkins(t.mob).length])) : -1, mim = msk >= 0 ? MOB_SPR[msk] : null;
   if (mim && T3.on) { const vx = t.vx || 0; if (Math.abs(vx) > 20) t.mobFace = vx < 0 ? -1 : 1; }
   else if (mim) { const vx = t.vx || 0; if (Math.abs(vx) > 20) t.mobFace = vx < 0 ? -1 : 1; const bob = Math.sin(G.time * 7 + t.x * 0.05) * 2.5, w = 92, h = w * mim.height / mim.width;
@@ -7872,7 +7657,7 @@ function t3Road(T, im) { let grp = 0, py = null; const cells = T.cells; cells.fo
 function t3Live(T, road) { // what moves this frame: gimmicks, painted enemies, BOSS attacks
   const mobs = T ? [...T.mobs, G.tops[1]].filter((m, i, A) => m && m.mob && !m.dead && A.indexOf(m) === i).map(m => { if (m.mobSkin == null) { const L = mobSkins(m.mob); m.mobSkin = L[mobSkinN++ % L.length]; } const z = tfZ(m); return { id: m, sk: m.mobSkin, vx: m.vx || 0, vy: m.vy || 0, img: MOB_SPR[m.mobSkin], x: m.x, y: m.y, z: z ? z.z + z.a : 0, face: m.mobFace || 1, flash: m.flash > 0, k: m.falling > 0 ? clamp(m.falling / 0.7, 0.05, 1) : 1 }; }).filter(m => m.img) : [];
   const b = T && T.zone === 'boss' ? T.boss : null;
-  return { road, fx: T ? t3Fx(T) : [], py: G.tops[0].y, px: G.tops[0].x, props: PROPS, mobs, chase: road ? T.chase : null, lv: i => deckLv(T.decks[i]), seg: moverSeg, laserOn, tubeOpen, spikesOn: P => spikesOn(P, G.time),
+  return { road, fx: T ? t3Fx(T) : [], show: show3(), wx: G.weather && G.weather.kind, py: G.tops[0].y, px: G.tops[0].x, props: PROPS, mobs, chase: road ? T.chase : null, lv: i => deckLv(T.decks[i]), seg: moverSeg, laserOn, tubeOpen, spikesOn: P => spikesOn(P, G.time),
     boss: b && !b.dead ? { shots: T.shots || [], rings: T.rings || [], bolts: T.bolts || [], shield: b.shA != null ? { x: b.x, y: b.y, r: (b.rad || TR) * 1.9 + 10, a: b.shA, off: b.stunT > 0 || b.holdT > 0, hit: b.shHit > 0 } : null } : null }; }
 function t3Fx(T) { // warning areas and BOSS moves as light walls, domes and beams
   const L = [], gt = T.gate, zone = (x, y, r, col, o) => L.push({ k: 'zone', x, y, r, col, ...o }); if (gt && !gt.open && gt.cd < 0.8) zone(gt.x, gt.y + 20, GATE_WAVE_R, '#ff2a55', { pr: 1 - gt.cd / 0.8, h: 46 });
@@ -7892,6 +7677,88 @@ function t3Fx(T) { // warning areas and BOSS moves as light walls, domes and bea
   if (T.hack && !p.dead) { const far = len(p.x - b.x, p.y - b.y) >= 330, pr = 1 - T.hack.t / 1.5; L.push({ k: 'beam', x: b.x, y: b.y, x2: p.x, y2: p.y, col: far ? '#7fdfff' : '#29e0d0', w: 1.6, dash: 1 }); zone(p.x, p.y, 62, far ? '#7fdfff' : '#ff2a55', { pr, h: 20 + 40 * pr, fill: 0.2 }); }
   if (T.bountyT > 0 && !p.dead) L.push({ k: 'cross', x: p.x, y: p.y, r: 70 + 5 * Math.sin(G.time * 10), col: '#ff2a55' });
   return L; }
+// ===================================================================================
+// v0.75 stage pieces: EX moves, 專武 effects, BOSS auras and debris as solid shapes (tools/three/fx3.js draws the list; the 2D painters stay for devices without 3D)
+// ===================================================================================
+let P3L = []; const p3 = (...a) => { if (P3L.length < 900) P3L.push(a); }, dY = (dx, dy) => -Math.atan2(dy, dx), H90 = Math.PI / 2, ez = u => 1 - (1 - u) ** 3, pop3 = (u, i = 7, o = 4) => clamp(Math.min(u * i, (1 - u) * o), 0, 1);
+const seg3 = (m, c, x, y, z, x2, y2, z2, w, a) => { const h = Math.hypot(x2 - x, y2 - y), l = Math.hypot(h, z2 - z) || 1; p3('box', m, c, (x + x2) / 2, (y + y2) / 2, (z + z2) / 2, l / 2, w, w, dY(x2 - x, y2 - y), 0, Math.atan2(z2 - z, h), a); };
+const spk3 = (m, c, x, y, z, L, w, ang, e = 0, a) => p3('spike', m, c, x, y, z, w, L / 2, w, -ang, 0, -H90 + e, a); // a spike pointing along ang, raised by e
+const zig3 = (c, x, y, z, x2, y2, z2, w, n, sd, amp = 16) => { let a = x, b = y, d = z; const l = Math.hypot(x2 - x, y2 - y) || 1, px = -(y2 - y) / l, py = (x2 - x) / l; for (let i = 1; i <= n; i++) { const k = i / n, o = i < n ? (((Math.sin(i * 91.7 + sd * 37.3) * 43758.5) % 1) * 2) * amp : 0, nx = x + (x2 - x) * k + px * o, ny = y + (y2 - y) * k + py * o, nz = z + (z2 - z) * k + (l < 2 ? 0 : Math.abs(o) * 0.4); const ox = l < 2 && i < n ? o : 0; seg3(1, c, a, b, d, nx + ox, ny, nz, w); a = nx + ox; b = ny; d = nz; } };
+const burst3 = (g, m, c, x, y, z, u, n, R, s, sd = 0) => { for (let i = 0; i < n; i++) { const a = i * 2.4 + sd, v = 0.55 + 0.45 * Math.abs(Math.sin(i * 7.3 + sd)), r = ez(u) * R * v, h = Math.max(s, z + (120 * v) * u * 2.2 - 260 * u * u * 1.5), q = s * (0.6 + 0.6 * v) * clamp((1 - u) * 3, 0, 1); p3(g, m, Array.isArray(c) ? c[i % c.length] : c, x + Math.cos(a) * r, y + Math.sin(a) * r, h, q, q, q, a + u * 9, u * 11 + i, i); } };
+const FX3 = { // every painter: u 0..1, (x, y) origin, z floor height, e the effect
+  claw(u, x, y, z, e) { const k = clamp(u * 3, 0, 1); for (const i of [-1, 0, 1]) p3('claw', 0, '#e07a12', x + i * 17 + (k - 0.5) * 34, y + 14, z + 58 - k * 26, 30 * pop3(u, 9, 3), 30 * pop3(u, 9, 3), 30, 0, -0.3, -0.25 - k * 0.8); burst3('rock', 1, '#fff2a0', x, y, z + 20, u, 8, 60, 3); },
+  slash(u, x, y, z) { const s = pop3(u, 10, 3); for (const i of [-1, 1]) p3('crescent', 1, i < 0 ? '#a04fff' : '#d9b8ff', x - i * 26, y, z + 34, 74 * s, 74 * s, 30, 0, -0.8, i * 0.8 + (i < 0 ? Math.PI : 0) + (ez(u) - 0.5) * 1.4); burst3('rock', 0, '#5b2a9a', x, y, z + 20, u, 9, 80, 6); },
+  aim(u, x, y, z, e) { const r = 74 - 36 * ez(Math.min(1, u * 2.4)), s = pop3(u, 8, 4), h = z + 24 + (1 - ez(Math.min(1, u * 2.4))) * 120; p3('ring', 1, '#ffa53d', x, y, h, r, 34, r, u * 3); p3('ring', 2, '#ffa53d', x, y, z + 6, r * 1.15, 30, r * 1.15, 0, 0, 0, 0.7 * s); for (let i = 0; i < 4; i++) { const a = i * H90 + u * 3; spk3(0, '#ff5a2a', x + Math.cos(a) * (r + 26), y + Math.sin(a) * (r + 26), h, 30 * s, 9 * s, a + Math.PI); } },
+  jaws(u, x, y, z) { const k = ez(Math.min(1, u * 3.4)), s = pop3(u, 9, 4); for (let i = 0; i < 10; i++) { const a = i * TAU / 10, r = 74 - 26 * k; p3('spike', 0, i % 2 ? '#d8b46a' : '#6a4fc0', x + Math.cos(a) * r, y + Math.sin(a) * r, z + 2, 13 * s, 34 * s, 13 * s, -a, 0, 0.15 + 0.75 * k); } p3('ring', 1, '#d8b46a', x, y, z + 4, 78 * s, 40, 78 * s); },
+  needles(u, x, y, z) { const s = clamp((1 - u) * 2.4, 0, 1); for (let i = 0; i < 14; i++) { const a = i * TAU / 14, r = 30 + ez(u) * 78; spk3(0, i % 2 ? '#59f2a1' : '#c9ff7a', x + Math.cos(a) * r, y + Math.sin(a) * r, z + 20 + 14 * Math.sin(u * 3), 32 * s, 6 * s, a, 0.2); } },
+  drain(u, x, y, z, e) { const o = e.o || e; for (let i = 0; i < 9; i++) { const v = clamp(u * 1.6 - i * 0.07, 0, 1); if (v <= 0 || v >= 1) continue; const dx = o.x - x, dy = o.y - y, l = len(dx, dy) || 1, w = Math.sin(v * Math.PI) * (i % 2 ? 26 : -26), s = 8 - i * 0.4; p3(e.cube ? 'box' : 'ball', i % 3 ? 0 : 1, i % 2 ? '#8a5cff' : '#59f2a1', x + dx * v - dy / l * w, y + dy * v + dx / l * w, z + 24 + Math.sin(v * Math.PI) * 46, s, s, s, v * 9, v * 7); } },
+  clock(u, x, y, z) { const s = pop3(u, 7, 5), h = z + 74, a0 = -u * 5; p3('disc', 2, '#9fe4ff', x, y, h, 58 * s, 20, 58 * s, 0, 0, 0, 0.55); p3('fat', 0, '#f0b83c', x, y, h, 58 * s, 26, 58 * s); for (let i = 0; i < 12; i++) { const a = i * TAU / 12; p3('box', 1, i % 3 ? '#dff6ff' : '#fcee0a', x + Math.cos(a) * 46 * s, y + Math.sin(a) * 46 * s, h + 3, (i % 3 ? 4 : 8) * s, 2, 2.4 * s, -a); } for (const [L, a, c] of [[42, a0, '#ff2a55'], [28, a0 / 12 - 1, '#ffffff']]) p3('box', 1, c, x + Math.cos(a) * L * 0.5 * s, y + Math.sin(a) * L * 0.5 * s, h + 7, L * 0.5 * s, 2.5, 3.4, -a); p3('tube', 2, '#7fdfff', x, y, z, 58 * s, 74, 58 * s, 0, 0, 0, 0.3); },
+  bolt(u, x, y, z, e) { if (u > 0.7 && Math.floor(e.t * 40) % 2) return; const w = 6 * (1 - u) + 1.5, sd = Math.floor(e.t * 24); zig3('#ffffff', x, y, z + 330, x, y, z + 6, w, 8, sd, 30); zig3('#7fdfff', x, y, z + 330, x, y, z + 6, w * 0.6, 8, sd + 5, 44); p3('disc', 2, '#7fdfff', x, y, z + 4, 60 * ez(u), 20, 60 * ez(u), 0, 0, 0, 1 - u); burst3('rock', 1, '#dff8ff', x, y, z + 14, u, 8, 70, 4); },
+  bass(u, x, y, z) { const s = 1 - u; for (let i = 0; i < 36; i++) { const a = i / 36 * TAU, r = 40 + ez(u) * 140, h = (14 + 40 * Math.abs(Math.sin(i * 2.3))) * s; p3('box', i % 3 ? 0 : 1, i % 2 ? '#ff7ad9' : '#7fdfff', x + Math.cos(a) * r, y + Math.sin(a) * r, z + h, 4, h, 7, -a); } p3('ring', 1, '#ff7ad9', x, y, z + 6, 34 + ez(u) * 140, 40 * s, 34 + ez(u) * 140); },
+  slam(u, x, y, z) { const s = clamp((1 - u) * 2.2, 0, 1); for (let i = 0; i < 12; i++) { const a = i * TAU / 12 + 0.2, v = clamp(u * 4 - (i % 2) * 0.4, 0, 1), r = 46 + (i % 2) * 34; p3('spike', 0, i % 2 ? '#8a7a66' : '#fcee0a', x + Math.cos(a) * r, y + Math.sin(a) * r, z - 6, 13 * v, (24 + (i % 3) * 9) * v * s, 13 * v, a * 3, 0, 0.35 - 0.2 * (i % 2)); } p3('ring', 1, '#fff2a0', x, y, z + 5, 30 + 120 * ez(u), 40 * s, 30 + 120 * ez(u)); burst3('rock', 0, '#6a6258', x, y, z + 16, u, 10, 110, 8); },
+  popup(u, x, y, z) { const s = pop3(u, 9, 5), h = z + 62 + u * 18; p3('box', 0, '#f4f7ff', x, y, h, 38 * s, 27 * s, 4 * s, 0, -0.5); p3('box', 1, '#0090c0', x, y + 3, h + 19 * s, 38 * s, 7 * s, 4.6 * s, 0, -0.5); p3('box', 1, '#ff2a55', x + 29 * s, y + 4, h + 19 * s, 6 * s, 5 * s, 6 * s, 0, -0.5); },
+  spore(u, x, y, z, e) { for (let i = 0; i < 11; i++) { const a = i * 2.4 + (e.s || 0), r = 18 + u * 54, s = (9 - i * 0.3) * (1 - u) + 1.5; p3('ball', i % 3 ? 0 : 1, i % 2 ? '#b066ff' : '#ff2a8a', x + Math.cos(a) * r, y + Math.sin(a) * r, z + 14 + u * (24 + i * 5), s, s, s); } },
+  soul(u, x, y, z, e) { const s = pop3(u, 6, 3); for (let i = 0; i < 7; i++) { const k = i / 6, w = Math.sin(e.t * 9 + i * 0.8) * 9 * k, r = 21 * (1 - k * 0.78) * s; p3('ball', i ? 0 : 1, i ? '#59f2a1' : '#eafff3', x + w, y, z + 30 + u * 60 + (i ? 14 - i * 11 + 34 : 40) * s, r, r, r); } for (const i of [0, 1, 2]) { const v = (u * 1.6 + i / 3) % 1; p3('ring', 1, '#59f2a1', x, y, z + v * 110, 44 * s * (1 - v * 0.4), 20, 44 * s * (1 - v * 0.4)); } },
+  drill(u, x, y, z) { const s = clamp((1 - u) * 2.4, 0, 1); for (let i = 0; i < 12; i++) { const a = i * TAU / 12 + u * 6, r = 14 + 40 * u; spk3(0, i % 2 ? '#ff6b6b' : '#c9d2e0', x + Math.cos(a) * r, y + Math.sin(a) * r, z + 10 + i * 3, 26 * s, 7 * s, a + 1.1, 0.4); } p3('fat', 1, '#ff6b6b', x, y, z + 8, (18 + 46 * u) * s, 20 * s, (18 + 46 * u) * s); },
+  ghost(u, x, y, z) { for (const s of [-1, 1]) { const q = 34 * (1 - u * 0.3), xx = x + s * (10 + u * 48); for (const h of [6, 20, 34]) p3('ring', h === 20 ? 1 : 2, s < 0 ? '#29e0d0' : '#ffffff', xx, y, z + h, q, 30, q, 0, 0, 0, 1 - u); } },
+};
+const EX3 = { // the whole move, 1.15 s: x, y the caster, f the target
+  dash(u, x, y, z, e, f, t) { const s = clamp((1 - u) * 2.6, 0, 1), c = t.s.c.color; for (let i = 0; i < 14; i++) { const a = i / 14 * TAU, r = 34 + ez(u) * 56; spk3(i % 2 ? 0 : 1, i % 2 ? '#ff5a1a' : '#ffd23a', x + Math.cos(a) * r, y + Math.sin(a) * r, z + 12, 44 * s, 12 * s, a, 0.35); } if (f) { const a = Math.atan2(f.y - y, f.x - x), L = len(f.x - x, f.y - y); for (let i = 0; i < 3; i++) { const v = clamp(u * 2.4 - i * 0.35, 0, 1); if (!v || v >= 1) continue; const d = 40 + (L - 40) * ez(v); for (const w of [-1, 1]) p3('box', 1, i % 2 ? '#ffffff' : '#ff3b2a', x + Math.cos(a) * d - Math.cos(a + w * 0.75) * 24, y + Math.sin(a) * d - Math.sin(a + w * 0.75) * 24, z + 22, 28, 5, 7, -(a + w * 0.75)); } } },
+  shield(u, x, y, z, e, f, t) { const c = t.s.c.color; for (let i = 0; i < 8; i++) { const v = ez(clamp(u * 3.2 - i * 0.16, 0, 1)), a = i / 8 * TAU + u * 1.4, r = 52 + (1 - v) * 90; if (v) p3('hex', 0, i % 2 ? c : '#dff3ff', x + Math.cos(a) * r, y + Math.sin(a) * r, z + 30 + (1 - v) * 80, 22 * v * pop3(u, 9, 4), 24 * v * pop3(u, 9, 4), 22, -a + H90); } p3('tube', 2, '#8fd0ff', x, y, z, 58, 60 * pop3(u, 4, 3), 58, 0, 0, 0, 0.5); p3('ring', 1, '#8fd0ff', x, y, z + 5, 62, 40, 62); },
+  shadow(u, x, y, z, e, f) { const X0 = e.x0, Y0 = e.y0; burst3('feather', 0, ['#3a1f6a', '#7a3fd0', '#b066ff'], X0, Y0, z + 26, u, 14, 90, 13); p3('disc', 2, '#7a3fd0', X0, Y0, z + 4, 60 * (1 - u), 20, 60 * (1 - u)); if (f && u > 0.2) FX3.slash((u - 0.2) / 0.8, f.x, f.y, z, e); },
+  warp(u, x, y, z, e, f) { const q = f || { x, y }, s = pop3(u, 6, 3); for (const [r, d, w] of [[74, 1, 34], [52, -1.6, 26], [96, 0.6, 18]]) p3('ring', r === 96 ? 2 : 1, r === 52 ? '#ffffff' : '#29e0d0', q.x, q.y, z + 6 + (r === 52 ? 46 * ez(u) : 0), r * s, w, r * s, u * 4 * d, 0, 0, 0.8); for (let i = 0; i < 12; i++) { const a = i * TAU / 12 + u * 2.4, r = 74 * s; p3('box', i % 2 ? 0 : 1, i % 2 ? '#1d9a92' : '#c9fff8', q.x + Math.cos(a) * r, q.y + Math.sin(a) * r, z + 10 + (i % 3) * 16 * ez(u) + u * 34, 7 * s, 7 * s, 7 * s, a + u * 7, u * 6); } p3('tube', 2, '#29e0d0', q.x, q.y, z, 74 * s, 90 * ez(u), 74 * s, 0, 0, 0, 0.45 * (1 - u)); },
+  mark(u, x, y, z, e, f) { const q = f || { x, y }; FX3.aim(u, q.x, q.y, z, e); if (u < 0.6) p3('tube', 2, '#ff5a2a', q.x, q.y, z, 5, 300, 5, 0, 0, 0, 1); seg3(1, '#ffa53d', x, y, z + 26, x + (q.x - x) * ez(Math.min(1, u * 3)), y + (q.y - y) * ez(Math.min(1, u * 3)), z + 26, 1.6 * clamp((1 - u) * 3, 0, 1) + 0.1); },
+  zoomies(u, x, y, z, e, f) { const s = pop3(u, 7, 4), bl = Math.min(1, u * 5); for (const i of [-1, 1]) { p3('ball', 1, '#fcee0a', x + i * 24, y - 6, z + 92, 17 * s, 17 * s * bl, 9 * s, 0, -0.5); p3('ball', 0, '#0b0b14', x + i * 24, y + 5, z + 96, 5 * s, 14 * s * bl, 4 * s, 0, -0.5); p3('spike', 0, '#ff9f1a', x + i * 32, y - 4, z + 106, 14 * s, 13 * s, 10 * s, 0, 0, -i * 0.35); } FX3.claw(u, x, y + 20, z, e); for (let i = 0; i < 3; i++) zig3(i % 2 ? '#fcee0a' : '#ff9f1a', x - 90, y - 34 + i * 34, z + 12, x - 90 + 180 * ez(u), y - 34 + i * 34, z + 12, 3.5 * s + 0.2, 7, i * 3 + 1, 20); },
+  revive(u, x, y, z, e) { FX3.soul(u, x, y, z, e); burst3('feather', 0, ['#dfe4ea', '#9aa3ad'], x, y, z + 20, u, 10, 80, 11); },
+  quake(u, x, y, z, e, f, t) { const dn = clamp(u / 0.24, 0, 1), h = z + 36 + (1 - dn * dn) * 230, s = u < 0.24 ? 1 : clamp(1 - (u - 0.45) * 4, 0, 1), c = t.s.c.color; if (s) { p3('box', 0, '#97a6bd', x, y, h + 16, 33 * s, 26 * s, 27 * s, 0.25); for (let i = 0; i < 4; i++) p3('box', 0, i % 2 ? '#b9c6d8' : '#a9b7ca', x - 24 * s + i * 16 * s, y + 17 * s, h - 9, 8 * s, 14 * s, 13 * s, 0.25); p3('box', 0, c, x, y - 4, h + 50 * s, 26 * s, 12 * s, 22 * s, 0.25); p3('fat', 1, '#fcee0a', x, y - 4, h + 62 * s, 24 * s, 20 * s, 24 * s); } if (u > 0.2) { const v = (u - 0.2) / 0.8; FX3.slam(v, x, y, z, e); for (let i = 0; i < 16; i++) { const a = i * TAU / 16, r = 120 + 40 * (i % 2), q = clamp(v * 4 - 0.7, 0, 1) * clamp((1 - v) * 3, 0, 1); p3('spike', 0, i % 2 ? c : '#6a6258', x + Math.cos(a) * r, y + Math.sin(a) * r, z - 6, 15 * q, 30 * q, 15 * q, a, 0, 0.4); } } },
+  grab(u, x, y, z, e, f, t) { if (!f) return; const k = u < 0.35 ? ez(u / 0.35) : 1, s = clamp((1 - u) * 4, 0, 1), c = t.s.c.color; for (const w of [-1, 0, 1]) { const dx = f.x - x, dy = f.y - y, l = len(dx, dy) || 1; for (let i = 0; i < 12; i++) { const v = i / 11 * k, o = Math.sin(v * Math.PI) * (w * 44 + Math.sin(e.t * 9 + i * 0.7 + w) * 8), r = (10 - i * 0.35) * s; p3('ball', 0, i % 2 ? c : '#3a4660', x + dx * v - dy / l * o, y + dy * v + dx / l * o, z + 18 + Math.sin(v * Math.PI) * 30, r, r, r); } } if (k === 1) for (let i = 0; i < 6; i++) { const a = i * TAU / 6 + 0.3; p3('spike', 0, '#dfe8f4', f.x + Math.cos(a) * 44, f.y + Math.sin(a) * 44, z + 6, 10 * s, 28 * s, 10 * s, -a, 0, 0.85); } },
+  pull(u, x, y, z, e, f) { if (!f) return; const g = nearestGate(f.x, f.y), a = Math.atan2(g.y - f.y, g.x - f.x), s = pop3(u, 7, 4); for (let i = 0; i < 5; i++) { const v = (u * 1.7 + i / 5) % 1, d = v * 150, r = (46 - v * 22) * s; p3('fat', i % 2 ? 0 : 1, i % 2 ? '#ff2a55' : '#7fdfff', f.x + Math.cos(a) * d, f.y + Math.sin(a) * d, z + 30, r, r * 0.7, r, -a, 0, H90); } for (let i = 0; i < 3; i++) zig3(i ? '#7fdfff' : '#ffffff', x, y, z + 26, f.x, f.y, z + 26, 2.6 * s + 0.2, 9, Math.floor(e.t * 20) + i * 7, 20); },
+  drain(u, x, y, z, e, f) { if (!f) return; const o = { o: { x, y }, cube: 1, t: e.t }; FX3.drain(u, f.x, f.y, z, o); FX3.drain(clamp(u * 1.3 - 0.2, 0, 1), f.x, f.y, z + 20, o); const s = pop3(u, 7, 4); for (let i = 0; i < 8; i++) { const a = i * TAU / 8 - u * 5; p3('box', 1, '#29e0d0', f.x + Math.cos(a) * 50, f.y + Math.sin(a) * 50, z + 12 + (i % 2) * 24, 8 * s, 2 * s, 5 * s, -a); } },
+  slow(u, x, y, z, e, f) { const q = f || { x, y }; FX3.clock(u, q.x, q.y, z, e); },
+  heal(u, x, y, z) { const s = clamp((1 - u) * 5, 0, 1); for (let i = 0; i < 8; i++) { const v = ez(clamp(u * 2.2 - i * 0.09, 0, 1)), a = i * TAU / 8 + v * 3, r = 160 - 112 * v; p3(i % 2 ? 'gear' : 'hex', 0, ['#ff9a4d', '#4fb8ad', '#d9c08a', '#c25b5b'][i % 4], x + Math.cos(a) * r, y + Math.sin(a) * r, z + 24 + (1 - v) * 70, 17 * s, 17 * s, 17 * s, -a + H90, 0, u * 9); } for (let i = 0; i < 4; i++) { const v = (u * 1.5 + i / 4) % 1; p3('ring', 1, '#59f2a1', x, y, z + v * 100, 50 * s, 26, 50 * s); } for (const [w, h] of [[16, 5], [5, 16]]) p3('box', 1, '#59f2a1', x, y, z + 118, w * s, h * s, 5 * s, 0, -0.4); },
+  sling(u, x, y, z, e, f) { if (!f) return; const v = clamp(u / 0.4, 0, 1); if (v < 1) { p3('rock', 0, '#c9cfd8', x + (f.x - x) * v, y + (f.y - y) * v, z + 26 + Math.sin(v * Math.PI) * 150, 24, 24, 24, v * 9, v * 7); for (let i = 1; i < 5; i++) { const w = Math.max(0, v - i * 0.06); p3('ring', 2, '#ffffff', x + (f.x - x) * w, y + (f.y - y) * w, z + 26 + Math.sin(w * Math.PI) * 150, 18, 16, 18, 0, 0, 0, 0.6 - i * 0.1); } } else { const w = (u - 0.4) / 0.6; burst3('rock', 0, ['#e3e9ef', '#a9b2c0', '#f6c343'], f.x, f.y, z + 20, w, 18, 130, 13); p3('ring', 1, '#ffffff', f.x, f.y, z + 6, 130 * ez(w), 40 * (1 - w), 130 * ez(w)); } },
+  parasite(u, x, y, z, e, f) { const q = f || { x, y }, s = pop3(u, 6, 3); FX3.spore(u, q.x, q.y, z, e); for (let i = 0; i < 6; i++) { const a = i * TAU / 6 + u, w = 0.9 + 0.5 * Math.sin(e.t * 10 + i); p3('spike', 0, i % 2 ? '#7a2fc0' : '#ff2a8a', q.x + Math.cos(a) * 52, q.y + Math.sin(a) * 52, z, 11 * s, 36 * s, 11 * s, -a, 0, w); } },
+  copy(u, x, y, z, e, f) { const s = pop3(u, 6, 3); for (let i = 0; i < 12; i++) { const a = i * TAU / 12 + u * 5, r = (56 + 12 * Math.sin(e.t * 9 + i * 2)) * s, q = (9 + 4 * Math.sin(e.t * 7 + i * 1.7)) * s; p3('ball', i % 4 ? 0 : 1, ['#ff7ad9', '#29e0ff', '#c9b6ff'][i % 3], x + Math.cos(a) * r, y + Math.sin(a) * r, z + 24 + 16 * Math.sin(u * 9 + i), q, q, q); } },
+};
+// carried weapon chips, and the same signature a BOSS wears all the time (b: bigger, always lit)
+const orb3 = (n, r, sp, f) => (t, x, y, z, q, b) => { const k = b || 1; for (let i = 0; i < n; i++) { const a = q * sp + i * TAU / n; f(x + Math.cos(a) * r * k, y + Math.sin(a) * r * k, z + (20 + 4 * Math.sin(q * 2.4 + i * 1.9)) * k, a, i, q, k, t); } };
+const AURA3 = {
+  david: orb3(6, 50, 0.9, (x, y, z, a, i, q, k) => p3('rock', 0, i % 2 ? '#e3e9ef' : '#f6c343', x, y, z, 8 * k, 7 * k, 8 * k, q + i, q * 0.7)),
+  theseus: orb3(5, 50, 1.4, (x, y, z, a, i, q, k) => p3(i % 2 ? 'gear' : 'hex', 0, ['#ff9a4d', '#4fb8ad', '#d9c08a', '#c25b5b', '#a9b7c6'][i], x, y, z, 10 * k, 10 * k, 10 * k, -a + H90, 0, q * 2)),
+  sheep: orb3(7, 48, 0.8, (x, y, z, a, i, q, k) => { const s = (7 + (i % 3) * 2) * k; p3('ball', 0, i % 2 ? '#e9dcff' : '#c9a7ff', x, y, z - 6 * k, s, s * 0.8, s); }),
+  nova(t, x, y, z, q, b) { const k = b || 1; for (let i = 0; i < 4; i++) { const a = q * 2 + i * TAU / 4, r = 46 * k; zig3(t.onRing ? '#ffffff' : '#00f0ff', x + Math.cos(a) * r, y + Math.sin(a) * r, z + 14 * k, x + Math.cos(a + 0.7) * r, y + Math.sin(a + 0.7) * r, z + 14 * k, 1.8 * k, 4, Math.floor(q * 10) + i, 7 * k); } },
+  twins(t, x, y, z, q, b) { const k = b || 1, s = Math.max(60, len(t.vx, t.vy)); for (const i of [1, 2]) p3('ring', 2, i === 1 ? '#29e0d0' : '#ffffff', x - t.vx / s * 13 * i, y - t.vy / s * 13 * i, z + 18 * k, 36 * k, 34, 36 * k, 0, 0, 0, 0.9 / i); if (b) for (const i of [0, 1]) { const a = q * 1.2 + i * Math.PI; p3('box', i, i ? '#ff2a55' : '#29e0d0', x + Math.cos(a) * 52 * k, y + Math.sin(a) * 52 * k, z + 28 * k, 4 * k, 11 * k, 4 * k, q); } },
+  rider(t, x, y, z, q, b) { const sp = len(t.vx, t.vy), k = b || 1; if (sp < 260 && !b) return; const a = sp > 40 ? Math.atan2(-t.vy, -t.vx) : q, L = clamp(sp * 0.08, b ? 20 : 0, 56) * (0.85 + 0.15 * Math.sin(q * 60)); for (const w of [-14, 14]) { const px = x + Math.cos(a) * 34 * k - Math.sin(a) * w * k, py = y + Math.sin(a) * 34 * k + Math.cos(a) * w * k; spk3(1, '#ff7a1a', px, py, z + 14 * k, L * k, 10 * k, a, 0.1); spk3(1, '#fff2b0', px, py, z + 15 * k, L * 0.55 * k, 6 * k, a, 0.1); } },
+  berserker(t, x, y, z, q, b) { const k = b || 1, h = b ? 0.7 : 1 - clamp(t.hp / t.s.maxHp, 0, 1); if (h < 0.15) return; for (let i = 0; i < 12; i++) { const a = i / 12 * TAU + q * 0.6; p3('spike', 1, i % 2 ? '#ff2a55' : '#ff7a2a', x + Math.cos(a) * 42 * k, y + Math.sin(a) * 42 * k, z, 7 * k, (12 + 8 * Math.sin(q * 16 + i * 2)) * (0.5 + h) * k, 7 * k, -a, 0, -0.45); } },
+  raven(t, x, y, z, q, b) { if (t.cpAge > 8 && !b) return; orb3(9, 48, 2.0, (X, Y, Z, a, i, q2, k) => p3('feather', 0, i % 2 ? '#4b2a80' : '#8a4fe0', X, Y, Z, 11 * k, 11 * k, 11 * k, -a, -0.5, 0.4 + 0.3 * Math.sin(q2 * 5 + i)))(t, x, y, z, q, b); },
+  erin(t, x, y, z, q, b) { if (t.hp >= t.s.maxHp * 0.4 && !b) return; orb3(3, 54, 1.5, (X, Y, Z, a, i, q2, k) => p3('hex', 0, i ? '#ffe23a' : '#fcee0a', X, Y, Z + 4, 17 * k, 21 * k, 16 * k, -a + H90))(t, x, y, z, q, b); },
+  guardian(t, x, y, z, q, b) { if (!(t.shieldT > 0) && !b) return; orb3(6, 56, 0.8, (X, Y, Z, a, i, q2, k) => p3('hex', 0, i % 2 ? '#8fd0ff' : '#eef6ff', X, Y, Z + 6, 19 * k, 22 * k, 16 * k, -a + H90))(t, x, y, z, q, b); },
+  spam(t, x, y, z, q, b) { if (t.cpT > 0 && !b) return; orb3(b ? 5 : 2, 52, 1.4, (X, Y, Z, a, i, q2, k) => { p3('box', 0, '#f4f7ff', X, Y, Z + 6, 11 * k, 9 * k, 2 * k, -a + H90); p3('box', 1, i % 2 ? '#ff2a55' : '#0090c0', X, Y, Z + 13 * k + 4, 11 * k, 2.4 * k, 2.6 * k, -a + H90); })(t, x, y, z, q, b); },
+  rex(t, x, y, z, q, b) { if (t.cpT > 0 && !b) return; orb3(4, 52, 2.4, (X, Y, Z, a, i, q2, k) => p3('box', i % 2, i % 2 ? '#fcee0a' : '#c2413f', X, Y, Z - 4, 9 * k, 8 * k, 11 * k, -a))(t, x, y, z, q, b); },
+  host(t, x, y, z, q, b) { if (t.cpT > 0 && !b) return; orb3(b ? 7 : 5, 48, 1.3, (X, Y, Z, a, i, q2, k) => { const s = (5 + 1.8 * Math.sin(q2 * 7 + i)) * k; p3('ball', i % 2, i % 2 ? '#c98aff' : '#8a3fd8', X, Y, Z, s, s, s); })(t, x, y, z, q, b); },
+  jack(t, x, y, z, q, b) { if (!(t.cpEx > 0) && !b) return; const k = b || 1; p3('ring', 1, '#ffa53d', x, y, z + 8, 50 * k, 30, 50 * k); orb3(4, 56, 1.1, (X, Y, Z, a, i, q2, k2) => spk3(0, '#ffa53d', X, Y, Z - 6, 20 * k2, 7 * k2, a + Math.PI))(t, x, y, z, q, b); },
+  dj(t, x, y, z, q, b) { const k = b || 1; for (let i = 0; i < 16; i++) { const a = i / 16 * TAU, h = (5 + 13 * Math.abs(Math.sin(q * 7 + i * 1.7)) * (t.cpT < 1.5 || b ? 1.4 : 0.8)) * k; p3('box', i % 2, i % 2 ? '#ff7ad9' : '#4fb8e8', x + Math.cos(a) * 47 * k, y + Math.sin(a) * 47 * k, z + h, 3.4 * k, h, 5 * k, -a); } },
+  tesla(t, x, y, z, q, b) { const k = b || 1, n = t.cpT < 1.2 || b ? 4 : 1; for (let i = 0; i < n; i++) { const a = Math.floor(q * 10 + i * 3) * 2.4 + i; zig3('#dff8ff', x + Math.cos(a) * 34 * k, y + Math.sin(a) * 34 * k, z + 30 * k, x + Math.cos(a) * 66 * k, y + Math.sin(a) * 66 * k, z + 6 * k, 1.8 * k, 4, Math.floor(q * 20) + i, 10 * k); } orb3(3, 50, 1, (X, Y, Z, a, i, q2, k2) => { p3('fat', 0, '#4a86b8', X, Y, Z, 8 * k2, 8 * k2, 8 * k2); p3('ball', 1, '#7fdfff', X, Y, Z + 8 * k2, 4.5 * k2, 4.5 * k2, 4.5 * k2); })(t, x, y, z, q, b); },
+  mage(t, x, y, z, q, b) { const k = b || 1, a0 = b ? 1 : clamp(2.5 - t.cpAge, 0, 1); if (!a0) return; p3('ring', 1, '#29e0d0', x, y, z + 8, 54 * k * a0, 30, 54 * k * a0, q); orb3(8, 56, 0.9, (X, Y, Z, a, i, q2, k2) => p3('box', i % 2, i % 2 ? '#c9fff8' : '#1d9a92', X, Y, Z, 5 * k2 * a0, 5 * k2 * a0, 5 * k2 * a0, q2 * 2 + i, q2))(t, x, y, z, q, b); },
+  assassin: orb3(3, 54, 2.6, (x, y, z, a, i, q, k) => p3('claw', 0, '#b066ff', x, y, z, 14 * k, 14 * k, 14 * k, -a, -H90 + 0.3)), hunter: orb3(4, 54, 1.4, (x, y, z, a, i, q, k) => spk3(0, i % 2 ? '#ffa53d' : '#e8d8b0', x, y, z, 26 * k, 6 * k, a + H90)), undead: orb3(6, 50, 1, (x, y, z, a, i, q, k) => p3('ball', i % 2, i % 2 ? '#59f2a1' : '#cfd6de', x, y, z + 6 * Math.sin(q * 3 + i), 6 * k, 8 * k, 6 * k)),
+  cactus: orb3(10, 48, 0.5, (x, y, z, a, i, q, k) => spk3(0, i % 2 ? '#59f2a1' : '#c9ff7a', x, y, z - 8, 20 * k, 6 * k, a, 0.25)), octo: orb3(8, 46, 0.4, (x, y, z, a, i, q, k) => { for (let j = 0; j < 4; j++) { const r = j * 9 * k, w = a + Math.sin(q * 4 + i - j * 0.7) * 0.22, s = (8 - j * 1.6) * k; p3('ball', 0, j % 2 ? '#29b8d8' : '#29e0ff', x + Math.cos(w) * r, y + Math.sin(w) * r, z - 8 * k + Math.sin(q * 4 + i - j) * 4 * k, s, s, s); } }),
+  rat: orb3(3, 52, 3, (x, y, z, a, i, q, k) => { spk3(0, '#c9d2e0', x, y, z, 30 * k, 11 * k, a, 0.1); p3('fat', 0, '#ff6b6b', x, y, z, 9 * k, 9 * k, 9 * k, -a, 0, H90); }), mechcat: orb3(5, 52, 1.8, (x, y, z, a, i, q, k) => p3('claw', 0, i % 2 ? '#ff9f1a' : '#fff0c8', x, y, z, 11 * k, 11 * k, 11 * k, -a, -1.2)),
+  maiden: orb3(8, 52, 0.7, (x, y, z, a, i, q, k) => p3('spike', 0, i % 2 ? '#d8b46a' : '#6a4fc0', x, y, z - 18 * k, 7 * k, 20 * k, 7 * k, -a, 0, 0.35)), chrono: orb3(4, 54, 0.9, (x, y, z, a, i, q, k) => p3('gear', i % 2, i % 2 ? '#7fdfff' : '#f0b83c', x, y, z, 11 * k, 11 * k, 11 * k, -a + H90, 0, q * 3)),
+  proteus: orb3(9, 50, 1.2, (x, y, z, a, i, q, k) => { const s = (6 + 3 * Math.sin(q * 5 + i * 2)) * k; p3('ball', i % 4 ? 0 : 1, ['#ff7ad9', '#29e0ff', '#c9b6ff'][i % 3], x, y, z, s, s * 1.1, s); }),
+};
+function hostBody(x, y, z, q, r, hurt) { // the parasite itself: a glowing egg hovering over its top, swirl core, claws under the shell
+  const h = z + r * 2.1 + Math.sin(q * 1.8) * 5, s = r * 0.95, w = 0.12 * Math.sin(q * 1.3); p3('egg', hurt ? 1 : 0, hurt ? '#ffffff' : '#a98fd0', x, y, h, s, s, s, q * 0.5, 0, w);
+  p3('fat', 0, '#5a2f9a', x, y, h - s * 0.62, s * 0.92, s * 1.6, s * 0.92, q * 0.5, 0, w); for (let i = 0; i < 9; i++) { const a = i * 0.7 - q * 3, d = s * (0.08 + i * 0.05), px = s * 1.0, sz = s * (0.13 - i * 0.008); p3('ball', 1, i % 3 ? '#b066ff' : '#ff7ad9', x + Math.cos(a) * d, y + px, h - s * 0.12 + Math.sin(a) * d, sz, sz, sz); }
+  for (const e of [-1, 1]) p3('ball', 1, '#ff2a55', x + e * s * 0.34, y + s * 0.78, h + s * 0.5, s * 0.13, s * 0.15 * (Math.sin(q * 0.9) > 0.97 ? 0.1 : 1), s * 0.08);
+  for (let i = 0; i < 6; i++) { const a = i * TAU / 6 + q * 0.5; p3('spike', 0, i % 2 ? '#7a3fd0' : '#ff5cc8', x + Math.cos(a) * s * 0.82, y + Math.sin(a) * s * 0.82, h - s * 0.8, s * 0.16, s * 0.42, s * 0.16, -a, 0, Math.PI - 0.5 - 0.25 * Math.sin(q * 3 + i)); } p3('tube', 2, '#b066ff', x, y, z + 10, s * 0.7, h - z - s, s * 0.7, 0, 0, 0, 0.35); }
+const DEB = [['#8296b4', '#2c3850', '#fcd60a'], ['#f4eadf', '#b01f4a', '#ff5cc8'], ['#8296b4', '#ff1f45', '#20263a'], ['#7fff9e', '#2f8a5a', '#e9ffd0'], ['#4a2f7a', '#ff5cc8', '#1a1230'], ['#35d8ff', '#2b2f8c', '#fcd60a'], ['#59b84a', '#ff5cc8', '#c9ff7a'], ['#20162e', '#ff2a55', '#6a5a80'], ['#6a5a80', '#b066ff', '#29e0ff']], SOFT = [0, 1, 0, 1, 0, 0, 1, 0, 0];
+function show3() { P3L = []; const now = performance.now(), T = G.track, zOf = t => { const z = T ? tfZ(t) : null; return z ? z.z : 0; };
+  if (G.deb) { G.deb = G.deb.filter(d => (now - d.at) < 900); for (const d of G.deb) { const u = (now - d.at) / 900, c = DEB[d.k] || DEB[0]; burst3(SOFT[d.k] ? 'ball' : 'rock', 0, c, d.x, d.y, d.z + 18, u, 16, 96, SOFT[d.k] ? 9 : 10, d.s); if (SOFT[d.k]) p3('disc', 2, c[0], d.x, d.y, d.z + 3, 52 * ez(u), 20, 52 * ez(u), 0, 0, 0, 1 - u); else burst3('box', 1, c[2], d.x, d.y, d.z + 18, u, 6, 120, 3.4, d.s + 1); } }
+  if (G.xs) { G.xs = G.xs.filter(e => now - e.at < 1150); for (const e of G.xs) { const u = (now - e.at) / 1150, t = e.top; e.t = (now - e.at) / 1000; if (EX3[e.kind]) EX3[e.kind](u, t.x, t.y, zOf(t), e, e.foe && !e.foe.dead ? e.foe : null, t); } }
+  if (G.cfx) for (const e of G.cfx) { const u = clamp(e.t / e.d, 0, 1), o = e.at || e; if (FX3[e.k]) FX3[e.k](u, o.x, o.y, e.at ? zOf(e.at) : zOf(G.tops[0]), e); }
+  const B = T && !T.noBoss ? T.boss : null; for (const t of new Set([...G.tops, B])) { if (!t || t.dead || t.falling > 0 || t.mob || t.ghost > 0) continue; const hid = t.side === 1 && !T && (G.phase === 'launch' || G.phase === 'count'); if (hid) continue; if (t !== B && t.chip && AURA3[t.chip.id]) AURA3[t.chip.id](t, t.x, t.y, zOf(t), G.time); }
+  if (B && !B.dead && !(B.falling > 0) && (T.zone !== 'track' || Math.abs(B.y - G.tops[0].y) < 900)) { const id = baseCls(B.build.c), k = (B.rad || TR) / TR * 1.12; if (AURA3[id]) AURA3[id](B, B.x, B.y, zOf(B), G.time, k); if (id === 'host') hostBody(B.x, B.y, zOf(B), G.time, B.rad || TR, B.flash > 0); }
+  return P3L; }
 function t3Labels(g) { // words and small bars that belong to the gimmicks (the bodies are 3D)
   const say = (x, y, z, tx, col, sz = 13) => { g.setZ(z); upright(g, x, y, () => { g.font = `italic 900 ${sz}px Rajdhani, SpinTC, sans-serif`; g.textAlign = 'center'; g.lineJoin = 'round'; g.lineWidth = 4; g.strokeStyle = '#05060a'; g.strokeText(tx, 0, 0); g.fillStyle = col; g.fillText(tx, 0, 0); }); g.setZ(0); };
   for (const P of PROPS) { if (P.dead) continue; const v = camDiff(P.x - PSP.camx, P.y - PSP.camy).y; if (v < -1300 || v > 520) continue; const z = P.deck ? deckLv(P.deck) * FLOOR_Z : 0;
@@ -7905,7 +7772,7 @@ function t3Labels(g) { // words and small bars that belong to the gimmicks (the 
 // v0.63: for an EX or a knock-out the camera swings low round that top. It steers the game's own camera, so words and bars painted on #cv stay in place.
 const lerp = (a, b, k) => a + (b - a) * k;
 const CINE = { w: 0, yaw: 0, id: null, dir: 1, ko: null, last: 0, x: 0, y: 0, big: 1, ay: 480 };
-function t3Ko(t) { t.koAt = G.time; if (t.mob || onTrack() || (G.track && G.track.mobs.includes(t))) return; CINE.ko = { t: 1.25, g: G, top: t }; }
+function t3Ko(t) { t.koAt = G.time; if (t.mob && T3.on) { const z = tfZ(t); (G.deb = G.deb || []).push({ x: t.x, y: t.y, z: z ? z.z : 0, k: t.mobSkin || 0, at: performance.now(), s: Math.random() * 9 }); } if (t.mob || onTrack() || (G.track && G.track.mobs.includes(t))) return; CINE.ko = { t: 1.25, g: G, top: t }; }
 function t3Cine(cam) { const C = CINE, now = performance.now(), dt = clamp((now - C.last) / 1000, 0, 0.05); C.last = now; if (!T3.on || !SETTINGS.camFollow || two) { C.w = C.yaw = 0; C.ko = null; return cam; }
   const F = G.exFreeze, K0 = C.ko; let on = null, pr = 0, A = 0; if (K0 && (K0.g !== G || (K0.t -= dt) <= 0)) C.ko = null;
   if (C.ko) { on = C.ko.top; pr = 1 - C.ko.t / 1.25; A = 1.15; C.ay = 660; } else if (F && F.top) { on = F.top; pr = clamp(1 - F.t / F.max, 0, 1); A = onTrack() ? 0.45 : 1.2; C.ay = 640; } // an EX keeps clear of the cut-in band
@@ -8019,7 +7886,7 @@ function render() {
     const F = G.exFreeze, k = 1 - F.t / F.max, tp = F.top;
     if (!t3) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgba(0,0,0,${0.5 * Math.min(1, k * 6)})`; g.fillRect(0, 0, cv.width, cv.height); g.restore();
     drawTopWorld(g, tp); } // in 3D the stage lights go down around the caster instead
-    drawExAnim(g, F.kind, tp, F.foe, k);
+    if (!t3) drawExAnim(g, F.kind, tp, F.foe, k);
   }
   viewK = 1; VIEW_K = vk0; g = ctx;
   g.setTransform(scale, 0, 0, scale, 0, 0);
@@ -8034,7 +7901,7 @@ function render() {
     }
   }
   if (G.track) bossAlarm(g);
-  if (G.weather) drawWeather(g);
+  if (G.weather && !t3) drawWeather(g);
   if (G.flash > 0) { g.fillStyle = `rgba(${G.flashCol || '255,255,255'},${T3.on && CINE.ko ? Math.min(0.2, G.flash) : Math.min(0.55, G.flash * 2)})`; g.fillRect(0, 0, W, H); if (G.flash <= 0.02) G.flashCol = null; }
   if (G.rgb > 0 && !t3) { // glitch: a few horizontal slices slide sideways, plus a ghost copy offset left/right
     const k = Math.min(1, G.rgb / 0.16); g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
