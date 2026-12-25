@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>SPIN! SPIN! v0.63.0</title>
+<title>SPIN! SPIN! v0.64.0</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#05050a"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SPIN! SPIN!">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Russo+One&display=swap" rel="stylesheet">
@@ -1074,6 +1074,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
  v0.33.3 new logo (angular sliced lettering on a black backplate, stacked into two lines); title screen uses the lobby arena art
  v0.33.2 Gemini logo (art/logo.png, white background keyed out) on the title screen (beat bounce + light sweep) and in the lobby
  v0.33.1 Gemini key visual (title) and lobby background, graded to the night palette
+ v0.64.0 3D world restyled: starry night, glowing horizon and an endless neon grid under arenas and roads
  v0.63.0 3D: BOSS warning areas as light walls, orbit camera for EX and knock-outs, broken tops fly apart, 3D top viewer
  v0.62.0 the chapter roads, every gimmick, the goal arenas and the 15 BOSS arenas in real 3D (tools/three/track.js)
  v0.61.1 3D view can be turned (two fingers sideways / twist, right mouse button) and tilted over a much wider range
@@ -1094,7 +1095,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 */
 (() => {
 'use strict';
-const GAME_VERSION = 'v0.63.0';
+const GAME_VERSION = 'v0.64.0';
 document.getElementById('verFoot').textContent = `SPIN! SPIN! ${GAME_VERSION}`; document.title = `SPIN! SPIN! ${GAME_VERSION}`; // tab title always follows the version
 // hidden GM panel: tap the version text 7 times within 3 seconds
 (() => {
@@ -7797,7 +7798,7 @@ function render() {
   }
   if (G.track) bossAlarm(g);
   if (G.weather) drawWeather(g);
-  if (G.flash > 0) { g.fillStyle = `rgba(${G.flashCol || '255,255,255'},${Math.min(0.55, G.flash * 2)})`; g.fillRect(0, 0, W, H); if (G.flash <= 0.02) G.flashCol = null; }
+  if (G.flash > 0) { g.fillStyle = `rgba(${G.flashCol || '255,255,255'},${T3.on && CINE.ko ? Math.min(0.2, G.flash) : Math.min(0.55, G.flash * 2)})`; g.fillRect(0, 0, W, H); if (G.flash <= 0.02) G.flashCol = null; }
   if (G.rgb > 0 && !t3) { // glitch: a few horizontal slices slide sideways, plus a ghost copy offset left/right
     const k = Math.min(1, G.rgb / 0.16); g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
     for (let i = 0; i < 5; i++) { const y = Math.random() * cv.height, h = (6 + Math.random() * 26) * scale, dx = (Math.random() - 0.5) * 34 * scale * k; g.drawImage(cv, 0, y, cv.width, h, dx, y, cv.width, h); }
