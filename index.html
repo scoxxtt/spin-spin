@@ -3,10 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>SPIN! SPIN! v0.75.1</title>
+<title>SPIN! SPIN! v0.75.2</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#05050a"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SPIN! SPIN!">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Russo+One&display=swap" rel="stylesheet">
+<style>@font-face{font-family:Rajdhani;src:url(art/fonts/rajdhani5.woff2) format("woff2");font-weight:500;font-display:swap}@font-face{font-family:Rajdhani;src:url(art/fonts/rajdhani7.woff2) format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Russo One";src:url(art/fonts/russo.woff2) format("woff2");font-display:swap}</style>
 <style>
 html,body{margin:0;height:100%;background:#05050a;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;color:#eef1ff}
 #wrap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;background:#0b0b16}
@@ -905,8 +904,13 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 #cxPop .big3{width:78%;aspect-ratio:1;display:block;margin:-.4em auto -.2em;touch-action:none;cursor:grab}
 @media (prefers-reduced-motion:reduce){.t3d,.t3d::after{animation:none}}
 </style>
+<link rel="preload" href="art/fonts/title.woff2" as="font" type="font/woff2" crossorigin>
+<style>html,body{background:#0b0634}#boot{position:fixed;left:50%;bottom:9.5%;transform:translateX(-50%);width:min(78vw,46vh);z-index:9500;pointer-events:none;transition:opacity .35s;color:#fcee0a;font:italic 900 clamp(15px,2.4vh,22px)/1 Rajdhani,"Arial Black",sans-serif;text-shadow:0 2px 0 #05060a}
+#boot .bt{display:flex;justify-content:space-between;padding:0 .3em .4em}#boot .bb{height:1.35em;padding:.24em .3em;box-sizing:border-box;background:linear-gradient(#181e40,#08091a);border:2px solid #35d8ff;clip-path:polygon(.55em 0,100% 0,100% calc(100% - .55em),calc(100% - .55em) 100%,0 100%,0 .55em);overflow:hidden}
+#boot .bb i{display:block;height:100%;width:8%;background:repeating-linear-gradient(115deg,transparent 0 .72em,rgba(5,6,20,.85) .72em .9em),linear-gradient(90deg,#4fd0ff,#ff7ad0);transition:width .12s linear}#boot.out{opacity:0}</style>
 </head>
 <body>
+<div id="boot"><div class="bt"><span>LOADING</span><b>0%</b></div><div class="bb"><i></i></div></div>
 <canvas id="envCv"></canvas><canvas id="s3Cv"></canvas>
 <div id="menuBg"><canvas></canvas></div><div id="gVeil"></div>
 <nav id="nav">
@@ -1184,6 +1188,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
  v0.72.0 tops drawn at real-life proportions (arena about 6 tops wide), closer follow camera, angular arena: ramparts, armour wings, faceted keel
  v0.72.1 deeper basin in the middle of every round arena (looks only); props and enemies stand on the sunken floor
  v0.73.0 living things: six creature enemies, enemy kinds follow the chapter, infected chapters 8-13, void chapters 14-15, living crowns for two factions
+ v0.75.2 loading bar on the title (start only when everything needed is in), later pictures wait in line, updates fetch changed files only; BOSS comic page removed; countdown / POW / BOSS BATTLE comic words are solid letters with a burst (word3d.js); blades, bodies, shields, horns are curved surfaces; fonts, portraits and icon sheets are own files; tools/loadtest.js measures the load
  v0.75.1 weapon, gun and glitch sounds in place of the chiming ones, each weapon has its own hit; EX console HUD; title never shows the old flat lettering
  v0.75.0 portraits with depth (js/card3d.js), every EX / chip / BOSS aura as solid pieces (tools/three/fx3.js), 3D result words, 3D weather, flat cel look, recorded sound effects, rendered synthwave soundtrack (tools/music)
  v0.74.0 solid moving logo (logo3d.js), heavy cut lettering and thicker buttons, deep background with a hand-held camera, codex and comics show the battle tops
@@ -1212,7 +1217,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 */
 (() => {
 'use strict';
-const GAME_VERSION = 'v0.75.1';
+const GAME_VERSION = 'v0.75.2';
 document.getElementById('verFoot').textContent = `SPIN! SPIN! ${GAME_VERSION}`; document.title = `SPIN! SPIN! ${GAME_VERSION}`; // tab title always follows the version
 // hidden GM panel: tap the version text 7 times within 3 seconds
 (() => {
@@ -1343,6 +1348,10 @@ const ARMORS = {
 // old save files -> new part ids
 const OLD_W = { greatsword: 'vibrosword', towershield: 'grenade', waraxe: 'chainaxe', starburst: 'gatling', venomfang: 'plasmascythe', warhammer: 'hydrohammer' };
 const OLD_A = { shell: 'exoskeleton', feather: 'opticamo', gale: 'hover', magnet: 'forcefield', scale: 'carbonvest', bone: 'powerarmor' };
+// v0.75.2 loading: what the lobby and a first battle need comes first and is counted by the bar on the title screen; everything else waits in line until that is done
+const BOOT = { done: false, q: [], items: [], ms: 0, log: {}, add(name, w, p) { const it = { name, w, ok: 0 }; this.items.push(it); return Promise.resolve(p).catch(() => {}).then(() => { it.ok = 1; this.log[name] = Math.round(performance.now()); }); }, get f() { let a = 0, b = 0; for (const i of this.items) { b += i.w; a += i.w * i.ok; } return b ? a / b : 0; } };
+const lateImg = (im, src, pri = 5) => { if (BOOT.done) im.src = src; else BOOT.q.push([pri, im, src]); };
+const imgReady = im => new Promise(r => { if (im.complete && im.naturalWidth) return r(); im.addEventListener('load', r, { once: true }); im.addEventListener('error', r, { once: true }); }), loadPic = src => { const im = new Image(); const p = imgReady(im); im.src = src; return p; };
 const ICONS = { w: new Image(), a: new Image() };
 const iconIdx = (k, id) => Object.keys(k === 'w' ? WEAPONS : ARMORS).indexOf(id);
 // HTML: a small sprite icon for a weapon (k='w') or armor (k='a')
@@ -1397,13 +1406,13 @@ const STARTERS = ['berserker', 'guardian', 'assassin', 'mage', 'hunter', 'undead
 const PHILO = Object.keys(CLASSES).filter(k => CLASSES[k].philo);
 const rankCap = (k, id) => k === 'c' && STARTERS.includes(id) ? 2 : 3; // starting classes top out at red, everything else at gold
 // class portraits (256x256), with the face box used for small circular crops
-const PORTRAIT_SRC = Object.assign({}, SPIN_ASSETS.portraits); // starter portraits are embedded in js/assets.js
+const PORTRAIT_SRC = {};
 // part icon sprites: 4 x 3 grid of 128px tiles, in WEAPONS / ARMORS key order
-const ICON_SRC = SPIN_ASSETS.icons; // sprite sheets embedded in js/assets.js
+const ICON_SRC = { w: 'art/ui/ic_w.webp', a: 'art/ui/ic_a.webp' };
 
 const FACE = { rex: [141, 126, 65], jack: [113, 99, 64], spam: [94, 162, 94], twins: [138, 141, 94], chrono: [126, 152, 55], cactus: [119, 118, 97], dj: [192, 105, 59], mechcat: [124, 123, 100], rider: [124, 100, 55], octo: [134, 122, 99], tesla: [148, 110, 61], theseus: [111, 135, 52], david: [144, 105, 58], host: [116, 100, 100], berserker: [150, 135, 63], guardian: [127, 84, 57], assassin: [126, 112, 66], mage: [122, 111, 61], hunter: [128, 149, 70], undead: [125, 136, 81], rat: [100, 156, 100], nova: [122, 137, 74], raven: [76, 113, 58], sheep: [108, 156, 100], maiden: [104, 133, 74], proteus: [128, 132, 100], erin: [129, 112, 62] }; // v0.54.3: centred on each portrait's eyes (from the pupil marks), mouth included
-const PORTRAITS = {}; ICONS.w.src = ICON_SRC.w; ICONS.a.src = ICON_SRC.a;
-for (const id of ['rat', 'rex', 'octo', 'rider', 'tesla', 'cactus', 'erin', 'jack', 'dj', 'spam', 'nova', 'raven', 'twins', 'chrono', 'david', 'sheep', 'maiden', 'theseus', 'proteus', 'host']) PORTRAIT_SRC[id] = `art/portraits/${id}.webp`;
+const PORTRAITS = {}; for (const k of ['w', 'a']) lateImg(ICONS[k], ICON_SRC[k], 0);
+for (const id of ['berserker', 'guardian', 'assassin', 'mage', 'hunter', 'undead', 'mechcat', 'rat', 'rex', 'octo', 'rider', 'tesla', 'cactus', 'erin', 'jack', 'dj', 'spam', 'nova', 'raven', 'twins', 'chrono', 'david', 'sheep', 'maiden', 'theseus', 'proteus', 'host']) PORTRAIT_SRC[id] = `art/portraits/${id}.webp`;
 // BOSS versions of existing characters ("controlled": black forehead, red eyes — art/portraits/boss_*.jpg, made by a script from the normal portrait).
 // They are added non-enumerable so the codex, gacha pools and random line-ups never see them. eyes = pupil centres on the 256px portrait (for the live glow).
 // sig = signature move in the BOSS arena: quake3 連環重砸, bounty 全場通緝, wall 盾牆＋連續衝鋒, popups 彈窗洗版, twin 分身＋駭入, timestop 時間停止,
@@ -1470,7 +1479,7 @@ function eyeGlow(g, c, mx, my, k) {
     g.fillStyle = `rgba(255,60,70,${0.5 * pu})`; g.beginPath(); g.ellipse(x, y, 30 * k * pu, 2.2 * k, 0, 0, TAU); g.fill(); }
   g.restore();
 }
-for (const k in PORTRAIT_SRC) { const im = new Image(); im.src = PORTRAIT_SRC[k]; PORTRAITS[k] = im; }
+for (const k in PORTRAIT_SRC) { const im = new Image(); if (k.startsWith('boss_')) lateImg(im, PORTRAIT_SRC[k], 2); else im.src = PORTRAIT_SRC[k]; PORTRAITS[k] = im; }
 const portraitOk = c => PORTRAITS[c] && PORTRAITS[c].complete && PORTRAITS[c].naturalWidth > 0;
 // draw a class face into a circle of radius r centred on (x, y)
 function drawFace(g, c, x, y, r, rot) {
@@ -1812,8 +1821,8 @@ function bladeEdge(g, shape) {
   else if (shape === 'knob') { g.arc(26.5, 0, 6.3, Math.PI * 1.1, Math.PI * 1.9); }
 }
 // v0.38 pilot: painted tops = crown (character card) over weapon ring (weapon); the armor shows as the glow underneath
-const TOP_SPR = { c: {}, w: {} }; for (const k of ['berserker', 'guardian', 'hunter', 'assassin', 'mage', 'mechcat', 'rat', 'rex', 'octo', 'rider', 'tesla', 'cactus', 'erin', 'jack', 'dj', 'spam', 'nova', 'raven', 'twins', 'chrono', 'david', 'sheep', 'maiden', 'theseus', 'proteus', 'host', 'undead']) { const im = new Image(); im.onload = () => { TOP_SPR.c[k] = im; }; im.src = `art/tops/c_${k}.webp`; }
-for (const k of ['chainaxe', 'grenade', 'gatling', 'vibrosword', 'plasmascythe', 'hydrohammer', 'shotgun', 'railgun', 'smartpistol', 'missilepod', 'flamer', 'emp']) { const im = new Image(); im.onload = () => { TOP_SPR.w[k] = im; }; im.src = `art/tops/w_${k}.webp`; }
+const TOP_SPR = { c: {}, w: {} }; for (const k of ['berserker', 'guardian', 'hunter', 'assassin', 'mage', 'mechcat', 'rat', 'rex', 'octo', 'rider', 'tesla', 'cactus', 'erin', 'jack', 'dj', 'spam', 'nova', 'raven', 'twins', 'chrono', 'david', 'sheep', 'maiden', 'theseus', 'proteus', 'host', 'undead']) { const im = new Image(); im.onload = () => { TOP_SPR.c[k] = im; }; lateImg(im, `art/tops/c_${k}.webp`, 6); }
+for (const k of ['chainaxe', 'grenade', 'gatling', 'vibrosword', 'plasmascythe', 'hydrohammer', 'shotgun', 'railgun', 'smartpistol', 'missilepod', 'flamer', 'emp']) { const im = new Image(); im.onload = () => { TOP_SPR.w[k] = im; }; lateImg(im, `art/tops/w_${k}.webp`, 6); }
 const SIL = new Map();
 function silOf(im, col) { // the part's silhouette in one flat colour (cached): used to extrude its own shape into a solid edge
   const key = im.src + col; let c = SIL.get(key); if (c) return c;
@@ -2980,7 +2989,7 @@ okBtn.onclick = () => {
 function roundRectP(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 // supply crate: front panel, lid, three clamps across the seam; the seam leaks light in the colour of the best pull inside
 const CRATE_GLOW = ['0,240,255', '176,102,255', '255,42,85', '252,238,10', '255,215,90'];
-const CRATE_IMG = new Image(); CRATE_IMG.onload = () => { CRATE_IMG.ok = true; }; CRATE_IMG.src = 'art/ui/crate.webp';
+const CRATE_IMG = new Image(); CRATE_IMG.onload = () => { CRATE_IMG.ok = true; }; lateImg(CRATE_IMG, 'art/ui/crate.webp', 1);
 { let last = 0; const loop = now => { requestAnimationFrame(loop); if (now - last < 32 || !document.getElementById('shopPop').classList.contains('show')) return; const c = document.querySelector('#shop .gBanBg'); if (!c) return; last = now; // v0.67: the draw banner is a live window into the neon world, the crate hovering in it
   const W = c.clientWidth, H = c.clientHeight, d = Math.min(devicePixelRatio || 1, 2); if (!W) return; if (c.width !== Math.round(W * d)) { c.width = Math.round(W * d); c.height = Math.round(H * d); } const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); drawNeonWorld(g, W, H, now / 2600, H * 0.46, W * 0.2, PX.x, PX.z);
   if (CRATE_IMG.ok) { const w = W * 0.44, h = w * CRATE_IMG.height / CRATE_IMG.width, y = H * 0.53 + Math.sin(now / 700) * 4, x = W * 0.54 - PX.x * 6; g.fillStyle = 'rgba(3,2,14,.55)'; g.beginPath(); g.ellipse(x + w / 2, H * 0.53 + h + 6, w * 0.46, 8, 0, 0, TAU); g.fill(); g.drawImage(CRATE_IMG, x, y, w, h); } }; requestAnimationFrame(loop); }
@@ -3065,13 +3074,13 @@ function resTag(g, res, x, y, w) {
   const tw = g.measureText(T[0]).width + 6; g.fillStyle = T[1]; g.fillRect(x - tw, y, tw, w * 0.09); g.fillStyle = T[2]; g.fillText(T[0], x - 3, y + 1); g.restore();
 }
 const UI_PANEL = new Image(); UI_PANEL.onload = () => { UI_PANEL.ok = true; }; UI_PANEL.src = 'art/ui/panel.webp';
-const CARD_FRAME = new Image(); CARD_FRAME.onload = () => { CARD_FRAME.ok = true; }; CARD_FRAME.src = 'art/ui/cardframe.webp'; // v0.43.5: painted frame around the card face
+const CARD_FRAME = new Image(); CARD_FRAME.onload = () => { CARD_FRAME.ok = true; }; lateImg(CARD_FRAME, 'art/ui/cardframe.webp', 1); // v0.43.5: painted frame around the card face
 const CARD_FRAMES = {};
 const frameBox = (w, h) => { const k2 = Math.min(w / CARD_FRAME.width, h / CARD_FRAME.height) * 1.06, fw = CARD_FRAME.width * k2, fh = CARD_FRAME.height * k2; return { fw, fh, s: Math.min(fw * 0.764 / w, fh * 0.767 / h), oy: -fh * 0.026, ww: fw * 0.79, wh: fh * 0.79 }; };
 function cardFrameOf(r) { if (CARD_FRAMES[r]) return CARD_FRAMES[r]; const im = CARD_FRAME, c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d');
   x.drawImage(im, 0, 0); const tint = [null, '#b066ff', '#ff2a55', '#fcb80a'][r]; if (tint) { x.globalCompositeOperation = 'color'; x.globalAlpha = 0.7; x.fillStyle = tint; x.fillRect(0, 0, c.width, c.height); x.globalAlpha = 1; x.globalCompositeOperation = 'destination-in'; x.drawImage(im, 0, 0); }
   return (CARD_FRAMES[r] = c); }
-const CARD_BACK = new Image(); CARD_BACK.onload = () => { CARD_BACK.ok = true; }; CARD_BACK.src = 'art/ui/cardback.webp'; // v0.43.3: the holographic star card as the card back
+const CARD_BACK = new Image(); CARD_BACK.onload = () => { CARD_BACK.ok = true; }; lateImg(CARD_BACK, 'art/ui/cardback.webp', 1); // v0.43.3: the holographic star card as the card back
 const CARD_BACKS = {};
 function cardBackOf(r) { // the purple star card recoloured per rarity: white = silver-cyan, purple = as painted, red, gold
   if (CARD_BACKS[r]) return CARD_BACKS[r];
@@ -3335,7 +3344,7 @@ document.getElementById('gdPrev').onclick = () => { if (gdIdx > 0) { gdIdx--; gd
 document.getElementById('gdX').onclick = gdClose;
 // ---------- v0.33 title screen (every launch) + 3-panel comic tutorial (first launch) ----------
 // The title screen is drawn here in the same style as the 3D world: starry night, glowing horizon, neon grid
-const LOGO_IMG = new Image(); let logoOk = false; LOGO_IMG.onload = () => { logoOk = true; }; LOGO_IMG.src = 'art/logo.webp'; // v0.33.2 the Gemini logo (transparent PNG)
+const LOGO_IMG = new Image(); let logoOk = false; LOGO_IMG.onload = () => { logoOk = true; }; lateImg(LOGO_IMG, 'art/logo.webp', 0); // v0.33.2 the Gemini logo (transparent PNG)
 const tiRand = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })(), TI_STAR = Array.from({ length: 110 }, () => [tiRand(), tiRand(), 0.5 + tiRand() ** 3 * 1.7, tiRand() * 6]);
 // logo: two stacked SPIN! with black outline, cyan / pink offset shadows and a halftone shine
 function drawLogo(g, cx, cy, s, t) {
@@ -3371,7 +3380,7 @@ function drawTitle(g, W, H, t) {
     // two tops crash into each other in the middle, on a loop
     const ph = (t % 1.6) / 1.6, cy = H * 0.68, gap = ph < 0.55 ? (1 - easeOut(ph / 0.55)) * W * 0.32 : ph < 0.7 ? 0 : easeOut((ph - 0.7) / 0.3) * W * 0.16, sc = W / 260;
     if (ph > 0.53 && ph < 0.8) { const k = (ph - 0.53) / 0.27; g.fillStyle = `rgba(255,255,255,${(d3 ? 0.35 : 0.6) * (1 - k)})`; g.fillRect(0, 0, W, H); if (!d3) { tWave(g, W / 2, cy, k, '252,238,10'); tWave(g, W / 2, cy, k * 0.7, '0,240,255'); }
-      g.save(); g.translate(W / 2, cy - (d3 ? 118 : 70) * sc / 2); g.rotate(-0.12); tLabel(g, 'CLASH!!', 0, 0, '#ffffff', 40 * sc / 2); g.restore(); }
+      g.save(); g.translate(W / 2, cy - (d3 ? 118 : 70) * sc / 2); g.rotate(-0.12); if (!d3) tLabel(g, 'CLASH!!', 0, 0, '#ffffff', 40 * sc / 2); g.restore(); }
     if (!d3) tTop(g, TA, W / 2 - 34 * sc / 1.3 - gap, cy, t * 16, sc); if (!d3) tTop(g, TB, W / 2 + 34 * sc / 1.3 + gap, cy, -t * 16, sc);
   }
   const vg = g.createLinearGradient(0, H * 0.72, 0, H); vg.addColorStop(0, 'rgba(5,6,10,0)'); vg.addColorStop(1, 'rgba(5,6,10,.85)'); g.fillStyle = vg; g.fillRect(0, H * 0.72, W, H * 0.28);
@@ -3387,8 +3396,8 @@ function drawTitle(g, W, H, t) {
       g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.6; g.drawImage(c, -lw / 2, -lh / 2); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; }
     g.restore(); }
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `900 ${W * 0.05}px SpinTC, "Noto Sans TC", sans-serif`; if (d3 || logoOk) solidText(g, '轉起來，撞上去！', W / 2, tagY, W * 0.05, '#ffffff', '#5b6fd8');
-  const bl = Math.sin(t * 4), ts = W * 0.082 * (1 + 0.03 * bl); g.globalAlpha = 0.94 + 0.06 * bl; g.font = `italic 900 ${ts}px Rajdhani, sans-serif`; solidText(g, 'TAP TO START', W / 2, H * 0.87 - 3 * bl, ts, '#fcee0a', '#b01f5e'); g.globalAlpha = 1;
-  g.font = `700 ${W * 0.028}px Rajdhani, sans-serif`; g.fillStyle = 'rgba(255,255,255,.55)'; g.fillText('SPIN! SPIN! ' + GAME_VERSION, W / 2, H * 0.955);
+  const bl = Math.sin(t * 4), ts = W * 0.082 * (1 + 0.03 * bl); if (BOOT.done) { g.globalAlpha = 0.94 + 0.06 * bl; g.font = `italic 900 ${ts}px Rajdhani, sans-serif`; solidText(g, 'TAP TO START', W / 2, H * 0.87 - 3 * bl, ts, '#fcee0a', '#b01f5e'); } g.globalAlpha = 1;
+  g.font = `700 ${W * 0.028}px Rajdhani, sans-serif`; g.fillStyle = 'rgba(255,255,255,.55)'; g.fillText('SPIN! SPIN! ' + GAME_VERSION + (BOOT.ms ? `・讀取 ${(BOOT.ms / 1000).toFixed(1)} 秒` : ''), W / 2, H * 0.955);
 }
 // v0.66 depth: PX eases toward the finger / mouse and moves the far layers; a pressed card leans toward the finger with a moving shine; scrolling and page changes push the grid
 const PX = { x: 0, y: 0, tx: 0, ty: 0, z: 0, v: 0, hx: 0, hy: 0 }; // hx, hy: the hand holding the camera
@@ -3413,7 +3422,7 @@ function showTitle() {
     const W = innerWidth, H = innerHeight, d = Math.min(devicePixelRatio || 1, 2); if (cv.width !== Math.round(W * d) || cv.height !== Math.round(H * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d); }
     g.setTransform(d, 0, 0, d, 0, 0); drawTitle(g, W, H, titleT); requestAnimationFrame(loop); };
   requestAnimationFrame(loop);
-  el.onclick = () => { SFX.init(); SFX.music('menu'); SFX.attach && SFX.attach(); el.classList.add('out'); setTimeout(() => { live = false; el.remove(); }, 450); };
+  el.onclick = () => { if (!BOOT.done) return; SFX.init(); SFX.music('menu'); SFX.attach && SFX.attach(); el.classList.add('out'); setTimeout(() => { live = false; el.remove(); }, 450); };
 }
 // ---------- 3-panel comic tutorial ----------
 const CM_W = 600, CM_H = 930;
@@ -3744,7 +3753,7 @@ let FS = null; // result screen: { b: build on the podium, win, foe, fall, story
     if (k !== was) { if (was) el[was].classList.remove('d3'); if (k) el[k].classList.add('d3'); was = k; LB.in = 0; LB.box = null; LB.on = k === 'home'; mb.classList.toggle('off', !!k); if (k || !T3.on) s3Cv.style.display = k ? 'block' : 'none'; }
     if (!k) return; mb.classList.add('off'); if (TV.on) return; LB.t += dt; LB.in += (1 - LB.in) * (1 - Math.exp(-4.5 * dt)); if (!LB.drag) LB.ang += dt * (k === 'final' ? 2.4 : 0.9);
     if (spinWait.length && !T3.on) spinBatch();
-    if (k === 'title') { const W2 = innerWidth, H2 = innerHeight; SPIN3D.quality(q3()); SPIN3D.stage({ w: W2, h: H2, dpr: devicePixelRatio || 1, time: LB.t, dt, in: 1, ang: 0, px: PX.x, py: PX.y, box: { x: 0, y: H2 * 0.46, w: W2, h: H2 * 0.4 }, fit: { w: 9.2, h: 5.4, ty: 0.9 }, logo: { ...TI_LOGO, t: titleT }, duel: { t: titleT, a: topOf(TA), b: { ...topOf(TB), side: 1 } } }); return; }
+    if (k === 'title') { const W2 = innerWidth, H2 = innerHeight; SPIN3D.quality(q3()); SPIN3D.stage({ w: W2, h: H2, dpr: devicePixelRatio || 1, time: LB.t, dt, in: 1, ang: 0, px: PX.x, py: PX.y, box: { x: 0, y: H2 * 0.46, w: W2, h: H2 * 0.4 }, fit: { w: 9.2, h: 5.4, ty: 0.9 }, shout: (() => { const ph = (titleT % 1.6) / 1.6, u = (ph - 0.53) / 0.3; if (u < 0 || u > 1) return []; const e = u * 0.48; return [{ word: 'CLASH!!', x: W2 / 2, y: H2 * 0.515, size: W2 * 0.13, fill: '#fcee0a', back: '#ff2a55', rot: -0.1, age: e, seed: Math.floor(titleT / 1.6), pop: Math.max(0.02, (e < 0.1 ? 0.4 + 6 * e : e < 0.18 ? 1.25 - (e - 0.1) * 3 : 1) * Math.min(1, (1 - u) / 0.25)) }]; })(), logo: { ...TI_LOGO, t: titleT }, duel: { t: titleT, a: topOf(TA), b: { ...topOf(TB), side: 1 } } }); return; }
     const ref = k === 'versus' ? vsBox : document.getElementById(k === 'home' ? 'hmHero' : k === 'gacha' ? 'packCv' : 'fsStage'); if (!ref) return; const q = ref.getBoundingClientRect(), same = LB.vw === innerWidth && LB.vh === innerHeight; if (q.width < 8 || q.height < 8) return; // not laid out yet
     if (!(el[k].classList.contains('enter') && LB.in < 0.6 && LB.box && same)) { LB.box = k === 'gacha' ? { x: q.left, y: q.top + q.height * 0.24, w: q.width, h: q.height * 0.5 } : { x: q.left, y: q.top, w: q.width, h: q.height }; LB.vw = innerWidth; LB.vh = innerHeight; } // while a page flies in keep the last place
     const o = { w: innerWidth, h: innerHeight, dpr: devicePixelRatio || 1, time: LB.t, dt, in: LB.in, ang: LB.ang, px: PX.x, py: PX.y, box: LB.box }; SPIN3D.quality(q3());
@@ -4112,7 +4121,7 @@ const SFX = (() => {
   const W_SND = { vibrosword: 'w_sword', plasmascythe: 'w_sword', chainaxe: 'w_saw', hydrohammer: 'w_hammer', gatling: 'w_gat', shotgun: 'w_shot', railgun: 'w_rail', smartpistol: 'w_pistol', missilepod: 'w_blast', grenade: 'w_blast', flamer: 'w_flame', emp: 'w_emp' }; let lastW = 0;
   let bank = null, sfxRaw = null; const lastN = {};
   const decodeSfx = u8 => { if (!u8 || bank || !ac) return; ac.decodeAudioData(u8.slice(0), b => { const d = b.getChannelData(0), n = Math.floor(b.sampleRate * 0.24); let m = 0, at = 0; for (let i = 0; i < n; i++) { const v = Math.abs(d[i]); if (v > m) { m = v; at = i; } } bank = { b, t0: at / b.sampleRate }; }, () => {}); };
-  const loadSfx = () => { sfxRaw = fetch('art/audio/sfx.mp3').then(r => r.ok ? r.arrayBuffer() : null).catch(() => null); sfxRaw.then(u => { if (!u) sfxRaw = null; else if (ac) decodeSfx(u); }); }; setTimeout(loadSfx, 600);
+  const loadSfx = () => { sfxRaw = fetch('art/audio/sfx.mp3?h=' + SFX_HASH).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null); sfxRaw.then(u => { if (!u) sfxRaw = null; else if (ac) decodeSfx(u); }); };
   function play(name, vol, rate, delay, pan) { if (!ac || !bank || muted || ac.state !== 'running') return; const L = SFX_MAP[name]; if (!L) return; let k = Math.floor(Math.random() * L.length); if (L.length > 1 && k === lastN[name]) k = (k + 1) % L.length; lastN[name] = k; // never the same take twice in a row
     const s = ac.createBufferSource(), g = ac.createGain(), t = ac.currentTime + (delay || 0); s.buffer = bank.b; s.playbackRate.value = rate || 1; g.gain.value = vol; s.connect(g); if (pan && ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = pan; g.connect(p); p.connect(master); } else g.connect(master); s.start(t, bank.t0 + L[k][0], L[k][1]); }
   // ---------- music: rendered 32-bar loops; a file holds the loop plus half a second either side, so it can repeat without a seam
@@ -4138,7 +4147,7 @@ const SFX = (() => {
   for (const ev of ['touchend', 'pointerup', 'click', 'keydown']) document.addEventListener(ev, unlock, { capture: true, passive: true });
   document.addEventListener('visibilitychange', () => { if (!document.hidden && ac && ac.state !== 'running') ac.resume().catch(() => {}); });
   return {
-    init, unlock,
+    init, unlock, preload() { if (!sfxRaw) loadSfx(); return sfxRaw; },
     get state() { return ac ? ac.state : 'none'; },
     get muted() { return muted; },
     toggle() { muted = !muted; if (master) master.gain.value = muted ? 0 : 0.6; },
@@ -4334,32 +4343,11 @@ function drawBossCut(bc) {
   g.font = '900 15px Rajdhani, SpinTC, sans-serif'; const sub = '招式：' + sigText(bc.c) + (bc.lives > 1 ? `　血條 ×${bc.lives}` : ''); g.lineWidth = 5; g.strokeStyle = '#ffffff'; g.strokeText(sub, tx, 56, mw); g.fillStyle = '#b0003a'; g.fillText(sub, tx, 56, mw);
   g.restore(); g.restore();
 }
-// v0.58 BOSS finish: chain blasts on the arena, then a three-panel comic page (your last hit / the control shatters / the real character wakes up)
-const KO_LEN = 5.4, KO_IN = 1, KO_LINES = { host: '訊號……中斷……', mechcat: '喵……喵？', sheep: '咩……好長的夢。', rat: '吱！誰動了我的螺絲？', spam: '叮咚！您有 1 封道歉信。', octo: '我的手……終於聽話了。', dj: '呼，換一首歌吧。', chrono: '我好像弄丟了一段時間。', undead: '又活過來了，謝啦。', david: '我站了多久？', theseus: '這次……我還是我嗎？', nova: '重新開機，完成。', erin: '這次換我保護你。', jack: '這筆賞金算你的。', rex: '好拳頭！下次再來！', tesla: '電量恢復正常。' };
+// v0.58 BOSS finish: chain blasts on the arena (v0.75.2: the three-panel comic page after it is gone)
+const KO_LEN = 1.9;
 function koStep(K, dt) {
   K.t += dt; const at = [0.12, 0.34, 0.54, 0.72];
   while (K.n < at.length && K.t > at[K.n]) { const i = K.n++, x = K.x + rnd(-46, 46), y = K.y + rnd(-40, 40), last = i === 3; shards(x, y, i % 2 ? '#fcee0a' : '#ff2a55', last ? 30 : 12); sparks(x, y, last ? 60 : 22, i % 2 ? '#fcee0a' : '#ff8fa6', last ? 560 : 360, true); wave(x, y, i % 2 ? '252,238,10' : '255,42,85', last ? 300 : 130, last ? 18 : 10, 0.5); comicPop(x, y - 40, ['BAM!', 'KRAK!', 'BOOM!', 'KA-BOOOM!!'][i], last ? 62 : 34, '#fcee0a', '#ff2a55', last ? 0.7 : 0.4); G.shake = Math.max(G.shake, last ? 18 : 9); if (last) { G.flash = 0.35; G.flashCol = '255,255,255'; SFX.burst(); ENV.cheer = { t: 4, side: 0 }; } else SFX.wall(900); }
-  for (const [k, t] of [['s1', KO_IN], ['s2', KO_IN + 0.55], ['s3', KO_IN + 1.35], ['s4', KO_IN + 2.05]]) if (!K[k] && K.t > t) { K[k] = 1; if (k === 's2') { SFX.gate(); G.shake = 10; } else if (k === 's4') { SFX.round(); G.shake = 8; } else SFX.flip(); }
-}
-function drawBossKO(K) {
-  const u = K.t - KO_IN; if (u <= 0) return; const g = ctx, base = baseCls(K.c), hx = H / 960, X0 = 22, X1 = W - 22;
-  const txt = (t, x, y, z, c, al = 'left', mw = 300) => { g.font = `italic 900 ${z}px Rajdhani, "Arial Black", sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = z * 0.26; g.strokeStyle = '#05060a'; g.strokeText(t, x + 2, y + 3, mw); g.strokeText(t, x, y, mw); g.fillStyle = c; g.fillText(t, x, y, mw); };
-  g.save(); g.globalAlpha = Math.min(1, u * 6) * 0.86; g.fillStyle = '#05060a'; g.fillRect(0, 0, W, H); g.globalAlpha = 1;
-  const panel = (t0, y0, y1, dy, from, bgA, bgB, f) => { const k = easeOut(clamp((u - t0) / 0.24, 0, 1)); if (k <= 0) return; g.save(); g.translate((1 - k) * from * W, 0); const p = () => { g.beginPath(); g.moveTo(X0, y0 + dy); g.lineTo(X1, y0 - dy); g.lineTo(X1, y1 + dy); g.lineTo(X0, y1 - dy); g.closePath(); };
-    p(); g.fillStyle = bgA; g.fill(); g.save(); p(); g.clip(); const cx = from > 0 ? X1 - 110 : X0 + 110, cy = (y0 + y1) / 2; g.fillStyle = bgB; for (let i = 0; i < 26; i++) { const a = i / 26 * TAU + 0.1; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a) * 700, cy + Math.sin(a) * 700); g.lineTo(cx + Math.cos(a + 0.11) * 700, cy + Math.sin(a + 0.11) * 700); g.closePath(); g.fill(); }
-    f(u - t0, cx, cy); const w = clamp(1 - (u - t0 - 0.12) / 0.14, 0, 1); if (w > 0) { g.fillStyle = `rgba(255,255,255,${w})`; g.fillRect(0, y0 - 40, W, y1 - y0 + 80); } g.restore(); p(); g.lineJoin = 'miter'; g.lineWidth = 11; g.strokeStyle = '#05060a'; g.stroke(); g.lineWidth = 4; g.strokeStyle = '#ffffff'; g.stroke(); g.restore(); };
-  const A = 168 * hx, B = 378 * hx, C = 596 * hx, D = 822 * hx, R = Math.min(104, (B - A) * 0.56);
-  panel(0, A, B - 8, 9, -1, '#1c4c86', 'rgba(159,232,255,.34)', (v, cx, cy) => { const z = R * (1.1 + 0.12 * Math.min(1, v)); drawPortrait(g, K.me, cx - z, cy - z, z * 2, z * 2); txt('最後一擊！', X1 - 18, cy - 14, 46, '#fcee0a', 'right', 250); txt((CLASSES[K.me].name.split('・')[1] || CLASSES[K.me].name), X1 - 20, cy + 32, 24, '#ffffff', 'right', 230); });
-  panel(0.55, B + 8, C - 8, -9, 1, '#5a0d22', 'rgba(255,42,85,.4)', (v, cx, cy) => { const z = R * 1.15, sh = 7 * Math.max(0, 1 - v / 0.7), br = clamp((v - 0.3) / 0.35, 0, 1); drawPortrait(g, K.c, cx - z + rnd(-sh, sh), cy - z + rnd(-sh, sh), z * 2, z * 2);
-    g.lineCap = 'round'; for (let i = 0; i < 9; i++) { const a = i / 9 * TAU + 0.3; g.beginPath(); g.moveTo(cx, cy); for (let j = 1; j <= 4; j++) { const r = z * 1.25 * j / 4 * br, b = a + Math.sin(i * 7 + j * 3) * 0.16; g.lineTo(cx + Math.cos(b) * r, cy + Math.sin(b) * r); } g.lineWidth = 7; g.strokeStyle = '#05060a'; g.stroke(); g.lineWidth = 3; g.strokeStyle = '#ffffff'; g.stroke(); }
-    if (br >= 1) for (let i = 0; i < 16; i++) { const a = i * 2.4, r = z * 0.5 + (v - 0.65) * (150 + i * 14), x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r + (v - 0.65) * (v - 0.65) * 60; g.save(); g.translate(x, y); g.rotate(a + v * 4); g.beginPath(); g.moveTo(-9, -6); g.lineTo(10, -2); g.lineTo(-2, 9); g.closePath(); g.fillStyle = i % 2 ? '#ff2a55' : '#05060a'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#fff'; g.stroke(); g.restore(); }
-    txt('CONTROL', X0 + 18, cy - 24, 42, '#ffffff', 'left', 260); txt('BROKEN!!', X0 + 18, cy + 22, 48, '#ff2a55', 'left', 270); });
-  panel(1.35, C + 8, D, 9, -1, '#6c5bb8', 'rgba(255,190,235,.4)', (v, cx, cy) => { const z = R * 1.12, line = KO_LINES[base] || '……我剛剛怎麼了？'; drawPortrait(g, base, cx - z, cy - z, z * 2, z * 2);
-    const k = easeOut(clamp((v - 0.25) / 0.2, 0, 1)), bx = X0 + 224, bw = X1 - 18 - bx; if (k > 0) { g.save(); g.translate(bx, cy - 22); g.scale(k, k); g.beginPath(); g.moveTo(0, -34); g.lineTo(bw, -34); g.lineTo(bw, 34); g.lineTo(22, 34); g.lineTo(-20, 46); g.lineTo(0, 16); g.closePath(); g.lineJoin = 'round'; g.lineWidth = 8; g.strokeStyle = '#05060a'; g.stroke(); g.fillStyle = '#ffffff'; g.fill(); g.font = '900 23px Rajdhani, SpinTC, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#05060a'; g.fillText(line, bw / 2, 1, bw - 20); g.restore(); }
-    txt(base === 'host' ? '訊號消失' : `${CLASSES[base].name.split('・')[1] || CLASSES[base].name} 恢復正常`, X1 - 20, cy + 54, 24, '#fcee0a', 'right', 250); });
-  const s = clamp((u - 2.05) / 0.18, 0, 1); if (s > 0) { const z = 1 + (1 - s) * 1.6; g.save(); g.globalAlpha = s; g.translate(CX, 104 * hx); g.rotate(-0.05); g.scale(z, z); txt('STAGE CLEAR!', 0, 0, 66, '#fcee0a', 'center', W - 50); g.restore(); }
-  if (u > 2.4 && Math.sin(K.t * 6) > -0.4) txt('點一下繼續', CX, 868 * hx, 20, '#dbe6f5', 'center');
-  g.restore();
 }
 // first time a prop type comes into view on a track: one short tip card (seen tips are remembered)
 const PROP_TIPS = { bumper: ['彈力柱', '撞到會被大力彈開，可以拿來借力轉彎。'], boost: ['加速帶', '踩上去往箭頭方向衝刺，撞門、撞牆前先踩它。'], mover: ['移動擋板', '會轉或來回推，等它過去再衝。'], spikes: ['地刺', '待在上面會掉轉速；閃黃光代表快冒出來了。'],
@@ -4413,7 +4401,7 @@ function drawDecals(g) { for (const d of G.decals) { const k = Math.min(1, d.lif
 // chapter floor textures (drawn under the lane shading, inside the track clip)
 // v0.34: painted floor textures (art/floor_*.jpg, one tile = the road width), chosen per chapter; the old line patterns stay as the fallback
 const FLOOR_TEX_OF = { 1: 'asphalt', 2: 'circuit', 3: 'asphalt', 4: 'steel', 5: 'hex', 6: 'circuit', 7: 'hex', 8: 'asphalt', 9: 'asphalt', 10: 'hex', 11: 'circuit', 12: 'steel', 13: 'asphalt', 14: 'hex', 15: 'steel' };
-const FLOOR_TEX = {}; for (const k of ['asphalt', 'circuit', 'hex', 'steel']) { const im = new Image(); im.onload = () => { FLOOR_TEX[k] = im; }; im.src = `art/floor_${k}.webp`; }
+const FLOOR_TEX = {}; for (const k of ['asphalt', 'circuit', 'hex', 'steel']) { const im = new Image(); im.onload = () => { FLOOR_TEX[k] = im; }; lateImg(im, `art/floor_${k}.webp`, 0); }
 function drawFloorTex(g, T, ya, yb, HW) { // returns false when the picture is not ready
   const im = FLOOR_TEX[FLOOR_TEX_OF[+T.lv.id.split('-')[0]]]; if (!im) return false;
   const P = HW * 2, st = 6, x0 = CX - HW; // 6-unit bands: plenty smooth, a third fewer draws than 4
@@ -4530,7 +4518,7 @@ function dotPattern(g) { // halftone dot tile
 }
 function drawComics(g) {
   const cw = T3.on ? CINE.w : 0; if (cw > 0.02) g.setZ(115 * cw); // while the camera swings round a top the words float above it, smaller
-  for (const c of G.comics) {
+  for (const c of G.comics) { if (c.in3) continue;
     const e = c.max - c.t, ch = c.charge, k = ch ? Math.min(1, e / c.max) : 0; // charge: a word that winds up — it trembles harder and swells until it is replaced
     const pop = ch ? 0.62 + 0.75 * k * k + 0.03 * Math.sin(e * 70) : e < 0.1 ? 0.4 + 6 * e : e < 0.18 ? 1.25 - (e - 0.1) * 3 : 1, a = ch ? 1 : Math.min(1, c.t / 0.18);
     upright(g, c.x + (ch ? (Math.random() - 0.5) * (2 + 11 * k) : 0), c.y + (ch ? (Math.random() - 0.5) * (2 + 11 * k) : -e * 18), () => {
@@ -6769,7 +6757,7 @@ function update(dt) {
 }
 
 // ---------- render ----------
-const ARENA_IMG = {}; for (const k of ['std', 'boss']) { const im = new Image(); im.onload = () => { ARENA_IMG[k] = im; arenaCache = null; }; im.src = `art/arena_${k}.webp`; }
+const ARENA_IMG = {}; for (const k of ['std', 'boss']) { const im = new Image(); im.onload = () => { ARENA_IMG[k] = im; arenaCache = null; }; if (k === 'boss') lateImg(im, `art/arena_${k}.webp`, 0); else im.src = `art/arena_${k}.webp`; }
 // v0.57: every chapter's BOSS has its own arena floor (tools/art/arenas.js), loaded when that chapter is played; two light colours each
 const BOSS_LIT = { 1: ['70,150,255', '255,110,210'], 2: ['60,230,210', '255,110,210'], 3: ['255,190,120', '90,240,170'], 4: ['120,170,230', '255,140,60'], 5: ['190,160,255', '255,205,110'], 6: ['90,120,255', '190,90,255'], 7: ['120,190,255', '255,130,215'], 8: ['255,214,150', '120,170,230'], 9: ['255,90,140', '255,200,90'], 10: ['255,60,90', '255,60,90'], 11: ['60,210,255', '255,110,210'], 12: ['255,150,80', '120,160,200'], 13: ['150,240,120', '90,200,160'], 14: ['110,150,255', '240,120,210'], 15: ['255,90,200', '150,90,255'] };
 const bossChap = () => { const T = G && G.track; return T && !T.noBoss ? parseInt(T.lv.id) || 0 : 0; };
@@ -7048,7 +7036,7 @@ function drawExArc(g) {
   g.restore();
 }
 // v0.49: faction portrait frames (art/ui/pf_*.png, window ≈ 16%–84%) and the painted panel behind the HUD
-const PF = {}; for (const k of ['iron', 'wild', 'hack', 'philo']) { const im = new Image(); im.onload = () => { PF[k] = im; }; im.src = `art/ui/pf_${k}.webp`; }
+const PF = {}; for (const k of ['iron', 'wild', 'hack', 'philo']) { const im = new Image(); im.onload = () => { PF[k] = im; }; lateImg(im, `art/ui/pf_${k}.webp`, 4); }
 const pfKey = id => { const c = CLASSES[baseCls(id)]; return c ? FAC_IMG[c.fac] : null; };
 function framedFace(g, id, x, y, s, dim) { // portrait of size s at (x, y) with its faction frame around it
   { const m = s * 0.2, d = Math.max(2, s * 0.09); g.fillStyle = 'rgba(2,2,10,.55)'; g.fillRect(x - m + 1, y - m + d * 1.9, s + 2 * m - 2, s + 2 * m - 1); g.fillStyle = '#10142a'; g.fillRect(x - m + 1, y - m + d, s + 2 * m - 2, s + 2 * m - 2); }
@@ -7164,12 +7152,12 @@ function drawRim(g, A0, A1) {
 }
 // ---------- props drawing (floor space, squashed by the 2.5D view) ----------
 // v0.35: painted prop sprites (art/props/*.png, cut from two generated sheets); each draw falls back to the old vector art until loaded
-const MOB_SPR = []; for (let i = 0; i < 9; i++) { const im = new Image(); im.onload = () => { MOB_SPR[i] = im; }; im.src = `art/mobs/m${i}.webp`; } // v0.53.3: track enemies are machines / bio-creatures, not tops
+const MOB_SPR = []; for (let i = 0; i < 9; i++) { const im = new Image(); im.onload = () => { MOB_SPR[i] = im; }; lateImg(im, `art/mobs/m${i}.webp`, 5); } // v0.53.3: track enemies are machines / bio-creatures, not tops
 // which enemies a chapter shows: machines first, living things creep in, chapters 14-15 belong to the void
 const MOB_ERA = [[2, { guard: [0], rush: [2, 5] }], [5, { guard: [0, 8], rush: [2, 5, 4] }], [10, { guard: [0, 8, 6, 3], rush: [2, 4, 7, 1, 5] }], [13, { guard: [6, 8, 3], rush: [4, 7, 1, 5] }], [99, { guard: [3, 6, 8], rush: [1, 7, 4] }]];
 const lvChap = () => G && G.track && G.track.lv ? +String(G.track.lv.id).split('-')[0] || 1 : 1, mobSkins = k => { const e = MOB_ERA.find(q => lvChap() <= q[0])[1]; return e[k] || e.guard; };
 const t3Theme = () => { if (!G || !G.track) return null; const c = lvChap(), s = c * 31 + 7; return c >= 14 ? { k: 2, n: 1, s } : c >= 8 ? { k: 1, n: (c - 7) / 6, s } : null; }; let mobSkinN = 0;
-const SPR = {}; for (const n of ['boost', 'belt', 'magnet', 'turn', 'switch', 'hole', 'spikes', 'ice', 'chip', 'bumper', 'barrel', 'laser', 'lamp', 'crates', 'drone', 'fw', 'fw_dmg', 'door', 'portal']) { const im = new Image(); im.onload = () => { SPR[n] = im; }; im.src = `art/props/${n}.webp`; }
+const SPR = {}; for (const n of ['boost', 'belt', 'magnet', 'turn', 'switch', 'hole', 'spikes', 'ice', 'chip', 'bumper', 'barrel', 'laser', 'lamp', 'crates', 'drone', 'fw', 'fw_dmg', 'door', 'portal']) { const im = new Image(); im.onload = () => { SPR[n] = im; }; lateImg(im, `art/props/${n}.webp`, n === 'belt' ? 0 : 3); }
 function flatImg(g, im, x, y, w, h) { const st = 6, sh = im.height / h; for (let yy = 0; yy < h; yy += st) { const hh = Math.min(st, h - yy); g.drawImage(im, 0, yy * sh, im.width, hh * sh, x, y + yy, w, hh + 0.6); } } // v0.52.1: floor art laid in thin strips so it follows the perspective (a trapezoid)
 function sprStand(g, im, x, y, w, hit) { const h = w * im.height / im.width; upright(g, x, y, () => { if (hit) g.filter = 'brightness(1.9)'; g.drawImage(im, -w / 2, -h, w, h); if (hit) g.filter = 'none'; }); }
 function drawPropsFloor(g, time, only) {
@@ -7642,7 +7630,7 @@ const arenaFar = cam => !!(G.track && G.track.zone === 'track') && (PSP.on ? PSP
 const T3 = { on: false, state: 0, key: '', last: 0 }; // state: 0 not loaded, 1 loading, 2 script ready, 3 running, -1 not possible on this device
 const s3Cv = document.getElementById('s3Cv');
 function t3Load() { if (T3.state || !SETTINGS.v3d) return; T3.state = 1; const el = document.createElement('script'); el.src = 'js/spin3d.js'; el.onload = () => { T3.state = window.SPIN3D ? 2 : -1; }; el.onerror = () => { T3.state = 0; }; document.head.appendChild(el); }
-setTimeout(t3Load, 2500);
+t3Load();
 function t3Init() { T3.state = SPIN3D.init(s3Cv, () => { T3.state = -1; T3.on = false; s3Cv.style.display = 'none'; }) ? 3 : -1; }
 function t3Ready() { // is this frame drawn in 3D?
   const want = SETTINGS.v3d && !TV.on && G && G.tops && !document.querySelector('.screen.show'); if (want && !T3.state) t3Load();
@@ -7692,7 +7680,7 @@ function t3Fx(T) { // warning areas and BOSS moves as light walls, domes and bea
 // v0.75 stage pieces: EX moves, 專武 effects, BOSS auras and debris as solid shapes (tools/three/fx3.js draws the list; the 2D painters stay for devices without 3D)
 // ===================================================================================
 let P3L = []; const p3 = (...a) => { if (P3L.length < 900) P3L.push(a); }, dY = (dx, dy) => -Math.atan2(dy, dx), H90 = Math.PI / 2, ez = u => 1 - (1 - u) ** 3, pop3 = (u, i = 7, o = 4) => clamp(Math.min(u * i, (1 - u) * o), 0, 1);
-const seg3 = (m, c, x, y, z, x2, y2, z2, w, a) => { const h = Math.hypot(x2 - x, y2 - y), l = Math.hypot(h, z2 - z) || 1; p3('box', m, c, (x + x2) / 2, (y + y2) / 2, (z + z2) / 2, l / 2, w, w, dY(x2 - x, y2 - y), 0, Math.atan2(z2 - z, h), a); };
+const seg3 = (m, c, x, y, z, x2, y2, z2, w, a) => { const h = Math.hypot(x2 - x, y2 - y), l = Math.hypot(h, z2 - z) || 1; p3('slab', m, c, (x + x2) / 2, (y + y2) / 2, (z + z2) / 2, l / 2, w, w, dY(x2 - x, y2 - y), 0, Math.atan2(z2 - z, h), a); };
 const spk3 = (m, c, x, y, z, L, w, ang, e = 0, a) => p3('spike', m, c, x, y, z, w, L / 2, w, -ang, 0, -H90 + e, a); // a spike pointing along ang, raised by e
 const zig3 = (c, x, y, z, x2, y2, z2, w, n, sd, amp = 16) => { let a = x, b = y, d = z; const l = Math.hypot(x2 - x, y2 - y) || 1, px = -(y2 - y) / l, py = (x2 - x) / l; for (let i = 1; i <= n; i++) { const k = i / n, o = i < n ? (((Math.sin(i * 91.7 + sd * 37.3) * 43758.5) % 1) * 2) * amp : 0, nx = x + (x2 - x) * k + px * o, ny = y + (y2 - y) * k + py * o, nz = z + (z2 - z) * k + (l < 2 ? 0 : Math.abs(o) * 0.4); const ox = l < 2 && i < n ? o : 0; seg3(1, c, a, b, d, nx + ox, ny, nz, w); a = nx + ox; b = ny; d = nz; } };
 const burst3 = (g, m, c, x, y, z, u, n, R, s, sd = 0) => { for (let i = 0; i < n; i++) { const a = i * 2.4 + sd, v = 0.55 + 0.45 * Math.abs(Math.sin(i * 7.3 + sd)), r = ez(u) * R * v, h = Math.max(s, z + (120 * v) * u * 2.2 - 260 * u * u * 1.5), q = s * (0.6 + 0.6 * v) * clamp((1 - u) * 3, 0, 1); p3(g, m, Array.isArray(c) ? c[i % c.length] : c, x + Math.cos(a) * r, y + Math.sin(a) * r, h, q, q, q, a + u * 9, u * 11 + i, i); } };
@@ -7763,6 +7751,9 @@ function hostBody(x, y, z, q, r, hurt) { // the parasite itself: a glowing egg h
   for (const e of [-1, 1]) p3('ball', 1, '#ff2a55', x + e * s * 0.34, y + s * 0.78, h + s * 0.5, s * 0.13, s * 0.15 * (Math.sin(q * 0.9) > 0.97 ? 0.1 : 1), s * 0.08);
   for (let i = 0; i < 6; i++) { const a = i * TAU / 6 + q * 0.5; p3('spike', 0, i % 2 ? '#7a3fd0' : '#ff5cc8', x + Math.cos(a) * s * 0.82, y + Math.sin(a) * s * 0.82, h - s * 0.8, s * 0.16, s * 0.42, s * 0.16, -a, 0, Math.PI - 0.5 - 0.25 * Math.sin(q * 3 + i)); } p3('tube', 2, '#b066ff', x, y, z + 10, s * 0.7, h - z - s, s * 0.7, 0, 0, 0, 0.35); }
 const DEB = [['#8296b4', '#2c3850', '#fcd60a'], ['#f4eadf', '#b01f4a', '#ff5cc8'], ['#8296b4', '#ff1f45', '#20263a'], ['#7fff9e', '#2f8a5a', '#e9ffd0'], ['#4a2f7a', '#ff5cc8', '#1a1230'], ['#35d8ff', '#2b2f8c', '#fcd60a'], ['#59b84a', '#ff5cc8', '#c9ff7a'], ['#20162e', '#ff2a55', '#6a5a80'], ['#6a5a80', '#b066ff', '#29e0ff']], SOFT = [0, 1, 0, 1, 0, 0, 1, 0, 0];
+// v0.75.2 comic words as solid letters (tools/three/word3d.js); a word with a sign that has no block shape stays with the 2D painter
+function shout3() { const L = [], cw = CINE.w, s = ENV.s / scale; for (const c of G.comics) { const wd = c.word.toUpperCase(); c.in3 = SPIN3D.canShout(wd); if (!c.in3) continue; if (c.sd == null) c.sd = Math.floor(Math.random() * 1000);
+    const e = c.max - c.t, ch = c.charge, k = ch ? Math.min(1, e / c.max) : 0, sh = ch ? 2 + 11 * k : 0, out = Math.min(1, c.t / 0.16), pop = (ch ? 0.62 + 0.75 * k * k + 0.03 * Math.sin(e * 70) : e < 0.1 ? 0.4 + 6 * e : e < 0.18 ? 1.25 - (e - 0.1) * 3 : 1) * (1 - 0.45 * cw) * (ch ? 1 : 0.15 + 0.85 * out), q = pj(c.x, c.y, 115 * cw), f = pj(c.x + 50, c.y, 115 * cw), upK = Math.hypot(f[0] - q[0], f[1] - q[1]) / 50, px = (ENV.l + q[0] * s) + (Math.random() - 0.5) * sh, py = ENV.t + q[1] * s + ((ch ? 0 : -e * 18) + (Math.random() - 0.5) * sh) * ENV.s, sz = c.size * upK * s; const w = c.word.length * sz * 0.36, m = 14; L.push({ word: wd, x: clamp(px, Math.min(ENV.vw / 2, w * pop + m), Math.max(ENV.vw / 2, ENV.vw - w * pop - m)), y: Math.max(sz * 0.7, py), size: Math.min(sz, (ENV.vw - 2 * m) / (c.word.length * 0.72)), fill: c.fill, back: c.back, rot: c.rot, pop: Math.max(0.02, pop), age: e, seed: c.sd }); } return L; }
 function show3() { P3L = []; const now = performance.now(), T = G.track, zOf = t => { const z = T ? tfZ(t) : null; return z ? z.z : 0; };
   if (G.deb) { G.deb = G.deb.filter(d => (now - d.at) < 900); for (const d of G.deb) { const u = (now - d.at) / 900, c = DEB[d.k] || DEB[0]; burst3(SOFT[d.k] ? 'ball' : 'rock', 0, c, d.x, d.y, d.z + 18, u, 16, 96, SOFT[d.k] ? 9 : 10, d.s); if (SOFT[d.k]) p3('disc', 2, c[0], d.x, d.y, d.z + 3, 52 * ez(u), 20, 52 * ez(u), 0, 0, 0, 1 - u); else burst3('box', 1, c[2], d.x, d.y, d.z + 18, u, 6, 120, 3.4, d.s + 1); } }
   if (G.xs) { G.xs = G.xs.filter(e => now - e.at < 1150); for (const e of G.xs) { const u = (now - e.at) / 1150, t = e.top; e.t = (now - e.at) / 1000; if (EX3[e.kind]) EX3[e.kind](u, t.x, t.y, zOf(t), e, e.foe && !e.foe.dead ? e.foe : null, t); } }
@@ -7796,7 +7787,7 @@ function t3Frame(cam, sx, sy) { const now = performance.now(), dt = clamp((now -
   if (T3.trk !== T) { const im = T && FLOOR_TEX[FLOOR_TEX_OF[+T.lv.id.split('-')[0]]]; if (!T) { T3.trk = T; SPIN3D.track(null); } else if (im && RAMP_TEX.top && RAMP_TEX.side) { T3.trk = T; SPIN3D.track(Object.assign(t3Road(T, im), { theme: t3Theme() })); } } // the whole road is modelled once per stage
   const key = [GATES.map(q => q.a.toFixed(3) + q.half.toFixed(3) + q.pts + !!q.door), RAILS.length, CORE_Q, !!ARENA_IMG.std, !!ARENA_IMG.boss, bc, !!(bc && bossFloor(bc)), road, goal.length && goal[0].half.toFixed(3), WALL_H, (STAGE.floor || []).join(), JSON.stringify(t3Theme())].join('|'); if (key !== T3.key) { T3.key = key; SPIN3D.arena({ theme: t3Theme(), CX, CY, floor: t3Floor(), gates: GATES.concat(goal), rails: RAILS.map(r => r.pts), core: CORE_Q, wallH: WALL_H, road, lit: bc && BOSS_LIT[bc] ? BOSS_LIT[bc].map(c => { const q = c.split(',').map(Number); return q[0] << 16 | q[1] << 8 | q[2]; }) : null }); }
   const s = ENV.s, hold = G.tops.filter(t => t.inCore && !t.dead), a = G.tops[0], b = G.tops[1], ch = ENV.cheer, F = G.exFreeze; let focus = null; if (F) { const q = pj(F.top.x, F.top.y, 24); focus = { x: (ENV.l + q[0] / scale * s) / ENV.vw, y: (ENV.t + q[1] / scale * s) / ENV.vh }; }
-  SPIN3D.frame({ CX, CY, vw: ENV.vw, vh: ENV.vh, dpr: window.devicePixelRatio || 1, time: G.time, dt, K: VIEW_K, P: PSP.P, zs: cam.z * s, cx: ENV.l + (CX + sx) * s, cy: ENV.t + (VIEW_CY + sy) * s, camx: cam.x, camy: cam.y, yaw: PSP.yaw, tops: t3Tops().map(t3Top), tr: t3Live(T, road), gate: T && T.gate ? { open: T.gate.open, f: clamp(T.gate.hp / T.gate.max, 0, 1), flash: T.gate.flash } : null, noScreens: !!(T && (road || T.noBoss)), zAt: road ? (x, y) => { const d = deckUnder(T, x, y); return d && G.tops[0] && (G.tops[0].lvl || 0) > d.b ? d.h * FLOOR_Z : 0; } : null, particles: G.particles, waves: G.waves, decals: G.decals || [], cheer: ch && ch.t > 0 ? Math.min(1, ch.t) : 0,
+  SPIN3D.frame({ shout: shout3(), CX, CY, vw: ENV.vw, vh: ENV.vh, dpr: window.devicePixelRatio || 1, time: G.time, dt, K: VIEW_K, P: PSP.P, zs: cam.z * s, cx: ENV.l + (CX + sx) * s, cy: ENV.t + (VIEW_CY + sy) * s, camx: cam.x, camy: cam.y, yaw: PSP.yaw, tops: t3Tops().map(t3Top), tr: t3Live(T, road), gate: T && T.gate ? { open: T.gate.open, f: clamp(T.gate.hp / T.gate.max, 0, 1), flash: T.gate.flash } : null, noScreens: !!(T && (road || T.noBoss)), zAt: road ? (x, y) => { const d = deckUnder(T, x, y); return d && G.tops[0] && (G.tops[0].lvl || 0) > d.b ? d.h * FLOOR_Z : 0; } : null, particles: G.particles, waves: G.waves, decals: G.decals || [], cheer: ch && ch.t > 0 ? Math.min(1, ch.t) : 0,
     coreOn: hold.length > 0, coreCol: hold.length === 1 ? (hold[0].side === 0 ? '0,240,255' : '255,59,92') : '252,238,10', hit: G.hitStop > 0 && b ? { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, k: 1 } : null, inv: G.inv > 0, rgb: G.rgb > 0 ? Math.min(1, G.rgb / 0.16) : 0, focus,
     board: [0, 1].map(i => ({ name: G.tops[i].build.c, img: PORTRAITS[G.tops[i].build.c], tag: T ? (i ? 'BOSS' : 'YOU') : null, score: T ? '' : G.score ? G.score[i] : 0 })) }); }
 
@@ -7994,7 +7985,6 @@ function render() {
   }
   if (G.acut) drawAssistCut(G.acut);
   if (G.bcut) drawBossCut(G.bcut);
-  if (G.track && G.track.ko) drawBossKO(G.track.ko);
   if (G.tip) drawTip(G.tip);
   if (G.track && G.track.combo >= 2) drawCombo(G.track);
   if (G.track && G.track.chips && !G.track.ko) drawChipHud(G.track);
@@ -8038,11 +8028,20 @@ function frame(now) {
 requestAnimationFrame(frame);
 
 // installable / offline (PWA): only on a real web host — opening the file directly skips it
-if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 // test hook (used for automated checks; harmless in play)
-window.__topGame = { topOf3, openCodex, showChapterComic, traitsOf, FOCUS, FXP, AURA, autoTeam, goLevel, CHIPS, chipText, openChips, showLogin, ACH, teamCode, readTeamCode, meetFriend, setHard: v => { storyHard = v; }, propsNow: () => PROPS, SFX, PK, drawTop, drawTop45, pj, CXv: () => CX, tfAuto, trackAuto, gradePortrait, PSP, pspToWorld, TRK, CHAPTERS, startLevel, applyStage, storyData, openStory, get STAGE() { return STAGE; }, get PROPS() { return PROPS; }, CLASSES, rankUp: (k, key) => rankUp(k, key), get INV() { return INV; }, SETTINGS, buy, PK, addPart, equip, get G() { return G; }, newMatch, doLaunch: (dx, dy, p) => G && G.phase === 'launch' && doLaunch(dx, dy, p), update: dt => G && update(dt), BUILDS, randomTop, railNearest, RAILS, SFX, get collection() { return collection; } };
+window.__topGame = { BOOT, topOf3, openCodex, showChapterComic, traitsOf, FOCUS, FXP, AURA, autoTeam, goLevel, CHIPS, chipText, openChips, showLogin, ACH, teamCode, readTeamCode, meetFriend, setHard: v => { storyHard = v; }, propsNow: () => PROPS, SFX, PK, drawTop, drawTop45, pj, CXv: () => CX, tfAuto, trackAuto, gradePortrait, PSP, pspToWorld, TRK, CHAPTERS, startLevel, applyStage, storyData, openStory, get STAGE() { return STAGE; }, get PROPS() { return PROPS; }, CLASSES, rankUp: (k, key) => rankUp(k, key), get INV() { return INV; }, SETTINGS, buy, PK, addPart, equip, get G() { return G; }, newMatch, doLaunch: (dx, dy, p) => G && G.phase === 'launch' && doLaunch(dx, dy, p), update: dt => G && update(dt), BUILDS, randomTop, railNearest, RAILS, SFX, get collection() { return collection; } };
 openHome();
 showTitle();
+{ // the loading bar (markup sits at the top of the page so it is there before any script)
+  const el = document.getElementById('boot'), bar = el.querySelector('i'), num = el.querySelector('b'), skip = navigator.webdriver || /[?&]notitle/.test(location.search); if (skip) el.remove(); else el.classList.add('on');
+  const A = n => BOOT.add(...n), ui = ['tgOff', 'tgOn', 'tgRed', 'exRing', 'btnN', 'btnY', 'btnR', 'chframe', 'panel', 'pad', 'pill', 'header', 'heroframe', 'lvframe', 'tabOn', 'tabOff', 'icHome', 'icTeam', 'icFlag', 'icBox', 'icQuest', 'icUser', 'icCoin', 'icCard', 'vs', 'asRing', 'fac_iron', 'fac_wild', 'fac_hack', 'fac_philo'];
+  A(['ui', 3, Promise.all(ui.map(k => loadPic(`art/ui/${k}.webp`)))]); A(['faces', 3, Promise.all(Object.keys(PORTRAITS).filter(k => !k.startsWith('boss_')).map(k => imgReady(PORTRAITS[k])))]); A(['arena', 1, Promise.all(['art/arena_std.webp', 'art/props/ramp_top.webp', 'art/props/ramp_side.webp', 'art/depth/' + baseCls(collection[0] ? collection[0].c : 'berserker') + '.webp'].map(loadPic))]);
+  A(['font', 1, document.fonts && document.fonts.load ? Promise.all(['900 24px SpinTC', '700 24px Rajdhani', '500 24px Rajdhani', '24px "Russo One"'].map(f => document.fonts.load(f, f.includes('SpinTC') ? '陀螺' : 'SPIN'))) : 0]);
+  A(['3d', 3, new Promise(r => { let n = 0; const c = () => { if (!SETTINGS.v3d || T3.state < 0 || (skip ? T3.state >= 2 : T3.state === 3 && LB.k === 'title' && ++n > 3)) return r(); setTimeout(c, 60); }; c(); })]);
+  let f = 0; const t1 = performance.now(), step = () => { const g = BOOT.f; f += (g - f) * 0.25; if (g >= 1 && f > 0.985) f = 1; if (!skip) { bar.style.width = (8 + f * 92).toFixed(1) + '%'; num.textContent = Math.round(8 + f * 92) + '%'; } if (f < 1 && performance.now() - t1 < 25000) return setTimeout(step, 33);
+    BOOT.ms = Math.round(Math.max(0, ...Object.values(BOOT.log))); BOOT.done = true; SFX.preload(); if (!skip) { el.classList.add('out'); setTimeout(() => el.remove(), 400); }
+    const Q = BOOT.q.sort((a, b) => a[0] - b[0]), next = () => { const q = Q.shift(); if (!q) return; imgReady(q[1]).then(next); q[1].src = q[2]; }; for (let i = 0; i < 5; i++) next();
+    if ('serviceWorker' in navigator && location.protocol === 'https:') setTimeout(() => navigator.serviceWorker.register('sw.js').catch(() => {}), 1500); }; step(); }
 setTimeout(unifyPortraits, 300);
 })();
 </script>

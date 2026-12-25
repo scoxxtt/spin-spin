@@ -1,1 +1,2 @@
 title.woff2 is a subset of Noto Sans CJK TC Black (c) Adobe, SIL Open Font License 1.1: https://openfontlicense.org
+rajdhani5/7.woff2: Rajdhani (c) Indian Type Foundry, SIL OFL 1.1. russo.woff2: Russo One (c) Jovanny Lemonad, SIL OFL 1.1.
