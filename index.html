@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>SPIN! SPIN! v0.69.0</title>
+<title>SPIN! SPIN! v0.70.0</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#05050a"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SPIN! SPIN!">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Russo+One&display=swap" rel="stylesheet">
@@ -1138,6 +1138,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
  v0.33.2 Gemini logo (art/logo.png, white background keyed out) on the title screen (beat bounce + light sweep) and in the lobby
  v0.33.1 Gemini key visual (title) and lobby background, graded to the night palette
  v0.69.0 part balance (armour gap 32-70% -> 43-58%), first-steps guide with staged unlocks, 3-step 3D quality, no hidden drawing behind menus
+ v0.70.0 road enemies as moving 3D models, first three kinds (crab walker, spiked wheel, jellyfish drone)
  v0.68.0 the rest goes 3D: small tops, versus page, title clash, thick track enemies, solid lettering, perspective card flips, drum stage list
  v0.67.0 solid battle HUD, supply crate opened in 3D on the stage, winner on the podium on the result page
  v0.66.0 3D lobby showroom (SPIN3D.stage), raised buttons / panels / cards, depth: parallax, leaning cards, push-in pages
@@ -1163,7 +1164,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 */
 (() => {
 'use strict';
-const GAME_VERSION = 'v0.69.0';
+const GAME_VERSION = 'v0.70.0';
 document.getElementById('verFoot').textContent = `SPIN! SPIN! ${GAME_VERSION}`; document.title = `SPIN! SPIN! ${GAME_VERSION}`; // tab title always follows the version
 // hidden GM panel: tap the version text 7 times within 3 seconds
 (() => {
@@ -7602,7 +7603,7 @@ function drawTopWorld0(g, t) {
   g.restore();
   // label
   g.fillStyle = t.side === 0 ? '#00f0ff' : '#ff3b5c'; g.font = 'bold 13px Rajdhani, sans-serif'; g.textAlign = 'center';
-  if (!t.falling) uprightOff(g, t.x, t.y, t.mob ? 48 : T3.on ? 74 * Math.max(1, (t.rad || TR) / TR) : 62, () => { g.font = 'italic 900 14px Rajdhani, sans-serif'; g.lineWidth = 4; g.lineJoin = 'round'; g.strokeStyle = '#05060a'; g.strokeText(t.side === 0 ? 'YOU' : 'CPU', 0, 0); g.fillText(t.side === 0 ? 'YOU' : 'CPU', 0, 0); });
+  if (!t.falling && !(t.mob && T3.on)) uprightOff(g, t.x, t.y, t.mob ? 48 : T3.on ? 74 * Math.max(1, (t.rad || TR) / TR) : 62, () => { g.font = 'italic 900 14px Rajdhani, sans-serif'; g.lineWidth = 4; g.lineJoin = 'round'; g.strokeStyle = '#05060a'; g.strokeText(t.side === 0 ? 'YOU' : 'CPU', 0, 0); g.fillText(t.side === 0 ? 'YOU' : 'CPU', 0, 0); });
   if (SETTINGS.hpPct && !t.falling && t.hp > 0) { // small HP bar floating over the top
     const k = clamp(t.hp / t.s.maxHp, 0, 1), col = k > 0.6 ? '#5dff8f' : k > 0.3 ? '#fcee0a' : '#ff2a55', bw = 46, bh = 7;
     uprightOff(g, t.x, t.y, T3.on ? (t.mob ? -96 : -84 * Math.max(1, (t.rad || TR) / TR)) : -60, () => {
@@ -7784,9 +7785,9 @@ const t3Tops = () => !G.track ? G.tops : [G.tops[0], ...new Set([G.tops[1], G.tr
 function t3Road(T, im) { let grp = 0, py = null; const cells = T.cells; cells.forEach(c => { if (py != null && Math.abs(c.y - py) > 400) grp++; py = c.y; c.grp = grp; });
   return { CX, CY, y0: T.y0, len: T.len, fun: TRK.FUN, top: TRK.ENT_Y, HW: TRK.HW, gw: T.gw, noBoss: T.noBoss, gaps: T.gaps, signs: T.signs, decks: T.decks, chasms: T.chasms, cells, chase: T.chase, lowg: T.lowg, floorCol: T.floor[0], tubePt, img: { floor: im, top: RAMP_TEX.top, side: RAMP_TEX.side, belt: SPR.belt } }; }
 function t3Live(T, road) { // what moves this frame: gimmicks, painted enemies, BOSS attacks
-  const mobs = T ? [...T.mobs, G.tops[1]].filter((m, i, A) => m && m.mob && !m.dead && A.indexOf(m) === i).map(m => { if (m.mobSkin == null) { const L = MOB_SKIN[m.mob] || MOB_SKIN.guard; m.mobSkin = L[mobSkinN++ % L.length]; } const z = tfZ(m); return { img: MOB_SPR[m.mobSkin], x: m.x, y: m.y, z: z ? z.z + z.a : 0, face: m.mobFace || 1, flash: m.flash > 0, k: m.falling > 0 ? clamp(m.falling / 0.7, 0.05, 1) : 1 }; }).filter(m => m.img) : [];
+  const mobs = T ? [...T.mobs, G.tops[1]].filter((m, i, A) => m && m.mob && !m.dead && A.indexOf(m) === i).map(m => { if (m.mobSkin == null) { const L = MOB_SKIN[m.mob] || MOB_SKIN.guard; m.mobSkin = L[mobSkinN++ % L.length]; } const z = tfZ(m); return { id: m, sk: m.mobSkin, vx: m.vx || 0, vy: m.vy || 0, img: MOB_SPR[m.mobSkin], x: m.x, y: m.y, z: z ? z.z + z.a : 0, face: m.mobFace || 1, flash: m.flash > 0, k: m.falling > 0 ? clamp(m.falling / 0.7, 0.05, 1) : 1 }; }).filter(m => m.img) : [];
   const b = T && T.zone === 'boss' ? T.boss : null;
-  return { road, fx: T ? t3Fx(T) : [], py: G.tops[0].y, props: PROPS, mobs, chase: road ? T.chase : null, lv: i => deckLv(T.decks[i]), seg: moverSeg, laserOn, tubeOpen, spikesOn: P => spikesOn(P, G.time),
+  return { road, fx: T ? t3Fx(T) : [], py: G.tops[0].y, px: G.tops[0].x, props: PROPS, mobs, chase: road ? T.chase : null, lv: i => deckLv(T.decks[i]), seg: moverSeg, laserOn, tubeOpen, spikesOn: P => spikesOn(P, G.time),
     boss: b && !b.dead ? { shots: T.shots || [], rings: T.rings || [], bolts: T.bolts || [], shield: b.shA != null ? { x: b.x, y: b.y, r: (b.rad || TR) * 1.9 + 10, a: b.shA, off: b.stunT > 0 || b.holdT > 0, hit: b.shHit > 0 } : null } : null }; }
 function t3Fx(T) { // warning areas and BOSS moves as light walls, domes and beams
   const L = [], gt = T.gate, zone = (x, y, r, col, o) => L.push({ k: 'zone', x, y, r, col, ...o }); if (gt && !gt.open && gt.cd < 0.8) zone(gt.x, gt.y + 20, GATE_WAVE_R, '#ff2a55', { pr: 1 - gt.cd / 0.8, h: 46 });

@@ -2,6 +2,7 @@
 // All sizes come in game pixels; heights use the same pixels, so the 2D labels painted on #cv land on the right spots.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { makeMobs } from './mobs.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), FL = 40, WZ = 26; // FL: height of one floor, WZ: road wall height
 export function makeTrack({ gridFloor, scene, U, paint, steel, neon, inkMat, inkOf, cvTex, add, glowTex, colOf, once, cel, CYAN, PINK }) {
   const u = v => v / U; let CX = 270, CY = 470; const X = x => (x - CX) / U, Z = y => (y - CY) / U;
@@ -135,7 +136,12 @@ export function makeTrack({ gridFloor, scene, U, paint, steel, neon, inkMat, ink
       L.s = stamp; L.G.visible = true; L.G.position.set(X(P.x), u(P.deck ? f.lv(P.deck.i) * FL : 0), Z(P.y)); L.up(P, f); }
     for (const [P, L] of live) if (L.s !== stamp) dropProp(P, L); }
 
-  // ================= painted machines (the road enemies): standing cards inside the 3D world
+  // ================= road enemies: real models (mobs.js); the kinds without a model yet are painted cards of thick plate
+  const M3 = makeMobs({ paint, neon, inkMat, inkOf, cvTex, once, cel }), alive = new Map(); let mStamp = 0;
+  function drawModels(L, time, dt, py, px) { mStamp++; for (const m of L) { let q = alive.get(m.id); if (!q) { const G = new THREE.Group(); q = { G, sk: m.sk, M: M3.take(m.sk) }; G.add(q.M.root); mesh(disc(34, 1.5), once('mobSh', () => new THREE.MeshBasicMaterial({ map: glowTex(), color: 0x000000, transparent: true, opacity: 0.6, depthWrite: false })), G); mesh(tor(40, 2, 2, 40), once('mobRg', () => neon(0xff2a55, 1.6)), G); scene.add(G); alive.set(m.id, q); }
+      q.n = mStamp; q.G.position.set(X(m.x), u(m.z), Z(m.y)); q.G.scale.setScalar(m.k || 1); const v = Math.hypot(m.vx, m.vy), roll = m.sk === 2; /* the wheel turns where it travels, the others watch the player */
+      M3.step(q.M, time, dt, { v, flash: m.flash, dir: roll && v > 40 ? Math.atan2(m.vx, m.vy) : Math.atan2(px - m.x, py - m.y) }); }
+    for (const [id, q] of alive) if (q.n !== mStamp) { scene.remove(q.G); q.G.remove(q.M.root); q.G.traverse(m => { if (m.geometry) m.geometry.dispose(); }); M3.give(q.sk, q.M); alive.delete(id); } }
   const mobs = []; function drawMobs(L, yaw, time) { L.forEach((m, i) => { let q = mobs[i]; if (!q) { const G = new THREE.Group(); q = mobs[i] = { G, c: mesh(new THREE.PlaneGeometry(1, 1).translate(0, 0.5, 0), new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.35, side: THREE.DoubleSide }), G), b: Array.from({ length: 6 }, (_, n) => { const e = mesh(new THREE.PlaneGeometry(1, 1).translate(0, 0.5, 0), new THREE.MeshBasicMaterial({ transparent: false, alphaTest: 0.35, side: THREE.DoubleSide, color: n > 4 ? 0x05060a : 0x3d4a78 }), G); return e; }), s: mesh(disc(34, 1.5), new THREE.MeshBasicMaterial({ map: glowTex(), color: 0x000000, transparent: true, opacity: 0.6, depthWrite: false }), G), r: mesh(tor(40, 2, 2, 40), neon(0xff2a55, 1.6), G) }; scene.add(G); }
       q.G.visible = true; const t = once('mobT' + m.img.src, () => { const t = new THREE.Texture(m.img); t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t; }); if (q.c.material.map !== t) { q.c.material.map = t; q.c.material.needsUpdate = true; } const w = u(104) * (m.k || 1); q.c.scale.set(w * m.face, w * m.img.height / m.img.width, 1); q.c.position.y = u(4 + Math.sin(time * 7 + m.x * 0.05) * 3); q.G.position.set(X(m.x), u(m.z), Z(m.y)); q.G.rotation.y = yaw; q.c.rotation.x = -0.5; q.c.material.color.setScalar(m.flash ? 2.6 : 1.35); q.c.rotation.y = Math.sin(time * 1.7 + i * 2) * 0.32; q.b.forEach((e, n) => { if (e.material.map !== t) { e.material.map = t; e.material.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', 'diffuseColor.a = texture2D(map, vMapUv).a;'); }; e.material.needsUpdate = true; } e.scale.copy(q.c.scale); e.rotation.copy(q.c.rotation); e.position.copy(q.c.position); const d = -(n + 1) * u(2.1); e.translateZ(d); }); /* a machine cut from thick plate: steel layers behind the painted face */ }); for (let i = L.length; i < mobs.length; i++) mobs[i].G.visible = false; }
 
@@ -169,9 +175,9 @@ export function makeTrack({ gridFloor, scene, U, paint, steel, neon, inkMat, ink
 
   const M4 = new THREE.Matrix4(), Vp = new THREE.Vector3(), Vs = new THREE.Vector3(), Q0 = new THREE.Quaternion(), cc = new THREE.Color();
   return {
-    set(o) { if (o) buildRoad(o); else killRoad(); for (const [P, L] of live) dropProp(P, L); },
+    mobs: M3, set(o) { if (o) buildRoad(o); else killRoad(); for (const [P, L] of live) dropProp(P, L); },
     frame(o) { const f = o.tr, on = !!(road && f && f.road); if (road) road.visible = on;
-      props({ ...o, tr: f || { props: [] } }); drawMobs(f ? f.mobs : [], o.yaw || 0, o.time); bossFx(f && f.boss, o.time); drawFx(f && f.fx || [], o.time); if (!on) return; ledT.offset.x = -o.time * 3.4; for (const d of dyn) d(o.time, f);
+      props({ ...o, tr: f || { props: [] } }); { const L = f ? f.mobs : []; drawModels(L.filter(m => M3.has(m.sk)), o.time, o.dt || 0.016, f ? f.py : 0, f ? f.px : 0); drawMobs(L.filter(m => !M3.has(m.sk)), o.yaw || 0, o.time); } bossFx(f && f.boss, o.time); drawFx(f && f.fx || [], o.time); if (!on) return; ledT.offset.x = -o.time * 3.4; for (const d of dyn) d(o.time, f);
       if (cellsI) { const Y = cellsI.userData.y; T.cells.forEach((c, i) => { Y[i] = c.st === 2 ? Y[i] - 0.5 * Math.min(1, o.dt * 60) : 0; const j = c.st === 1 ? Math.sin(o.time * 70 + i) * 0.05 : 0; Vp.set(X(c.x) + j, u(-7) + Math.max(-26, Y[i]), Z(c.y)); Vs.set(u(c.sw - 4), u(14), u(c.sl - 4)); cellsI.setMatrixAt(i, M4.compose(Vp, Q0, Vs)); cellsI.setColorAt(i, cc.set(c.st === 1 ? 0xe0405c : 0x5a6794)); }); cellsI.instanceMatrix.needsUpdate = true; if (cellsI.instanceColor) cellsI.instanceColor.needsUpdate = true; }
       if (chaseM) { chaseM.visible = !!f.chase; if (f.chase) { chaseM.position.z = Z(f.chase.y); once('virus').uniforms.t.value = o.time; } } },
   };
