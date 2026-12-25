@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>SPIN! SPIN! v0.75.3</title>
+<title>SPIN! SPIN! v0.75.4</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#05050a"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SPIN! SPIN!">
 <style>@font-face{font-family:Rajdhani;src:url(art/fonts/rajdhani5.woff2) format("woff2");font-weight:500;font-display:swap}@font-face{font-family:Rajdhani;src:url(art/fonts/rajdhani7.woff2) format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Russo One";src:url(art/fonts/russo.woff2) format("woff2");font-display:swap}</style>
 <style>
@@ -901,6 +901,19 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 #nav button.lk img{filter:grayscale(1) brightness(.4) !important}
 #home.d3 .hmLogoImg{opacity:0}
 #final.d3 #finalText,#final.d3 #finalText *{color:transparent !important;text-shadow:none !important;background:none !important;-webkit-text-stroke:0 !important}#final.d3 #finalText.img img{opacity:0 !important;animation:none !important}
+/* v0.75.4 the letters and small buttons that had stayed flat. Own-colour extrusion on dark, light edge + body thickness on bright; captions and tiny tags stay plain so they can be read */
+.mergeAll,.sortBtn,.pfEdit,.mergeBtn,.tog,.cxFilter button,.benchHd,.cxHd,.lvName,.lvH,.qt,.vt,.pfFav b,.cpM b,.pfCell b,.vn,.hmPill,.hmName small,.hmBL,.coin,.snum,.diffBox>b,.setTabs button,.opt>span,.vsrow .t,.slot .nm,#profileBtn span{font-family:Rajdhani,SpinTC,"Noto Sans TC",sans-serif !important;font-weight:900 !important}
+.benchHd,.cxHd,.lvName,.lvH,.qt,.vt,.pfFav b,.cpM b,.pfCell b,.vn,.hmPill,.hmName small,.hmBL,.hmBL b,.hmTeam span,.coin,#teamSub b,.diffBox>b,.opt>span,.vsrow .t,.slot .nm,#profileBtn span,.ipHead .t,.ipRow .n{text-shadow:0 .06em 0 #5a63a8,0 .12em 0 #2e2a80,0 .19em 0 #05060a !important;text-shadow:0 .06em 0 color-mix(in srgb,currentColor 62%,#1a0a50),0 .12em 0 color-mix(in srgb,currentColor 34%,#12083a),0 .19em 0 #05060a,.06em .06em 0 #05060a,-.05em .04em 0 #05060a !important}
+.mergeAll,.sortBtn,.pfEdit,.cxFilter button{border:0 !important;border-radius:.3em;padding:.24em .65em !important;position:relative;top:-.08em;transition:transform .07s,box-shadow .07s}
+.mergeAll{background:linear-gradient(#566079,#363e52) !important;color:#cdd6e6 !important;text-shadow:0 .07em 0 #1b2030,0 .14em 0 #05060a;box-shadow:inset 0 .09em 0 rgba(255,255,255,.3),0 .16em 0 #1c2233,0 .27em 0 #05060a,0 .4em .3em rgba(3,2,14,.6) !important}
+.mergeAll.on{background:linear-gradient(#ff5c7e,#f0244c) !important;color:#fff !important;text-shadow:0 .07em 0 #ffb3c4,0 .14em 0 #7d0f27,0 .2em 0 #3a0512;box-shadow:inset 0 .09em 0 rgba(255,255,255,.5),0 .16em 0 #8f1030,0 .27em 0 #05060a,0 .4em .3em rgba(3,2,14,.6) !important}
+.sortBtn,.pfEdit{background:linear-gradient(#7cf8ff,#00d5e6) !important;color:#05202a !important;text-shadow:0 .06em 0 rgba(255,255,255,.75);box-shadow:inset 0 .09em 0 rgba(255,255,255,.7),0 .16em 0 #007f8f,0 .27em 0 #05060a,0 .4em .3em rgba(3,2,14,.6) !important}
+.cxFilter{row-gap:.55em !important}.cxFilter button{background:linear-gradient(#36405c,#232b42) !important;color:#dbe4f4 !important;text-shadow:0 .07em 0 #141a2b,0 .14em 0 #05060a;box-shadow:inset 0 .09em 0 rgba(255,255,255,.22),0 .15em 0 #131929,0 .25em 0 #05060a !important}
+.cxFilter button.on{background:linear-gradient(#fff36b,#fcee0a) !important;color:#05060a !important;text-shadow:0 .06em 0 rgba(255,255,255,.75);box-shadow:inset 0 .09em 0 rgba(255,255,255,.75),0 .15em 0 #a88c00,0 .25em 0 #3d2e00 !important}
+.mergeAll:active,.sortBtn:active,.pfEdit:active,.cxFilter button:active{transform:translateY(.14em)}
+.mergeBtn{text-shadow:0 .07em 0 #ffb3c4,0 .14em 0 #7d0f27;border-width:1.5px !important;box-shadow:0 .18em 0 #8f1030,0 .28em 0 #05060a,0 0 .7em rgba(255,42,85,.7) !important}
+.qBtn:not(:disabled),.tog.on,.snum{text-shadow:0 .055em 0 rgba(255,255,255,.75)}.qBtn:disabled,.tog:not(.on){text-shadow:0 .07em 0 #1b2136,0 .14em 0 #05060a}
+.slot .chip.w,.slot .chip.a,.slot .chip.c:not(.cp){text-shadow:0 .05em 0 rgba(255,255,255,.45)}.pArrow,.lvPgBtn,.bossTag,.gInfo{text-shadow:0 .07em 0 rgba(0,0,0,.55)}
 #cxPop .big3{width:78%;aspect-ratio:1;display:block;margin:-.4em auto -.2em;touch-action:none;cursor:grab}
 @media (prefers-reduced-motion:reduce){.t3d,.t3d::after{animation:none}}
 </style>
@@ -1190,6 +1203,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
  v0.73.0 living things: six creature enemies, enemy kinds follow the chapter, infected chapters 8-13, void chapters 14-15, living crowns for two factions
  v0.75.2 loading bar on the title (start only when everything needed is in), later pictures wait in line, updates fetch changed files only; BOSS comic page removed; countdown / POW / BOSS BATTLE comic words are solid letters with a burst (word3d.js); blades, bodies, shields, horns are curved surfaces; fonts, portraits and icon sheets are own files; tools/loadtest.js measures the load
  v0.75.3 every character picture is the portrait with depth (liveOf / liveSwap: pages, cards, battle HUD, arena boards), codex cells show the character first; berserker, guardian and hunter pictures back to the crop their depth, face box and BOSS version were made for
+ v0.75.4 pictures that fail on a phone connection are fetched again, the loading bar waits for them and covers every picture of the lobby pages, the offline copy is made last, lost graphics contexts recover; small buttons, list titles and numbers got solid letters
  v0.75.1 weapon, gun and glitch sounds in place of the chiming ones, each weapon has its own hit; EX console HUD; title never shows the old flat lettering
  v0.75.0 portraits with depth (js/card3d.js), every EX / chip / BOSS aura as solid pieces (tools/three/fx3.js), 3D result words, 3D weather, flat cel look, recorded sound effects, rendered synthwave soundtrack (tools/music)
  v0.74.0 solid moving logo (logo3d.js), heavy cut lettering and thicker buttons, deep background with a hand-held camera, codex and comics show the battle tops
@@ -1218,7 +1232,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 */
 (() => {
 'use strict';
-const GAME_VERSION = 'v0.75.3';
+const GAME_VERSION = 'v0.75.4';
 document.getElementById('verFoot').textContent = `SPIN! SPIN! ${GAME_VERSION}`; document.title = `SPIN! SPIN! ${GAME_VERSION}`; // tab title always follows the version
 // hidden GM panel: tap the version text 7 times within 3 seconds
 (() => {
@@ -1352,7 +1366,12 @@ const OLD_A = { shell: 'exoskeleton', feather: 'opticamo', gale: 'hover', magnet
 // v0.75.2 loading: what the lobby and a first battle need comes first and is counted by the bar on the title screen; everything else waits in line until that is done
 const BOOT = { done: false, q: [], items: [], ms: 0, log: {}, add(name, w, p) { const it = { name, w, ok: 0 }; this.items.push(it); return Promise.resolve(p).catch(() => {}).then(() => { it.ok = 1; this.log[name] = Math.round(performance.now()); }); }, get f() { let a = 0, b = 0; for (const i of this.items) { b += i.w; a += i.w * i.ok; } return b ? a / b : 0; } };
 const lateImg = (im, src, pri = 5) => { if (BOOT.done) im.src = src; else BOOT.q.push([pri, im, src]); };
-const imgReady = im => new Promise(r => { if (im.complete && im.naturalWidth) return r(); im.addEventListener('load', r, { once: true }); im.addEventListener('error', r, { once: true }); }), loadPic = src => { const im = new Image(); const p = imgReady(im); im.src = src; return p; };
+// v0.75.4 a picture that fails or hangs on a phone connection is asked for again (up to 6 times) instead of staying blank; page styles that use it get the new copy too
+const PIC_MAX = 6, picAgain = im => { const a = im.getAttribute('src') || ''; if (!a || /^(data|blob):/.test(a) || (im.tries | 0) >= PIC_MAX) return false; const s0 = a.split('?')[0], n = im.tries = (im.tries | 0) + 1; BOOT.retry = (BOOT.retry | 0) + 1; setTimeout(() => { if (im.getAttribute('src') === a) { im.addEventListener('load', () => cssAgain(s0, n), { once: true }); im.src = s0 + '?r=' + n; } }, 200 * 2 ** (n - 1)); return true; };
+const cssFixed = new Set(), cssAgain = (p, n) => { if (cssFixed.has(p)) return; cssFixed.add(p); const walk = R => { for (const r of R.cssRules) { if (r.style && r.style.cssText.includes(p)) for (const k of [...r.style]) { const v = r.style.getPropertyValue(k); if (v.includes(p)) r.style.setProperty(k, v.split(p).join(p + '?r=' + n), r.style.getPropertyPriority(k)); } if (r.cssRules && r.cssRules.length) walk(r); } }; for (const q of document.styleSheets) try { walk(q); } catch (_) {} };
+{ const I = window.Image; window.Image = function (w, h) { const im = new I(w, h); im.addEventListener('error', () => picAgain(im)); im.mine = true; return im; }; window.Image.prototype = I.prototype; document.addEventListener('error', e => { const t = e.target; if (t && t.tagName === 'IMG' && !t.mine) picAgain(t); }, true); }
+const picOver = im => (im.tries | 0) >= PIC_MAX && im.complete && !im.naturalWidth;
+const imgReady = im => new Promise(r => { const ok = () => im.complete && im.naturalWidth; if (ok()) return r(); let still = 0; const w = setInterval(() => { if (ok() || picOver(im)) return clearInterval(w), r(); if (im.complete) still = 0; else if (++still === 30) { still = 0; picAgain(im); } }, 300); im.addEventListener('load', () => { clearInterval(w); r(); }, { once: true }); }), loadPic = src => { const im = new Image(); const p = imgReady(im); im.src = src; return p; };
 const ICONS = { w: new Image(), a: new Image() };
 const iconIdx = (k, id) => Object.keys(k === 'w' ? WEAPONS : ARMORS).indexOf(id);
 // HTML: a small sprite icon for a weapon (k='w') or armor (k='a')
@@ -8055,14 +8074,15 @@ openHome();
 showTitle();
 { // the loading bar (markup sits at the top of the page so it is there before any script)
   const el = document.getElementById('boot'), bar = el.querySelector('i'), num = el.querySelector('b'), skip = navigator.webdriver || /[?&]notitle/.test(location.search); if (skip) el.remove(); else el.classList.add('on');
-  const A = n => BOOT.add(...n), ui = ['tgOff', 'tgOn', 'tgRed', 'exRing', 'btnN', 'btnY', 'btnR', 'chframe', 'panel', 'pad', 'pill', 'header', 'heroframe', 'lvframe', 'tabOn', 'tabOff', 'icHome', 'icTeam', 'icFlag', 'icBox', 'icQuest', 'icUser', 'icCoin', 'icCard', 'vs', 'asRing', 'fac_iron', 'fac_wild', 'fac_hack', 'fac_philo'];
-  A(['ui', 3, Promise.all(ui.map(k => loadPic(`art/ui/${k}.webp`)))]); A(['faces', 3, Promise.all(Object.keys(PORTRAITS).filter(k => !k.startsWith('boss_')).map(k => imgReady(PORTRAITS[k])))]); A(['arena', 1, Promise.all(['art/arena_std.webp', 'art/props/ramp_top.webp', 'art/props/ramp_side.webp', 'art/depth/' + baseCls(collection[0] ? collection[0].c : 'berserker') + '.webp'].map(loadPic))]);
+  const A = n => BOOT.add(...n), ui = ['tgOff', 'tgOn', 'tgRed', 'exRing', 'btnN', 'btnY', 'btnR', 'chframe', 'panel', 'pad', 'pill', 'header', 'heroframe', 'lvframe', 'tabOn', 'tabOff', 'icHome', 'icTeam', 'icFlag', 'icBox', 'icQuest', 'icUser', 'icCoin', 'icCard', 'vs', 'asRing', 'fac_iron', 'fac_wild', 'fac_hack', 'fac_philo', 'arrL', 'arrR', 'cardframe_0', 'cardframe_1', 'cardframe_2', 'cardframe_3'];
+  for (const im of document.images) if (im.complete && !im.naturalWidth) picAgain(im); // the ones in the page itself may have failed before this script ran
+  A(['ui', 3, Promise.all(ui.map(k => loadPic(`art/ui/${k}.webp`)))]); { const own = /ui\/(ic_|pf_|crate|card)|logo/, rest = []; for (const q of BOOT.q) if (own.test(q[2])) { q[1].src = q[2]; A([q[2], 0.3, imgReady(q[1])]); } else rest.push(q); BOOT.q = rest; } A(['page', 1, Promise.all([...document.images].filter(im => /art\//.test(im.getAttribute('src') || '')).map(imgReady))]); A(['depth', 1, Promise.all(Object.keys(PORTRAITS).filter(k => !k.startsWith('boss_')).map(k => loadPic(`art/depth/${k}.webp`)))]); A(['faces', 3, Promise.all(Object.keys(PORTRAITS).filter(k => !k.startsWith('boss_')).map(k => imgReady(PORTRAITS[k])))]); A(['arena', 1, Promise.all(['art/arena_std.webp', 'art/props/ramp_top.webp', 'art/props/ramp_side.webp', 'art/depth/' + baseCls(collection[0] ? collection[0].c : 'berserker') + '.webp'].map(loadPic))]);
   A(['font', 1, document.fonts && document.fonts.load ? Promise.all(['900 24px SpinTC', '700 24px Rajdhani', '500 24px Rajdhani', '24px "Russo One"'].map(f => document.fonts.load(f, f.includes('SpinTC') ? '陀螺' : 'SPIN'))) : 0]);
   A(['3d', 3, new Promise(r => { let n = 0; const c = () => { if (!SETTINGS.v3d || T3.state < 0 || (skip ? T3.state >= 2 : T3.state === 3 && LB.k === 'title' && ++n > 3)) return r(); setTimeout(c, 60); }; c(); })]);
-  let f = 0; const t1 = performance.now(), step = () => { const g = BOOT.f; f += (g - f) * 0.25; if (g >= 1 && f > 0.985) f = 1; if (!skip) { bar.style.width = (8 + f * 92).toFixed(1) + '%'; num.textContent = Math.round(8 + f * 92) + '%'; } if (f < 1 && performance.now() - t1 < 25000) return setTimeout(step, 33);
+  let f = 0; const t1 = performance.now(), step = () => { const g = BOOT.f; f += (g - f) * 0.25; if (g >= 1 && f > 0.985) f = 1; if (!skip) { bar.style.width = (8 + f * 92).toFixed(1) + '%'; num.textContent = Math.round(8 + f * 92) + '%'; } if (f < 1 && performance.now() - t1 < 60000) return setTimeout(step, 33);
     BOOT.ms = Math.round(Math.max(0, ...Object.values(BOOT.log))); BOOT.done = true; SFX.preload(); if (!skip) { el.classList.add('out'); setTimeout(() => el.remove(), 400); }
-    const Q = BOOT.q.sort((a, b) => a[0] - b[0]), next = () => { const q = Q.shift(); if (!q) return; imgReady(q[1]).then(next); q[1].src = q[2]; }; for (let i = 0; i < 5; i++) next();
-    if ('serviceWorker' in navigator && location.protocol === 'https:') setTimeout(() => navigator.serviceWorker.register('sw.js').catch(() => {}), 1500); }; step(); }
+    const Q = BOOT.q.sort((a, b) => a[0] - b[0]), keep = () => { if ('serviceWorker' in navigator && (location.protocol === 'https:' || /[?&]sw\b/.test(location.search))) setTimeout(() => navigator.serviceWorker.register('sw.js').catch(() => {}), 1500); }; let run = 5; const next = () => { const q = Q.shift(); if (!q) { if (!--run) keep(); return; } q[1].src = q[2]; imgReady(q[1]).then(next); }; for (let i = 0; i < 5; i++) next(); // the offline copy is made last, so it never competes with pictures on screen
+     }; step(); }
 setTimeout(unifyPortraits, 300); liveStart();
 })();
 </script>
