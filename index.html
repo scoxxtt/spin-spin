@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>SPIN! SPIN! v0.66.0</title>
+<title>SPIN! SPIN! v0.67.0</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#05050a"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SPIN! SPIN!">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Russo+One&display=swap" rel="stylesheet">
@@ -826,6 +826,24 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 .cxT{background:rgba(12,15,36,.96) padding-box !important}
 .matGhost .shine{display:none}.matGhost.lean{transform:none !important}
 .cxHd{background:linear-gradient(90deg,rgba(4,4,16,.92),rgba(4,4,16,.7) 55%,transparent);padding-top:.15em;padding-bottom:.15em;box-sizing:border-box}
+#gVeil{position:fixed;inset:0;pointer-events:none;display:none}
+/* v0.67 battle controls, crate page, result page */
+.autoTog{filter:drop-shadow(0 .14em 0 #1b2136) drop-shadow(0 .14em 0 #04050c) drop-shadow(0 .25em .25em rgba(2,1,12,.7));transition:transform .07s}.autoTog:active{transform:translateY(.2em)}
+#exBtn{filter:drop-shadow(0 .13em 0 #2b3350) drop-shadow(0 .11em 0 #04050c) drop-shadow(0 .3em .35em rgba(2,1,12,.8))}
+#exBtn.ready{filter:drop-shadow(0 .13em 0 #8f7800) drop-shadow(0 .11em 0 #2a2200) drop-shadow(0 0 .7em #fcee0a) brightness(1.15)}#exBtn.tap{transform:translateY(.16em) scale(.96) !important}
+#assistBtn{filter:drop-shadow(0 .2em 0 #04050c) drop-shadow(0 .3em .3em rgba(2,1,12,.8))}
+#gacha{background:none !important}
+#final{background:rgba(4,4,18,.2) !important}
+#finalText.img{background:none !important}
+#fsStage{align-self:stretch;min-height:0;display:flex;align-items:center;justify-content:center;pointer-events:none}#fsStage canvas{height:min(100%,11em);width:auto;aspect-ratio:1}#final.d3 #fsStage canvas{display:none}
+#final:not(.story).show{display:grid !important;grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(6em,1fr) auto;grid-auto-rows:auto;gap:.5em .6em;justify-items:stretch;align-content:stretch;padding:2.2em 5% 2.2em !important;overflow:hidden;box-sizing:border-box}
+#final:not(.story)>*{grid-column:1/-1;margin:0 !important}#final:not(.story) .big{grid-row:1;justify-self:center}#final:not(.story) #fsStage{grid-row:2}#final:not(.story) .score{grid-row:3;padding:.3em .6em;background:linear-gradient(90deg,transparent,rgba(4,4,18,.78) 18%,rgba(4,4,18,.78) 82%,transparent);font-size:1.15em}
+#final:not(.story) #finalText.img img{height:min(7em,15vh)}
+#final:not(.story) #toTeamBtn{grid-column:1;grid-row:6}#final:not(.story) #retryBtn{grid-column:2;grid-row:6}#final:not(.story) #boxBtn{grid-row:4}#final:not(.story) #drawBtn{grid-row:5}#final:not(.story) .nextRow{grid-row:7}#final:not(.story) .nextRow .btn{flex:1}#final:not(.story) #nextCount{grid-row:8;font-size:.8em}
+#final:not(.story) .btn{font-size:.95em;padding:.35em .2em !important;white-space:normal;line-height:1.15}
+#final.story .big{grid-column:1/3 !important;grid-row:1;align-self:center}#final.story #fsStage{width:100%;grid-column:3;grid-row:1;height:min(9.5em,20vh)}#final.story{grid-template-columns:1fr .75fr 1.75fr}#final.story #finalText.img img{height:min(8.5em,17vh)}
+#final.story #toTeamBtn{grid-column:1}#final.story #retryBtn{grid-column:2}#final.story .nextRow{grid-column:3}#final.story .score{text-shadow:2px 2px 0 #05060a,0 0 .5em #05060a}
+#final.story.nonext .nextRow{display:none}#final.story.nonext #toTeamBtn{grid-column:1/3}#final.story.nonext #retryBtn{grid-column:3}
 /* lobby showroom */
 #home.screen{padding-bottom:2.1em !important}
 #home.d3 .hmBg,#home.d3 .hmPicW,#home.d3 .hmTopV,#home.d3 .hmHero::after{display:none}
@@ -836,7 +854,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 </head>
 <body>
 <canvas id="envCv"></canvas><canvas id="s3Cv"></canvas>
-<div id="menuBg"><canvas></canvas></div>
+<div id="menuBg"><canvas></canvas></div><div id="gVeil"></div>
 <nav id="nav">
   <button data-go="home"><img src="art/ui/icHome.webp" alt=""><span>大廳</span></button>
   <button data-go="team"><img src="art/ui/icTeam.webp" alt=""><span>隊伍</span></button>
@@ -936,6 +954,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
   <div id="final" class="screen">
     <div class="big" id="finalText">勝利</div>
     <div class="score" id="finalScore"></div>
+    <div id="fsStage"></div>
     <button class="btn" id="boxBtn" style="display:none"></button>
     <button class="btn" id="drawBtn">抽一顆新陀螺</button>
     <button class="btn" id="retryBtn">再挑戰（換新對手）</button>
@@ -1101,6 +1120,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
  v0.33.3 new logo (angular sliced lettering on a black backplate, stacked into two lines); title screen uses the lobby arena art
  v0.33.2 Gemini logo (art/logo.png, white background keyed out) on the title screen (beat bounce + light sweep) and in the lobby
  v0.33.1 Gemini key visual (title) and lobby background, graded to the night palette
+ v0.67.0 solid battle HUD, supply crate opened in 3D on the stage, winner on the podium on the result page
  v0.66.0 3D lobby showroom (SPIN3D.stage), raised buttons / panels / cards, depth: parallax, leaning cards, push-in pages
  v0.65.0 glowing grid floors in 3D, moving neon-grid backdrop for the menus and the title, lower default 3D camera
  v0.64.0 3D world restyled: starry night, glowing horizon and an endless neon grid under arenas and roads
@@ -1124,7 +1144,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 */
 (() => {
 'use strict';
-const GAME_VERSION = 'v0.66.0';
+const GAME_VERSION = 'v0.67.0';
 document.getElementById('verFoot').textContent = `SPIN! SPIN! ${GAME_VERSION}`; document.title = `SPIN! SPIN! ${GAME_VERSION}`; // tab title always follows the version
 // hidden GM panel: tap the version text 7 times within 3 seconds
 (() => {
@@ -2196,7 +2216,7 @@ let invTab = 'c';
 const save = () => { INV.team = collection; saveJSON('topInv', INV); saveJSON('topWins', wins); };
 
 const screens = ['home', 'team', 'versus', 'gacha', 'final', 'comic', 'codex', 'quest', 'story'].reduce((o, id) => (o[id] = document.getElementById(id), o), {});
-function show(id) { { const m = document.getElementById('menuBg'); if (m) m.className = id === 'home' ? 'lobby' : id === 'team' ? 'garage' : ['story', 'quest', 'versus', 'codex', 'final'].includes(id) ? 'city' : ''; } // v0.56: painted backdrop fills the whole window behind the menu pages
+function show(id) { { const m = document.getElementById('menuBg'); if (m) m.className = id === 'home' || id === 'gacha' || id === 'final' ? 'lobby' : id === 'team' ? 'garage' : ['story', 'quest', 'versus', 'codex'].includes(id) ? 'city' : ''; } // v0.56: painted backdrop fills the whole window behind the menu pages
   document.getElementById('topRight').classList.toggle('home', id === 'team'); document.getElementById('topRight').classList.toggle('menu', ['home', 'team', 'story', 'quest', 'versus'].includes(id)); if (id === 'team') paintQuestDot(); if (id !== "team") document.querySelectorAll(".tipBubble").forEach(t => t.remove()); for (const k in screens) { const was = screens[k].classList.contains('show'); screens[k].classList.toggle('show', k === id); if (k === id && !was) { PX.v = 4.5; screens[k].classList.remove('enter'); void screens[k].offsetWidth; screens[k].classList.add('enter'); } } }
 const anyScreen = () => Object.values(screens).some(e => e.classList.contains('show'));
 
@@ -2690,7 +2710,7 @@ let invDragged = false;
 function renderShop() {
   const sh = document.getElementById('shop');
   const feat = pickUpOf(), fc = CLASSES[feat], left = Math.max(1, 10 - ((INV.pity && INV.pity.r) || 0)); // v0.45: a featured purple card that rotates daily
-  sh.innerHTML = `<div class="gBan"><img class="gBanBg" src="art/gacha_bg.webp" alt=""><img class="gBanFace" src="${PORTRAIT_SRC[feat] || ''}" alt=""><div class="gBanTx"><b>PICK UP</b><span>${fc.name.replace('・', '<br>')}</span><small>紫卡・${fc.fac}・出紫時 50% 是他</small></div><div class="gPity">再 <b>${left}</b> 抽必出紫卡</div><button class="gInfo" id="gInfo">i</button></div>
+  sh.innerHTML = `<div class="gBan"><canvas class="gBanBg"></canvas><img class="gBanFace" src="${PORTRAIT_SRC[feat] || ''}" alt=""><div class="gBanTx"><b>PICK UP</b><span>${fc.name.replace('・', '<br>')}</span><small>紫卡・${fc.fac}・出紫時 50% 是他</small></div><div class="gPity">再 <b>${left}</b> 抽必出紫卡</div><button class="gInfo" id="gInfo">i</button></div>
     <div class="gBuy"><button class="btn shopBtn" id="buy1" ${INV.coins < PRICE1 ? 'disabled' : ''}>單抽<small>${ORE}${PRICE1}</small></button><button class="btn shopBtn ten" id="buy10" ${INV.coins < PRICE10 ? 'disabled' : ''}>10連抽+1<small>${ORE}${PRICE10}・保底紫</small></button></div>`;
   document.getElementById('gInfo').onclick = e => { e.stopPropagation(); document.querySelector('.shopNote').classList.toggle('open'); };
   document.getElementById('buy1').onclick = () => buy(1); document.getElementById('buy10').onclick = () => buy(10);
@@ -2867,7 +2887,9 @@ function roundRectP(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arc
 // supply crate: front panel, lid, three clamps across the seam; the seam leaks light in the colour of the best pull inside
 const CRATE_GLOW = ['0,240,255', '176,102,255', '255,42,85', '252,238,10', '255,215,90'];
 const CRATE_IMG = new Image(); CRATE_IMG.onload = () => { CRATE_IMG.ok = true; }; CRATE_IMG.src = 'art/ui/crate.webp';
-const GACHA_BG = new Image(); GACHA_BG.onload = () => { GACHA_BG.ok = true; }; GACHA_BG.src = 'art/gacha_bg.webp';
+{ let last = 0; const loop = now => { requestAnimationFrame(loop); if (now - last < 32 || !document.getElementById('shopPop').classList.contains('show')) return; const c = document.querySelector('#shop .gBanBg'); if (!c) return; last = now; // v0.67: the draw banner is a live window into the neon world, the crate hovering in it
+  const W = c.clientWidth, H = c.clientHeight, d = Math.min(devicePixelRatio || 1, 2); if (!W) return; if (c.width !== Math.round(W * d)) { c.width = Math.round(W * d); c.height = Math.round(H * d); } const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); drawNeonWorld(g, W, H, now / 2600, H * 0.46, W * 0.2, PX.x, PX.z);
+  if (CRATE_IMG.ok) { const w = W * 0.44, h = w * CRATE_IMG.height / CRATE_IMG.width, y = H * 0.53 + Math.sin(now / 700) * 4, x = W * 0.54 - PX.x * 6; g.fillStyle = 'rgba(3,2,14,.55)'; g.beginPath(); g.ellipse(x + w / 2, H * 0.53 + h + 6, w * 0.46, 8, 0, 0, TAU); g.fill(); g.drawImage(CRATE_IMG, x, y, w, h); } }; requestAnimationFrame(loop); }
 const CRATE_CLAMPS = [[0.47, 0.44], [0.67, 0.41], [0.86, 0.37]], CRATE_SEAM = [[-0.02, 0.276], [0.02, 0.282], [0.06, 0.302], [0.1, 0.328], [0.14, 0.358], [0.18, 0.384], [0.2, 0.421], [0.24, 0.447], [0.32, 0.453], [0.37, 0.451], [0.4, 0.425], [0.44, 0.416], [0.52, 0.399], [0.58, 0.395], [0.62, 0.386], [0.72, 0.358], [0.8, 0.339], [0.9, 0.321], [0.96, 0.311], [0.98, 0.302], [1.02, 0.296]]; // latch centres / the lid seam (the cyan line) traced on the picture, as fractions
 function drawCrateSpr(g, cx, cy, time, tear, lidOff, lidRot, alpha) { // v0.45: the painted crate; the lid half lifts off on the burst
   const im = CRATE_IMG, w = 330, h = w * im.height / im.width, x0 = cx - w / 2, y0 = cy - h / 2, P = CRATE_SEAM.map(([fx, fy]) => [x0 + w * fx, y0 + h * fy]);
@@ -3050,8 +3072,10 @@ function drawPack(dt) {
   if (PK.st === 'idle') return;
   PK.t += dt; const time = performance.now() / 1000;
   const g = pg; g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, PW, PH);
+  const d3 = screens.gacha.classList.contains('d3'); // the crate itself is on the 3D stage behind this canvas
+  let veil = '';
   // light rays behind everything
-  if (GACHA_BG.ok) { const k = Math.max(PW / GACHA_BG.width, PH / GACHA_BG.height); g.globalAlpha = 0.4; g.drawImage(GACHA_BG, PW / 2 - GACHA_BG.width * k / 2, PH / 2 - GACHA_BG.height * k / 2, GACHA_BG.width * k, GACHA_BG.height * k); g.globalAlpha = 1; g.fillStyle = 'rgba(5,6,12,.35)'; g.fillRect(0, 0, PW, PH); }
+  if (!d3) {
   const rayK = PK.st === 'drop' || PK.st === 'pack' ? 0.35 : 1;
   g.save(); g.translate(PW / 2, 400);
   for (let i = 0; i < 16; i++) {
@@ -3059,9 +3083,10 @@ function drawPack(dt) {
     g.fillStyle = i % 2 ? `rgba(0,240,255,${0.06 * rayK})` : `rgba(252,238,10,${0.06 * rayK})`; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 520, a, a + 0.12); g.closePath(); g.fill();
   }
   g.restore();
+  }
   g.textAlign = 'center'; g.textBaseline = 'middle';
   g.font = 'italic 900 34px Rajdhani, sans-serif'; g.lineJoin = 'round'; g.lineWidth = 7; g.strokeStyle = '#05060a'; g.strokeText(PK.title, PW / 2 + 3, 73); g.strokeText(PK.title, PW / 2, 70); g.fillStyle = '#05060a'; g.fillText(PK.title, PW / 2 + 3, 73); g.fillStyle = '#fff'; g.fillText(PK.title, PW / 2, 70);
-  const prompt = (txt) => { g.globalAlpha = 0.65 + 0.35 * Math.sin(time * 5); g.fillStyle = '#fcee0a'; g.font = '900 21px Rajdhani, sans-serif'; g.fillText(txt, PW / 2, 700); g.globalAlpha = 1; };
+  const prompt = (txt) => { g.globalAlpha = 0.65 + 0.35 * Math.sin(time * 5); g.fillStyle = '#fcee0a'; g.font = '900 21px Rajdhani, sans-serif'; g.lineJoin = 'round'; g.lineWidth = 6; g.strokeStyle = '#05060a'; g.strokeText(txt, PW / 2, 700); g.fillText(txt, PW / 2, 700); g.globalAlpha = 1; };
   if (PK.st === 'drop' || PK.st === 'pack') {
     let cy = 410;
     if (PK.st === 'drop') { const k = Math.min(1, PK.t / 0.7); cy = -300 + (410 + 300) * easeBack(k); if (k >= 1) { PK.st = 'pack'; PK.t = 0; } }
@@ -3069,7 +3094,7 @@ function drawPack(dt) {
     let cx = PW / 2;
     if (PK.shake > 0) { PK.shake -= dt; cx += rnd(-1, 1) * 14 * PK.shake / 0.3; cy += rnd(-1, 1) * 8 * PK.shake / 0.3; }
     g.save(); g.shadowColor = 'rgba(0,240,255,.8)'; g.shadowBlur = 40;
-    drawPackBody(g, cx, cy, time, PK.taps / 3, 0, 0, 1); g.restore();
+    if (!d3) drawPackBody(g, cx, cy, time, PK.taps / 3, 0, 0, 1); g.restore();
     if (PK.st === 'pack' && PK.tease) { PK.teaseT += dt; const T2 = PK.teaseT; PK.teaseC = T2 < 0.45 ? 0 : T2 < 1 ? 1 : Math.max(1, PK.best); PK.shake = Math.max(PK.shake, 0.12 + T2 * 0.1);
       if (T2 > 0.45 && !PK.tz1) { PK.tz1 = 1; PK.flash = 0.45; PK.flashCol = '176,102,255'; SFX.ex(); if (navigator.vibrate) navigator.vibrate(30); }
       if (T2 > 1 && PK.best >= 2 && !PK.tz2) { PK.tz2 = 1; PK.flash = 0.8; PK.flashCol = PK.best >= 3 ? '252,238,10' : '255,42,85'; SFX.burst(); if (navigator.vibrate) navigator.vibrate([40, 50, 70]); }
@@ -3079,18 +3104,18 @@ function drawPack(dt) {
     else if (PK.st === 'pack') prompt(`點擊解開鎖扣！（還有 ${3 - PK.taps} 個）`);
   } else if (PK.st === 'burst') {
     const k = PK.t;
-    { const glow = CRATE_GLOW[PK.best || 0], bw = 120 + k * 260, ba = Math.max(0, 1 - k * 0.9);
+    if (!d3) { const glow = CRATE_GLOW[PK.best || 0], bw = 120 + k * 260, ba = Math.max(0, 1 - k * 0.9);
       const bg2 = g.createLinearGradient(0, 0, 0, 420); bg2.addColorStop(0, `rgba(${glow},0)`); bg2.addColorStop(1, `rgba(${glow},${0.55 * ba})`);
       g.fillStyle = bg2; g.beginPath(); g.moveTo(PW / 2 - 140, 400); g.lineTo(PW / 2 + 140, 400); g.lineTo(PW / 2 + bw, 0); g.lineTo(PW / 2 - bw, 0); g.closePath(); g.fill();
       for (let i = 0; i < 10; i++) { const sx2 = PW / 2 + (i - 4.5) * 30 + Math.sin(i * 3 + k * 6) * 10, sy2 = 380 - k * 260 - (i % 3) * 30; g.fillStyle = `rgba(220,230,240,${0.2 * ba})`; g.beginPath(); g.arc(sx2, sy2, 18 + k * 40, 0, TAU); g.fill(); } }
-    drawPackBody(g, PW / 2, 410 + Math.max(0, k - 0.3) * 420, time, 1, -k * 700, -k * 1.4, Math.max(0, 1 - k * 1.4));
+    if (!d3) drawPackBody(g, PW / 2, 410 + Math.max(0, k - 0.3) * 420, time, 1, -k * 700, -k * 1.4, Math.max(0, 1 - k * 1.4));
     const n = PK.cards.length;
     PK.cards.forEach((c, i) => {
       const sl = cardSlot(i, n), m = clamp((k - 0.3 - i * 0.06) / 0.45, 0, 1), e = easeBack(m); if (m <= 0) return; // one by one out of the crate
       if (m > 0 && !c.out) { c.out = 1; SFX.flip(); }
       drawCard(g, c, { ...sl, x: PW / 2 + (sl.x - PW / 2) * e, y: 430 + (sl.y - 430) * e }, time, Math.max(0.05, Math.min(1, e)));
     });
-    if (k < 0.35) { g.fillStyle = `rgba(255,255,255,${(0.35 - k) * 2.6})`; g.fillRect(0, 0, PW, PH); }
+    if (k < 0.35) veil = `rgba(255,255,255,${Math.min(1, (0.35 - k) * 2.6)})`; // full-window flash
     if (k >= 0.8 + n * 0.06) { PK.st = 'cards'; PK.t = 0; }
   } else {
     let flippedAll = true;
@@ -3128,7 +3153,7 @@ function drawPack(dt) {
       g.font = '900 19px Rajdhani, sans-serif'; g.lineJoin = 'round'; g.lineWidth = 5; g.strokeStyle = '#05060a'; const tx = parts.join('　'); g.strokeText(tx, PW / 2, y2); g.fillStyle = '#fcee0a'; g.fillText(tx, PW / 2, y2);
       g.fillStyle = 'rgba(255,255,255,.65)'; g.font = '14px Rajdhani, sans-serif'; g.fillText('點卡片看零件詳情・零件已放進零件庫', PW / 2, y2 + 26); }
     if (PK.spot) { const sp = PK.spot; sp.t += dt; const c = PK.cards[sp.i], a = Math.min(1, sp.t / 0.25) * Math.min(1, Math.max(0, (2.2 - sp.t) / 0.3)), z = easeBack(Math.min(1, sp.t / 0.35));
-      g.fillStyle = `rgba(5,6,12,${0.72 * a})`; g.fillRect(0, 0, PW, PH);
+      veil = `rgba(5,6,12,${0.72 * a})`; g.save(); g.globalCompositeOperation = 'source-atop'; g.fillStyle = veil; g.fillRect(0, 0, PW, PH); g.restore();
       const tr = Math.max(c.b.r.c, c.b.r.w, c.b.r.a); g.save(); g.globalAlpha = a; g.translate(PW / 2, 400); g.rotate(time * 0.4);
       for (let i = 0; i < 18; i++) { g.fillStyle = i % 2 ? `${RARITY[tr].col}55` : 'rgba(255,255,255,.12)'; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 520, i * TAU / 18, (i + 0.5) * TAU / 18); g.closePath(); g.fill(); } g.restore();
       g.save(); g.globalAlpha = a; drawCard(g, c, { x: PW / 2, y: 400, w: 230 * z, h: 330 * z }, time, 1);
@@ -3144,7 +3169,8 @@ function drawPack(dt) {
     g.restore(); b.t -= dt; if (b.t <= 0) PK.banner = null;
   }
   if ((PK.st === 'cards' || PK.st === 'done') && PK.shake > 0) { PK.shake -= dt; packCv.style.transform = `translate(${rnd(-8, 8) * PK.shake}px,${rnd(-5, 5) * PK.shake}px)`; } else if (packCv.style.transform) packCv.style.transform = '';
-  if (PK.flash > 0) { g.fillStyle = `rgba(${PK.flashCol},${PK.flash * 0.55})`; g.fillRect(0, 0, PW, PH); PK.flash = Math.max(0, PK.flash - dt * 1.8); }
+  { const v = document.getElementById('gVeil'); if (PK.flash > 0) veil = `rgba(${PK.flashCol},${Math.min(1, PK.flash * 0.55)})`; v.style.display = veil ? 'block' : 'none'; v.style.background = veil; }
+  if (PK.flash > 0) { PK.flash = Math.max(0, PK.flash - dt * 1.8); }
   // confetti / sparkles
   for (const f of PK.fx) {
     f.t -= dt; f.x += f.vx * dt; f.y += f.vy * dt; f.vy += 380 * dt; f.vx *= 1 - dt; f.rot += dt * 8;
@@ -3560,13 +3586,22 @@ function showLogin() { if (!loginDue() || !screens.home.classList.contains('show
   document.getElementById('lgGo').onclick = () => { if (!loginDue()) return; const [k, n] = LOGIN[d]; L.n++; L.day = new Date().toDateString(); L.ts = Date.now(); if (k === 'c') INV.coins += n; else if (k === 'k') INV.shards = (INV.shards || 0) + n; save(); SFX.ex && SFX.ex(); document.getElementById('loginPop').classList.remove('show'); if (k === 'p') return startGacha(1, '登入獎勵・紫色補給箱', openHome, { paid: true, purple: true }); toast('登入獎勵已領取！'); renderHome(); };
   document.getElementById('loginPop').classList.add('show'); }
 const LB = { on: false, b: null, ang: 0, t: 0, in: 0, last: 0, m: 0, drag: false }; // v0.66 lobby showroom: the whole window is a 3D scene (SPIN3D.stage), the page floats in front of it
-{ const home = document.getElementById('home'); const loop = now => { requestAnimationFrame(loop); const dt = Math.min(0.05, (now - LB.last) / 1000); LB.last = now; const shown = home.classList.contains('show') && LB.b && !document.getElementById('titleScr');
-  if (shown && SETTINGS.v3d && !T3.state) t3Load(); if (shown && SETTINGS.v3d && T3.state === 2) t3Init();
-  const on = !!shown && SETTINGS.v3d && T3.state === 3 && portraitOk(LB.b.c); if (on !== LB.on) { LB.on = on; LB.in = 0; home.classList.toggle('d3', on); document.getElementById('menuBg').classList.toggle('off', on); if (on || !T3.on) s3Cv.style.display = on ? 'block' : 'none'; }
-  if (on) document.getElementById('menuBg').classList.add('off'); // changing pages resets its classes
-  if (!on || TV.on) return; LB.t += dt; LB.in += (1 - LB.in) * (1 - Math.exp(-4.5 * dt)); if (!LB.drag) LB.ang += dt * 0.9; const he = document.getElementById('hmHero'); if (!he) return; const q = he.getBoundingClientRect(), b = LB.b, id = baseCls(b.c);
-  if (home.classList.contains('enter') && LB.in < 0.6 && LB.box && LB.vw === innerWidth && LB.vh === innerHeight) { /* the page is still flying in: keep the last frame's place */ } else { LB.box = { x: q.left, y: q.top, w: q.width, h: q.height }; LB.vw = innerWidth; LB.vh = innerHeight; }
-  SPIN3D.quality(!!SETTINGS.v3dHi); SPIN3D.stage({ w: innerWidth, h: innerHeight, dpr: devicePixelRatio || 1, time: LB.t, in: LB.in, ang: LB.ang, px: PX.x, py: PX.y, box: LB.box, face: PORTRAITS[b.c], top: { key: b.c + b.w + b.a, side: 0, c: id, boss: b.c !== id, w: b.w, color: CLASSES[b.c].color, glow: ARMORS[b.a].color, img: PORTRAITS[b.c], face: FACE[b.c] || FACE[id] || [128, 100, 74] } }); }; requestAnimationFrame(loop); }
+// v0.67: the same stage also carries the crate opening and the result screen. One loop decides which page is on it.
+let FS = null; // result screen: { b: build on the podium, win, foe, fall, story, t }
+{ const el = { home: document.getElementById('home'), gacha: document.getElementById('gacha'), final: document.getElementById('final') }, mb = document.getElementById('menuBg'); let was = null;
+  const topOf = b => { const id = baseCls(b.c); return { key: b.c + b.w + b.a, side: 0, c: id, boss: b.c !== id, w: b.w, color: CLASSES[b.c].color, glow: ARMORS[b.a].color, img: PORTRAITS[b.c], face: FACE[b.c] || FACE[id] || [128, 100, 74] }; };
+  const loop = now => { requestAnimationFrame(loop); const dt = Math.min(0.05, (now - LB.last) / 1000); LB.last = now; const vis = k => el[k].classList.contains('show'); const title = document.getElementById('titleScr');
+    let k = title ? null : vis('home') && LB.b ? 'home' : vis('gacha') && PK.st !== 'idle' ? 'gacha' : vis('final') && FS ? 'final' : null; cv.style.visibility = vis('final') ? 'hidden' : ''; if (!vis('gacha')) document.getElementById('gVeil').style.display = 'none';
+    if (k && SETTINGS.v3d && !T3.state) t3Load(); if (k && SETTINGS.v3d && T3.state === 2) t3Init(); if (k === 'final') FS.t += dt;
+    if (!SETTINGS.v3d || T3.state !== 3 || (k === 'home' && !portraitOk(LB.b.c)) || (k === 'final' && !portraitOk(FS.b.c))) k = null;
+    if (k !== was) { if (was) el[was].classList.remove('d3'); if (k) el[k].classList.add('d3'); was = k; LB.in = 0; LB.box = null; LB.on = k === 'home'; mb.classList.toggle('off', !!k); if (k || !T3.on) s3Cv.style.display = k ? 'block' : 'none'; }
+    if (!k) return; mb.classList.add('off'); if (TV.on) return; LB.t += dt; LB.in += (1 - LB.in) * (1 - Math.exp(-4.5 * dt)); if (!LB.drag) LB.ang += dt * (k === 'final' ? 2.4 : 0.9);
+    const ref = document.getElementById(k === 'home' ? 'hmHero' : k === 'gacha' ? 'packCv' : 'fsStage'); if (!ref) return; const q = ref.getBoundingClientRect(), same = LB.vw === innerWidth && LB.vh === innerHeight; if (q.width < 8 || q.height < 8) return; // not laid out yet
+    if (!(el[k].classList.contains('enter') && LB.in < 0.6 && LB.box && same)) { LB.box = k === 'gacha' ? { x: q.left, y: q.top + q.height * 0.24, w: q.width, h: q.height * 0.5 } : { x: q.left, y: q.top, w: q.width, h: q.height }; LB.vw = innerWidth; LB.vh = innerHeight; } // while a page flies in keep the last place
+    const o = { w: innerWidth, h: innerHeight, dpr: devicePixelRatio || 1, time: LB.t, dt, in: LB.in, ang: LB.ang, px: PX.x, py: PX.y, box: LB.box }; SPIN3D.quality(!!SETTINGS.v3dHi);
+    if (k === 'home') SPIN3D.stage({ ...o, fit: { w: 6.9, h: 8.3, ty: 2.85, cx: 0.54 }, face: PORTRAITS[LB.b.c], top: topOf(LB.b) });
+    else if (k === 'final') SPIN3D.stage({ ...o, in: 1, drop: FS.t, red: !FS.win, fall: FS.fall, fit: FS.story ? { w: 6.7, h: 4.3, ty: 0.75 } : { w: 6.9, h: 8.3, ty: 2.85 }, face: FS.story ? null : PORTRAITS[FS.b.c], top: topOf(FS.b) });
+    else { const st = PK.st, B = st === 'burst', after = st === 'cards' || st === 'done'; SPIN3D.stage({ ...o, in: 1, fit: { w: 6.6, h: 5.6, ty: 1.5 }, crate: { open: PK.taps, lid: B || after ? 1 : 0, y: st === 'drop' ? (1 - easeBack(Math.min(1, PK.t / 0.7))) * 9 : 0, sink: after ? 13 : B ? Math.max(0, PK.t - 0.4) ** 2 * 26 : 0, shake: st === 'pack' ? Math.max(0, PK.shake) / 0.3 : 0, rattle: PK.tease ? 1 : 0, glow: CRATE_GLOW[PK.tease ? PK.teaseC : B || after ? PK.best || 0 : 0] } }); } }; requestAnimationFrame(loop); }
 function renderHome() {
   const S = storyData(), L = allLevels(), nx = L.find(l => lvUnlocked(l) && !lvCleared(l.id)) || L[L.length - 1], ch = CHAPTERS.find(c => c.levels.includes(nx));
   const got = L.reduce((t, l) => t + lvStars(l.id).filter(Boolean).length, 0), max = L.length * 3, lead = collection[0], hc = myAva(), C = CLASSES[hc], own = hc !== lead.c; // v0.52.2: lobby hero follows the chosen avatar
@@ -3834,6 +3869,7 @@ function storyFinal(win) {
   if (win && !HS && (lv.id === '10-10' || lv.id === '15-10') && !old[0]) setTimeout(showEnding, 2600); // first clear of the final stage: roll the ending
   storyNext = win && nx && (HS ? hardOpen(nx) : lvUnlocked(nx)) ? nx : null;
   document.getElementById('nextBtn').textContent = storyNext ? `下一關 ${storyNext.id} ▶` : '回到章節';
+  document.getElementById('final').classList.toggle('nonext', !storyNext); // no next stage: one 'back' button is enough
   document.getElementById('autoNextBtn').style.display = 'none';
   document.getElementById('retryBtn').textContent = win && !full3(now) ? '再挑戰（補星）' : '再挑戰';
   document.getElementById('drawBtn').style.display = 'none';
@@ -6721,7 +6757,8 @@ function finish() {
   const rb = document.getElementById('retryBtn'); rb.style.display = ''; rb.textContent = G.friend ? '再跟這位好友打一場' : win ? '再戰一場（換新對手）' : '再挑戰（換新對手）'; document.getElementById('toTeamBtn').textContent = '回到陣容';
   document.getElementById('toTeamBtn').style.display = '';
   document.getElementById('nextBtn').textContent = '開始下一局 ▶'; document.getElementById('autoNextBtn').style.display = '';
-  document.getElementById('final').classList.toggle('story', !!G.level);
+  { const fl = (win || !!G.track), t = fl ? G.tops[0] : G.tops[1], b = { c: t.build.c, w: t.build.w, a: t.build.a }; FS = { b, win, fall: !win && !!G.track, story: !!G.level, t: 0 }; const st = document.getElementById('fsStage'); st.innerHTML = ''; st.appendChild(previewCanvas(b, 300)); } // the winner on the podium; a failed stage shows your fallen top
+  document.getElementById('final').classList.toggle('story', !!G.level); document.getElementById('final').classList.remove('nonext');
   if (G.level) storyFinal(win);
   paintBoxBtn();
   show('final'); paintNext(); armNext();
@@ -7038,9 +7075,11 @@ function drawArena(g, time) {
 
 }
 
-function drawBar(g, x, y, w, h, v, c1, c2) {
-  g.fillStyle = 'rgba(255,255,255,.1)'; roundRect(g, x, y, w, h, h / 2); g.fill();
-  if (v > 0) { const gr = g.createLinearGradient(x, 0, x + w, 0); gr.addColorStop(0, c1); gr.addColorStop(1, c2); g.fillStyle = gr; roundRect(g, x, y, Math.max(h, w * clamp(v, 0, 1)), h, h / 2); g.fill(); }
+function drawBar(g, x, y, w, h, v, c1, c2) { // a glass tube set into the panel: dark trough, glossy fill, bright tip
+  roundRect(g, x - 1.5, y - 1.5, w + 3, h + 3, h / 2 + 1.5); g.fillStyle = '#04050c'; g.fill(); g.strokeStyle = 'rgba(159,200,255,.28)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x + h / 2, y + h + 1.8); g.lineTo(x + w - h / 2, y + h + 1.8); g.stroke();
+  if (v > 0) { const fw = Math.max(h, w * clamp(v, 0, 1)), gr = g.createLinearGradient(x, 0, x + w, 0); gr.addColorStop(0, c1); gr.addColorStop(1, c2); roundRect(g, x, y, fw, h, h / 2); g.fillStyle = gr; g.fill();
+    const gl = g.createLinearGradient(0, y, 0, y + h); gl.addColorStop(0, 'rgba(255,255,255,.65)'); gl.addColorStop(0.42, 'rgba(255,255,255,.12)'); gl.addColorStop(0.5, 'rgba(0,0,0,0)'); gl.addColorStop(1, 'rgba(0,0,0,.45)'); g.fillStyle = gl; g.fill();
+    if (h > 5) { g.fillStyle = 'rgba(255,255,255,.85)'; g.fillRect(x + fw - h * 0.35 - 1.5, y + 1.5, 2, h - 3); } }
 }
 function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 
@@ -7060,10 +7099,12 @@ function drawExArc(g) {
   for (let i = 0; i < N; i++) {
     const xa = x0 + i * (bw + gap), xb = xa + bw, h = 10 + 100 * Math.pow((i + 1) / N, 1.25), on = fill >= (i + 1) / N - 1e-6;
     const dx = jit ? rnd(-jit, jit) : 0, dy = jit ? rnd(-jit, jit) : 0;
-    g.beginPath(); g.moveTo(mx(xa + sk) + dx, base - h + dy); g.lineTo(mx(xb + sk) + dx, base - h + dy); g.lineTo(mx(xb) + dx, base); g.lineTo(mx(xa) + dx, base); g.closePath();
-    if (on) { g.fillStyle = '#fcee0a'; if (full) { g.shadowColor = '#fcee0a'; g.shadowBlur = 16 * pulse; } }
-    else g.fillStyle = 'rgba(252,238,10,.12)';
-    g.fill(); g.shadowBlur = 0; g.lineWidth = 2; g.strokeStyle = '#05060a'; g.stroke();
+    const ex = 5, ey = 5, xr = xb - ex, poly = (P, c) => { g.beginPath(); P.forEach(([x, y], n) => g[n ? 'lineTo' : 'moveTo'](mx(x) + dx, y + dy)); g.closePath(); g.fillStyle = c; g.fill(); }; // each step is a block: front, lit top, shaded side
+    if (on && full) { g.shadowColor = '#fcee0a'; g.shadowBlur = 16 * pulse; }
+    poly([[xa + sk, base - h], [xr + sk, base - h], [xr + sk + ex, base - h - ey], [xr + ex, base - ey], [xr, base], [xa, base]], '#05060a'); g.shadowBlur = 0; g.lineWidth = 2.5; g.strokeStyle = '#05060a'; g.stroke();
+    poly([[xr + sk, base - h], [xr + sk + ex, base - h - ey], [xr + ex, base - ey], [xr, base]], on ? '#9c8800' : 'rgba(252,238,10,.10)');
+    poly([[xa + sk, base - h], [xr + sk, base - h], [xr + sk + ex, base - h - ey], [xa + sk + ex, base - h - ey]], on ? '#fffbc0' : 'rgba(252,238,10,.30)');
+    poly([[xa + sk, base - h], [xr + sk, base - h], [xr, base], [xa, base]], on ? '#fcee0a' : 'rgba(252,238,10,.16)');
   }
   g.restore();
 }
@@ -7071,13 +7112,16 @@ function drawExArc(g) {
 const PF = {}; for (const k of ['iron', 'wild', 'hack', 'philo']) { const im = new Image(); im.onload = () => { PF[k] = im; }; im.src = `art/ui/pf_${k}.webp`; }
 const pfKey = id => { const c = CLASSES[baseCls(id)]; return c ? FAC_IMG[c.fac] : null; };
 function framedFace(g, id, x, y, s, dim) { // portrait of size s at (x, y) with its faction frame around it
+  { const m = s * 0.2, d = Math.max(2, s * 0.09); g.fillStyle = 'rgba(2,2,10,.55)'; g.fillRect(x - m + 1, y - m + d * 1.9, s + 2 * m - 2, s + 2 * m - 1); g.fillStyle = '#10142a'; g.fillRect(x - m + 1, y - m + d, s + 2 * m - 2, s + 2 * m - 2); }
   g.save(); g.beginPath(); g.rect(x, y, s, s); g.fillStyle = '#000'; g.fill(); g.clip(); drawPortrait(g, id, x, y, s, s); if (dim) { g.fillStyle = 'rgba(0,0,0,.65)'; g.fillRect(x, y, s, s); } g.restore();
   const f = PF[pfKey(id)]; if (f) { const fs = s / 0.68; g.drawImage(f, x + s / 2 - fs / 2, y + s / 2 - fs / 2, fs, fs); } else { g.strokeStyle = '#05060a'; g.lineWidth = 4; g.strokeRect(x, y, s, s); }
 }
 let hudPanel = null;
-function hudPanelOf(w, h) { if (hudPanel && hudPanel.width === w && hudPanel.height === h) return hudPanel; const im = UI_PANEL, c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'), S = 54, D = 26, iw = im.width, ih = im.height;
+function hudPanelOf(w, h) { if (hudPanel && hudPanel.width === w && hudPanel.h0 === h) return hudPanel; const im = UI_PANEL, c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'), S = 54, D = 26, iw = im.width, ih = im.height;
   for (const [sx, sw, dx, dw] of [[0, S, 0, D], [S, iw - 2 * S, D, w - 2 * D], [iw - S, S, w - D, D]]) for (const [sy, sh, dy, dh] of [[0, S, 0, D], [S, ih - 2 * S, D, h - 2 * D], [ih - S, S, h - D, D]]) x.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
-  return (hudPanel = c); }
+  const o = document.createElement('canvas'), k = document.createElement('canvas'); o.width = k.width = w; o.height = k.height = h + 16; const q = k.getContext('2d'); q.drawImage(c, 0, 0); q.globalCompositeOperation = 'source-in'; const y = o.getContext('2d'); // v0.67: the plate is a slab — its underside shows below, with a shadow
+  q.fillStyle = '#04050c'; q.fillRect(0, 0, w, h + 16); y.save(); y.shadowColor = 'rgba(2,1,12,.9)'; y.shadowBlur = 8; y.shadowOffsetY = 5; y.drawImage(k, 0, 7); y.restore(); for (let i = 7; i > 4; i--) y.drawImage(k, 0, i); q.fillStyle = '#3a4260'; q.fillRect(0, 0, w, h + 16); for (let i = 4; i > 0; i--) y.drawImage(k, 0, i); y.drawImage(c, 0, 0);
+  o.h0 = h; return (hudPanel = o); }
 function drawHUD(g) {
   const [p, a] = G.tops, T = 48, B = 172;
   g.textBaseline = 'middle'; g.lineJoin = 'round';
@@ -7095,10 +7139,11 @@ function drawHUD(g) {
   g.textAlign = 'center'; g.font = 'italic 900 13px Rajdhani, sans-serif'; g.fillStyle = 'rgba(255,255,255,.75)';
   g.fillText(G.track ? `STAGE ${G.level.id}${G.track.hard ? ' HARD' : ''}` : G.sudden ? 'SUDDEN DEATH' : `ROUND ${G.round} / 3`, CX, T + 16);
   // score plate
-  g.beginPath(); g.moveTo(CX - 48, T + 40); g.lineTo(CX + 56, T + 40); g.lineTo(CX + 48, T + 108); g.lineTo(CX - 56, T + 108); g.closePath();
-  g.fillStyle = '#0b0e14'; g.fill(); g.strokeStyle = '#05060a'; g.lineWidth = 4; g.stroke(); g.strokeStyle = 'rgba(252,238,10,.7)'; g.lineWidth = 1.5; g.stroke();
+  const plate = d => { g.beginPath(); g.moveTo(CX - 48, T + 40 + d); g.lineTo(CX + 56, T + 40 + d); g.lineTo(CX + 48, T + 108 + d); g.lineTo(CX - 56, T + 108 + d); g.closePath(); };
+  plate(8); g.fillStyle = '#04050c'; g.fill(); plate(4.5); g.fillStyle = '#7d6a00'; g.fill(); plate(0); { const q = g.createLinearGradient(0, T + 40, 0, T + 108); q.addColorStop(0, '#2a3350'); q.addColorStop(0.45, '#0f1424'); q.addColorStop(1, '#070912'); g.fillStyle = q; } g.fill(); g.strokeStyle = '#05060a'; g.lineWidth = 4; g.stroke(); g.strokeStyle = 'rgba(252,238,10,.7)'; g.lineWidth = 1.5; g.stroke();
   g.font = 'italic 900 44px Rajdhani, sans-serif';
-  if (G.track) trackHudPlate(g, T); else { const sc = `${G.score[0]} : ${G.score[1]}`, sy = T + 76; g.lineWidth = 8; g.strokeStyle = '#05060a'; g.strokeText(sc, CX + 3, sy + 3); g.strokeText(sc, CX, sy); g.fillStyle = '#05060a'; g.fillText(sc, CX + 3, sy + 3); g.fillStyle = '#fcee0a'; g.fillText(sc, CX, sy); }
+  if (G.track) trackHudPlate(g, T); else { const sc = `${G.score[0]} : ${G.score[1]}`, sy = T + 74; if (G.scK !== sc) { if (G.scK != null) G.scT = performance.now(); G.scK = sc; } const e = G.scT ? (performance.now() - G.scT) / 420 : 1, z = e < 1 ? 1 + 0.55 * (1 - e) * (1 - e) : 1; // solid digits that jump toward you when somebody scores
+    g.save(); g.translate(CX, sy); g.scale(z, z); g.lineWidth = 8; g.strokeStyle = '#05060a'; g.strokeText(sc, 0, 5); g.strokeText(sc, 0, 0); g.fillStyle = '#8f7800'; for (let d = 5; d > 0; d--) g.fillText(sc, 0, d); g.fillStyle = e < 1 && e < 0.35 ? '#ffffff' : '#fcee0a'; g.fillText(sc, 0, 0); g.restore(); }
   // each side: portrait, card name, parts, bars, status tags
   const side = (t, align, col) => {
     const L = align === 'left', ps = 46, px = L ? 24 : W - 24 - ps, py = T + 44, x = L ? px + ps + 15 : px - 15 - 100, tw = 100;
