@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>SPIN! SPIN! v0.75.0</title>
+<title>SPIN! SPIN! v0.75.1</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#05050a"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SPIN! SPIN!">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Russo+One&display=swap" rel="stylesheet">
@@ -380,7 +380,7 @@ h1{font-style:italic;text-shadow:-2px -2px 0 #05060a,2px -2px 0 #05060a,-2px 2px
 .upFx{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);z-index:4;color:#fcee0a;font-weight:900;font-size:.9em;text-shadow:-1.5px -1.5px 0 #05060a,1.5px -1.5px 0 #05060a,-1.5px 1.5px 0 #05060a,1.5px 1.5px 0 #05060a;animation:upFx 1s ease-out forwards;pointer-events:none}
 @keyframes upFx{0%{opacity:0;margin-top:.6em}20%{opacity:1}100%{opacity:0;margin-top:-1.6em}}
 #autoBar{position:absolute;right:1.2em;top:10em;z-index:30;display:none;gap:.35em}
-#assistBtn{position:absolute;right:8.5%;bottom:17.6%;width:13%;aspect-ratio:1;z-index:30;display:none;padding:0;border:none;background:none;cursor:pointer;font-family:Rajdhani,"Noto Sans TC",sans-serif}
+#assistBtn{position:absolute;right:8.5%;bottom:19.7%;width:13%;aspect-ratio:1;z-index:30;display:none;padding:0;border:none;background:none;cursor:pointer;font-family:Rajdhani,"Noto Sans TC",sans-serif}
 #assistBtn.left{right:auto;left:8.5%}
 #assistBtn .asRing{position:absolute;inset:0;border-radius:50%;padding:4px;box-sizing:border-box;background:conic-gradient(#fcee0a var(--p,0%),rgba(252,238,10,.15) 0);display:block}
 #assistBtn img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:2px solid #05060a;box-sizing:border-box;background:#0a0a04}
@@ -1184,6 +1184,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
  v0.72.0 tops drawn at real-life proportions (arena about 6 tops wide), closer follow camera, angular arena: ramparts, armour wings, faceted keel
  v0.72.1 deeper basin in the middle of every round arena (looks only); props and enemies stand on the sunken floor
  v0.73.0 living things: six creature enemies, enemy kinds follow the chapter, infected chapters 8-13, void chapters 14-15, living crowns for two factions
+ v0.75.1 weapon, gun and glitch sounds in place of the chiming ones, each weapon has its own hit; EX console HUD; title never shows the old flat lettering
  v0.75.0 portraits with depth (js/card3d.js), every EX / chip / BOSS aura as solid pieces (tools/three/fx3.js), 3D result words, 3D weather, flat cel look, recorded sound effects, rendered synthwave soundtrack (tools/music)
  v0.74.0 solid moving logo (logo3d.js), heavy cut lettering and thicker buttons, deep background with a hand-held camera, codex and comics show the battle tops
  v0.68.0 the rest goes 3D: small tops, versus page, title clash, thick track enemies, solid lettering, perspective card flips, drum stage list
@@ -1211,7 +1212,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 */
 (() => {
 'use strict';
-const GAME_VERSION = 'v0.75.0';
+const GAME_VERSION = 'v0.75.1';
 document.getElementById('verFoot').textContent = `SPIN! SPIN! ${GAME_VERSION}`; document.title = `SPIN! SPIN! ${GAME_VERSION}`; // tab title always follows the version
 // hidden GM panel: tap the version text 7 times within 3 seconds
 (() => {
@@ -3377,7 +3378,7 @@ function drawTitle(g, W, H, t) {
   let tagY = H * 0.4;
   { const lw = Math.min(W * 0.86, H * 0.42), lh = lw * 0.66; TI_LOGO.x = (W - lw) / 2; TI_LOGO.y = H * 0.05; TI_LOGO.w = lw; TI_LOGO.h = lh; }
   if (d3) tagY = TI_LOGO.y + TI_LOGO.h + H * 0.03; // the solid logo is part of the 3D scene
-  else if (logoOk) { // the logo bounces on the beat, and a light sweep runs across it every few seconds
+  else if (logoOk) { tiFade = Math.min(1, tiFade + 0.06); g.globalAlpha = tiFade; // the logo bounces on the beat, and a light sweep runs across it every few seconds
     const lw = Math.min(W * 0.8, H * 0.4), lh = lw * LOGO_IMG.height / LOGO_IMG.width, b = 1 + Math.max(0, Math.sin(t * 2.2 * Math.PI)) * 0.025; tagY = H * 0.06 + lh + H * 0.035;
     g.save(); g.translate(W / 2, H * 0.06 + lh / 2); g.scale(b, b); g.drawImage(LOGO_IMG, -lw / 2, -lh / 2, lw, lh);
     const sp = (t % 3.2) / 3.2; if (sp < 0.35) { const c = tiShine || (tiShine = document.createElement('canvas')); c.width = Math.ceil(lw); c.height = Math.ceil(lh); const x = c.getContext('2d');
@@ -3385,8 +3386,7 @@ function drawTitle(g, W, H, t) {
       gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.5, 'rgba(255,255,255,.75)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, lw, lh); x.globalCompositeOperation = 'source-over';
       g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.6; g.drawImage(c, -lw / 2, -lh / 2); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; }
     g.restore(); }
-  else drawLogo(g, W / 2, H * 0.24, W / 430, t);
-  g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `900 ${W * 0.05}px SpinTC, "Noto Sans TC", sans-serif`; solidText(g, '轉起來，撞上去！', W / 2, tagY, W * 0.05, '#ffffff', '#5b6fd8');
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `900 ${W * 0.05}px SpinTC, "Noto Sans TC", sans-serif`; if (d3 || logoOk) solidText(g, '轉起來，撞上去！', W / 2, tagY, W * 0.05, '#ffffff', '#5b6fd8');
   const bl = Math.sin(t * 4), ts = W * 0.082 * (1 + 0.03 * bl); g.globalAlpha = 0.94 + 0.06 * bl; g.font = `italic 900 ${ts}px Rajdhani, sans-serif`; solidText(g, 'TAP TO START', W / 2, H * 0.87 - 3 * bl, ts, '#fcee0a', '#b01f5e'); g.globalAlpha = 1;
   g.font = `700 ${W * 0.028}px Rajdhani, sans-serif`; g.fillStyle = 'rgba(255,255,255,.55)'; g.fillText('SPIN! SPIN! ' + GAME_VERSION, W / 2, H * 0.955);
 }
@@ -3404,7 +3404,7 @@ const CALM_MQ = matchMedia('(prefers-reduced-motion: reduce)'), calmCam = () => 
 { const box = document.getElementById('menuBg'), mc = box.firstElementChild, mg = mc.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)').matches; let last = 0, sz = '';
   const loop = now => { requestAnimationFrame(loop); if (!box.className || box.classList.contains('off') || now - last < 32 || document.getElementById('titleScr')) return; const W = innerWidth, H = innerHeight, d = Math.min(devicePixelRatio || 1, 1.5), k = W + 'x' + H + 'x' + d; if (still && k === sz) return; last = now; if (k !== sz) { sz = k; mc.width = Math.round(W * d); mc.height = Math.round(H * d); }
     mg.setTransform(d, 0, 0, d, 0, 0); drawNeonWorld(mg, W, H, still ? 1 : now / 2600, H * (0.24 - PX.y * 0.012), Math.max(110, Math.min(W * 0.3, 230)), still ? 0 : PX.x, PX.z); }; requestAnimationFrame(loop); }
-let titleT = 0, tiShine = null; if (document.fonts && document.fonts.load) document.fonts.load('900 24px SpinTC', '陀螺').catch(() => {}); const TI_LOGO = { x: 0, y: 0, w: 1, h: 1 };
+let titleT = 0, tiShine = null, tiFade = 0; if (document.fonts && document.fonts.load) document.fonts.load('900 24px SpinTC', '陀螺').catch(() => {}); const TI_LOGO = { x: 0, y: 0, w: 1, h: 1 };
 function showTitle() {
   if (navigator.webdriver || /[?&]notitle/.test(location.search)) return; // automated checks skip it
   const el = document.createElement('div'); el.id = 'titleScr'; const cv = document.createElement('canvas'); el.appendChild(cv); document.body.appendChild(el);
@@ -4109,6 +4109,7 @@ const SFX = (() => {
     } catch (e) { ac = null; }
   }
   // ---------- one-shots: one file, cut up by the marker click at its start (decoders add a different delay on every phone)
+  const W_SND = { vibrosword: 'w_sword', plasmascythe: 'w_sword', chainaxe: 'w_saw', hydrohammer: 'w_hammer', gatling: 'w_gat', shotgun: 'w_shot', railgun: 'w_rail', smartpistol: 'w_pistol', missilepod: 'w_blast', grenade: 'w_blast', flamer: 'w_flame', emp: 'w_emp' }; let lastW = 0;
   let bank = null, sfxRaw = null; const lastN = {};
   const decodeSfx = u8 => { if (!u8 || bank || !ac) return; ac.decodeAudioData(u8.slice(0), b => { const d = b.getChannelData(0), n = Math.floor(b.sampleRate * 0.24); let m = 0, at = 0; for (let i = 0; i < n; i++) { const v = Math.abs(d[i]); if (v > m) { m = v; at = i; } } bank = { b, t0: at / b.sampleRate }; }, () => {}); };
   const loadSfx = () => { sfxRaw = fetch('art/audio/sfx.mp3').then(r => r.ok ? r.arrayBuffer() : null).catch(() => null); sfxRaw.then(u => { if (!u) sfxRaw = null; else if (ac) decodeSfx(u); }); }; setTimeout(loadSfx, 600);
@@ -4145,7 +4146,9 @@ const SFX = (() => {
     setMusic(on) { musicOn = on; if (ac && musicGain && track) { const t = ac.currentTime; musicGain.gain.cancelScheduledValues(t); musicGain.gain.setValueAtTime(musicGain.gain.value, t); musicGain.gain.linearRampToValueAtTime(on ? volOf(track) : 0, t + 0.4); } },
     music(name) { setTrack(name); },
     get track() { return track; },
-    hit(power, crit) { if (!ac) return; const now = ac.currentTime; if (now - lastHit < 0.05) return; lastHit = now; const v = Math.min(1, 0.28 + power * 0.03); play('clash', v * (crit ? 0.7 : 0.95), rnd(0.92, 1.1) * (1.06 - 0.12 * v), 0, rnd(-0.25, 0.25)); if (crit || power > 16) play('crash', crit ? 0.95 : 0.55, rnd(0.93, 1.05)); },
+    hit(power, crit, wid) { if (!ac) return; const now = ac.currentTime; if (now - lastHit < 0.05) return; lastHit = now; const v = Math.min(1, 0.3 + power * 0.03), pan = rnd(-0.25, 0.25), w = W_SND[wid]; play('clash', v * 0.8, rnd(0.92, 1.08), 0, pan); // steel first, then the weapon's own voice, a heavy slam on top of the big ones
+      if (w && now - lastW > 0.13) { lastW = now; play(w, Math.min(0.95, v * (crit ? 1 : 0.75)), rnd(0.95, 1.06), 0.012, pan); } if (crit || power > 16) play('crash', crit ? 0.9 : 0.5, rnd(0.93, 1.05)); },
+    glitch() { play('glitch', 0.6, rnd(0.92, 1.1)); },
     evade() { play('evade', 0.5, rnd(0.95, 1.15)); }, shield() { play('shield', 0.55, 1); },
     wall(v) { const k = Math.min(1, v / 600); play('wall', 0.22 + 0.6 * k, 1.15 - 0.25 * k + rnd(-0.05, 0.05), 0, rnd(-0.3, 0.3)); },
     launch() { play('launch', 0.85, 1); }, rev(d, f0, f1, v) { play('boost', Math.min(0.8, (v || 0.15) * 4), clamp(0.7 + (f1 || 260) / 900, 0.7, 1.4)); },
@@ -4987,7 +4990,7 @@ function autoLaunchStep(dt) {
   startCount(d.x * Math.cos(r) - d.y * Math.sin(r), d.x * Math.sin(r) + d.y * Math.cos(r), rnd(0.65, 1));
 }
 function canEx(t) { return t.energy >= 100 && t.s.c.ex !== 'revive' && !t.dead && !t.falling && !t.ex; }
-const exShow = (t, foe, kind) => { (G.xs = G.xs || []).push({ kind, top: t, foe, at: performance.now(), x0: t.x, y0: t.y, s: Math.random() * 9 }); };
+const exShow = (t, foe, kind) => { (G.xs = G.xs || []).push({ kind, top: t, foe, at: performance.now(), x0: t.x, y0: t.y, s: Math.random() * 9 }); if (/drain|slow|warp|copy|mark|shadow|parasite/.test(kind)) SFX.glitch(); };
 function useEx(t) {
   if (!G || G.phase !== 'battle' || !canEx(t)) return;
   if (t.side === 0) { qAdd('ex'); G.log.ex++; }
@@ -5115,7 +5118,7 @@ function hitResolve(att, def, nx, ny, vrel, sameDir, attN) {
   if (def.s.w.special === 'deflect') dmg *= 0.85;
   def.hp -= dmg; def.flash = 0.15; def.hitT = 0.7; def.bigT = 0;
   const mx = (att.x + def.x) / 2, my = (att.y + def.y) / 2;
-  if (evaded) SFX.evade(); else SFX.hit(dmg, bf >= 1.1);
+  if (evaded) SFX.evade(); else SFX.hit(dmg, bf >= 1.1, att.build && att.build.w);
   if (!evaded && cm > 1) addText(def.x, def.y - 50, '剋制！', '#fcee0a', 15); else if (!evaded && cm < 1) addText(def.x, def.y - 50, '被剋制', '#8fa0b0', 13);
   if (!evaded && att.combo > 0 && fam === 'melee') addText(att.x, att.y - 46, `連擊 x${att.combo + 1}`, '#ff2a55', 14);
   if (evaded) addText(def.x, def.y - 32, '閃避', '#c7f5ff', 16);
@@ -7013,27 +7016,35 @@ function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcT
 
 // one framed HUD panel: names on top, round + score in the middle, each side's card below its name
 function fitText(g, txt, x, y, maxW) { const tw = g.measureText(txt).width; if (tw <= maxW) { g.fillText(txt, x, y); return; } g.save(); g.translate(x, y); g.scale(maxW / tw, 1); g.fillText(txt, 0, 0); g.restore(); }
-// EX gauge: stepped bars ▁▂▃▄▅▆▇█ across the bottom, rising into the round EX button; same yellow as the button.
-// Shakes with a tick from 90%, glows when full.
+// v0.75.1 EX console: a cut-corner HUD rail in the battle panel's language. Arrow cells feed energy into the round EX button, which wears a gauge ring;
+// from 90% the rail flickers with static, at 100% the frame turns yellow, hazard stripes run and brackets lock onto the button.
 function drawExArc(g) {
   if (!G || G.phase === 'final' || exBtn.style.display === 'none') return;
-  const p = G.tops[0]; if (!p) return;
-  const passive = p.s.c.ex === 'revive', fill = passive ? 0 : clamp(p.energy / 100, 0, 1), full = fill >= 1;
-  if (!passive) { const hi = fill >= 0.9; if (hi && !G.exHi) SFX.flip(); G.exHi = hi; }
-  const L = SETTINGS.exSide === 'left', mx = x => L ? W - x : x;
-  const N = 14, x0 = 10, x1 = 392, gap = 4, bw = (x1 - x0 - gap * (N - 1)) / N, base = 926, sk = 5;
-  const jit = !passive && fill >= 0.9 && !full ? 1.5 : 0, pulse = full ? 0.6 + 0.4 * Math.sin(G.time * 10) : 1;
-  g.save(); g.globalAlpha = passive ? 0.3 : 1; g.lineJoin = 'round';
-  for (let i = 0; i < N; i++) {
-    const xa = x0 + i * (bw + gap), xb = xa + bw, h = 10 + 100 * Math.pow((i + 1) / N, 1.25), on = fill >= (i + 1) / N - 1e-6;
-    const dx = jit ? rnd(-jit, jit) : 0, dy = jit ? rnd(-jit, jit) : 0;
-    const ex = 5, ey = 5, xr = xb - ex, poly = (P, c) => { g.beginPath(); P.forEach(([x, y], n) => g[n ? 'lineTo' : 'moveTo'](mx(x) + dx, y + dy)); g.closePath(); g.fillStyle = c; g.fill(); }; // each step is a block: front, lit top, shaded side
-    if (on && full) { g.shadowColor = '#fcee0a'; g.shadowBlur = 16 * pulse; }
-    poly([[xa + sk, base - h], [xr + sk, base - h], [xr + sk + ex, base - h - ey], [xr + ex, base - ey], [xr, base], [xa, base]], '#05060a'); g.shadowBlur = 0; g.lineWidth = 2.5; g.strokeStyle = '#05060a'; g.stroke();
-    poly([[xr + sk, base - h], [xr + sk + ex, base - h - ey], [xr + ex, base - ey], [xr, base]], on ? '#9c8800' : 'rgba(252,238,10,.10)');
-    poly([[xa + sk, base - h], [xr + sk, base - h], [xr + sk + ex, base - h - ey], [xa + sk + ex, base - h - ey]], on ? '#fffbc0' : 'rgba(252,238,10,.30)');
-    poly([[xa + sk, base - h], [xr + sk, base - h], [xr, base], [xa, base]], on ? '#fcee0a' : 'rgba(252,238,10,.16)');
-  }
+  const p = G.tops[0]; if (!p) return; const passive = p.s.c.ex === 'revive', v = passive ? 0 : clamp(p.energy / 100, 0, 1), full = v >= 1, hot = v >= 0.9 && !full, t = G.time, L = SETTINGS.exSide === 'left', mx = x => L ? W - x : x;
+  if (!passive) { if (v >= 0.9 && !G.exHi) SFX.glitch(); G.exHi = v >= 0.9; } if (G.exShown == null) G.exShown = v; if (v > G.exShown + 0.004) G.exPulse = 1; G.exShown = full || Math.abs(v - G.exShown) < 0.004 ? v : G.exShown + (v - G.exShown) * 0.2; G.exPulse = Math.max(0, (G.exPulse || 0) - 0.05); const f = G.exShown;
+  const P = (A, c, lw, st) => { g.beginPath(); A.forEach(([x, y], n) => g[n ? 'lineTo' : 'moveTo'](mx(x), y)); g.closePath(); if (c) { g.fillStyle = c; g.fill(); } if (lw) { g.lineWidth = lw; g.strokeStyle = st; g.stroke(); } }, ln = (A, c, lw) => { g.beginPath(); A.forEach(([x, y], n) => g[n ? 'lineTo' : 'moveTo'](mx(x), y)); g.lineWidth = lw; g.strokeStyle = c; g.stroke(); };
+  const bx = 459, by = 867, R0 = 62, y0 = 878, y1 = 922, x0 = 12, x1 = 398, mid = (y0 + y1) / 2, line = full ? '#fcee0a' : '#35d8ff', blink = Math.sin(t * 10) > 0;
+  g.save(); g.lineJoin = 'round'; g.lineCap = 'butt'; if (passive) g.globalAlpha = 0.55; if (hot && Math.random() < 0.22) g.translate(rnd(-3, 3), 0);
+  // the rail: thick plate, dark glass, neon edge, bracket corners
+  const body = (d, k = 0) => [[x0 + 14 - k, y0 - k + d], [x1 - 8 + k, y0 - k + d], [x1 + 12 + k, mid + d], [x1 - 8 + k, y1 + k + d], [x0 - k, y1 + k + d], [x0 - k, y0 + 14 - k + d]];
+  P(body(7, 3), '#04050c'); P(body(4, 3), '#2b3350'); P(body(0, 3), '#05060f'); { const q = g.createLinearGradient(0, y0, 0, y1); q.addColorStop(0, 'rgba(24,30,64,.96)'); q.addColorStop(1, 'rgba(8,9,26,.96)'); P(body(0), q, 2, line); }
+  for (const [A] of [[[[x0 - 4, y0 + 24], [x0 - 4, y0 + 12], [x0 + 12, y0 - 4], [x0 + 40, y0 - 4]]], [[[x0 - 4, y1 - 14], [x0 - 4, y1 + 4], [x0 + 34, y1 + 4]]]]) ln(A, '#fcee0a', 4);
+  // arrow cells, light blue into pink; the last two are the overdrive cells
+  const N = 12, a = x0 + 12, cw = (x1 - 16 - a) / N, ch = 8, cy0 = y0 + 8, cy1 = y1 - 8; for (let i = 0; i < N; i++) { const x = a + i * cw, w = cw - 6, k = clamp(f * N - i, 0, 1), od = i >= N - 2, A = [[x, cy0], [x + w - ch + 3, cy0], [x + w + 3, mid], [x + w - ch + 3, cy1], [x, cy1], [x + ch, mid]], c = full ? '#fcee0a' : od ? '#fcee0a' : `rgb(${Math.round(lerp(70, 255, i / (N - 3)))},${Math.round(lerp(205, 105, i / (N - 3)))},${Math.round(lerp(255, 205, i / (N - 3)))})`;
+    P(A, od ? 'rgba(252,238,10,.10)' : 'rgba(120,150,255,.10)', 1, od ? 'rgba(252,238,10,.45)' : 'rgba(120,160,255,.35)'); if (k <= 0) continue;
+    g.save(); g.beginPath(); A.forEach(([X, Y], n) => g[n ? 'lineTo' : 'moveTo'](mx(X), Y)); g.closePath(); g.clip(); const wx = x + (w + 3) * k, X = Math.min(mx(x), mx(wx)), WW = (w + 3) * k; g.fillStyle = c; g.fillRect(X, cy0, WW, cy1 - cy0); g.fillStyle = 'rgba(255,255,255,.5)'; g.fillRect(X, cy0, WW, 5); g.fillStyle = 'rgba(5,6,20,.28)'; g.fillRect(X, mid + 5, WW, cy1 - mid);
+    if (k < 1) { g.fillStyle = '#ffffff'; g.fillRect(mx(wx) - 1.5, cy0, 3, cy1 - cy0); } const sw = (t * (full ? 1.5 : 0.7)) % 1.25 * N - i; if (sw > 0 && sw < 1.4) { g.fillStyle = `rgba(255,255,255,${0.55 * (1 - Math.abs(sw - 0.7) / 0.7)})`; g.fillRect(mx(x) - (L ? w + 3 : 0), cy0, w + 3, cy1 - cy0); } g.restore(); }
+  // name plate above, small readout on the far side
+  const al = L ? 'right' : 'left', tag = full ? 'READY' : hot ? 'OVERDRIVE' : passive ? 'PASSIVE' : 'CHARGING', tc = full || hot ? '#fcee0a' : '#7fdfff', nm = p.s.c.exName, ty = y0 - 13; P([[x0 + 10, y0 - 27], [x0 + 52, y0 - 27], [x0 + 46, y0 - 5], [x0 + 4, y0 - 5]], full && blink ? '#ffffff' : '#fcee0a', 3, '#05060a'); g.textBaseline = 'middle'; g.textAlign = 'center'; g.font = 'italic 900 19px Rajdhani, sans-serif'; g.fillStyle = '#05060a'; g.fillText('EX', mx(x0 + 28), y0 - 15);
+  g.textAlign = al; g.font = 'italic 900 19px SpinTC, "Noto Sans TC", sans-serif'; g.lineWidth = 5; g.strokeStyle = '#05060a'; g.strokeText(nm, mx(x0 + 62), ty - 2); g.fillStyle = '#ffffff'; g.fillText(nm, mx(x0 + 62), ty - 2); const nw = g.measureText(nm).width; g.font = 'italic 900 15px Rajdhani, sans-serif'; g.lineWidth = 4; if (!hot || blink) { g.strokeText(tag, mx(x0 + 74 + nw), ty - 1); g.fillStyle = tc; g.fillText(tag, mx(x0 + 74 + nw), ty - 1); }
+  { const sx = x0 + 88 + nw + 74; if (sx < x1 - 60) { ln([[sx, y0 - 14], [x1 - 34, y0 - 14], [x1 - 22, y0 - 26]], 'rgba(53,216,255,.6)', 2); for (let i = 0; i < 3; i++) P([[x1 - 18 + i * 9, y0 - 30], [x1 - 13 + i * 9, y0 - 30], [x1 - 16 + i * 9, y0 - 22], [x1 - 21 + i * 9, y0 - 22]], i < Math.ceil(v * 3) ? tc : 'rgba(127,223,255,.25)'); } }
+  if (full) { g.save(); g.beginPath(); body(0).forEach(([x, y], n) => g[n ? 'lineTo' : 'moveTo'](mx(x), y)); g.closePath(); g.clip(); for (let i = -1; i < 26; i++) { const x = x0 + i * 18 + (t * 40) % 18; P([[x, y1 - 6], [x + 9, y1 - 6], [x + 5, y1], [x - 4, y1]], '#fcee0a'); P([[x + 9, y1 - 6], [x + 18, y1 - 6], [x + 14, y1], [x + 5, y1]], '#05060a'); } g.restore(); }
+  // the ring round the button: track, fill, turning ticks, and lock-on brackets when it is ready
+  const X = mx(bx), dir = L ? -1 : 1, s0 = L ? Math.PI * 0.25 : Math.PI * 0.75, sp = Math.PI * 1.5, arc = (r, q0, q1, c, lw) => { g.beginPath(); if (dir > 0) g.arc(X, by, r, s0 + sp * q0, s0 + sp * q1); else g.arc(X, by, r, s0 - sp * q0, s0 - sp * q1, true); g.lineWidth = lw; g.strokeStyle = c; g.stroke(); };
+  arc(R0 + 6, 0, 1, '#05060a', 13); arc(R0 + 6, 0, 1, 'rgba(90,110,190,.45)', 7); for (let i = 0; i < 24; i++) { const q = (i + 0.5) / 24; if (q > f) break; arc(R0 + 6, i / 24 + 0.006, Math.min(f, (i + 1) / 24 - 0.006), full || q > 0.84 ? '#fcee0a' : q > 0.45 ? '#ff7ad0' : '#4fd0ff', 7); }
+  for (let i = 0; i < 3; i++) { const a0 = t * 0.9 * dir + i * TAU / 3; g.beginPath(); g.arc(X, by, R0 + 15, a0, a0 + 0.5); g.lineWidth = 2.5; g.strokeStyle = line; g.stroke(); }
+  if (full) { const d = R0 + 15 + 4 * Math.abs(Math.sin(t * 5)), e = 15; for (const [i, j] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const cx = X + i * d * 0.86, cy = by + j * d * 0.86; for (const [w, c] of [[8, '#05060a'], [4, '#fcee0a']]) { g.beginPath(); g.moveTo(cx - i * e, cy); g.lineTo(cx, cy); g.lineTo(cx, cy - j * e); g.lineWidth = w; g.strokeStyle = c; g.stroke(); } } }
+  if (G.exPulse > 0) { g.beginPath(); g.arc(X, by, R0 + 8 + (1 - G.exPulse) * 16, 0, TAU); g.lineWidth = 3 * G.exPulse; g.strokeStyle = `rgba(255,255,255,${0.5 * G.exPulse})`; g.stroke(); }
   g.restore();
 }
 // v0.49: faction portrait frames (art/ui/pf_*.png, window ≈ 16%–84%) and the painted panel behind the HUD
