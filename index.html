@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>SPIN! SPIN! v0.75.5</title>
+<title>SPIN! SPIN! v0.75.7</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#05050a"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SPIN! SPIN!">
 <style>@font-face{font-family:Rajdhani;src:url(art/fonts/rajdhani5.woff2) format("woff2");font-weight:500;font-display:swap}@font-face{font-family:Rajdhani;src:url(art/fonts/rajdhani7.woff2) format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Russo One";src:url(art/fonts/russo.woff2) format("woff2");font-display:swap}</style>
 <style>
@@ -918,6 +918,19 @@ body.w3 #home .hmBg,body.w3 #home .hmPicW,body.w3 #home .hmTopV,body.w3 #home .h
 .suT{text-shadow:none !important;font-family:Rajdhani,SpinTC,"Noto Sans TC",sans-serif;font-size:2.7em !important;line-height:1.35;overflow:visible}.suN,.rkHd,.coinGot,.fsc{font-family:Rajdhani,SpinTC,"Noto Sans TC",sans-serif;font-weight:900 !important;text-shadow:0 .06em 0 #5a63a8,0 .12em 0 #2e2a80,0 .19em 0 #05060a;text-shadow:0 .06em 0 color-mix(in srgb,currentColor 62%,#1a0a50),0 .12em 0 color-mix(in srgb,currentColor 34%,#12083a),0 .19em 0 #05060a,.06em .06em 0 #05060a,-.05em .04em 0 #05060a}
 .suN{font-size:1.3em !important}.suS i.on{text-shadow:0 .05em 0 #b84a90,0 .1em 0 #6d124c,0 .17em 0 #05060a}
 .tipBubble{clip-path:none !important;border-radius:.35em;font-family:Rajdhani,SpinTC,"Noto Sans TC",sans-serif;font-weight:900 !important;background:linear-gradient(#fff36b,#fcee0a) !important;text-shadow:0 .055em 0 rgba(255,255,255,.75);box-shadow:inset 0 .1em 0 rgba(255,255,255,.75),0 .2em 0 #a88c00,0 .34em 0 #3d2e00,0 .6em .5em rgba(3,2,14,.7) !important}
+body.inmatch #menuBtn,body.inmatch #topRight{top:.45%}body.inmatch #topRight #gearBtn,body.inmatch #menuBtn{font-size:max(10.5px,.74em) !important;padding:.34em .95em !important}
+.gdIn{position:relative;gap:.9em !important}.gdPanel{min-height:0 !important;padding:1em 1.05em .8em !important;gap:.5em !important;border:0 !important;border-radius:.5em;background:linear-gradient(170deg,#1c2640,#0d1226) !important;box-shadow:inset 0 0 0 2px #2b6a86,inset 0 .16em 0 #ff8fdc,0 .3em 0 #070a16,0 .7em 1em rgba(0,0,0,.6) !important;overflow:visible !important}
+.gdX{position:absolute;right:-.2em;top:-.7em;z-index:3;border-radius:50%;font-size:1.05em;box-shadow:0 .16em 0 #0d4a66}
+.hwHd{display:flex;align-items:flex-end;justify-content:space-between;height:5.2em;margin-bottom:.2em}.hwT{padding-bottom:.25em}.hwT small{display:block;color:#7fdfff;font-weight:900;font-size:.8em;margin-bottom:.3em}.hwT .t3d{font-family:Rajdhani,SpinTC,"Noto Sans TC",sans-serif;font-weight:900;font-size:1.9em;line-height:1.2}.hwBot{height:6.6em;margin:0 .4em -.1em 0;filter:drop-shadow(0 .2em .2em rgba(0,0,0,.6))}
+.hwR{display:flex;align-items:center;gap:.8em;background:rgba(5,8,20,.55);border-radius:.4em;padding:.5em .7em;box-shadow:inset 0 0 0 1px rgba(127,223,255,.18)}.hwI{flex:none;width:2.9em;height:2.9em;display:flex;align-items:center;justify-content:center}.hwI svg,.hwI img,.hwI .ico{width:100%;height:100%;object-fit:contain;border-radius:.3em}.hwTag{font:italic 900 1.7em Rajdhani,sans-serif;text-shadow:0 .06em 0 rgba(0,0,0,.5),0 .14em 0 #05060a}
+.hwR b:not(.hwTag){font-family:Rajdhani,SpinTC,"Noto Sans TC",sans-serif;font-weight:900;font-size:1.02em;color:#fcee0a;text-shadow:0 .06em 0 #a88c00,0 .13em 0 #4a3a00,0 .2em 0 #05060a}.hwR p{margin:.22em 0 0;font-size:.84em;line-height:1.4;color:#e4ecfa;text-wrap:balance}
+.hwN{text-align:center;font-size:.84em;font-weight:700;color:#7fdfff;padding-top:.15em}.hwDots{display:flex;justify-content:center;gap:.45em;padding-top:.2em}.hwDots i{width:.5em;height:.5em;border-radius:50%;background:#36405c}.hwDots i.on{background:#fcee0a;width:1.4em;border-radius:.3em}
+#guide{box-sizing:border-box;padding-bottom:9vh}.gdIn{font-size:min(1em,2.05vh)}.hwR p{white-space:nowrap}
+#vsWho b{color:#ff5c7e}.vsrow .t{min-width:0;flex:1}.vsrow .t b,.vsrow .t span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:.12em}.vsrow .t b{font-size:1.12em;color:#fff}.vsrow .t span{font-size:max(10px,.92em);color:#b9c8e6;font-weight:700;text-shadow:0 .1em 0 #05060a}
+#profileBtn{max-width:9em !important}.sbtn.warn{box-shadow:none !important}
+/* no button is ever squeezed flat or broken into two lines */
+.btn,.sbtn,.qBtn,.mergeAll,.sortBtn,.mergeBtn,.pfEdit,.seg button,.setTabs button,.invTab,.cxFilter button,.tog,#topRight button,#menuBtn,#nav button{white-space:nowrap}.screen>.btn,.screen>.pairBtns,.screen>h1,.screen>.seg,.mergeAll,.sortBtn,.pfEdit{flex:none !important}
+.invPanel .benchHd{white-space:nowrap;letter-spacing:.06em}.invPanel .benchHd .invHint{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:right}
 #cxPop .big3{width:78%;aspect-ratio:1;display:block;margin:-.4em auto -.2em;touch-action:none;cursor:grab}
 @media (prefers-reduced-motion:reduce){.t3d,.t3d::after{animation:none}}
 </style>
@@ -959,7 +972,7 @@ body.w3 #home .hmBg,body.w3 #home .hmPicW,body.w3 #home .hmTopV,body.w3 #home .h
         <div class="stPg on" data-pg="cam"><div class="opt"><span>透視效果<small class="optS">（近大遠小，越斜越明顯；手機太卡可關掉）</small></span><button class="tog" data-k="persp"></button></div><div class="opt"><span>視角自動傾斜<small class="optS">（拉近變斜、拉遠回正圓）</small></span><button class="tog" data-k="autoTilt"></button></div><div class="opt"><span>動態運鏡<small class="optS">（鏡頭跟著陀螺，重擊時推近；3D 時 EX 和擊倒會繞著陀螺轉；背景輕微手持晃動）</small></span><button class="tog" data-k="camFollow"></button></div><div class="opt"><span>視角傾斜（基準）<small class="optS">（對戰中雙指上下滑也能調）</small></span><input type="range" id="viewKIn" min="0" max="100" class="vRange"></div><div class="opt"><span>場地縮放<small class="optS">（雙指捏合／滾輪）</small></span><input type="range" id="viewZIn" min="0" max="100" class="vRange"></div><div class="opt"><span>視角<small class="optS">（3D 對戰：雙指左右滑或轉動＝旋轉場地；電腦按住滑鼠右鍵拖曳）</small></span><button class="sbtn" id="viewReset">重設視角</button></div></div>
         <div class="stPg" data-pg="look"><div class="opt"><span>3D 對戰畫面<small class="optS">（所有對戰與章節賽道；手機太卡可關掉）</small></span><button class="tog" data-k="v3d"></button></div><div class="opt"><span>3D 畫質<small class="optS">（手機會卡或發燙選「順暢」）</small></span><div class="seg"><button data-q3="0">順暢</button><button data-q3="1">標準</button><button data-q3="2">高</button></div></div><div class="opt"><span>頭上血條</span><button class="tog" data-k="hpPct"></button></div><div class="opt"><span>EX 按鈕位置</span><div class="seg"><button data-ex="left">左下</button><button data-ex="right">右下</button></div></div></div>
         <div class="stPg" data-pg="snd"><div class="opt"><span>背景音樂</span><button class="tog" data-k="music"></button></div><div class="opt"><span>音效</span><button class="tog" data-k="sfx"></button></div></div>
-        <div class="stPg" data-pg="etc"><div class="opt setBtns"><button class="sbtn" id="tutBtn">玩法教學</button><button class="sbtn" id="codexBtn">圖鑑</button><button class="sbtn" id="saveOutBtn">匯出存檔</button><button class="sbtn" id="saveInBtn">匯入存檔</button><button class="sbtn warn" id="resetBtn">重置進度</button></div></div>
+        <div class="stPg" data-pg="etc"><div class="opt setBtns"><button class="sbtn" id="tutBtn">玩法介紹</button><button class="sbtn" id="codexBtn">圖鑑</button><button class="sbtn" id="saveOutBtn">匯出存檔</button><button class="sbtn" id="saveInBtn">匯入存檔</button><button class="sbtn warn" id="resetBtn">重置進度</button></div></div>
       </div>
       <button class="btn" id="setClose">關閉</button>
     </div>
@@ -974,7 +987,7 @@ body.w3 #home .hmBg,body.w3 #home .hmPicW,body.w3 #home .hmTopV,body.w3 #home .h
 
   <div id="versus" class="screen">
     <h1><span class="t3d" data-t="對手陣容">對手陣容</span></h1>
-    <div class="sub">看清楚對手的出場順序，不滿意可以回去調整</div>
+    <div class="sub" id="vsWho"></div>
     <div class="diffBox"><span>對手強度</span><div class="seg diffSeg" id="diffSeg"><button data-d="easy">簡單</button><button data-d="normal">普通</button><button data-d="hard">困難</button><button data-d="hell">地獄</button></div><div class="diffInfo" id="diffInfo"></div></div>
     <div class="frBar"><span id="frTxt"></span><button class="sbtn" id="frOpen">好友對戰</button><button class="sbtn" id="frOff">換回電腦</button></div>
     <div id="vsList"></div>
@@ -1040,7 +1053,7 @@ body.w3 #home .hmBg,body.w3 #home .hmPicW,body.w3 #home .hmTopV,body.w3 #home .h
   </div>
 </div>
 
-<div id="guide"><div class="gdIn"><div class="gdTop"><span id="gdNo"></span><button class="gdX" id="gdX">✕</button></div><div class="gdPanel" id="gdPanel"></div><div class="pairBtns"><button class="btn ghost" id="gdPrev">上一頁</button><button class="btn" id="gdNext">下一頁</button></div></div></div>
+<div id="guide"><div class="gdIn"><button class="gdX" id="gdX">✕</button><div class="gdPanel" id="gdPanel"></div><div class="pairBtns"><button class="btn ghost" id="gdPrev">上一頁</button><button class="btn" id="gdNext">下一頁</button></div></div></div>
 <div id="infoPop"></div>
 <div id="profilePop"></div>
 <div id="shopPop"><div class="ipCard shopCard"><div class="ipHead"><div><div class="t"><span class="t3d" data-t="抽卡">抽卡</span></div><div class="s" id="shopCoins"></div></div></div>
@@ -1209,6 +1222,8 @@ body.w3 #home .hmBg,body.w3 #home .hmPicW,body.w3 #home .hmTopV,body.w3 #home .h
  v0.75.3 every character picture is the portrait with depth (liveOf / liveSwap: pages, cards, battle HUD, arena boards), codex cells show the character first; berserker, guardian and hunter pictures back to the crop their depth, face box and BOSS version were made for
  v0.75.4 pictures that fail on a phone connection are fetched again, the loading bar waits for them and covers every picture of the lobby pages, the offline copy is made last, lost graphics contexts recover; small buttons, list titles and numbers got solid letters
  v0.75.5 the old flat tops, logo and crate no longer flash while the 3D is being prepared; pop-up words (rank up, toasts, crate, BOSS intro, combo) are solid letters; weapon and armour pictures lean with depth like the characters
+ v0.75.6 the PERFECT hint over the countdown is gone, floating words in battle are short cues and last equally long at any speed, LEAVE / PAUSE no longer touch the names
+ v0.75.7 new how-to-play pages (pop up once, then in settings), buttons can no longer be squeezed or wrapped
  v0.75.1 weapon, gun and glitch sounds in place of the chiming ones, each weapon has its own hit; EX console HUD; title never shows the old flat lettering
  v0.75.0 portraits with depth (js/card3d.js), every EX / chip / BOSS aura as solid pieces (tools/three/fx3.js), 3D result words, 3D weather, flat cel look, recorded sound effects, rendered synthwave soundtrack (tools/music)
  v0.74.0 solid moving logo (logo3d.js), heavy cut lettering and thicker buttons, deep background with a hand-held camera, codex and comics show the battle tops
@@ -1237,7 +1252,7 @@ body.w3 #home .hmBg,body.w3 #home .hmPicW,body.w3 #home .hmTopV,body.w3 #home .h
 */
 (() => {
 'use strict';
-const GAME_VERSION = 'v0.75.5';
+const GAME_VERSION = 'v0.75.7';
 document.getElementById('verFoot').textContent = `SPIN! SPIN! ${GAME_VERSION}`; document.title = `SPIN! SPIN! ${GAME_VERSION}`; // tab title always follows the version
 // hidden GM panel: tap the version text 7 times within 3 seconds
 (() => {
@@ -2011,6 +2026,7 @@ function drawTop(g, build, angle, opts = {}) {
 // ---------- collection, lineup, gacha ----------
 // names are 稱號・名字 (max 4 + 4 characters); UI shows them as two fixed lines so boxes never change size
 const nameLines = n => { const i = n.indexOf('・'); return i < 0 ? `<i>${n}</i>` : `<i>${n.slice(0, i)}</i><i>${n.slice(i + 1)}</i>`; };
+const vsText = b => `<div class="t"><b>${CLASSES[b.c].name}</b><span>${WEAPONS[b.w].name}</span><span>${ARMORS[b.a].name}</span></div>`; // three tidy lines: who, weapon, armour
 const nameOf = b => `${CLASSES[b.c].name}・${WEAPONS[b.w].name}`;
 const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 const BASIC_CLASSES = Object.keys(CLASSES).filter(k => !CLASSES[k].hidden);
@@ -2501,7 +2517,7 @@ function planRanks(list, chosen) { const used = new Set(), tgt = new Set(list.fi
 const STAT_NAME = { c: '角色能力', w: '武器能力', a: '鎧甲能力' };
 const rankFits = (list, ch) => { const pl = planRanks(list, ch); return list.every((t, i) => !ch[i] || pl[i].ok); }; // every ticked part still has its two materials
 function showRankAll(starred) {
-  const list = rankTargets(); if (!list.length) { toast('目前沒有可以升階的零件（要 3★，再加 2 張同陣營／同類型、同品階的 3★ 當素材）'); return; }
+  const list = rankTargets(); if (!list.length) { toast('還沒有可以升階的零件（要 3★）'); return; }
   const inUse = (k, x) => collection.findIndex(b => kk(b, k) === x), nm = (k, x) => KIND[k][INV[k][x].id].name;
   const chosen = list.map(() => false);
   const draw = () => {
@@ -2515,7 +2531,7 @@ function showRankAll(starred) {
           <div class="tx"><b>${KIND[t.k][e.id].name}</b>${u >= 0 ? ` <span style="color:#00f0ff">出戰${u + 1}</span>` : ''}<br><span style="color:${RARITY[e.r].col}">${RARITY[e.r].n} ★★★</span> → <b style="color:${RARITY[e.r + 1].col}">${RARITY[e.r + 1].n} ★</b>　<span class="up">${STAT_NAME[t.k]} +${Math.round((R_BASE[e.r] + 3 * R_STEP[e.r]) * 100)}% → <b>+${Math.round((R_BASE[e.r + 1] + R_STEP[e.r + 1]) * 100)}%</b></span><div class="mt">${mats}</div></div></div>`; }).join('')}</div>
       ${warn ? '<div class="k" style="color:#ff2a55;text-align:center">注意：有素材是出戰中的零件，升階後那一格會自動換成別的</div>' : ''}
       <div class="pairBtns"><button class="btn ghost ipBtn" id="raNo">取消</button><button class="btn ipBtn" id="raGo" ${n ? '' : 'disabled'}>${n ? `升階 ${n} 個` : '先勾選要升的'}</button></div></div>`;
-    infoPop.querySelectorAll('.raRow').forEach(el => el.onclick = ev => { ev.stopPropagation(); const i = +el.dataset.i; if (!chosen[i]) { chosen[i] = true; if (!rankFits(list, chosen)) { chosen[i] = false; toast('這個會用到已勾選項目的素材，先取消其他的再選'); return; } } else chosen[i] = false; SFX.flip(); draw(); });
+    infoPop.querySelectorAll('.raRow').forEach(el => el.onclick = ev => { ev.stopPropagation(); const i = +el.dataset.i; if (!chosen[i]) { chosen[i] = true; if (!rankFits(list, chosen)) { chosen[i] = false; toast('素材重複，先取消另一個'); return; } } else chosen[i] = false; SFX.flip(); draw(); });
     document.getElementById('raAll').onclick = ev => { ev.stopPropagation(); const any = chosen.some(Boolean); list.forEach((t, i) => { chosen[i] = false; }); if (!any) list.forEach((t, i) => { chosen[i] = true; if (!rankFits(list, chosen)) chosen[i] = false; }); SFX.flip(); draw(); };
     document.getElementById('raNo').onclick = ev => { ev.stopPropagation(); infoPop.classList.remove('show'); };
     document.getElementById('raGo').onclick = ev => { ev.stopPropagation(); const fin = planRanks(list, chosen); let done = 0;
@@ -2613,7 +2629,7 @@ function renderTeam() {
   // parts inventory: tabs for classes / weapons / armors
   const own = k => Object.keys(INV[k]);
   const panel = document.createElement('div'); panel.className = 'invPanel';
-  const hintTxt = invSel ? `已選「${KIND[invSel.k][baseOf(invSel.k, invSel.id)].name}」，點出戰格裡的${KIND_NAME[invSel.k]}換裝` : swapSel ? `點下方的${KIND_NAME[swapSel.k]}換裝，或點另一格互換` : '拖曳換裝・長按詳情';
+  const hintTxt = invSel ? `點上方出戰格換上` : swapSel ? `點下方零件換上` : '拖曳換裝・長按詳情';
   const anyMerge = ['c', 'w', 'a'].some(k2 => Object.values(INV[k2]).some(canMerge)), anyRank = rankTargets().length > 0;
   panel.insertAdjacentHTML('beforeend', `<div class="benchHd">零件庫 <button class="mergeAll${lineupSig() === autoSig ? '' : ' on'}" id="autoTeamBtn">自動上陣</button><button class="mergeAll${anyMerge || anyRank ? ' on' : ''}" id="mergeAllBtn">一鍵培養</button><button class="sortBtn" id="sortBtn">${SETTINGS.invSort === 'new' ? '最新獲得' : '稀有度'} ⇅</button><em class="invHint${invSel || swapSel ? ' on' : ''}">${hintTxt}</em></div>`);
   const tabs = document.createElement('div'); tabs.className = 'invTabs';
@@ -2733,7 +2749,7 @@ function openProfile() {
 }
 profilePop.addEventListener('click', e => { if (!e.target.closest('.pfRow, .pfEdit, .pfAva, .pfAvaPick')) profilePop.classList.remove('show'); });
 document.getElementById('profileBtn').onclick = openProfile;
-{ let lastEl = null, lastT = 0; document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('button'); if (!b) return; const t = performance.now();
+{ let lastEl = null, lastT = 0; document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('button'); if (!b || b.closest('#guide')) return; const t = performance.now();
   if (b === lastEl && t - lastT < 450 && !b.closest('#autoBar')) { e.stopImmediatePropagation(); e.preventDefault(); return; } lastEl = b; lastT = t; }, true); }
 // bottom nav: always there; leaving a running battle asks first
 const NAV_GO = { home: () => openHome(), team: () => openTeam(), story: () => { swapSel = null; openStory(); }, fight: () => { openTeam(); document.getElementById('startBtn').click(); }, gacha: () => { if (!screens.team.classList.contains('show')) openTeam(); openShop(); }, quest: () => openQuest(), me: () => openProfile() };
@@ -2784,7 +2800,7 @@ for (const fn of ['fillText', 'strokeText']) { const orig = CanvasRenderingConte
       if (e !== b) { const m = /(\d+(?:\.\d+)?)px/.exec(this.font), fs = m ? +m[1] : 16; x += (e ? 0.25 : -0.25) * fs; } }
     return orig.call(this, txt, x, y, ...r); }; }
 function navSync() { // highlight the current page, mirror the red dots, dim the bar during a battle
-  { const gb = document.getElementById('gearBtn'), lb = typeof inMatch === 'function' && inMatch() ? '❚❚ 暫停' : '⚙ 設定'; if (gb.textContent !== lb) gb.textContent = lb; }
+  { const gb = document.getElementById('gearBtn'), lb = typeof inMatch === 'function' && inMatch() ? '❚❚ 暫停' : '⚙ 設定'; if (gb.textContent !== lb) { gb.textContent = lb; document.body.classList.toggle('inmatch', lb !== '⚙ 設定'); } }
   const pop = id => document.getElementById(id).classList.contains('show');
   const on = inBattle() ? '' : pop('profilePop') ? 'me' : pop('shopPop') ? 'gacha' : screens.story.classList.contains('show') ? 'story' : screens.quest.classList.contains('show') ? 'quest' : screens.home.classList.contains('show') ? 'home' : screens.versus.classList.contains('show') ? 'home' : document.getElementById('profilePop').classList.contains('show') ? 'me' : document.getElementById('shopPop').classList.contains('show') ? 'gacha' : screens.team.classList.contains('show') ? 'team' : '';
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.go === on));
@@ -2815,7 +2831,7 @@ const invPage = { c: 0, w: 0, a: 0 }; let invRows = 2, invCols = 5;
     if (!md || e.pointerId !== md.pid) return;
     const d = md; md = null; d.el.style.opacity = '';
     const tgt = mainOf(d.k, d.id); if (tgt) tgt.classList.remove('dropTarget');
-    if (!d.ghost) { const e2 = INV[d.k][d.id]; toast(canMerge(e2) ? '把素材拖到旁邊的本體上，或按「合成」升星' : `素材 ${e2.n}/${NEED[e2.s]}，還差 ${NEED[e2.s] - e2.n} 個`); return; }
+    if (!d.ghost) { const e2 = INV[d.k][d.id]; toast(canMerge(e2) ? '按「合成」就能升星' : `素材 ${e2.n}/${NEED[e2.s]}，還差 ${NEED[e2.s] - e2.n} 個`); return; }
     d.ghost.style.display = 'none'; const over = document.elementFromPoint(e.clientX, e.clientY); d.ghost.remove();
     const hit = over && over.closest('.tile:not(.mat)');
     if (hit && hit.dataset.ik === d.k && hit.dataset.iid === d.id) doMerge(d.k, d.id);
@@ -2935,12 +2951,13 @@ function renderVersus() {
   const list = document.getElementById('vsList'); list.innerHTML = '';
   for (let i = 0; i < 3; i++) {
     const me = collection[i], ai = aiLineup[i];
+    if (!i) document.getElementById('vsWho').innerHTML = `對手：<b>${aiName.replace(/[<>&]/g, '')}</b>`;
     const row = document.createElement('div'); row.className = 'vsrow';
     const L = document.createElement('div'); L.className = 'side'; L.appendChild((() => { const im = document.createElement('img'); im.className = 'face sm'; im.src = PORTRAIT_SRC[me.c]; return im; })());
     row.insertAdjacentHTML('afterbegin', `<div class="vsNo">${i + 1}</div>`); // v0.55.1: round number in the card's round slot
-    L.insertAdjacentHTML('beforeend', `<div class="t">${nameOf(me)}<br><span class="mini">${ARMORS[me.a].name}</span></div>`);
+    L.insertAdjacentHTML('beforeend', vsText(me));
     const R2 = document.createElement('div'); R2.className = 'side r'; R2.appendChild((() => { const im = document.createElement('img'); im.className = 'face sm'; im.src = PORTRAIT_SRC[ai.c]; return im; })());
-    R2.insertAdjacentHTML('beforeend', `<div class="t"><b style="color:#ff3b5c">${aiName.replace(/[<>&]/g, "")}</b><br>${nameOf(ai)}<br><span class="mini">${ARMORS[ai.a].name}</span></div>`);
+    R2.insertAdjacentHTML('beforeend', vsText(ai));
     row.append(L); row.insertAdjacentHTML('beforeend', '<div class="vs"><img src="art/ui/vs.webp" alt="VS"></div>'); row.append(R2);
     list.appendChild(row);
   }
@@ -3371,26 +3388,27 @@ function tFinger(g, x, y, press) { g.fillStyle = `rgba(255,255,255,${press ? 0.5
 function tWave(g, x, y, k, col) { if (k < 0 || k > 1) return; g.strokeStyle = `rgba(${col},${1 - k})`; g.lineWidth = 8 * (1 - k) + 1; g.beginPath(); g.arc(x, y, 10 + k * 80, 0, TAU); g.stroke(); }
 // v0.47: the 10-page tutorial is now a 6-panel comic hosted by the guide robot (art/ui/guide_1..6.webp)
 const SPR_ROW = (...ns) => `<div class="gdRow">${ns.map(n => `<img src="art/props/${n}.webp" alt="">`).join('')}</div>`;
+// v0.75.7 how to play: six short pages, one picture and one line per item
+const HI = { pull: '<path d="M14 34 34 14"/><path d="M34 14h-11M34 14v11"/><circle cx="13" cy="35" r="6" fill="#ff8fdc"/>', tap: '<circle cx="24" cy="24" r="6" fill="#fcee0a"/><circle cx="24" cy="24" r="14"/><path d="M24 3v5M24 40v5M3 24h5M40 24h5"/>', drag: '<path d="M24 6v36M6 24h36M24 6l-5 6M24 6l5 6M24 42l-5-6M24 42l5-6M6 24l6-5M6 24l6 5M42 24l-6-5M42 24l-6 5"/>', bolt: '<path d="M27 4 11 27h11l-3 17 18-25H25z" fill="#fcee0a"/>', star: '<path d="M24 5l6 13 14 2-10 10 2 14-12-7-12 7 2-14L4 20l14-2z" fill="#fcee0a"/>', up: '<path d="M24 5 8 22h9v20h14V22h9z" fill="#ff8fdc"/>', heart: '<circle cx="11" cy="24" r="7" fill="#7fdfff"/><circle cx="24" cy="24" r="7" fill="#7fdfff"/><circle cx="37" cy="24" r="7" fill="#7fdfff"/>' };
+const hSvg = k => `<svg viewBox="0 0 48 48" fill="none" stroke="#7fdfff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">${HI[k]}</svg>`, hImg = p => `<img src="art/${p}.webp" alt="">`, hTag = (t, c) => `<b class="hwTag" style="color:${c}">${t}</b>`;
 const GUIDE = [
-  { t: '這就是你的陀螺', b: '每顆陀螺由三層組成：<b>頂冠＝角色卡</b>（決定能力與 EX 大招）、<b>武裝環＝武器</b>（撞擊力道與招式系別）、<b>核心＝鎧甲</b>（底下的光圈顏色，決定耐打程度）。隊伍排 3 顆，依 1→2→3 號上場。', x: 'top' },
-  { t: '拉、放、發射！', b: '<b>按住往後拉、放開</b>就發射，拉越長越快。倒數喊到<b>第二聲 SPIN!</b> 的瞬間點一下畫面＝<b>PERFECT</b>，速度和轉速都加成！', x: 'launch' },
-  { t: '飛行中也能控制', b: '<b>按住拖曳</b>調整方向追著對手撞；<b>點畫面</b>充能 EX，滿了按 EX 放大招。右上的 <b>AUTO／EX／MOVE</b> 可以交給電腦，MOVE 會走開關路線、把敵人撞進陷阱，還有「清敵」模式專門打小兵。', x: 'move' },
-  { t: '賽道關卡', b: '3 顆陀螺＝<b>3 條命</b>，衝到終點撞破大門或打倒 BOSS 就過關。路上有加速帶、跳台、彈力柱，也有陷阱洞、地刺、深淵——<b>窄窄的跳台和高台是捷徑</b>，可能在左、中、右，選好路線再衝！把敵人<b>撞進陷阱、地刺、雷射</b>能直接打爆；連撞 3 根彈力柱會<b>充能</b>，下一擊傷害 ×2；踩路邊的<b>開關</b>能收起地刺、打開隱藏加速帶。' + SPR_ROW('boost', 'bumper', 'hole', 'spikes', 'barrel'), x: '' },
-  { t: '拿星星、衝高分', b: '每關 3 顆星。沿路撿 <b>資料晶片</b>、連續撞擊累積 <b>COMBO</b>，結算時算總分與 <b>S／A／B／C</b> 評價。章節清單上的「差 N★」就是還沒拿滿的關卡，<b>拿滿三星會解鎖 HARD 版</b>。' + SPR_ROW('chip'), x: '' },
-  { t: '抽卡與成長', b: '金幣拿去<b>抽補給箱</b>，PICK UP 角色每天換一位。重複的零件拿來<b>升星</b>，3★ 後吃同陣營素材<b>升階</b>（白→紫→紅→金）。同陣營 2 隻以上有<b>羈絆加成</b>和<b>賽道特性</b>！打倒 BOSS 會掉<b>專武</b>，每隻陀螺可裝 1 片。', x: '' },
+  { t: '對戰操作', r: [[hSvg('pull'), '拉、放、發射', '按住往後拉再放開，拉越長衝越快'], [hSvg('tap'), 'PERFECT', '第二聲 SPIN! 時點畫面，更快更耐轉'], [hSvg('drag'), '控制方向', '飛行中按住拖曳，追著對手撞'], [hSvg('bolt'), 'EX 大招', '連點畫面充能，集滿按右下角的 EX']] },
+  { t: '怎麼得分', r: [[hTag('+3', '#ff5c7e'), 'DEAD', '把對手撞進正下方的紅色出口'], [hTag('+2', '#ff8fdc'), 'BLOOD', '把對手撞進左右兩側的粉紅出口'], [hTag('+2', '#7fdfff'), 'RING OUT', '重擊讓對手飛出牆外'], [hTag('+1', '#fcee0a'), 'BREAK・SURVIVE', '打爆對手，或比對手轉得更久']], n: '打 3 回合，總分高的贏，同分加賽' },
+  { t: '組隊', r: [['@c', '角色卡', '決定能力和 EX 大招'], ['@w', '武器', '決定撞擊力道'], ['@a', '鎧甲', '決定耐打程度'], [hImg('ui/fac_iron'), '陣營羈絆', '同陣營 2 隻以上，全隊有加成']], n: '武器剋鎧甲：剋制傷害 +30%，被剋 −20%' },
+  { t: '章節賽道', r: [[hSvg('heart'), '3 條命', '3 隻輪流上，衝到終點或打倒 BOSS'], [hImg('props/boost'), '機關', '加速帶衝刺、跳台飛越，窄高台是捷徑'], [hImg('props/hole'), '陷阱', '自己閃開，把敵人撞進去能直接打爆'], [hImg('props/chip'), '三顆星', '撿晶片、連撞拿高分，三星解鎖 HARD']] },
+  { t: '變強', r: [[hImg('ui/icBox'), '抽卡', '用金幣抽角色、武器和鎧甲'], [hSvg('star'), '升星', '重複的零件拿來升星'], [hSvg('up'), '升階', '3★ 再用 2 張同類 3★，白→紫→紅→金'], [hImg('ui/icCard'), '專武', '打倒 BOSS 會掉落，每隻可裝 1 片']] },
+  { t: '自動模式', r: [[hTag('3×', '#fcee0a'), 'SPEED', '對戰加速 1×、2×、3×'], [hTag('A', '#fcee0a'), 'AUTO', '自動發射'], [hTag('EX', '#fcee0a'), 'EX', '自動放大招、叫支援'], [hTag('M', '#d9a6ff'), 'MOVE', '自動移動：攻擊、清敵、防禦、佔點']], n: '按鈕在對戰畫面右上方' },
 ];
 let gdIdx = 0, gdDone = null;
 function gdRender() {
-  const P = GUIDE[gdIdx], pose = `art/ui/guide_${gdIdx + 1}.webp`;
-  document.getElementById('gdNo').textContent = `HOW TO PLAY　${gdIdx + 1} / ${GUIDE.length}`;
-  document.getElementById('gdPanel').innerHTML = `<div class="gdBot"><img src="${pose}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'gdBotX',textContent:'🤖'}))"></div><div class="gdBub"><div class="gdT">${P.t}</div><div class="gdB">${P.b}</div></div>${P.x === 'top' ? '<div class="gdDemo" id="gdDemo"></div>' : ''}`;
-  if (P.x === 'top') { const pv = previewCanvas(collection[0] || { c: 'berserker', w: 'chainaxe', a: 'hover' }, 260); pv.className = 'gdTopPv'; document.getElementById('gdDemo').appendChild(pv); }
+  const P = GUIDE[gdIdx], b = collection[0] || { c: 'berserker', w: 'chainaxe', a: 'hover' }, ic = q => q === '@c' ? `<img src="${PORTRAIT_SRC[b.c]}" alt="">` : q === '@w' ? iconHTML('w', b.w) : q === '@a' ? iconHTML('a', b.a) : q;
+  document.getElementById('gdPanel').innerHTML = `<div class="hwHd"><div class="hwT"><small>玩法介紹</small><span class="t3d" data-t="${P.t}">${P.t}</span></div><img class="hwBot" src="art/ui/guide_${gdIdx + 1}.webp" alt=""></div>${P.r.map(([i, t, d]) => `<div class="hwR"><div class="hwI">${ic(i)}</div><div><b>${t}</b><p>${d}</p></div></div>`).join('')}<div class="hwN">${P.n || '&nbsp;'}</div><div class="hwDots">${GUIDE.map((_, i) => `<i class="${i === gdIdx ? 'on' : ''}"></i>`).join('')}</div>`;
   document.getElementById('gdPrev').style.visibility = gdIdx ? 'visible' : 'hidden';
-  document.getElementById('gdNext').textContent = gdIdx === GUIDE.length - 1 ? '開始玩！' : '下一頁';
+  document.getElementById('gdNext').textContent = gdIdx === GUIDE.length - 1 ? '知道了' : '下一頁';
   const pn = document.getElementById('gdPanel'); pn.classList.remove('gdIn2'); void pn.offsetWidth; pn.classList.add('gdIn2');
 }
-function showTutorial(done) { gdIdx = 0; gdDone = done; gdRender(); document.getElementById('guide').classList.add('show'); SFX.flip && SFX.flip(); }
-function gdClose() { document.getElementById('guide').classList.remove('show'); gdDone && gdDone(); }
+function showTutorial(done) { gdIdx = 0; gdDone = done; saveJSON('topHow', true); gdRender(); document.getElementById('guide').classList.add('show'); SFX.flip && SFX.flip(); }
+function gdClose() { document.getElementById('guide').classList.remove('show'); const d = gdDone; gdDone = null; d && d(); }
 document.getElementById('gdNext').onclick = () => { if (gdIdx < GUIDE.length - 1) { gdIdx++; gdRender(); SFX.flip && SFX.flip(); } else gdClose(); };
 document.getElementById('gdPrev').onclick = () => { if (gdIdx > 0) { gdIdx--; gdRender(); } };
 document.getElementById('gdX').onclick = gdClose;
@@ -3474,7 +3492,7 @@ function showTitle() {
     const W = innerWidth, H = innerHeight, d = Math.min(devicePixelRatio || 1, 2); if (cv.width !== Math.round(W * d) || cv.height !== Math.round(H * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d); }
     g.setTransform(d, 0, 0, d, 0, 0); drawTitle(g, W, H, titleT); requestAnimationFrame(loop); };
   requestAnimationFrame(loop);
-  el.onclick = () => { if (!BOOT.done) return; SFX.init(); SFX.music('menu'); SFX.attach && SFX.attach(); el.classList.add('out'); setTimeout(() => { live = false; el.remove(); }, 450); };
+  el.onclick = () => { if (!BOOT.done) return; SFX.init(); SFX.music('menu'); SFX.attach && SFX.attach(); el.classList.add('out'); setTimeout(() => { live = false; el.remove(); if (loadJSON('topTutSeen', false) && !loadJSON('topHow', false)) showTutorial(null); }, 450); }; // the how-to pops up by itself once
 }
 // ---------- 3-panel comic tutorial ----------
 const CM_W = 600, CM_H = 930;
@@ -3578,7 +3596,7 @@ function drawComic(dt) {
   const go = document.getElementById('comicGo'); if (comicT > (comicCh ? 4.6 : 3.1) && !go.classList.contains('on')) go.classList.add('on');
 }
 function showComic(done) { comicCh = 0; document.getElementById('comicGo').textContent = '開始！'; comicT = 0; comicDone = done; document.getElementById('comicGo').classList.remove('on'); show('comic'); }
-function endComic() { saveJSON('topTutSeen', true); const d = comicDone; comicDone = null; d && d(); }
+function endComic() { const first = !comicCh && !loadJSON('topHow', false); saveJSON('topTutSeen', true); const d = comicDone; comicDone = null; if (first) return showTutorial(d); d && d(); }
 document.getElementById('comicCv').addEventListener('pointerdown', () => { if (comicCh && comicT < 3.8) comicT = (Math.floor(comicT / 1.9) + 1) * 1.9; }); // tap: next panel
 document.getElementById('comicGo').onclick = () => { SFX.init(); endComic(); };
 document.getElementById('comicSkip').onclick = () => { SFX.init(); endComic(); };
@@ -3777,10 +3795,10 @@ document.querySelectorAll('#codexTabs button').forEach(b => b.onclick = () => { 
 document.getElementById('codexBack').onclick = () => { const f = cxBack || openTeam; cxBack = null; f(); };
 document.getElementById('codexBtn').onclick = () => { settingsOpen = false; settingsEl.classList.remove('show'); openCodex(openTeam); };
 document.getElementById('codexOpen').onclick = () => { SFX.init(); openCodex(openTeam); };
-document.getElementById('tutBtn').onclick = () => { settingsOpen = false; settingsEl.classList.remove('show'); showTutorial(openTeam); };
+document.getElementById('tutBtn').onclick = () => { settingsEl.classList.remove('show'); showTutorial(() => document.getElementById('gearBtn').click()); }; // the game stays paused underneath; closing goes back to the settings
 
 // 大廳 (lobby): currencies, the lead character big, chapter progress, two main buttons; the lineup editor lives on its own page
-function openHome() { openTeam(); if (!screens.team.classList.contains('show')) return; if (chipSync()) toast('你打倒過的 BOSS 掉落了專武，到隊伍編成看看！'); show('home'); renderHome(); setTimeout(showLogin, 450); }
+function openHome() { openTeam(); if (!screens.team.classList.contains('show')) return; if (chipSync()) toast('獲得 BOSS 專武！到隊伍裝上'); show('home'); renderHome(); setTimeout(showLogin, 450); }
 let homeCoins = null;
 // v0.59 daily login: a 7-day card that repeats; a missed day never resets it
 const LOGIN = [['c', 300], ['c', 400], ['k', 3], ['c', 600], ['k', 5], ['c', 1000], ['p', 1]];
@@ -4614,6 +4632,7 @@ function drawFocusAt(g, f, fx, fy) {
   }
   g.restore();
 }
+const realK = () => G.phase === 'battle' ? SETTINGS.spd || 1 : 1; // v0.75.6 words stay up for the same real time at 2x and 3x speed
 function addText(x, y, text, color, size) { G.texts.push({ x, y, text, color: color || '#fff', size: size || 18, t: 0.9, age: 0 }); }
 function sparks(x, y, n, color, spd, streak) {
   for (let i = 0; i < n; i++) {
@@ -4889,7 +4908,6 @@ function updateCount(dt) {
     else if (vo && step === 3) { // first "SPIN!": hold it, shaking and growing, until the second one
       comicPop(X0, Y0 - 40, 'SPIN!', 60, '#fcee0a', '#ff2a55', wind + 0.06); const c = G.comics[G.comics.length - 1]; c.charge = true; c.rot = -0.08;
       SFX.countHit(2); focusLines(X0, Y0, 'rgba(252,238,10,.6)', wind);
-      if ((INV.stats.perfect || 0) < 3) addText(X0, Y0 + 40, '下一聲 SPIN! 的瞬間點一下畫面 → PERFECT', '#fcee0a', 18);
     } else {
       const me = G.tops[0], a = G.tops[1]; // CPU never lands on top of you
       for (let k = 0; !G.track && k < 20 && len(a.x - me.x, a.y - me.y) < TR * 2 + 14; k++) { const q = randomDrop(me); a.x = q.x; a.y = q.y; }
@@ -4910,7 +4928,7 @@ function perfLaunch(k) {
   p.vx *= m; p.vy *= m; p.spin = Math.min(1, p.spin + (pf ? 0.12 : 0.05)); p.energy = Math.min(100, p.energy + (pf ? 15 : 5)); G.perfKind = pf ? 'PERFECT' : 'GOOD';
   const X0 = p.x, Y0 = p.y - 120; if (pf) { comicPop(X0, Y0, 'PERFECT LAUNCH!!', 46, '#ffffff', '#ff2a55', 1.2); G.flash = 0.18; G.flashCol = '252,238,10'; G.shake = Math.max(G.shake, 16); sparks(p.x, p.y, 36, '#fcee0a', 420, true); if (navigator.vibrate) navigator.vibrate([20, 30, 40]); }
   else { comicPop(X0, Y0, 'GOOD!', 34, '#ffffff', '#00b8d4', 0.8); sparks(p.x, p.y, 16, '#7fdfff', 260); }
-  addText(p.x, p.y - 60, pf ? '轉速 +12%・速度 +15%・EX +15' : '轉速 +5%', pf ? '#fcee0a' : '#7fdfff', 18);
+  addText(p.x, p.y - 60, pf ? '轉速・速度 UP！' : '轉速 +5%', pf ? '#fcee0a' : '#7fdfff', 18);
   if (pf) { INV.stats.perfect = (INV.stats.perfect || 0) + 1; }
 }
 function doLaunch(dx, dy, power) {
@@ -4995,7 +5013,7 @@ document.getElementById('spdBtn').addEventListener('pointerdown', e => { e.stopP
 document.getElementById('autoMoveBtn').addEventListener('pointerdown', e => {
   e.stopPropagation(); SFX.init(); const i = MOVE_MODES.indexOf(SETTINGS.autoMove || 'off');
   SETTINGS.autoMove = MOVE_MODES[(i + 1) % MOVE_MODES.length]; saveJSON('topSettings', SETTINGS); paintAuto(); SFX.attach();
-  if (G && G.tops) addText(G.tops[0].x, G.tops[0].y - 60, { off: '手動移動', atk: '攻擊模式！', clear: '清敵模式！路上敵人全打爆', def: '防禦模式！', core: '佔點模式！' }[SETTINGS.autoMove], '#fcee0a', 20);
+  if (G && G.tops) addText(G.tops[0].x, G.tops[0].y - 60, { off: '手動移動', atk: '攻擊模式！', clear: '清敵模式！', def: '防禦模式！', core: '佔點模式！' }[SETTINGS.autoMove], '#fcee0a', 20);
 });
 // auto-move while your finger is off the screen: attack hunts the foe from the far side of the nearest exit,
 // defense keeps its distance and circles away from the rim, core sits on CORE and strikes anyone who comes in
@@ -5147,8 +5165,8 @@ function hitResolve(att, def, nx, ny, vrel, sameDir, attN) {
   if (att.bond && att.bond.crit && attN > 260 && Math.random() < 0.25) { dmg *= 1.5; addText(att.x, att.y - 58, '暴擊！', '#fcee0a', 18); }
   if (def.weakT > 0) dmg *= 1.5; // stunned BOSS
   if (att.ochT > 0 && G.track) dmg *= ochDmg(att);
-  if (def.shA != null && !(def.stunT > 0) && !(def.holdT > 0) && Math.cos(Math.atan2(att.y - def.y, att.x - def.x) - def.shA) > 0.42) { dmg *= 0.6; def.shHit = 0.25; if (G.comicCD <= 0) { addText(def.x, def.y - 84, '盾擋住了！繞到背後', '#fcee0a', 16); G.comicCD = 0.6; } } // hit on the shield side
-  if (def.aegisT > 0) { dmg = 0; if (G.comicCD <= 0) { addText(def.x, def.y - 84, '聖域護盾！等它消失再打', '#fcee0a', 16); G.comicCD = 0.6; } } // 聖域壁壘
+  if (def.shA != null && !(def.stunT > 0) && !(def.holdT > 0) && Math.cos(Math.atan2(att.y - def.y, att.x - def.x) - def.shA) > 0.42) { dmg *= 0.6; def.shHit = 0.25; if (G.comicCD <= 0) { addText(def.x, def.y - 84, '繞到背後！', '#fcee0a', 16); G.comicCD = 0.6; } } // hit on the shield side
+  if (def.aegisT > 0) { dmg = 0; if (G.comicCD <= 0) { addText(def.x, def.y - 84, '護盾中！', '#fcee0a', 16); G.comicCD = 0.6; } } // 聖域壁壘
   if (att.dmgOut) dmg *= att.dmgOut;
   if (G.track && G.track.focus && trt(att, G.track.focus)) dmg *= 1.15; // the faction this level is built for
   dmg = chipHit(att, def, dmg);
@@ -5417,7 +5435,7 @@ function bossBrain(b, p, h) {
   if (b.dead) return; const T = G.track, B = T.lv.boss, f = b.hp / b.s.maxHp;
   const add = ph => { if (!ph) return; for (const q of ph.props || []) { const P = makeProp(q); P.ph = true; PROPS.push(P); } linkPortals();
     for (const q of ph.mobs || []) { const a = clockAng(q.at == null ? 12 : q.at), d = q.d == null ? 0.5 : q.d, m = makeMob(q, T.lv.track.mobLv || 0, CX + Math.cos(a) * AX * d, CY + Math.sin(a) * BY * d); m.range = 60; T.mobs.push(m); sparks(m.x, m.y, 20, '#ff3b5c', 260); } };
-  if (T.phase < 2 && f <= 0.7) { T.phase = 2; add(B.phase2); if (b.sig === 'twin') twinDecoy(b); comicPop(CX, CY - 60, 'PHASE 2!', 50, '#fcee0a', '#ff2a55', 1.2); addText(b.x, b.y - 80, '機關啟動！小兵出現！', '#fcee0a', 20); G.shake = 10; SFX.round(); }
+  if (T.phase < 2 && f <= 0.7) { T.phase = 2; add(B.phase2); if (b.sig === 'twin') twinDecoy(b); comicPop(CX, CY - 60, 'PHASE 2!', 50, '#fcee0a', '#ff2a55', 1.2); addText(b.x, b.y - 80, '小兵出現！', '#fcee0a', 20); G.shake = 10; SFX.round(); }
   if (T.phase < 3 && f <= 0.35) { T.phase = 3; add(B.phase3); if (!b.base) b.base = [b.s.accel, b.s.maxSpeed]; b.s.accel = b.base[0] * 1.3; b.s.maxSpeed = b.base[1] * 1.2; b.enraged = true; comicPop(CX, CY - 60, 'RAGE!!', 56, '#ffffff', '#ff2a55', 1.2); addText(b.x, b.y - 80, 'BOSS 暴走！', '#ff2a55', 22); G.shake = 14; SFX.round(); }
   if (T.bountyT > 0) { T.bountyT -= h; if (T.bountyT <= 0) addText(p.x, p.y - 60, '通緝結束', '#7fdfff', 18); }
   if (b.sig === 'twin' && !T.twinInit) { T.twinInit = 1; twinDecoy(b); }
@@ -5435,9 +5453,9 @@ function bossBrain(b, p, h) {
   if (T.bolts) { for (const Z of T.bolts) if (Z.t > 0 && (Z.t -= h) <= 0) { Z.fx = 0.35; sparks(Z.x, Z.y, 24, '#7fdfff', 380, true); G.flash = 0.1; G.flashCol = '127,223,255'; G.shake = Math.max(G.shake, 8);
         if (len(p.x - Z.x, p.y - Z.y) < Z.r && !p.dead && !(p.invT > 0)) { const dmg = p.s.maxHp * 0.08; p.hp = Math.max(1, p.hp - dmg); p.stunT = Math.max(p.stunT, 0.6); p.flash = 0.3; addText(p.x, p.y - 44, '-' + Math.round(dmg), '#7fdfff', 22); comicPop(p.x, p.y - 84, 'ZZZAP!!', 34, '#ffffff', '#00b8d4', 0.6); } }
       for (const Z of T.bolts) if (Z.t <= 0) Z.fx -= h; T.bolts = T.bolts.filter(Z => Z.t > 0 || Z.fx > 0); if (!T.bolts.length) T.bolts = null; }
-  if (T.grab) { const Gb = T.grab; if (Gb.t > 0) { Gb.t -= h; if (Gb.t <= 0) { if (len(p.x - b.x, p.y - b.y) < 380 && !p.dead) { Gb.pull = 1.6; addText(p.x, p.y - 56, '被觸手抓住了！反方向拖曳！', '#ff4fd8', 20); comicPop(p.x, p.y - 90, 'GRAB!!', 36, '#ffffff', '#b84fff', 0.6); } else { addText(p.x, p.y - 56, '閃過觸手！', '#7fdfff', 20); T.grab = null; } } }
+  if (T.grab) { const Gb = T.grab; if (Gb.t > 0) { Gb.t -= h; if (Gb.t <= 0) { if (len(p.x - b.x, p.y - b.y) < 380 && !p.dead) { Gb.pull = 1.6; addText(p.x, p.y - 56, '反方向拖曳！', '#ff4fd8', 20); comicPop(p.x, p.y - 90, 'GRAB!!', 36, '#ffffff', '#b84fff', 0.6); } else { addText(p.x, p.y - 56, '閃過觸手！', '#7fdfff', 20); T.grab = null; } } }
     else if (Gb.pull > 0) { Gb.pull -= h; const n = norm(b.x - p.x, b.y - p.y), d = len(b.x - p.x, b.y - p.y); if (d > (b.rad || TR) + TR) { p.vx += n.x * 1250 * h; p.vy += n.y * 1250 * h; } b.holdT = Math.max(b.holdT, 0.1); if (Gb.pull <= 0) T.grab = null; } }
-  if (T.rebuild) { const Rb = T.rebuild; Rb.t -= h; b.holdT = Math.max(b.holdT, 0.1); Rb.dmg = (Rb.dmg || 0) + Math.max(0, Rb.hp0 - b.hp); if (Rb.dmg > b.s.maxHp * 0.03) { T.rebuild = null; b.stunT = 1.4; b.weakT = 1.4; comicPop(b.x, b.y - 80, 'INTERRUPT!', 40, '#fcee0a', '#ff2a55', 1); addText(b.x, b.y - 110, '重組被打斷！快攻擊', '#fcee0a', 20); SFX.round(); }
+  if (T.rebuild) { const Rb = T.rebuild; Rb.t -= h; b.holdT = Math.max(b.holdT, 0.1); Rb.dmg = (Rb.dmg || 0) + Math.max(0, Rb.hp0 - b.hp); if (Rb.dmg > b.s.maxHp * 0.03) { T.rebuild = null; b.stunT = 1.4; b.weakT = 1.4; comicPop(b.x, b.y - 80, 'INTERRUPT!', 40, '#fcee0a', '#ff2a55', 1); addText(b.x, b.y - 110, '打斷成功！', '#fcee0a', 20); SFX.round(); }
     else { const add = b.s.maxHp * 0.12 / 2.4 * h; b.hp = Math.min(b.s.maxHp, b.hp + add); Rb.hp0 = b.hp; if (Math.random() < h * 20) sparks(b.x + rnd(-30, 30), b.y + rnd(-30, 30), 2, '#7fff9e', 120); if (Rb.t <= 0) { T.rebuild = null; addText(b.x, b.y - 96, '重組完成', '#7fff9e', 18); } } }
   if (T.aim) { const A = T.aim; A.t -= h; if (A.t <= 0) { T.aim = null; const base = Math.atan2(A.y - b.y, A.x - b.x), n = b.enraged ? 3 : 1; T.shots = T.shots || [];
       for (let i = 0; i < n; i++) { const a = base + (i - (n - 1) / 2) * 0.22; T.shots.push({ x: b.x + Math.cos(a) * (b.rad + 6), y: b.y + Math.sin(a) * (b.rad + 6), vx: Math.cos(a) * 820, vy: Math.sin(a) * 820, life: 1.6 }); }
@@ -5449,8 +5467,8 @@ function bossBrain(b, p, h) {
     if (A.mode === 'burrow' && Math.random() < h * 30) { const k = 1 - A.t / A.t0, x = b.x + (p.x - b.x) * k, y = b.y + (p.y - b.y) * k; sparks(x, y, 2, '#c9a27a', 120); }
     if (A.t <= 0) { T.amb = null; const ea = clockAng(6), ex = CX + Math.cos(ea) * AX, ey = CY + Math.sin(ea) * BY, n = norm(ex - p.x, ey - p.y + 0.1), R0 = (b.rad || TR) + TR + 46, c = eClamp(p.x - n.x * R0, p.y - n.y * R0, (b.rad || TR) + 8);
       b.x = c.x; b.y = c.y; b.vx = b.vy = 0; b.holdT = 0; b.ghost = 0; b.teleT = 0.25; b.chargeCD = Math.max(b.chargeCD, 2.5); sparks(b.x, b.y, 26, A.mode === 'burrow' ? '#c9a27a' : '#b066ff', 300, true);
-      comicPop(b.x, b.y - 80, A.mode === 'burrow' ? 'POP!' : 'BEHIND YOU!', 32, '#ffffff', '#b066ff', 0.6); addText(p.x, p.y - 58, '在背後！往出口外閃', '#b066ff', 20); } }
-  if (b.hugArm > 0 && !T.hug && !p.dead && !(p.invT > 0) && len(p.x - b.x, p.y - b.y) < (b.rad || TR) + TR + 14) { T.hug = { t: 1.5, k: 0 }; b.hugArm = 0; b.chargeT = 0; comicPop(p.x, p.y - 90, 'IRON EMBRACE!', 34, '#ffffff', '#8a6bff', 0.8); addText(p.x, p.y - 58, '被抱住了！連打按 EX 也行', '#8a6bff', 20); SFX.wall(900); }
+      comicPop(b.x, b.y - 80, A.mode === 'burrow' ? 'POP!' : 'BEHIND YOU!', 32, '#ffffff', '#b066ff', 0.6); addText(p.x, p.y - 58, '在背後！', '#b066ff', 20); } }
+  if (b.hugArm > 0 && !T.hug && !p.dead && !(p.invT > 0) && len(p.x - b.x, p.y - b.y) < (b.rad || TR) + TR + 14) { T.hug = { t: 1.5, k: 0 }; b.hugArm = 0; b.chargeT = 0; comicPop(p.x, p.y - 90, 'IRON EMBRACE!', 34, '#ffffff', '#8a6bff', 0.8); addText(p.x, p.y - 58, '連打掙脫！', '#8a6bff', 20); SFX.wall(900); }
   if (T.hug) { const Hg = T.hug; Hg.t -= h; Hg.k += h; const n = norm(p.x - b.x, p.y - b.y + 0.1); p.x = b.x + n.x * ((b.rad || TR) + TR + 2); p.y = b.y + n.y * ((b.rad || TR) + TR + 2); p.vx = p.vy = 0; b.vx *= 0.8; b.vy *= 0.8; b.holdT = Math.max(b.holdT, 0.1);
     if (Hg.k >= 0.3) { Hg.k -= 0.3; const dmg = p.s.maxHp * 0.025; p.hp = Math.max(1, p.hp - dmg); p.flash = 0.15; addText(p.x, p.y - 44, '-' + Math.round(dmg), '#8a6bff', 18); }
     if (Hg.t <= 0 || p.dead || b.stunT > 0) { T.hug = null; p.vx = n.x * 420; p.vy = n.y * 420; detach(p, 0.3); addText(p.x, p.y - 58, '掙脫了！', '#7fdfff', 18); } }
@@ -5472,7 +5490,7 @@ function bossBrain(b, p, h) {
       comicPop(b.x, b.y - 70, last ? 'KA-SLAM!!' : 'SLAM!', last ? 44 : 32, '#ffffff', '#ff2a55', 0.6);
       if (d < R0 + 18 && !p.dead && !p.falling && !(p.invT > 0)) { const n = norm(p.x - b.x, p.y - b.y), kb = (last ? 540 : 360) * (p.bond ? p.bond.kbIn : 1), dmg = p.s.maxHp * (last ? 0.1 : 0.06);
         p.vx += n.x * kb; p.vy += n.y * kb; p.hitT = Math.max(p.hitT, 0.45); p.launchedT = Math.max(p.launchedT, 0.3); detach(p, 0.5); p.hp = Math.max(1, p.hp - dmg); p.flash = 0.2; addText(p.x, p.y - 44, '-' + Math.round(dmg), '#ff2a55', 22); }
-      q.n++; if (q.n >= 3) { b.q = null; b.holdT = 1.3; b.weakT = 1.3; addText(b.x, b.y - 96, '拳頭卡住了！快打！', '#fcee0a', 20); } else q.t = 0.8; }
+      q.n++; if (q.n >= 3) { b.q = null; b.holdT = 1.3; b.weakT = 1.3; addText(b.x, b.y - 96, '快打！', '#fcee0a', 20); } else q.t = 0.8; }
     return; }
   if (b.holdT > 0) { b.vx *= 1 - 6 * h; b.vy *= 1 - 6 * h; return; }
   if (b.teleT > 0) { b.vx *= 1 - 6 * h; b.vy *= 1 - 6 * h; b.flash = 0.1;
@@ -5486,54 +5504,54 @@ function bossBrain(b, p, h) {
     b.chargeCD -= h; b.sigCD -= T.hard ? h * 1.2 : h;
     if (b.sigCD <= 0 && ok && b.pool) { b.poolI = ((b.poolI || 0) + 1) % b.pool.length; b.sig = b.pool[b.poolI]; if (b.mimic) comicPop(b.x, b.y - 118, 'MIMIC!', 28, '#ff9ae6', '#05060a', 0.6); }
     if (b.sigCD <= 0 && ok && b.sig === 'rampage') { b.sigCD = b.enraged ? 7 : 9; b.teleT = 0.55; b.chain = 2; if (!b.ramp) b.dmgOut0 = b.dmgOut; b.ramp = true; b.dmgOut = (b.dmgOut0 || 1) * 1.2; b.chargeCD = Math.max(b.chargeCD, 3); // 狂暴衝鋒: three charges, each hurts more
-      comicPop(b.x, b.y - 80, 'RAMPAGE!!', 36, '#ffffff', '#ff2a55', 0.8); addText(p.x, p.y - 58, '狂暴衝鋒！連撞三次', '#ff2a55', 20); SFX.round(); }
+      comicPop(b.x, b.y - 80, 'RAMPAGE!!', 36, '#ffffff', '#ff2a55', 0.8); addText(p.x, p.y - 58, '狂暴衝鋒！', '#ff2a55', 20); SFX.round(); }
     else if (b.sigCD <= 0 && ok && b.sig === 'aegis' && !(b.aegisT > 0)) { b.sigCD = b.enraged ? 9 : 11; b.aegisT = 2.5; b.aegOn = true; // 聖域壁壘: no damage for 3 s, touching it bounces you, then a shock ring
-      comicPop(b.x, b.y - 80, 'SANCTUARY!', 34, '#fcee0a', '#05060a', 0.8); addText(p.x, p.y - 58, '聖域護盾！別碰它，等結束的震波', '#fcee0a', 20); SFX.round(); }
+      comicPop(b.x, b.y - 80, 'SANCTUARY!', 34, '#fcee0a', '#05060a', 0.8); addText(p.x, p.y - 58, '別碰護盾！', '#fcee0a', 20); SFX.round(); }
     else if (b.sigCD <= 0 && ok && (b.sig === 'shade' || b.sig === 'burrow' || b.sig === 'holo') && !T.amb) { b.sigCD = b.enraged ? 6.5 : 8.5; T.amb = { t: b.sig === 'burrow' ? 1.1 : 0.8, t0: b.sig === 'burrow' ? 1.1 : 0.8, mode: b.sig }; // 影襲／鑽地／全息: vanish, reappear behind you facing the exit
       if (b.sig === 'holo' && T.mobs.filter(m => m.decoy && !m.dead).length < 2) twinDecoy(b);
-      comicPop(b.x, b.y - 80, b.sig === 'burrow' ? 'DIG!' : 'VANISH!', 32, '#ffffff', '#b066ff', 0.6); addText(p.x, p.y - 58, b.sig === 'burrow' ? '鑽到地下了！別停在出口前' : '消失了！小心背後', '#b066ff', 20); SFX.round(); }
+      comicPop(b.x, b.y - 80, b.sig === 'burrow' ? 'DIG!' : 'VANISH!', 32, '#ffffff', '#b066ff', 0.6); addText(p.x, p.y - 58, b.sig === 'burrow' ? '鑽到地下了！' : '小心背後！', '#b066ff', 20); SFX.round(); }
     else if (b.sigCD <= 0 && ok && b.sig === 'warp') { b.sigCD = b.enraged ? 5.5 : 7; b.holdT = 0.9; T.warpT = 0.5; // 環域扭曲
-      comicPop(b.x, b.y - 80, 'WARP FIELD!', 32, '#29e0d0', '#05060a', 0.8); addText(p.x, p.y - 58, '扭曲波！碰到會暈眩', '#29e0d0', 20); SFX.round(); }
+      comicPop(b.x, b.y - 80, 'WARP FIELD!', 32, '#29e0d0', '#05060a', 0.8); addText(p.x, p.y - 58, '扭曲波！', '#29e0d0', 20); SFX.round(); }
     else if (b.sigCD <= 0 && ok && b.sig === 'mark' && !T.volley) { b.sigCD = b.enraged ? 7 : 9; p.markT = Math.max(p.markT, 5); T.volley = { n: b.enraged ? 4 : 3, t: 0.7 }; b.holdT = 0.5; // 鎖定標記: you take more damage and lose EX gain, then a volley
-      comicPop(p.x, p.y - 90, 'TARGET LOCKED!', 32, '#fcee0a', '#ff2a55', 0.8); addText(p.x, p.y - 58, '被鎖定！EX 封鎖、受傷加重', '#ff2a55', 20); SFX.round(); }
+      comicPop(p.x, p.y - 90, 'TARGET LOCKED!', 32, '#fcee0a', '#ff2a55', 0.8); addText(p.x, p.y - 58, '被鎖定！', '#ff2a55', 20); SFX.round(); }
     else if (b.sigCD <= 0 && ok && b.sig === 'undying') { b.sigCD = b.enraged ? 7 : 9; const n = b.enraged ? 6 : 4; // 亡者回魂 (passive) + bone field
       for (let i = 0; i < n; i++) { const a = rnd(0, TAU), rr = i ? rnd(60, 170) : 0, c = eClamp(p.x + Math.cos(a) * rr, p.y + Math.sin(a) * rr, 40), Q = makeProp({ type: 'spikes', px: c.x, py: c.y, r: 34, on: 5.2, off: 0.9, life: 6.1 }); Q.t0 = G.time - 5.2; Q.ph = true; PROPS.push(Q); }
-      comicPop(b.x, b.y - 80, 'BONE FIELD!', 32, '#e9f2ff', '#05060a', 0.8); addText(p.x, p.y - 58, '白骨地刺！看閃光快閃開', '#e9f2ff', 20); SFX.round(); }
+      comicPop(b.x, b.y - 80, 'BONE FIELD!', 32, '#e9f2ff', '#05060a', 0.8); addText(p.x, p.y - 58, '小心地刺！', '#e9f2ff', 20); SFX.round(); }
     else if (b.sigCD <= 0 && ok && b.sig === 'circuit' && !T.traps) { b.sigCD = b.enraged ? 6.5 : 8.5; T.traps = []; const n = b.enraged ? 6 : 4, a0 = rnd(0, TAU); // 電路陷阱
       for (let i = 0; i < n; i++) { const a = a0 + i * TAU / n, rr = rnd(70, 130), c = eClamp(p.x + Math.cos(a) * rr, p.y + Math.sin(a) * rr, 40); T.traps.push({ x: c.x, y: c.y, r: 30, arm: 0.8, life: 8 }); }
-      comicPop(b.x, b.y - 80, 'CIRCUIT SET!', 30, '#00f0ff', '#05060a', 0.8); addText(p.x, p.y - 58, '電路陷阱！踩到會麻痺', '#00f0ff', 20); SFX.round(); }
+      comicPop(b.x, b.y - 80, 'CIRCUIT SET!', 30, '#00f0ff', '#05060a', 0.8); addText(p.x, p.y - 58, '電路陷阱！', '#00f0ff', 20); SFX.round(); }
     else if (b.sigCD <= 0 && ok && b.sig === 'dream' && !T.clouds) { b.sigCD = b.enraged ? 7 : 9; T.clouds = [{ x: p.x, y: p.y }]; for (let i = 0; i < (b.enraged ? 3 : 2); i++) { const a = rnd(0, TAU), c = eClamp(p.x + Math.cos(a) * 150, p.y + Math.sin(a) * 120, 60); T.clouds.push(c); } // 入夢
-      T.clouds = T.clouds.map(c => ({ x: c.x, y: c.y, r: 74, t: 0.7, life: 5.5 })); comicPop(b.x, b.y - 80, 'SWEET DREAMS~', 30, '#ff9ae6', '#05060a', 0.8); addText(p.x, p.y - 58, '夢境雲！待太久會睡著', '#ff9ae6', 20); SFX.round(); }
+      T.clouds = T.clouds.map(c => ({ x: c.x, y: c.y, r: 74, t: 0.7, life: 5.5 })); comicPop(b.x, b.y - 80, 'SWEET DREAMS~', 30, '#ff9ae6', '#05060a', 0.8); addText(p.x, p.y - 58, '避開夢境雲！', '#ff9ae6', 20); SFX.round(); }
     else if (b.sigCD <= 0 && ok && b.sig === 'embrace' && !T.hug) { b.sigCD = b.enraged ? 6.5 : 8.5; b.teleT = 0.5; b.hugArm = 1.6; b.chargeCD = Math.max(b.chargeCD, 3); // 鐵之擁抱
-      comicPop(b.x, b.y - 80, 'COME HERE...', 30, '#8a6bff', '#05060a', 0.8); addText(p.x, p.y - 58, '鐵之擁抱！被碰到會被抱住', '#8a6bff', 20); }
-    else if (b.sigCD <= 0 && ok && b.sig === 'quake3') { b.q = { n: 0, t: 0.8 }; b.sigCD = b.enraged ? 6.5 : 9; b.chargeCD = Math.max(b.chargeCD, 2.5); addText(b.x, b.y - 96, '連環重砸！離遠一點', '#ff2a55', 20); }
+      comicPop(b.x, b.y - 80, 'COME HERE...', 30, '#8a6bff', '#05060a', 0.8); addText(p.x, p.y - 58, '別被抱住！', '#8a6bff', 20); }
+    else if (b.sigCD <= 0 && ok && b.sig === 'quake3') { b.q = { n: 0, t: 0.8 }; b.sigCD = b.enraged ? 6.5 : 9; b.chargeCD = Math.max(b.chargeCD, 2.5); addText(b.x, b.y - 96, '離遠一點！', '#ff2a55', 20); }
     else if (b.sigCD <= 0 && ok && b.sig === 'bounty') { b.sigCD = 12; T.bountyT = 6; p.markT = Math.max(p.markT, 6);
-      comicPop(p.x, p.y - 90, 'WANTED!!', 44, '#fcee0a', '#ff2a55', 1); addText(p.x, p.y - 56, '全場通緝！EX 被封鎖', '#ff2a55', 20); SFX.round();
+      comicPop(p.x, p.y - 90, 'WANTED!!', 44, '#fcee0a', '#ff2a55', 1); addText(p.x, p.y - 56, 'EX 被封鎖！', '#ff2a55', 20); SFX.round();
       if (T.mobs.filter(m => !m.dead).length < 2) { const q = (B.phase2 && B.phase2.mobs && B.phase2.mobs[0]) || { c: 'rider', w: 'chainaxe', a: 'carbonvest' }, c = eClamp(b.x + rnd(-80, 80), b.y + rnd(-80, 80), 40), m = makeMob({ ...q, type: 'rush' }, T.lv.track.mobLv || 0, c.x, c.y); T.mobs.push(m); sparks(m.x, m.y, 20, '#ff3b5c', 260); } }
     else if (b.sigCD <= 0 && ok && b.sig === 'popups') { b.sigCD = b.enraged ? 6 : 8; // 彈窗洗版: windows box the player in and slow them down
       const a0 = rnd(0, TAU), n = b.enraged ? 5 : 4;
       for (let i = 0; i < n; i++) { const a = a0 + i * TAU / n, c = eClamp(p.x + Math.cos(a) * 92, p.y + Math.sin(a) * 92, 46), Q = makeProp({ type: 'popup', px: c.x, py: c.y, rot: 3 + a / TAU * 12 + 3 }); Q.ph = true; PROPS.push(Q); sparks(c.x, c.y, 8, '#7fdfff', 160); }
-      p.vx *= 0.4; p.vy *= 0.4; comicPop(p.x, p.y - 96, 'SPAM!!', 38, '#fcee0a', '#2b6cff', 0.8); addText(p.x, p.y - 58, '彈窗洗版！撞破它們', '#fcee0a', 20); SFX.round(); }
+      p.vx *= 0.4; p.vy *= 0.4; comicPop(p.x, p.y - 96, 'SPAM!!', 38, '#fcee0a', '#2b6cff', 0.8); addText(p.x, p.y - 58, '撞破彈窗！', '#fcee0a', 20); SFX.round(); }
     else if (b.sigCD <= 0 && ok && b.sig === 'thorns') { b.sigCD = b.enraged ? 7 : 9; const n = b.enraged ? 6 : 4; // 撒刺: spike patches pop up around the player after a short warning
       for (let i = 0; i < n; i++) { const a = rnd(0, TAU), rr = i ? rnd(60, 170) : 0, c = eClamp(p.x + Math.cos(a) * rr, p.y + Math.sin(a) * rr, 40), Q = makeProp({ type: 'spikes', px: c.x, py: c.y, r: 34, on: 5.2, off: 0.9, life: 6.1 }); Q.t0 = G.time - 5.2; Q.ph = true; PROPS.push(Q); }
-      comicPop(b.x, b.y - 80, 'SPIKE STORM!', 32, '#7fff9e', '#05060a', 0.8); addText(p.x, p.y - 58, '撒刺！看地上的閃光快閃開', '#7fff9e', 20); SFX.round(); }
+      comicPop(b.x, b.y - 80, 'SPIKE STORM!', 32, '#7fff9e', '#05060a', 0.8); addText(p.x, p.y - 58, '小心撒刺！', '#7fff9e', 20); SFX.round(); }
     else if (b.sigCD <= 0 && ok && b.sig === 'beat') { b.sigCD = b.enraged ? 5.5 : 7; T.beatQ = [0, 0.55, 1.1].map(d => d); T.beatT = 0; b.holdT = 1.4; // 音浪: three rings of bass from the boss
-      comicPop(b.x, b.y - 80, 'DROP THE BASS!', 30, '#ff4fd8', '#05060a', 0.8); addText(p.x, p.y - 58, '重低音！看準音浪的空檔', '#ff4fd8', 20); }
+      comicPop(b.x, b.y - 80, 'DROP THE BASS!', 30, '#ff4fd8', '#05060a', 0.8); addText(p.x, p.y - 58, '閃過音浪！', '#ff4fd8', 20); }
     else if (b.sigCD <= 0 && ok && b.sig === 'pounce') { b.sigCD = b.enraged ? 6 : 8; b.teleT = 0.4; b.chain = b.enraged ? 3 : 2; b.chargeCD = Math.max(b.chargeCD, 3); // 連續撲殺
-      comicPop(b.x, b.y - 80, 'NYA!!', 36, '#fcee0a', '#ff2a55', 0.7); addText(p.x, p.y - 58, '連續撲殺！橫向閃開', '#fcee0a', 20); }
-    else if (b.sigCD <= 0 && ok && b.sig === 'grab' && !T.grab) { b.sigCD = b.enraged ? 6.5 : 8.5; T.grab = { t: 0.9, pull: 0 }; addText(p.x, p.y - 58, '觸手來了！拉開距離', '#ff4fd8', 20); SFX.round(); }
+      comicPop(b.x, b.y - 80, 'NYA!!', 36, '#fcee0a', '#ff2a55', 0.7); addText(p.x, p.y - 58, '橫向閃開！', '#fcee0a', 20); }
+    else if (b.sigCD <= 0 && ok && b.sig === 'grab' && !T.grab) { b.sigCD = b.enraged ? 6.5 : 8.5; T.grab = { t: 0.9, pull: 0 }; addText(p.x, p.y - 58, '拉開距離！', '#ff4fd8', 20); SFX.round(); }
     else if (b.sigCD <= 0 && ok && b.sig === 'storm' && !T.bolts) { b.sigCD = b.enraged ? 6 : 7.5; T.bolts = [{ x: p.x, y: p.y }]; for (let i = 0; i < (b.enraged ? 4 : 2); i++) { const c = eClamp(p.x + rnd(-150, 150), p.y + rnd(-110, 110), 40); T.bolts.push(c); }
-      T.bolts = T.bolts.map(c => ({ x: c.x, y: c.y, r: 58, t: 1.05, fx: 0 })); addText(p.x, p.y - 58, '落雷預告！離開光圈', '#7fdfff', 20); SFX.round(); }
-    else if (b.sigCD <= 0 && ok && b.sig === 'rebuild' && !T.rebuild && b.hp < b.s.maxHp * 0.92) { b.sigCD = b.enraged ? 8 : 10; T.rebuild = { t: 2.4, hp0: b.hp }; comicPop(b.x, b.y - 80, 'REBUILD...', 32, '#7fff9e', '#05060a', 0.8); addText(b.x, b.y - 110, '重組中！快打斷它', '#7fff9e', 20); SFX.round(); }
+      T.bolts = T.bolts.map(c => ({ x: c.x, y: c.y, r: 58, t: 1.05, fx: 0 })); addText(p.x, p.y - 58, '離開光圈！', '#7fdfff', 20); SFX.round(); }
+    else if (b.sigCD <= 0 && ok && b.sig === 'rebuild' && !T.rebuild && b.hp < b.s.maxHp * 0.92) { b.sigCD = b.enraged ? 8 : 10; T.rebuild = { t: 2.4, hp0: b.hp }; comicPop(b.x, b.y - 80, 'REBUILD...', 32, '#7fff9e', '#05060a', 0.8); addText(b.x, b.y - 110, '快打斷它！', '#7fff9e', 20); SFX.round(); }
     else if (b.sigCD <= 0 && ok && b.sig === 'sling' && !T.aim) { b.sigCD = b.enraged ? 4 : 5.5; T.aim = { t: 0.7, x: p.x, y: p.y }; b.holdT = 0.8; addText(b.x, b.y - 96, '瞄準中！', '#c9ced6', 18); }
     else if (b.sigCD <= 0 && ok && b.sig === 'parasite') { b.sigCD = b.enraged ? 7.5 : 9.5; T.paraN = (T.paraN || 0) + 1;
-      if (T.paraN % 2) { p.invCtl = 3.5; comicPop(p.x, p.y - 90, 'PARASITE!', 36, '#7fff9e', '#05060a', 0.9); addText(p.x, p.y - 58, '被寄生！拖曳反轉、自動移動失效', '#7fff9e', 20); sparks(p.x, p.y, 24, '#7fff9e', 260, true); }
+      if (T.paraN % 2) { p.invCtl = 3.5; comicPop(p.x, p.y - 90, 'PARASITE!', 36, '#7fff9e', '#05060a', 0.9); addText(p.x, p.y - 58, '操作反轉！', '#7fff9e', 20); sparks(p.x, p.y, 24, '#7fff9e', 260, true); }
       else { for (let i = 0; i < (b.enraged ? 4 : 3); i++) { const a = rnd(0, TAU), c = eClamp(b.x + Math.cos(a) * 90, b.y + Math.sin(a) * 90, 40), m = makeMob({ type: 'rush', c: 'host', w: 'flamer', a: 'hover', hp: 0.22 }, (T.lv.track.mobLv || 0), c.x, c.y); m.rad = 18; T.mobs.push(m); sparks(c.x, c.y, 14, '#7fff9e', 220); }
-        comicPop(b.x, b.y - 80, 'HATCH!', 36, '#7fff9e', '#05060a', 0.8); addText(b.x, b.y - 110, '孵化！幼體出現', '#7fff9e', 20); }
+        comicPop(b.x, b.y - 80, 'HATCH!', 36, '#7fff9e', '#05060a', 0.8); addText(b.x, b.y - 110, '幼體出現！', '#7fff9e', 20); }
       SFX.round(); }
-    else if (b.sigCD <= 0 && ok && b.sig === 'twin' && !T.hack) { b.sigCD = b.enraged ? 7 : 9; T.hack = { t: 1.5 }; addText(p.x, p.y - 58, '駭入中！快拉開距離', '#ff2a55', 20); SFX.round(); }
-    else if (b.sigCD <= 0 && ok && b.sig === 'timestop' && !T.tsf) { b.sigCD = b.enraged ? 7 : 9.5; T.tsf = { x: p.x, y: p.y, r: 140, t: 1.25, on: 0 }; addText(p.x, p.y - 58, '時停預告！快逃出圈外', '#7fdfff', 20); SFX.round(); }
-    else if (b.chargeCD <= 0 && ok) { b.teleT = trt(p, '異哲團') ? 1.05 : 0.75; b.chargeCD = b.sig === 'trail' ? (b.enraged ? 2.6 : 3.6) : b.enraged ? 3.4 : 5; if (b.sig === 'wall') b.chain = T.bossLives < (B.lives || 1) ? 3 : 1; addText(b.x, b.y - 84, b.sig === 'wall' ? '盾牆衝鋒！連續好幾次' : '衝撞預備！快閃開！', '#ff2a55', 20); wave(b.x, b.y, '255,42,85', 150, 8, 0.7); } }
+    else if (b.sigCD <= 0 && ok && b.sig === 'twin' && !T.hack) { b.sigCD = b.enraged ? 7 : 9; T.hack = { t: 1.5 }; addText(p.x, p.y - 58, '拉開距離！', '#ff2a55', 20); SFX.round(); }
+    else if (b.sigCD <= 0 && ok && b.sig === 'timestop' && !T.tsf) { b.sigCD = b.enraged ? 7 : 9.5; T.tsf = { x: p.x, y: p.y, r: 140, t: 1.25, on: 0 }; addText(p.x, p.y - 58, '逃出圈外！', '#7fdfff', 20); SFX.round(); }
+    else if (b.chargeCD <= 0 && ok) { b.teleT = trt(p, '異哲團') ? 1.05 : 0.75; b.chargeCD = b.sig === 'trail' ? (b.enraged ? 2.6 : 3.6) : b.enraged ? 3.4 : 5; if (b.sig === 'wall') b.chain = T.bossLives < (B.lives || 1) ? 3 : 1; addText(b.x, b.y - 84, b.sig === 'wall' ? '盾牆衝鋒！' : '快閃開！', '#ff2a55', 20); wave(b.x, b.y, '255,42,85', 150, 8, 0.7); } }
 }
 const QUAKE_R = [115, 155, 200];
 // signature move names (BOSS intro card, BOSS codex)
@@ -5553,12 +5571,12 @@ function shotsStep(h) {
 function twinDecoy(b) {
   const T = G.track, bs = T.lv.boss, c = eClamp(b.x + rnd(-120, 120), b.y + rnd(-40, 80), 50), m = makeMob({ type: 'rush', c: bs.c, w: bs.w, a: bs.a }, bs.lv || 0, c.x, c.y);
   m.rad = b.rad; m.s.maxHp = b.s.maxHp * 0.2; m.hp = m.s.maxHp; m.decoy = true; m.range = 0; m.hitCap = 0.5; m.dmgOut = 0.5; T.mobs.push(m);
-  sparks(c.x, c.y, 30, '#29e0d0', 320, true); comicPop(c.x, c.y - 80, 'DOUBLE!', 34, '#29e0d0', '#05060a', 0.8); addText(c.x, c.y - 50, '分身出現！真的只有一個', '#29e0d0', 18);
+  sparks(c.x, c.y, 30, '#29e0d0', 320, true); comicPop(c.x, c.y - 80, 'DOUBLE!', 34, '#29e0d0', '#05060a', 0.8); addText(c.x, c.y - 50, '分身出現！', '#29e0d0', 18);
 }
 function bossCrash(t) {
   t.chargeT = 0; t.boostT = 0; t.stunT = 1.6; t.weakT = 1.6; t.vx *= 0.35; t.vy *= 0.35; t.chain = 0; t.wasCh = false;
   if (G.track.bountyT > 0) { G.track.bountyT = 0; G.tops[0].markT = 0; addText(G.tops[0].x, G.tops[0].y - 60, '通緝解除！', '#7fdfff', 20); }
-  comicPop(t.x, t.y - 70, 'CRASH!!', 46, '#ffffff', '#fcee0a', 1); addText(t.x, t.y - 110, '暈眩！現在打傷害 ×1.5', '#fcee0a', 20);
+  comicPop(t.x, t.y - 70, 'CRASH!!', 46, '#ffffff', '#fcee0a', 1); addText(t.x, t.y - 110, '暈眩！傷害 ×1.5', '#fcee0a', 20);
   sparks(t.x, t.y, 30, '#fcee0a', 380, true); G.shake = Math.max(G.shake, 12); SFX.burst && SFX.wall(900);
 }
 // one physics sub-step in track mode (replaces the two-top arena step)
@@ -5600,7 +5618,7 @@ function trackEnterGate() {
   T.gdefs = gl.guards || []; T.gslot = T.gdefs.map(() => null); T.respT = gl.respawn || 8;
   T.gdefs.forEach((q, i) => gateGuard(i));
   T.safe = { x: CX, y: CY + 90 }; p.spin = Math.min(1, p.spin + 0.5); p.hitT = 0; p.ringCD = Math.max(p.ringCD, 0.6);
-  comicPop(CX, CY - 40, 'BREAK THE GATE!', 44, '#fcee0a', '#ff2a55', 1.4); addText(p.x, p.y - 60, '入口關閉！撞破上面的門', '#7fdfff', 20); focusLines(CX, CY - BY, 'rgba(252,238,10,.8)', 0.6); G.shake = Math.max(G.shake, 8); SFX.round(); SFX.gate();
+  comicPop(CX, CY - 40, 'BREAK THE GATE!', 44, '#fcee0a', '#ff2a55', 1.4); addText(p.x, p.y - 60, '撞破大門！', '#7fdfff', 20); focusLines(CX, CY - BY, 'rgba(252,238,10,.8)', 0.6); G.shake = Math.max(G.shake, 8); SFX.round(); SFX.gate();
 }
 function gateGuard(i) {
   const T = G.track, q = T.gdefs[i], a = clockAng(q.at == null ? 12 : q.at), d = q.d == null ? 0.6 : q.d, m = makeMob(q, T.lv.track.mobLv || 0, CX + Math.cos(a) * AX * d, CY + Math.sin(a) * BY * d);
@@ -5615,7 +5633,7 @@ function gateHit(t, vn) {
   gt.hp -= dmg; gt.hitCD = 0.12; gt.flash = 0.16; t.spin = Math.min(1, t.spin + 0.05); // ramming the door keeps the top alive: attacking is the way through if (t.markT <= 0) t.energy = Math.min(100, t.energy + 5);
   addText(t.x, t.y - 46, '-' + Math.round(dmg), '#fcee0a', 18 + Math.min(14, dmg * 0.4)); sparks(t.x, t.y - TR, Math.min(26, 6 + dmg), '#fcee0a', 200 + vn * 0.4, true); G.shake = Math.max(G.shake, Math.min(12, 3 + dmg * 0.3));
   if (dmg > 14 && G.comicCD <= 0) { comicPop(t.x, t.y - 70, pick(['BANG!', 'WHAM!', 'KRAK!']), 26 + Math.min(18, dmg * 0.5), '#ffffff', '#ff2a55', 0.55); G.comicCD = 0.3; }
-  if (gt.hp <= 0) { gt.hp = 0; gt.open = true; G.hitStop = 0.14; G.slowT = 0.5; G.flash = 0.2; comicPop(gt.x, gt.y + 60, 'GATE BREAK!!', 54, '#fcee0a', '#ff2a55', 1.3); addText(t.x, t.y - 80, '門破了！衝進去！', '#7fdfff', 22); sparks(gt.x, gt.y + 10, 50, '#fcee0a', 460, true); G.shake = 16; SFX.gate(); SFX.round(); }
+  if (gt.hp <= 0) { gt.hp = 0; gt.open = true; G.hitStop = 0.14; G.slowT = 0.5; G.flash = 0.2; comicPop(gt.x, gt.y + 60, 'GATE BREAK!!', 54, '#fcee0a', '#ff2a55', 1.3); addText(t.x, t.y - 80, '衝進去！', '#7fdfff', 22); sparks(gt.x, gt.y + 10, 50, '#fcee0a', 460, true); G.shake = 16; SFX.gate(); SFX.round(); }
 }
 function gateStep(h) {
   const T = G.track, gt = T.gate, p = G.tops[0];
@@ -5681,7 +5699,7 @@ function trackEnterBoss() {
   const d = norm(p.x - b.x, p.y - b.y); b.vx = d.x * 420; b.vy = d.y * 420; b.launchedT = 0.6;
   b.sigCD = Math.max(b.sigCD, 7.5); b.chargeCD = Math.max(b.chargeCD, 4); // the intro card plays first: no move lands while the player is still reading
   G.bcut = { c: T.lv.boss.c, name: T.lv.boss.name, lives: T.lv.boss.lives || 1, t: 2.1, max: 2.1, hold: 1.25 };
-  setTimeout(() => { if (G && G.track && G.track.zone === 'boss') comicPop(CX, CY - 40, 'BOSS BATTLE!', 50, '#ff2a55', '#fcee0a', 1.2); }, 0); addText(p.x, p.y - 60, '閘門關閉！轉速回復', '#7fdfff', 20);
+  setTimeout(() => { if (G && G.track && G.track.zone === 'boss') comicPop(CX, CY - 40, 'BOSS BATTLE!', 50, '#ff2a55', '#fcee0a', 1.2); }, 0); addText(p.x, p.y - 60, '轉速回復！', '#7fdfff', 20);
   focusLines(CX, CY, 'rgba(255,42,85,.8)', 0.6); G.shake = Math.max(G.shake, 12); SFX.round(); SFX.gate();
 }
 // every "round end" in track mode lands here: an enemy broke, the BOSS broke, or the player's top was lost
@@ -5693,8 +5711,8 @@ function trackEnd(winner, pts, reason) {
       if (T.bossLives <= 1 && !(b.undying && !b.revived)) { // last life gone: the control breaks
         shards(b.x, b.y, '#ff2a55', 28); shards(b.x, b.y, '#05060a', 18); sparks(b.x, b.y, 60, '#ff2a55', 520, true); wave(b.x, b.y, '255,42,85', 260, 16, 0.8); wave(b.x, b.y, '255,255,255', 160, 8, 0.5);
         comicPop(b.x, b.y - 110, 'CONTROL BROKEN!!', 44, '#ffffff', '#ff2a55', 1.6); G.flash = 0.4; G.flashCol = '255,42,85'; heavyFx(b.x, b.y, 0, -1, 2); G.ko = 1.6; }
-      if (b.undying && !b.revived) { b.revived = true; b.dead = false; b.hp = b.s.maxHp * 0.25; b.stunT = 1.2; b.chargeCD = 3; G.slowT = 0; comicPop(b.x, b.y - 80, 'RISE AGAIN!!', 42, '#e9f2ff', '#05060a', 1.1); addText(b.x, b.y - 120, '亡者回魂！兩成半血復活', '#e9f2ff', 22); sparks(b.x, b.y, 40, '#e9f2ff', 360, true); G.shake = 12; return; }
-      if (--T.bossLives > 0) { b.dead = false; b.hp = b.s.maxHp; b.stunT = 1.2; T.phase = 1; b.enraged = false; if (b.base) { b.s.accel = b.base[0]; b.s.maxSpeed = b.base[1]; } if (T.hard) hardRage(b); PROPS = PROPS.filter(P => !P.ph); for (const m of T.mobs) m.dead = true; G.slowT = 0; b.chargeT = 0; b.teleT = 0; b.chargeCD = 3; b.q = null; b.chain = 0; b.sigCD = 5; T.bountyT = 0; T.hack = null; T.tsf = null; if (b.sig === 'twin') T.twinInit = 0; T.rings = T.beatQ = T.bolts = T.grab = T.rebuild = T.aim = null; T.shots = []; T.amb = T.hug = T.clouds = T.traps = T.volley = null; T.warpT = 0; b.aegisT = 0; b.aegOn = false; b.ghost = 0; b.hugArm = 0; b.revived = false; if (b.ramp) { b.ramp = false; b.dmgOut = b.dmgOut0; } sparks(b.x, b.y, 40, '#ff2a55', 420, true); p.spin = Math.min(1, p.spin + 0.3); comicPop(CX, CY - 60, 'ONE MORE!', 46, '#ff2a55', '#fcee0a', 1.2); addText(b.x, b.y - 80, `BOSS 還有 ${T.bossLives} 條血！`, '#ff2a55', 22); return; }
+      if (b.undying && !b.revived) { b.revived = true; b.dead = false; b.hp = b.s.maxHp * 0.25; b.stunT = 1.2; b.chargeCD = 3; G.slowT = 0; comicPop(b.x, b.y - 80, 'RISE AGAIN!!', 42, '#e9f2ff', '#05060a', 1.1); addText(b.x, b.y - 120, '亡者回魂！', '#e9f2ff', 22); sparks(b.x, b.y, 40, '#e9f2ff', 360, true); G.shake = 12; return; }
+      if (--T.bossLives > 0) { b.dead = false; b.hp = b.s.maxHp; b.stunT = 1.2; T.phase = 1; b.enraged = false; if (b.base) { b.s.accel = b.base[0]; b.s.maxSpeed = b.base[1]; } if (T.hard) hardRage(b); PROPS = PROPS.filter(P => !P.ph); for (const m of T.mobs) m.dead = true; G.slowT = 0; b.chargeT = 0; b.teleT = 0; b.chargeCD = 3; b.q = null; b.chain = 0; b.sigCD = 5; T.bountyT = 0; T.hack = null; T.tsf = null; if (b.sig === 'twin') T.twinInit = 0; T.rings = T.beatQ = T.bolts = T.grab = T.rebuild = T.aim = null; T.shots = []; T.amb = T.hug = T.clouds = T.traps = T.volley = null; T.warpT = 0; b.aegisT = 0; b.aegOn = false; b.ghost = 0; b.hugArm = 0; b.revived = false; if (b.ramp) { b.ramp = false; b.dmgOut = b.dmgOut0; } sparks(b.x, b.y, 40, '#ff2a55', 420, true); p.spin = Math.min(1, p.spin + 0.3); comicPop(CX, CY - 60, 'ONE MORE!', 46, '#ff2a55', '#fcee0a', 1.2); addText(b.x, b.y - 80, `還有 ${T.bossLives} 條血！`, '#ff2a55', 22); return; }
       G.score = [1, 0]; G.phase = 'trackEnd'; T.endT = KO_LEN; G.joy = null; G.slowT = 0.5; T.ko = { c: T.lv.boss.c, me: G.pb.c, x: b.x, y: b.y, t: 0, n: 0 }; updateExBtn(); return;
     }
     for (const m of T.mobs) if (m.dead && !m.counted) { m.counted = true; if (!m.decoy) comboAdd(2, m.x, m.y); if (m.decoy) { comicPop(m.x, m.y - 70, 'FAKE!', 40, '#29e0d0', '#05060a', 0.9); addText(m.x, m.y - 40, '是分身！', '#29e0d0', 20); } T.kills++; p.spin = Math.min(1, p.spin + 0.2); if (p.markT <= 0) p.energy = Math.min(100, p.energy + 20); addText(p.x, p.y - 66, '轉速回復！', '#7fdfff', 18); }
@@ -5852,11 +5870,11 @@ function tfStep(T, p, h) {
   const C = T.chase; if (!C) return;
   C.t += h; if (C.t > C.delay) C.y -= C.speed * h;
   C.y = Math.min(C.y, p.y + 820); // it never falls too far behind: the pressure stays on
-  if (!C.warned && C.t > 0.2) { C.warned = true; comicPop(CX, p.y - 130, 'VIRUS WALL!!', 44, '#ffffff', '#ff2a55', 1.3); addText(p.x, p.y - 70, '病毒牆追來了！一路往前衝', '#ff2a55', 22); SFX.round(); }
+  if (!C.warned && C.t > 0.2) { C.warned = true; comicPop(CX, p.y - 130, 'VIRUS WALL!!', 44, '#ffffff', '#ff2a55', 1.3); addText(p.x, p.y - 70, '病毒牆追來了！', '#ff2a55', 22); SFX.round(); }
   for (const m of T.mobs) if (!m.dead && m.y > C.y) { m.dead = true; m.counted = true; sparks(m.x, m.y, 16, '#ff2a55', 240); }
   if (!p.dead && !p.falling && !p.tube && p.y > C.y - TR * 0.5) { p.falling = 0.55; p.fellIn = { pts: 0, name: 'CAUGHT' }; p.vx = 0; p.vy = 0; p.air = null; p.grind = null;
     comicPop(p.x, p.y - 90, 'CAUGHT!!', 46, '#ffffff', '#ff2a55', 1.1); G.shake = 14; G.flash = 0.25; G.flashCol = '255,42,85'; SFX.gate(); comboBreak(); }
-  else if (p.y > C.y - 360 && G.time - (C.near || -9) > 2.5) { C.near = G.time; addText(p.x, p.y - 60, '病毒牆就在後面！', '#ff2a55', 18); }
+  else if (p.y > C.y - 360 && G.time - (C.near || -9) > 2.5) { C.near = G.time; addText(p.x, p.y - 60, '就在後面！', '#ff2a55', 18); }
 }
 // new road props (called from propStep; returns true when it handled the prop)
 function tfProp(t, P, h) {
@@ -5865,7 +5883,7 @@ function tfProp(t, P, h) {
     if (isP && !t.air && Math.abs(t.x - P.x) < P.w / 2 && Math.abs(t.y - P.y) < P.l / 2) { const fwd = -t.vy, sp = len(t.vx, t.vy);
       if (fwd > 290) { const dur = Math.max(0.62, Math.min(clamp(sp / 950, 0.5, 1.15), 720 / sp)) * (P.power || 1); /* a flight never carries more than ~720 px, so it lands inside the stretch the ramp was built for */ t.air = { t: 0, dur, H: (40 + 50 * dur) * (P.power || 1) }; t.vy = Math.min(t.vy * 1.1, -600); t.vx *= 0.8;
         SFX.boost(); sparks(t.x, t.y, 18, '#fcee0a', 300, true); if (G.comicCD <= 0) { comicPop(t.x, t.y - 70, dur > 0.8 ? 'JUMP!!!' : 'JUMP!', dur > 0.8 ? 40 : 30, '#05060a', '#fcee0a', 0.6); G.comicCD = 0.3; } focusLines(t.x, t.y, 'rgba(252,238,10,.6)', 0.25); }
-      else if (!(t.rampTip > 0)) { t.rampTip = 2; addText(t.x, t.y - 44, '太慢了！跳不起來', '#ff9f1a', 18); } }
+      else if (!(t.rampTip > 0)) { t.rampTip = 2; addText(t.x, t.y - 44, '速度不夠！', '#ff9f1a', 18); } }
     return true; }
   if (P.type === 'tube') {
     if (isP && !t.tube && tubeOpen(P) && len(t.x - P.x, t.y - P.y) < P.r) { t.tube = { P, u: 0, dur: clamp(len(P.ex - P.x, P.ey - P.y) / 1500, 0.6, 1.6) }; t.air = null; t.grind = null; t.vx = 0; t.vy = 0;
@@ -5884,11 +5902,11 @@ function tfProp(t, P, h) {
     if (d < P.r && d > 4) { const w = (P.speed || 0.5) * TAU, tx = -dy / d, ty = dx / d, vt = t.vx * tx + t.vy * ty, k = Math.min(1, 2.6 * h); t.vx += tx * (w * d - vt) * k + dx / d * w * w * d * 0.12 * h; t.vy += ty * (w * d - vt) * k + dy / d * w * w * d * 0.12 * h; }
     return true; }
   if (P.type === 'switch') {
-    if (isP && !P.on && len(t.x - P.x, t.y - P.y) < P.r + TR * 0.6) { P.on = true; P.offT = P.time || 0; let n = 0; if (routeSw(P.id, true)) { comicPop(t.x, t.y - 70, 'ROUTE OPEN!', 34, '#05060a', '#7fdfff', 0.8); addText(P.x, P.y - 50, '地刺收起・加速帶開啟', '#7fdfff', 18); comboAdd(2, t.x, t.y); SFX.boost && SFX.boost(); } for (const D of PROPS) if (D.lock === P.id && !D.dead) { D.dead = true; n++; sparks(D.x, D.y, 26, '#fcee0a', 320, true); wave(D.x, D.y, '252,238,10', 100, 6, 0.4); }
-      SFX.gate(); G.shake = Math.max(G.shake, 6); comboAdd(1, t.x, t.y); if (!P.route) { comicPop(t.x, t.y - 70, 'UNLOCK!', 34, '#05060a', '#fcee0a', 0.7); addText(t.x, t.y - 40, P.time ? `門開了！${P.time} 秒內通過` : '門開了！', '#fcee0a', 20); } }
+    if (isP && !P.on && len(t.x - P.x, t.y - P.y) < P.r + TR * 0.6) { P.on = true; P.offT = P.time || 0; let n = 0; if (routeSw(P.id, true)) { comicPop(t.x, t.y - 70, 'ROUTE OPEN!', 34, '#05060a', '#7fdfff', 0.8); addText(P.x, P.y - 50, '加速帶開啟！', '#7fdfff', 18); comboAdd(2, t.x, t.y); SFX.boost && SFX.boost(); } for (const D of PROPS) if (D.lock === P.id && !D.dead) { D.dead = true; n++; sparks(D.x, D.y, 26, '#fcee0a', 320, true); wave(D.x, D.y, '252,238,10', 100, 6, 0.4); }
+      SFX.gate(); G.shake = Math.max(G.shake, 6); comboAdd(1, t.x, t.y); if (!P.route) { comicPop(t.x, t.y - 70, 'UNLOCK!', 34, '#05060a', '#fcee0a', 0.7); addText(t.x, t.y - 40, P.time ? `限時 ${P.time} 秒！` : '門開了！', '#fcee0a', 20); } }
     return true; }
   if (P.type === 'oneway') {
-    const R = (t.rad || TR) * 0.7; if (t.vy > 0 && t.y > P.y - R && t.y < P.y + R + 8 && Math.abs(t.x - P.x) < P.w / 2) { t.y = P.y - R; t.vy *= -0.7; if (isP && !(t.owTip > 0)) { t.owTip = 1.5; addText(t.x, t.y - 40, '單向閘門：只能往前', '#00f0ff', 16); } }
+    const R = (t.rad || TR) * 0.7; if (t.vy > 0 && t.y > P.y - R && t.y < P.y + R + 8 && Math.abs(t.x - P.x) < P.w / 2) { t.y = P.y - R; t.vy *= -0.7; if (isP && !(t.owTip > 0)) { t.owTip = 1.5; addText(t.x, t.y - 40, '單向門！', '#00f0ff', 16); } }
     return true; }
   return false;
 }
@@ -6749,7 +6767,7 @@ function update(dt) {
   if (G.flash > 0) G.flash -= dt;
   for (const w of G.waves) w.t -= dt; G.waves = G.waves.filter(w => w.t > 0);
   if (G.hitStop > 0) { G.hitStop -= dt; for (const s of G.texts) s.age += dt; return; } // freeze-frame on big hits
-  if (G.tip) { G.tip.t -= dt; if (G.tip.t <= 0) G.tip = null; }
+  if (G.tip) { G.tip.t -= dt / realK(); if (G.tip.t <= 0) G.tip = null; }
   if (G.track && G.track.comboT > 0 && G.phase === 'battle' && (G.track.comboT -= dt) <= 0) comboBreak();
   if (G.track && G.phase === 'battle') tipCheck();
   if (G.perfLate > 0) G.perfLate -= dt;
@@ -6795,7 +6813,7 @@ function update(dt) {
   }
   for (const p of G.particles) { p.t -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 1 - 3 * dt; p.vy *= 1 - 3 * dt; if (p.shard) p.rot += p.vr * dt; }
   G.particles = G.particles.filter(p => p.t > 0);
-  for (const s of G.texts) { s.t -= dt; s.y -= 40 * dt; s.age += dt; }
+  { const q = dt / realK(); for (const s of G.texts) { s.t -= q; s.y -= 40 * q; s.age += q; } }
   for (const c of G.comics) c.t -= dt; G.comics = G.comics.filter(c => c.t > 0);
   for (const h2 of G.halftones) h2.t -= dt; G.halftones = G.halftones.filter(h2 => h2.t > 0);
   if (G.focus) { G.focus.t -= dt; if (G.focus.t <= 0) G.focus = null; }
