@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>SPIN! SPIN! v0.68.0</title>
+<title>SPIN! SPIN! v0.69.0</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#05050a"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SPIN! SPIN!">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Russo+One&display=swap" rel="stylesheet">
@@ -827,6 +827,15 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 .matGhost .shine{display:none}.matGhost.lean{transform:none !important}
 .cxHd{background:linear-gradient(90deg,rgba(4,4,16,.92),rgba(4,4,16,.7) 55%,transparent);padding-top:.15em;padding-bottom:.15em;box-sizing:border-box}
 #gVeil{position:fixed;inset:0;pointer-events:none;display:none}
+/* v0.69 */
+.spanel .stPg .opt .seg{display:flex !important;flex-wrap:nowrap !important;gap:.2em;width:max-content !important;justify-self:end}.spanel .stPg .opt .seg button{white-space:nowrap;padding:.4em .85em !important;min-width:0;width:auto !important;flex:none}.spanel .stPg .opt:has(.seg){grid-template-columns:1fr auto !important}.stPg .opt:has([data-q3]){grid-template-columns:auto 1fr !important}.stPg .opt:has([data-q3]) .seg{justify-self:end}
+#guideTip{position:fixed;z-index:200;pointer-events:none;display:none;background:#fcee0a;color:#05060a;font:900 1em/1.25 "Noto Sans TC",sans-serif;padding:.55em .9em;border:2px solid #05060a;border-radius:.45em;box-shadow:0 .18em 0 #8f7800,0 .32em 0 #05060a,0 .8em 1em rgba(2,1,12,.7);white-space:nowrap}
+#guideTip.on{display:block;animation:gdBob .7s ease-in-out infinite alternate}#guideTip::after{content:'';position:absolute;left:var(--ax,50%);width:0;height:0;margin-left:-11px;border:11px solid transparent}
+#guideTip.up::after{top:calc(100% + .1em);border-top-color:#fcee0a;border-bottom:0;filter:drop-shadow(0 2px 0 #05060a)}#guideTip.dn::after{bottom:100%;border-bottom-color:#fcee0a;border-top:0}
+@keyframes gdBob{from{transform:translateY(-5px)}to{transform:translateY(4px)}}
+#guideRing{position:fixed;z-index:199;pointer-events:none;display:none;border:4px solid #fcee0a;border-radius:.6em;box-shadow:0 0 14px #fcee0a,inset 0 0 14px rgba(252,238,10,.5)}#guideRing.on{display:block;animation:gdRing 1s ease-in-out infinite}@keyframes gdRing{50%{opacity:.35}}
+#nav button.lk img{filter:grayscale(1) brightness(.4)}#nav button.lk{color:#565d70}#nav button.lk .ndot{display:none !important}#nav button.lk::after{content:'🔒';position:absolute;top:.35em;right:24%;font-size:.8em}
+#fpsBox{position:fixed;left:.4em;top:.3em;z-index:9500;pointer-events:none;background:rgba(5,6,16,.85);color:#9fffbf;font:700 11px/1.4 monospace;padding:.2em .5em;border-radius:.3em}
 /* v0.68 */
 #titleScr{background:transparent}body.titling>*:not(#titleScr):not(#s3Cv){visibility:hidden !important}
 #vsStage{flex:1 1 0;min-height:0;width:100%;pointer-events:none}#versus.screen{overflow:hidden;padding-bottom:2.1em !important;justify-content:flex-start !important}
@@ -888,7 +897,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
       <div class="setTabs"><button data-st="cam" class="on">鏡頭</button><button data-st="look">畫面</button><button data-st="snd">聲音</button><button data-st="etc">其他</button></div>
       <div class="setBody">
         <div class="stPg on" data-pg="cam"><div class="opt"><span>透視效果<small class="optS">（近大遠小，越斜越明顯；手機太卡可關掉）</small></span><button class="tog" data-k="persp"></button></div><div class="opt"><span>視角自動傾斜<small class="optS">（拉近變斜、拉遠回正圓）</small></span><button class="tog" data-k="autoTilt"></button></div><div class="opt"><span>動態運鏡<small class="optS">（鏡頭跟著陀螺，重擊時推近；3D 時 EX 和擊倒會繞著陀螺轉）</small></span><button class="tog" data-k="camFollow"></button></div><div class="opt"><span>視角傾斜（基準）<small class="optS">（對戰中雙指上下滑也能調）</small></span><input type="range" id="viewKIn" min="0" max="100" class="vRange"></div><div class="opt"><span>場地縮放<small class="optS">（雙指捏合／滾輪）</small></span><input type="range" id="viewZIn" min="0" max="100" class="vRange"></div><div class="opt"><span>視角<small class="optS">（3D 對戰：雙指左右滑或轉動＝旋轉場地；電腦按住滑鼠右鍵拖曳）</small></span><button class="sbtn" id="viewReset">重設視角</button></div></div>
-        <div class="stPg" data-pg="look"><div class="opt"><span>3D 對戰畫面<small class="optS">（所有對戰與章節賽道；手機太卡可關掉）</small></span><button class="tog" data-k="v3d"></button></div><div class="opt"><span>3D 高畫質<small class="optS">（更銳利，也更吃效能）</small></span><button class="tog" data-k="v3dHi"></button></div><div class="opt"><span>頭上血條</span><button class="tog" data-k="hpPct"></button></div><div class="opt"><span>EX 按鈕位置</span><div class="seg"><button data-ex="left">左下</button><button data-ex="right">右下</button></div></div></div>
+        <div class="stPg" data-pg="look"><div class="opt"><span>3D 對戰畫面<small class="optS">（所有對戰與章節賽道；手機太卡可關掉）</small></span><button class="tog" data-k="v3d"></button></div><div class="opt"><span>3D 畫質<small class="optS">（手機會卡或發燙選「順暢」）</small></span><div class="seg"><button data-q3="0">順暢</button><button data-q3="1">標準</button><button data-q3="2">高</button></div></div><div class="opt"><span>頭上血條</span><button class="tog" data-k="hpPct"></button></div><div class="opt"><span>EX 按鈕位置</span><div class="seg"><button data-ex="left">左下</button><button data-ex="right">右下</button></div></div></div>
         <div class="stPg" data-pg="snd"><div class="opt"><span>背景音樂</span><button class="tog" data-k="music"></button></div><div class="opt"><span>音效</span><button class="tog" data-k="sfx"></button></div></div>
         <div class="stPg" data-pg="etc"><div class="opt setBtns"><button class="sbtn" id="tutBtn">玩法教學</button><button class="sbtn" id="codexBtn">圖鑑</button><button class="sbtn" id="saveOutBtn">匯出存檔</button><button class="sbtn" id="saveInBtn">匯入存檔</button><button class="sbtn warn" id="resetBtn">重置進度</button></div></div>
       </div>
@@ -991,6 +1000,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
   <div class="gmG">任務與獎勵</div>
   <div class="gmRow"><button class="btn" data-gm="quest">任務全部完成</button><button class="btn" data-gm="vault">保險箱填滿</button></div>
   <div class="gmRow"><button class="btn" data-gm="gift">重置新手禮</button><button class="btn" data-gm="win">對戰：立即勝利</button></div>
+  <div class="gmRow"><button class="btn" data-gm="fps">顯示／關閉 FPS</button><button class="btn" data-gm="guide">重看新手引導</button></div>
   <button class="btn ghost" data-gm="close">關閉</button></div></div>
 <script src="js/assets.js"></script>
 <script src="js/chapters.js"></script>
@@ -1127,6 +1137,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
  v0.33.3 new logo (angular sliced lettering on a black backplate, stacked into two lines); title screen uses the lobby arena art
  v0.33.2 Gemini logo (art/logo.png, white background keyed out) on the title screen (beat bounce + light sweep) and in the lobby
  v0.33.1 Gemini key visual (title) and lobby background, graded to the night palette
+ v0.69.0 part balance (armour gap 32-70% -> 43-58%), first-steps guide with staged unlocks, 3-step 3D quality, no hidden drawing behind menus
  v0.68.0 the rest goes 3D: small tops, versus page, title clash, thick track enemies, solid lettering, perspective card flips, drum stage list
  v0.67.0 solid battle HUD, supply crate opened in 3D on the stage, winner on the podium on the result page
  v0.66.0 3D lobby showroom (SPIN3D.stage), raised buttons / panels / cards, depth: parallax, leaning cards, push-in pages
@@ -1152,7 +1163,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 */
 (() => {
 'use strict';
-const GAME_VERSION = 'v0.68.0';
+const GAME_VERSION = 'v0.69.0';
 document.getElementById('verFoot').textContent = `SPIN! SPIN! ${GAME_VERSION}`; document.title = `SPIN! SPIN! ${GAME_VERSION}`; // tab title always follows the version
 // hidden GM panel: tap the version text 7 times within 3 seconds
 (() => {
@@ -1185,6 +1196,8 @@ document.getElementById('verFoot').textContent = `SPIN! SPIN! ${GAME_VERSION}`; 
       msg(`已補 ${n} 份升階材料`); }
     else if (k === 'quest') { const q = questState(); for (const [kq, , t] of DQ) q.d[kq] = Math.max(q.d[kq] || 0, t); for (const [kq, , t] of WQ) q.w[kq] = Math.max(q.w[kq] || 0, t); q.dayDone = 1; msg('每日／每週任務全部完成'); }
     else if (k === 'vault') { const v = vaultState().v; v.from = Date.now() - VAULT_CAP / VAULT_RATE * 1000; v.last = 0; msg('保險箱已填滿'); }
+    else if (k === 'fps') { SETTINGS.fps = !SETTINGS.fps; saveJSON('topSettings', SETTINGS); msg(SETTINGS.fps ? '左上角會顯示每秒張數' : '已關閉'); }
+    else if (k === 'guide') { INV.guide = 2; save(); msg('關閉這個視窗後，會從「換隊伍」開始引導'); }
     else if (k === 'gift') { INV.gift1 = 0; msg('下一場打完會再送新手禮'); }
     else if (k === 'win') { if (G && G.phase !== 'final') { G.score = [9, 0]; document.getElementById('gmPanel').classList.remove('show'); finish(); return; } msg('目前不在對戰中'); }
     else if (k === 'mat') { for (const k2 of 'cwa') for (const id in INV[k2]) if (INV[k2][id].s < 3) INV[k2][id].n += 3; msg('全部零件 +3 素材（可測試升星）'); }
@@ -1251,25 +1264,25 @@ const ARMOR_CLASS = {
 };
 const COUNTER_UP = 1.3, COUNTER_DOWN = 0.8;
 const WEAPONS = {
-  vibrosword:  { name: '高周波巨劍', fam: 'melee', dir: 1, atk: 5, kb: 2, wt: 4, attr: 'melee', shape: 'blade', blades: 2, half: 0.36, hit: 1.35, gap: 0.55, desc: '單擊最重，刃間空隙大' },
-  chainaxe:    { name: '電鋸戰斧', fam: 'melee', dir: 1, atk: 4, kb: 3, wt: 4, attr: 'melee', shape: 'axe', blades: 3, half: 0.55, hit: 1.15, gap: 0.7, special: 'drain', desc: '鋸齒命中削對手轉速' },
-  plasmascythe:{ name: '等離子鐮刀', fam: 'melee', dir: -1, atk: 4, kb: 2, wt: 3, attr: 'melee', shape: 'fang', blades: 2, half: 0.34, hit: 1.2, gap: 0.7, special: 'poison', desc: '燒蝕降防，可疊 3 層' },
-  hydrohammer: { name: '液壓重鎚', fam: 'melee', dir: 1, atk: 4, kb: 3, wt: 5, attr: 'melee', shape: 'knob', blades: 4, half: 0.42, hit: 1.15, gap: 0.75, desc: '沉重穩定，連擊收益高' },
+  vibrosword:  { name: '高周波巨劍', fam: 'melee', dir: 1, atk: 5, kb: 2, wt: 4, attr: 'melee', shape: 'blade', blades: 2, half: 0.36, hit: 1.42, gap: 0.55, desc: '單擊最重，刃間空隙大' },
+  chainaxe:    { name: '電鋸戰斧', fam: 'melee', dir: 1, atk: 4, kb: 3, wt: 4, attr: 'melee', shape: 'axe', blades: 3, half: 0.55, hit: 1, gap: 0.7, special: 'drain', desc: '鋸齒命中削對手轉速' },
+  plasmascythe:{ name: '等離子鐮刀', fam: 'melee', dir: -1, atk: 4, kb: 2, wt: 3, attr: 'melee', shape: 'fang', blades: 2, half: 0.34, hit: 1.15, gap: 0.7, special: 'poison', desc: '燒蝕降防，可疊 3 層' },
+  hydrohammer: { name: '液壓重鎚', fam: 'melee', dir: 1, atk: 4, kb: 3, wt: 5, attr: 'melee', shape: 'knob', blades: 4, half: 0.42, hit: 1.06, gap: 0.75, desc: '沉重穩定，連擊收益高' },
   gatling:     { name: '旋轉機砲', fam: 'gun', dir: 1, atk: 3, kb: 3, wt: 3, attr: 'gun', shape: 'star', blades: 6, half: 0.3, hit: 1.05, gap: 0.85, desc: '刃點密集，很少打空' },
-  shotgun:     { name: '霰彈轟擊輪', fam: 'gun', dir: -1, atk: 4, kb: 3, wt: 4, attr: 'gun', shape: 'knob', blades: 6, half: 0.3, hit: 1.15, gap: 0.8, desc: '近距離衝撞爆發' },
+  shotgun:     { name: '霰彈轟擊輪', fam: 'gun', dir: -1, atk: 4, kb: 3, wt: 4, attr: 'gun', shape: 'knob', blades: 6, half: 0.3, hit: 1.04, gap: 0.8, desc: '近距離衝撞爆發' },
   railgun:     { name: '磁軌砲', fam: 'gun', dir: 1, atk: 5, kb: 3, wt: 3, attr: 'gun', shape: 'blade', blades: 1, half: 0.4, hit: 1.5, gap: 0.6, special: 'launch', desc: '單點貫穿，軌道彈射 +30%' },
-  smartpistol: { name: '雙聯智慧槍', fam: 'gun', dir: -1, atk: 3, kb: 2, wt: 2, attr: 'gun', shape: 'fang', blades: 2, half: 0.34, hit: 1.15, gap: 0.8, special: 'homing', desc: '自動微調方向追擊對手' },
-  missilepod:  { name: '微型飛彈艙', fam: 'blast', dir: 1, atk: 2, kb: 5, wt: 3, attr: 'blast', shape: 'knob', blades: 4, half: 0.42, hit: 1.1, gap: 0.8, desc: '擊退最強' },
+  smartpistol: { name: '雙聯智慧槍', fam: 'gun', dir: -1, atk: 3, kb: 2, wt: 2, attr: 'gun', shape: 'fang', blades: 2, half: 0.34, hit: 1.25, gap: 0.8, special: 'homing', desc: '自動微調方向追擊對手' },
+  missilepod:  { name: '微型飛彈艙', fam: 'blast', dir: 1, atk: 2, kb: 5, wt: 3, attr: 'blast', shape: 'knob', blades: 4, half: 0.42, hit: 1.2, gap: 0.8, desc: '擊退最強' },
   grenade:     { name: '榴彈旋盤', fam: 'blast', dir: -1, atk: 2, kb: 4, wt: 4, attr: 'blast', shape: 'disc', blades: 1, half: 9, hit: 1, gap: 1, special: 'deflect', desc: '圓盤滑開三成力道' },
-  flamer:      { name: '火焰噴射器', fam: 'blast', dir: 1, atk: 2, kb: 4, wt: 3, attr: 'blast', shape: 'star', blades: 3, half: 0.45, hit: 1.1, gap: 0.8, special: 'poison', desc: '灼燒降防，可疊 3 層' },
-  emp:         { name: 'EMP 脈衝環', fam: 'blast', dir: -1, atk: 1, kb: 4, wt: 3, attr: 'blast', shape: 'disc', blades: 1, half: 9, hit: 1, gap: 1, special: 'emp', desc: '命中削減對手 EX 能量' },
+  flamer:      { name: '火焰噴射器', fam: 'blast', dir: 1, atk: 2, kb: 4, wt: 3, attr: 'blast', shape: 'star', blades: 3, half: 0.45, hit: 1.18, gap: 0.8, special: 'poison', desc: '灼燒降防，可疊 3 層' },
+  emp:         { name: 'EMP 脈衝環', fam: 'blast', dir: -1, atk: 2, kb: 4, wt: 3, attr: 'blast', shape: 'disc', blades: 1, half: 9, hit: 1.1, gap: 1, special: 'emp', desc: '命中削減對手 EX 能量' },
 };
 const ARMORS = {
   opticamo:    { name: '光學迷彩', cls: 'light', facets: 9, thick: 1, color: '#7fe7ff', desc: '閃避最高' },
   carbonvest:  { name: '碳纖維輕甲', cls: 'light', facets: 7, thick: 2, color: '#4d7fbf', desc: '輕巧均衡' },
   hover:       { name: '磁浮推進器', cls: 'light', facets: 8, thick: 1, color: '#8fe3c9', special: 'gale', desc: '移動速度提升' },
   afterimage:  { name: '殘像投影器', cls: 'light', facets: 9, thick: 2, color: '#e9e4ff', desc: '殘像干擾，閃避高' },
-  exoskeleton: { name: '重型外骨骼', cls: 'heavy', facets: 3, thick: 5, color: '#5f8f57', special: 'shell', desc: '被撞距離減半' },
+  exoskeleton: { name: '重型外骨骼', cls: 'heavy', facets: 3, thick: 4, color: '#5f8f57', special: 'shell', desc: '被撞距離減半' },
   powerarmor:  { name: '動力裝甲', cls: 'heavy', facets: 4, thick: 4, color: '#c9a227', special: 'bone', desc: '血越低防越高' },
   reactive:    { name: '反應裝甲', cls: 'heavy', facets: 3, thick: 4, color: '#c25b5b', special: 'thorns', desc: '被撞時反炸對手 15% 傷害' },
   titanium:    { name: '鈦合金骨架', cls: 'heavy', facets: 2, thick: 5, color: '#a9b4bf', desc: '防禦最高' },
@@ -1298,27 +1311,27 @@ function counterMult(att, def) {
   return c === f.beats ? COUNTER_UP : c === f.weak ? COUNTER_DOWN : 1;
 }
 const CLASSES = {
-  berserker: { name: '狂戰士', ch: '狂', color: '#ff4d5e', speed: 1.18, decay: 1.3, hp: 0.95, gain: 1, ex: 'dash', exName: '狂暴衝鋒', exDesc: '連撞三次，傷害遞增' },
-  guardian:  { name: '守護者', ch: '守', color: '#4da3ff', speed: 0.8, decay: 0.9, hp: 1.15, gain: 1, ex: 'shield', exName: '聖域壁壘', exDesc: '3 秒護盾反彈撞擊', pull: 1.7 },
-  assassin:  { name: '刺客', ch: '刺', color: '#b066ff', speed: 1.15, decay: 1.0, hp: 0.85, gain: 1, ex: 'shadow', exName: '影襲', exDesc: '瞬移背後往 DEAD 出口撞' },
-  mage:      { name: '術士', ch: '術', color: '#29e0d0', speed: 1.05, decay: 1.0, hp: 0.95, gain: 1.5, ex: 'warp', exName: '環域扭曲', exDesc: '把對手強制彈開並暈眩' },
+  berserker: { name: '狂戰士', ch: '狂', color: '#ff4d5e', speed: 1.18, decay: 1.3, hp: 0.96, gain: 1, ex: 'dash', exName: '狂暴衝鋒', exDesc: '連撞三次，傷害遞增' },
+  guardian:  { name: '守護者', ch: '守', color: '#4da3ff', speed: 0.8, decay: 0.9, hp: 1.08, gain: 1, ex: 'shield', exName: '聖域壁壘', exDesc: '3 秒護盾反彈撞擊', pull: 1.7 },
+  assassin:  { name: '刺客', ch: '刺', color: '#b066ff', speed: 1.15, decay: 1.0, hp: 0.82, gain: 1, ex: 'shadow', exName: '影襲', exDesc: '瞬移背後往 DEAD 出口撞' },
+  mage:      { name: '術士', ch: '術', color: '#29e0d0', speed: 1.05, decay: 1.0, hp: 1.1, gain: 1.5, ex: 'warp', exName: '環域扭曲', exDesc: '把對手強制彈開並暈眩' },
   hunter:    { name: '獵人', ch: '獵', color: '#ffa53d', speed: 1.05, decay: 1.0, hp: 1.0, gain: 1, ex: 'mark', exName: '鎖定標記', exDesc: '5 秒增傷且封鎖對手 EX', homing: true },
   mechcat:   { name: '機甲貓咪', ch: '貓', color: '#ff9f1a', speed: 1.2, decay: 0.9, hp: 1.1, gain: 1.1, ex: 'zoomies', exName: '半夜暴衝', exDesc: '3 秒隨機折線暴衝，撞牆越撞越快，撞擊傷害 +30%' },
   // ---- v0.61 new cards. fac = faction, tier = draw weight group (1 common, 2 rare, 3 very rare), philo = drawn purple ----
-  rat:     { name: '螺栓鼠・咔啦', ch: '鼠', color: '#ff6b6b', speed: 1.2, decay: 1.1, hp: 0.85, gain: 1.1, ex: 'shadow', exName: '鑽地突襲', exDesc: '鑽進地下，從對手背後往出口撞', fac: '鐵心幫', tier: 1, lore: '小隻又閃，全身螺栓的改造鼠。速度最快的鐵心幫成員。' },
-  rex:     { name: '鐵拳・雷克斯', ch: '拳', color: '#ff4d5e', speed: 0.95, decay: 0.9, hp: 1.2, gain: 1, ex: 'quake', exName: '鐵拳重砸', exDesc: '原地重砸地面，附近的對手被大力震飛', fac: '鐵心幫', tier: 2, lore: '一隻巨大液壓義手的硬漢。耐打，適合壓軸。' },
-  octo:    { name: '義肢章魚・八爪', ch: '爪', color: '#29e0ff', speed: 1.05, decay: 1.0, hp: 1.05, gain: 1, ex: 'grab', exName: '纏繞', exDesc: '機械觸手抓住對手 1.5 秒並拉到身邊', fac: '鐵心幫', tier: 2, lore: '八隻機械觸手的工程章魚，抓到就不放。' },
-  rider:   { name: '重機騎士・轟天', ch: '轟', color: '#ffb000', speed: 1.12, decay: 1.05, hp: 1.0, gain: 1, ex: 'dash', exName: '油門全開', exDesc: '連撞三次，傷害一次比一次高', fac: '鐵心幫', tier: 2, lore: '上半身和重機合體的飆仔，速度與衝撞都很兇。' },
+  rat:     { name: '螺栓鼠・咔啦', ch: '鼠', color: '#ff6b6b', speed: 1.2, decay: 1.1, hp: 0.8, gain: 1.1, ex: 'shadow', exName: '鑽地突襲', exDesc: '鑽進地下，從對手背後往出口撞', fac: '鐵心幫', tier: 1, lore: '小隻又閃，全身螺栓的改造鼠。速度最快的鐵心幫成員。' },
+  rex:     { name: '鐵拳・雷克斯', ch: '拳', color: '#ff4d5e', speed: 0.95, decay: 0.9, hp: 1.28, gain: 1, ex: 'quake', exName: '鐵拳重砸', exDesc: '原地重砸地面，附近的對手被大力震飛', fac: '鐵心幫', tier: 2, lore: '一隻巨大液壓義手的硬漢。耐打，適合壓軸。' },
+  octo:    { name: '義肢章魚・八爪', ch: '爪', color: '#29e0ff', speed: 1.05, decay: 1.0, hp: 1.23, gain: 1, ex: 'grab', exName: '纏繞', exDesc: '機械觸手抓住對手 1.5 秒並拉到身邊', fac: '鐵心幫', tier: 2, lore: '八隻機械觸手的工程章魚，抓到就不放。' },
+  rider:   { name: '重機騎士・轟天', ch: '轟', color: '#ffb000', speed: 1.12, decay: 1.05, hp: 0.95, gain: 1, ex: 'dash', exName: '油門全開', exDesc: '連撞三次，傷害一次比一次高', fac: '鐵心幫', tier: 2, lore: '上半身和重機合體的飆仔，速度與衝撞都很兇。' },
   tesla:   { name: '磁暴機兵・T-9', ch: '磁', color: '#7fdfff', speed: 1.08, decay: 0.95, hp: 1.1, gain: 1.1, ex: 'pull', exName: '磁暴', exDesc: '用磁力把對手吸向最近的出口', fac: '鐵心幫', tier: 3, lore: '全身改造的機兵，會用磁場把對手拖向出口。' },
-  cactus:  { name: '仙人掌・刺球', ch: '刺', color: '#59f2a1', speed: 0.85, decay: 0.9, hp: 1.2, gain: 1, ex: 'shield', exName: '爆刺', exDesc: '3 秒尖刺護盾，撞上來的對手被彈開', fac: '元森域', tier: 1, lore: '圓滾滾的盆栽仙人掌，很耐打，碰到會痛。' },
-  erin:    { name: '重盾・艾琳', ch: '盾', color: '#fcee0a', speed: 0.85, decay: 0.85, hp: 1.2, gain: 1, ex: 'dash', exName: '盾牆衝鋒', exDesc: '舉盾連撞三次，傷害一次比一次高', fac: '元森域', tier: 2, lore: '拿著鎮暴盾的前線隊長，穩又耐撞。', pull: 1.4 },
+  cactus:  { name: '仙人掌・刺球', ch: '刺', color: '#59f2a1', speed: 0.85, decay: 0.9, hp: 1.09, gain: 1, ex: 'shield', exName: '爆刺', exDesc: '3 秒尖刺護盾，撞上來的對手被彈開', fac: '元森域', tier: 1, lore: '圓滾滾的盆栽仙人掌，很耐打，碰到會痛。' },
+  erin:    { name: '重盾・艾琳', ch: '盾', color: '#fcee0a', speed: 0.85, decay: 0.85, hp: 1.08, gain: 1, ex: 'dash', exName: '盾牆衝鋒', exDesc: '舉盾連撞三次，傷害一次比一次高', fac: '元森域', tier: 2, lore: '拿著鎮暴盾的前線隊長，穩又耐撞。', pull: 1.4 },
   jack:    { name: '賞金獵人・傑克', ch: '賞', color: '#ffa53d', speed: 1.15, decay: 1.0, hp: 0.95, gain: 1, ex: 'mark', exName: '懸賞鎖定', exDesc: '5 秒增傷，並封鎖對手 EX', fac: '元森域', tier: 2, lore: '鉤索加霰彈槍的賞金獵人，會追著目標跑。', homing: true },
-  dj:      { name: '街頭 DJ・節拍', ch: '拍', color: '#ff7ad9', speed: 1.15, decay: 1.0, hp: 1.05, gain: 1.3, ex: 'quake', exName: '重低音', exDesc: '音波環把附近的對手震飛', fac: '元森域', tier: 2, lore: '背著巨型喇叭的街頭 DJ，EX 累積快。' },
-  spam:    { name: '垃圾信・彈彈', ch: '郵', color: '#fcee0a', speed: 1.12, decay: 1.0, hp: 1.0, gain: 1.45, ex: 'slow', exP: 1.8, exName: '洗版', exDesc: '彈窗洗版，對手幾乎停住 1.8 秒', fac: '虛駭組', tier: 1, lore: '由彈出視窗組成的電子生物，很煩但很可愛。' },
-  nova:    { name: '電路巫師・諾娃', ch: '諾', color: '#00f0ff', speed: 1.05, decay: 1.0, hp: 0.95, gain: 1.5, ex: 'warp', exName: '電路陷阱', exDesc: '把對手強制彈開並暈眩', fac: '虛駭組', tier: 2, lore: '用全息電路施法的少女駭客，EX 累積非常快。' },
+  dj:      { name: '街頭 DJ・節拍', ch: '拍', color: '#ff7ad9', speed: 1.15, decay: 1.0, hp: 1.12, gain: 1.3, ex: 'quake', exName: '重低音', exDesc: '音波環把附近的對手震飛', fac: '元森域', tier: 2, lore: '背著巨型喇叭的街頭 DJ，EX 累積快。' },
+  spam:    { name: '垃圾信・彈彈', ch: '郵', color: '#fcee0a', speed: 1.12, decay: 1.0, hp: 1.22, gain: 1.45, ex: 'slow', exP: 1.8, exName: '洗版', exDesc: '彈窗洗版，對手幾乎停住 1.8 秒', fac: '虛駭組', tier: 1, lore: '由彈出視窗組成的電子生物，很煩但很可愛。' },
+  nova:    { name: '電路巫師・諾娃', ch: '諾', color: '#00f0ff', speed: 1.05, decay: 1.0, hp: 1.07, gain: 1.5, ex: 'warp', exName: '電路陷阱', exDesc: '把對手強制彈開並暈眩', fac: '虛駭組', tier: 2, lore: '用全息電路施法的少女駭客，EX 累積非常快。' },
   raven:   { name: '霓影・夜鴉', ch: '鴉', color: '#b066ff', speed: 1.2, decay: 1.0, hp: 0.85, gain: 1, ex: 'shadow', exName: '全息分身', exDesc: '化成全息影像瞬移到對手背後往出口撞', fac: '虛駭組', tier: 2, lore: '全息羽翼的刺客，神出鬼沒。' },
-  twins:   { name: '雙生駭客・零與壹', ch: '駭', color: '#29e0d0', speed: 1.15, decay: 1.0, hp: 1.1, gain: 1.35, ex: 'drain', exName: '駭入', exDesc: '清空對手的 EX，並偷走一半', fac: '虛駭組', tier: 2, lore: '默契滿分的雙胞胎駭客，專偷對手的能量。' },
-  chrono:  { name: '時間竊賊・克羅諾', ch: '時', color: '#7fdfff', speed: 1.15, decay: 0.95, hp: 1.1, gain: 1.1, ex: 'slow', exP: 2.5, exName: '時間竊取', exDesc: '偷走對手的時間，2.5 秒幾乎停住', fac: '虛駭組', tier: 3, lore: '戴著數位高帽的優雅怪盜，能讓時間停下來。' },
+  twins:   { name: '雙生駭客・零與壹', ch: '駭', color: '#29e0d0', speed: 1.15, decay: 1.0, hp: 1.24, gain: 1.35, ex: 'drain', exName: '駭入', exDesc: '清空對手的 EX，並偷走一半', fac: '虛駭組', tier: 2, lore: '默契滿分的雙胞胎駭客，專偷對手的能量。' },
+  chrono:  { name: '時間竊賊・克羅諾', ch: '時', color: '#7fdfff', speed: 1.15, decay: 0.95, hp: 1.17, gain: 1.1, ex: 'slow', exP: 2.5, exName: '時間竊取', exDesc: '偷走對手的時間，2.5 秒幾乎停住', fac: '虛駭組', tier: 3, lore: '戴著數位高帽的優雅怪盜，能讓時間停下來。' },
   david:   { name: '大理石・大衛', ch: '衛', color: '#e8edf2', speed: 1.08, decay: 0.9, hp: 1.3, gain: 1.05, ex: 'sling', exName: '投石擊巨', exDesc: '對手剩越多血傷害越高，並往出口擊飛', fac: '異哲團', philo: true, lore: '活過來的大理石雕像，以小搏大的象徵。' },
   sheep:   { name: '電子羊・夢', ch: '夢', color: '#c9a7ff', speed: 1.1, decay: 0.85, hp: 1.25, gain: 1.25, ex: 'slow', exP: 2, exName: '入夢', exDesc: '讓對手進入夢境，2 秒幾乎停住', fac: '異哲團', philo: true, lore: '羊毛是光纖的電子羊，總是睡眼惺忪。' },
   maiden:  { name: '鐵聖母・瑪登', ch: '聖', color: '#d8b46a', speed: 1.0, decay: 0.85, hp: 1.4, gain: 1.05, ex: 'grab', exDmg: 12, exName: '鐵之擁抱', exDesc: '抓住對手 1.5 秒並造成傷害', fac: '異哲團', philo: true, lore: '哥德式鐵像化身，沉默而堅固。' },
@@ -1348,6 +1361,9 @@ for (const id of ['rat', 'rex', 'octo', 'rider', 'tesla', 'cactus', 'erin', 'jac
 //       thorns 撒刺, beat 音浪, pounce 連續撲殺, trail 火焰軌跡, grab 觸手拖拉, storm 落雷, rebuild 重組回血, sling 投石, parasite 寄生反轉＋孵化,
 //       rampage 狂暴三連衝, aegis 聖域護盾, shade/burrow/holo 背後突襲, warp 扭曲波, mark 鎖定連射, undying 回魂＋白骨, circuit 電路陷阱, dream 夢境雲, embrace 鐵之擁抱;
 //       pool = 輪流使用多種招式（mimic 擬態、第十章 BOSS）
+// v0.69: part balance changed for fair fights; BOSSes keep the toughness their stages were tuned with (old formula / new formula)
+const HP_WAS = { guardian: 1.15, erin: 1.2, cactus: 1.2, spam: 1, octo: 1.05, twins: 1.1, mage: 0.95, chrono: 1.1, rat: 0.85, rex: 1.2, nova: 0.95, assassin: 0.85, rider: 1, dj: 1.05, berserker: 0.95 };
+function bossKeep(b) { const a = ARMORS[b.a], c = CLASSES[b.c], ot = b.a === 'exoskeleton' ? 5 : a.thick, was = HP_WAS[c.bossOf || b.c] || c.hp; return (0.6 + ot * 0.22) * (0.8 + ot * 0.08) * was / (1 - 0.7 * a.facets * 0.035) / ((0.95 + a.thick * 0.09) * (0.95 + a.thick * 0.03) * c.hp / (1 - 0.7 * a.facets * 0.052)); }
 function defBoss(id, base, o) { Object.defineProperty(CLASSES, id, { value: Object.assign({}, CLASSES[base], o, { bossOf: base }), enumerable: false }); PORTRAIT_SRC[id] = `art/portraits/${id}.webp`; if (FACE[base]) FACE[id] = FACE[base]; }
 defBoss('boss_rex', 'rex', { name: '暴走鐵拳・雷克斯', sig: 'quake3', eyes: [[117.5, 110.5], [165.4, 111]], lore: '被不明訊號控制的雷克斯。液壓義手失去限制，連砸三下地板。' });
 defBoss('boss_jack', 'jack', { name: '黑化獵人・傑克', sig: 'bounty', eyes: [[89.6, 88.6], [137, 79.5]], lore: '被控制的傑克。把整個場子的人都當成懸賞目標。' });
@@ -1575,8 +1591,8 @@ function stats(build) {
   return {
     w, a, c, mass,
     bw: build.bw || 0,
-    maxHp: HP_SCALE * (0.8 + a.thick * 0.08) * c.hp * (1 + (build.ba || 0) * 0.6 + (build.bc || 0) * 0.4),
-    evade: a.facets * 0.035,
+    maxHp: HP_SCALE * (0.95 + a.thick * 0.03) * c.hp * (1 + (build.ba || 0) * 0.6 + (build.bc || 0) * 0.4),
+    evade: a.facets * 0.052,
     accel: 1200 * c.speed * (a.special === 'gale' ? 1.15 : 1) / Math.sqrt(mass),
     maxSpeed: 420 * c.speed * (a.special === 'gale' ? 1.12 : 1),
     decay: (1 / 58) * (0.8 + mass * 0.2) * c.decay,
@@ -2539,7 +2555,7 @@ function renderTeam() {
   panel.appendChild(dots);
   list.appendChild(panel);
   document.getElementById('mergeAllBtn').onclick = growAll;
-  document.getElementById('autoTeamBtn').onclick = autoTeam;
+  document.getElementById('autoTeamBtn').onclick = e => { if (guideOn() === 2) { INV.guide = 3; save(); } autoTeam(e); };
   document.getElementById('sortBtn').onclick = () => { SETTINGS.invSort = SETTINGS.invSort === 'new' ? 'rarity' : 'new'; saveJSON('topSettings', SETTINGS); invPage.c = invPage.w = invPage.a = 0; renderTeam(); SFX.flip(); };
   const cur = Math.min(invPage[k] || 0, nP - 1), mark = p2 => { [...dots.children].forEach((d, i) => d.classList.toggle('on', i === p2)); arrL.classList.toggle('off', p2 <= 0); arrR.classList.toggle('off', p2 >= nP - 1); };
   invPage[k] = cur;
@@ -2612,7 +2628,21 @@ document.getElementById('profileBtn').onclick = openProfile;
 // bottom nav: always there; leaving a running battle asks first
 const NAV_GO = { home: () => openHome(), team: () => openTeam(), story: () => { swapSel = null; openStory(); }, fight: () => { openTeam(); document.getElementById('startBtn').click(); }, gacha: () => { if (!screens.team.classList.contains('show')) openTeam(); openShop(); }, quest: () => openQuest(), me: () => openProfile() };
 const inBattle = () => G && !anyScreen();
+// v0.69 first steps: a bubble points at the next thing to tap (first stage -> first crate -> best team -> next stage). Draws open after the first match, quests after the first crate. Old saves skip it.
+const guideOn = () => { if (!INV) return 9; if (INV.guide == null) { INV.guide = INV.gift1 || (INV.stats && INV.stats.matches) ? 9 : 0; save(); } if (INV.guide === 0 && INV.gift1) INV.guide = 1; if (INV.guide === 1 && INV.stats.draws > 0) INV.guide = 2; return INV.guide; };
+const navLock = k => { const n = guideOn(); return k === 'gacha' && n < 1 ? '打完第一場就會開放抽卡' : k === 'quest' && n < 2 ? '開過第一個補給箱就會開放任務' : ''; };
+function guideStep() { const n = guideOn(), on = id => document.getElementById(id).classList.contains('show'), nav = k => `#nav button[data-go="${k}"]`; if (n >= 9 || !['home', 'team', 'story', 'quest'].some(k => screens[k].classList.contains('show'))) return null;
+  if (n === 0 || n === 3) { if (on('lvPop')) { return ['#lvGo', '按這裡出戰！']; } if (screens.story.classList.contains('show')) { const L = [...document.querySelectorAll('.lvCard:not(.lock)')], c = L.find(e => !lvStars(e.querySelector('.lvNo').textContent)[0]) || L[0]; return c ? [c, n ? '挑戰下一關！' : '點第一關開始'] : null; } return screens.home.classList.contains('show') ? ['#hmStory', n ? '繼續冒險！' : '從這裡開始第一關！'] : [nav('story'), n ? '帶新隊伍闖下一關！' : '先來闖第一關！']; }
+  if (n === 1) return on('shopPop') ? ['#buy10', '一次開 11 個零件，最划算！'] : [nav('gacha'), '用新手禮開補給箱！'];
+  return screens.team.classList.contains('show') ? ['#autoTeamBtn', '一鍵換上最強隊伍'] : [nav('team'), '換上剛抽到的新零件！']; }
+{ const tip = document.createElement('div'), ring = document.createElement('div'); tip.id = 'guideTip'; ring.id = 'guideRing'; document.body.append(ring, tip); let sig = '';
+  setInterval(() => { const st = document.getElementById('titleScr') || settingsOpen ? null : guideStep(), el = st && (typeof st[0] === 'string' ? document.querySelector(st[0]) : st[0]); let ok = false;
+    if (el && el.offsetParent !== null || el && el.closest('#nav')) { const q = el.getBoundingClientRect(), x = q.left + q.width / 2, y = q.top + q.height / 2, hit = document.elementFromPoint(x, y); ok = !!hit && (el.contains(hit) || hit.contains(el)) && q.width > 4 && !document.querySelector('#giftPop.show,#askBox.show,#loginPop.show,#infoPop.show,#chipPop.show');
+      if (ok) { if (sig !== st[1]) { sig = st[1]; tip.textContent = sig; } const up = q.top > innerHeight * 0.3; tip.className = up ? 'on up' : 'on dn'; ring.className = 'on'; Object.assign(ring.style, { left: q.left - 4 + 'px', top: q.top - 4 + 'px', width: q.width + 'px', height: q.height + 'px' }); const w = tip.offsetWidth, l = clamp(x - w / 2, 6, innerWidth - w - 6); tip.style.left = l + 'px'; tip.style.setProperty('--ax', clamp(x - l, 16, w - 16) + 'px'); tip.style.top = (up ? q.top - tip.offsetHeight - 18 : q.bottom + 18) + 'px'; } }
+    if (!ok) { tip.className = ring.className = ''; }
+    for (const b of document.querySelectorAll('#nav button')) b.classList.toggle('lk', !!navLock(b.dataset.go)); }, 160); }
 function navGo(k) {
+  { const why = navLock(k); if (why) { SFX.init(); toast(why); return; } }
   SFX.init(); if (screens.gacha.classList.contains('show')) return; // let a pack opening finish
   const go = () => { { const tv = document.getElementById('topView'); if (tv) tv.classList.remove('show'); TV.on = false; } ['profilePop', 'shopPop', 'lvPop', 'cxPop', 'frPop', 'chipPop', 'loginPop'].forEach(id => { const e = document.getElementById(id); if (e) e.classList.remove('show'); }); if (G && k !== 'team' && k !== 'home') openTeam(); NAV_GO[k](); navSync(); };
   if (inBattle()) ask('要離開目前的戰鬥嗎？<br><small style="opacity:.75">這一場的進度不會保留</small>', go); else go();
@@ -3620,10 +3650,10 @@ let FS = null; // result screen: { b: build on the podium, win, foe, fall, story
     if (!SETTINGS.v3d || T3.state !== 3 || (k === 'home' && !portraitOk(LB.b.c)) || (k === 'final' && !portraitOk(FS.b.c)) || (k === 'title' && !(portraitOk(TA.c) && portraitOk(TB.c))) || (k === 'versus' && !(portraitOk(collection[0].c) && portraitOk(aiLineup[0].c)))) k = null; LB.k = k; document.body.classList.toggle('titling', k === 'title');
     if (k !== was) { if (was) el[was].classList.remove('d3'); if (k) el[k].classList.add('d3'); was = k; LB.in = 0; LB.box = null; LB.on = k === 'home'; mb.classList.toggle('off', !!k); if (k || !T3.on) s3Cv.style.display = k ? 'block' : 'none'; }
     if (!k) return; mb.classList.add('off'); if (TV.on) return; LB.t += dt; LB.in += (1 - LB.in) * (1 - Math.exp(-4.5 * dt)); if (!LB.drag) LB.ang += dt * (k === 'final' ? 2.4 : 0.9);
-    if (k === 'title') { const W2 = innerWidth, H2 = innerHeight; SPIN3D.quality(!!SETTINGS.v3dHi); SPIN3D.stage({ w: W2, h: H2, dpr: devicePixelRatio || 1, time: LB.t, dt, in: 1, ang: 0, px: PX.x, py: PX.y, box: { x: 0, y: H2 * 0.46, w: W2, h: H2 * 0.4 }, fit: { w: 9.2, h: 5.4, ty: 0.9 }, duel: { t: titleT, a: topOf(TA), b: { ...topOf(TB), side: 1 } } }); return; }
+    if (k === 'title') { const W2 = innerWidth, H2 = innerHeight; SPIN3D.quality(q3()); SPIN3D.stage({ w: W2, h: H2, dpr: devicePixelRatio || 1, time: LB.t, dt, in: 1, ang: 0, px: PX.x, py: PX.y, box: { x: 0, y: H2 * 0.46, w: W2, h: H2 * 0.4 }, fit: { w: 9.2, h: 5.4, ty: 0.9 }, duel: { t: titleT, a: topOf(TA), b: { ...topOf(TB), side: 1 } } }); return; }
     const ref = k === 'versus' ? vsBox : document.getElementById(k === 'home' ? 'hmHero' : k === 'gacha' ? 'packCv' : 'fsStage'); if (!ref) return; const q = ref.getBoundingClientRect(), same = LB.vw === innerWidth && LB.vh === innerHeight; if (q.width < 8 || q.height < 8) return; // not laid out yet
     if (!(el[k].classList.contains('enter') && LB.in < 0.6 && LB.box && same)) { LB.box = k === 'gacha' ? { x: q.left, y: q.top + q.height * 0.24, w: q.width, h: q.height * 0.5 } : { x: q.left, y: q.top, w: q.width, h: q.height }; LB.vw = innerWidth; LB.vh = innerHeight; } // while a page flies in keep the last place
-    const o = { w: innerWidth, h: innerHeight, dpr: devicePixelRatio || 1, time: LB.t, dt, in: LB.in, ang: LB.ang, px: PX.x, py: PX.y, box: LB.box }; SPIN3D.quality(!!SETTINGS.v3dHi);
+    const o = { w: innerWidth, h: innerHeight, dpr: devicePixelRatio || 1, time: LB.t, dt, in: LB.in, ang: LB.ang, px: PX.x, py: PX.y, box: LB.box }; SPIN3D.quality(q3());
     if (k === 'versus') SPIN3D.stage({ ...o, in: 1, fit: { w: 10.6, h: 4.6, ty: 0.8 }, duel: { t: LB.t, a: topOf(collection[0]), b: { ...topOf(aiLineup[0]), side: 1 } } });
     else if (k === 'home') SPIN3D.stage({ ...o, fit: { w: 6.9, h: 8.3, ty: 2.85, cx: 0.54 }, face: PORTRAITS[LB.b.c], top: topOf(LB.b) });
     else if (k === 'final') SPIN3D.stage({ ...o, in: 1, drop: FS.t, red: !FS.win, fall: FS.fall, fit: FS.story ? { w: 6.7, h: 4.3, ty: 0.75 } : { w: 6.9, h: 8.3, ty: 2.85 }, face: FS.story ? null : PORTRAITS[FS.b.c], top: topOf(FS.b) });
@@ -3655,7 +3685,7 @@ function openTeam() {
   if (!loadJSON('topTutSeen', false)) return showComic(openTeam); // first launch: the 3-panel comic (the full tutorial stays in settings)
   if (collection.length < 3) return startGacha(3, '初始補給箱', openTeam);
   show('team'); renderTeam(); paintStoryDot();
-  if (!loadJSON('topLpTip', false)) setTimeout(() => {
+  if (guideOn() >= 9 && !loadJSON('topLpTip', false)) setTimeout(() => {
     if (!screens.team.classList.contains('show') || settingsOpen) return; // only on the lineup screen
     const tip = document.createElement('div'); tip.className = 'tipBubble'; tip.innerHTML = '💡 小提示：<b>長按</b>頭像或零件，可以看詳情與相剋';
     document.body.appendChild(tip); localStorage.setItem('topLpTip', 'true');
@@ -3775,7 +3805,7 @@ function openRewardBox() {
 }
 document.getElementById('boxBtn').onclick = openRewardBox;
 document.getElementById('storyBoxBtn').onclick = openRewardBox;
-function openStory() {
+function openStory() { storyPg.ch = -1; /* always open at the newest playable stage */
   const back = storyHard && storyCtx ? chapterOf(storyCtx) : null; G = null; storyCtx = null; applyStage(null);
   exBtn.style.display = 'none'; menuBtn.style.display = 'none'; autoBar.style.display = 'none'; exMeter.style.display = 'none'; document.getElementById('assistBtn').style.display = 'none';
   SFX.music('menu');
@@ -3826,7 +3856,7 @@ function openLevel(lv) {
     <div class="askBtns" style="margin-top:.7em"><button class="btn ghost" id="lvNo">返回</button><button class="btn" id="lvGo">出戰！</button></div>`;
   const pop = document.getElementById('lvPop'); pop.classList.add('show');
   document.getElementById('lvNo').onclick = () => pop.classList.remove('show');
-  document.getElementById('lvGo').onclick = () => { pop.classList.remove('show'); const f = FOCUS[lv.id];
+  document.getElementById('lvGo').onclick = () => { if (guideOn() === 3) { INV.guide = 9; save(); } pop.classList.remove('show'); const f = FOCUS[lv.id];
     if (f && !traitsOf(collection)[f] && Object.values(INV.c).filter(e => [f, '異哲團'].includes(CLASSES[e.id].fac)).length >= 2 && Object.values(INV.c).some(e => CLASSES[e.id].fac === f)) return askTeam(lv, f);
     goLevel(lv); };
 }
@@ -4303,6 +4333,7 @@ const SFX = (() => {
 const exBtn = document.getElementById('exBtn');
 const menuBtn = document.getElementById('menuBtn');
 // ---------- settings (saved per player) ----------
+const q3 = () => SETTINGS.v3dQ != null ? SETTINGS.v3dQ : SETTINGS.v3dHi ? 2 : 1; // 3D quality: 0 smooth, 1 standard, 2 high (only the player changes it)
 const SETTINGS = Object.assign({ v3d: true, v3dHi: false, yaw3: 0, persp: true, music: true, sfx: true, camFollow: true, hpPct: true, exSide: 'right', autoLaunch: false, autoEx: false, autoMove: 'off', diff: 'normal', viewK: 0.85, viewZ: 1, autoTilt: true }, loadJSON('topSettings', {}));
 delete SETTINGS.portFx; delete SETTINGS.camera; if (SETTINGS.lowAuto) { delete SETTINGS.lowAuto; SETTINGS.persp = true; } delete SETTINGS.perf403; // v0.41: automatic power saving removed; undo any old saved switch
 VIEW_K = clamp(+SETTINGS.viewK || 0.85, VIEW_K_MIN, VIEW_K_MAX);
@@ -4312,10 +4343,11 @@ function applySettings() {
   SFX.setSfx(SETTINGS.sfx); SFX.setMusic(SETTINGS.music);
   exBtn.classList.toggle('left', SETTINGS.exSide === 'left');
   settingsEl.querySelectorAll('.tog').forEach(b => { const on = SETTINGS[b.dataset.k]; b.classList.toggle('on', on); b.textContent = on ? '開' : '關'; });
-  settingsEl.querySelectorAll('[data-ex]').forEach(b => b.classList.toggle('on', b.dataset.ex === SETTINGS.exSide));
+  settingsEl.querySelectorAll('[data-ex]').forEach(b => b.classList.toggle('on', b.dataset.ex === SETTINGS.exSide)); settingsEl.querySelectorAll('[data-q3]').forEach(b => b.classList.toggle('on', +b.dataset.q3 === q3()));
   saveJSON('topSettings', SETTINGS);
 }
 settingsEl.querySelectorAll('.tog').forEach(b => b.onclick = () => { SFX.unlock(); SETTINGS[b.dataset.k] = !SETTINGS[b.dataset.k];  applySettings(); if (b.dataset.k === 'sfx' && SETTINGS.sfx) SFX.round(); });
+settingsEl.querySelectorAll('[data-q3]').forEach(b => b.onclick = () => { SETTINGS.v3dQ = +b.dataset.q3; applySettings(); });
 settingsEl.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => { SETTINGS.exSide = b.dataset.ex; applySettings(); });
 const inMatch = () => !!(inBattle() && G.phase !== 'final');
 function openSettings(mode) { settingsEl.classList.remove('pause', 'set'); settingsEl.classList.add(mode); }
@@ -5176,8 +5208,8 @@ function bladeFactor(att, contactAng) {
   return w.gap;
 }
 function defense(t) {
-  let d = 0.6 + t.s.a.thick * 0.22;
-  if (t.s.a.special === 'bone') d *= 1 + (1 - t.hp / t.s.maxHp) * 0.8;
+  let d = 0.95 + t.s.a.thick * 0.09;
+  if (t.s.a.special === 'bone') d *= 1 + (1 - t.hp / t.s.maxHp) * 0.55;
   d *= 1 - 0.12 * t.poison;
   return Math.max(0.4, d);
 }
@@ -5252,8 +5284,8 @@ function hitResolve(att, def, nx, ny, vrel, sameDir, attN) {
   def.vx += nx * kb / def.s.mass; def.vy += ny * kb / def.s.mass;
   // specials
   if (att.s.w.special === 'poison' && !evaded) { def.poison = Math.min(3, def.poison + 1); def.poisonT = 5; }
-  if (att.s.w.special === 'drain' && !evaded) def.spin -= 0.035;
-  if (att.s.w.special === 'emp' && !evaded) { def.energy = Math.max(0, def.energy - 12); addText(def.x, def.y - 64, 'EX -12%', '#00f0ff', 13); }
+  if (att.s.w.special === 'drain' && !evaded) def.spin -= 0.015;
+  if (att.s.w.special === 'emp' && !evaded) { def.energy = Math.max(0, def.energy - 18); addText(def.x, def.y - 64, 'EX -18%', '#00f0ff', 13); }
   if (def.s.a.special === 'thorns' && !evaded && dmg > 2) { const back = dmg * 0.15; att.hp -= back; att.flash = 0.1; }
   if (!evaded) chipAfter(att, def, dmg); else if (chipV(def, 'twins')) chipFx('ghost', def.x, def.y, { at: def });
   if (att.markT <= 0) att.energy = Math.min(100, att.energy + 4);
@@ -5365,7 +5397,7 @@ function startTrack(lv, hard) {
   arenaCache = null;
   T.mobs = (tr.mobs || []).map(m => makeMob(m, tr.mobLv || 0, CX + (m.x || 0) * TRK.HW, T.y0 - m.y));
   tfInit(T, tr); if (hard) hardSpikes(T);
-  const b = T.boss = makeTop(bb, 1); b.boss = true; b.rad = TR * (bs.size || 1.6); b.s.maxHp *= (bs.hp || 3) * easeHp(lv) * (hard ? 1.3 : 1); b.hp = b.s.maxHp; b.s.mass *= 1.5; b.kbOut = 0.5; b.dmgOut = bs.dmg || 0.62; b.s.decay = 0; b.s.accel *= 0.85; // heavy, but its hits push less than its size suggests so one bump is not a ring-out
+  const b = T.boss = makeTop(bb, 1); b.boss = true; b.rad = TR * (bs.size || 1.6); b.s.maxHp *= bossKeep(bb) * (bs.hp || 3) * easeHp(lv) * (hard ? 1.3 : 1); b.hp = b.s.maxHp; b.s.mass *= 1.5; b.kbOut = 0.5; b.dmgOut = bs.dmg || 0.62; b.s.decay = 0; b.s.accel *= 0.85; // heavy, but its hits push less than its size suggests so one bump is not a ring-out
   b.x = CX; b.y = CY - 50; b.dead = T.noBoss; b.chargeCD = 4; b.sig = CLASSES[bs.c].sig || null; b.pool = CLASSES[bs.c].pool || null; b.mimic = !!CLASSES[bs.c].mimic; b.undying = b.sig === 'undying'; b.revived = false; b.sigCD = 6; b.chain = 0;
   const gh = T.ghost = makeTop(bb, 1); gh.dead = true; gh.ghost = true; // stand-in "foe" while no enemy is near
   const p = G.tops[0]; p.x = CX; p.y = T.y0 - 110; gh.x = p.x; gh.y = p.y - 150; G.tops[1] = gh;
@@ -7795,7 +7827,7 @@ function t3Cine(cam) { const C = CINE, now = performance.now(), dt = clamp((now 
   else { C.w *= Math.exp(-7 * dt); if (C.w < 0.01) { C.w = C.yaw = 0; return cam; } }
   const w = C.w, z = lerp(cam.z, Math.max(cam.z, BASE_Z * (C.ko ? 1.65 : 1.9) / Math.sqrt(C.big)), w), K = lerp(VIEW_K, Math.min(VIEW_K, 0.52), w), yb = (+SETTINGS.yaw3 || 0), yw = (onTrack() ? clamp(yb, -0.6, 0.6) : yb) + C.yaw * w, off = (C.ay - VIEW_CY) / (z * K); VIEW_K = K; // off: look a little past the top so that it sits lower on screen
   return { x: lerp(cam.x, C.x - Math.sin(yw) * off, w), y: lerp(cam.y, C.y - Math.cos(yw) * off, w), z }; }
-function t3Frame(cam, sx, sy) { const now = performance.now(), dt = clamp((now - T3.last) / 1000, 0, 0.05); T3.last = now; SPIN3D.quality(!!SETTINGS.v3dHi);
+function t3Frame(cam, sx, sy) { const now = performance.now(), dt = clamp((now - T3.last) / 1000, 0, 0.05); T3.last = now; SPIN3D.quality(q3());
   const T = G.track, bc = bossChap(), road = onTrack(), goal = T && T.gate ? [{ a: T.gate.a, half: T.gate.half, col: '0,240,255', goal: true }] : [];
   if (T3.trk !== T) { const im = T && FLOOR_TEX[FLOOR_TEX_OF[+T.lv.id.split('-')[0]]]; if (!T) { T3.trk = T; SPIN3D.track(null); } else if (im && RAMP_TEX.top && RAMP_TEX.side) { T3.trk = T; SPIN3D.track(t3Road(T, im)); } } // the whole road is modelled once per stage
   const key = [GATES.map(q => q.a.toFixed(3) + q.half.toFixed(3) + q.pts + !!q.door), RAILS.length, CORE_Q, !!ARENA_IMG.std, !!ARENA_IMG.boss, bc, !!(bc && bossFloor(bc)), road, goal.length && goal[0].half.toFixed(3), WALL_H, (STAGE.floor || []).join()].join('|'); if (key !== T3.key) { T3.key = key; SPIN3D.arena({ CX, CY, floor: t3Floor(), gates: GATES.concat(goal), rails: RAILS.map(r => r.pts), core: CORE_Q, wallH: WALL_H, road, lit: bc && BOSS_LIT[bc] ? BOSS_LIT[bc].map(c => { const q = c.split(',').map(Number); return q[0] << 16 | q[1] << 8 | q[2]; }) : null }); }
@@ -7804,9 +7836,11 @@ function t3Frame(cam, sx, sy) { const now = performance.now(), dt = clamp((now -
     coreOn: hold.length > 0, coreCol: hold.length === 1 ? (hold[0].side === 0 ? '0,240,255' : '255,59,92') : '252,238,10', hit: G.hitStop > 0 && b ? { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, k: 1 } : null, inv: G.inv > 0, rgb: G.rgb > 0 ? Math.min(1, G.rgb / 0.16) : 0, focus,
     board: [0, 1].map(i => ({ name: G.tops[i].build.c, img: PORTRAITS[G.tops[i].build.c], tag: T ? (i ? 'BOSS' : 'YOU') : null, score: T ? '' : G.score ? G.score[i] : 0 })) }); }
 
+let menuClean = false;
 function render() {
   { const on = !!(G && G.track && G.track.ko && G.phase === 'trackEnd'); if (on !== koShown) { koShown = on; wrap.classList.toggle('koOn', on); } }
   let g = ctx;
+  if (anyScreen()) { if (!menuClean) { menuClean = true; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); } t3Ready(); return; } menuClean = false; // v0.69: a page covers the whole battle, so nothing behind it is drawn
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.clearRect(0, 0, cv.width, cv.height);
   const t3 = t3Ready();
@@ -8017,7 +8051,9 @@ function render() {
 
 // ---------- loop ----------
 let last = performance.now(); const perfAcc = { t: 0, n: 0 };
+let fpsEl = null, fpsN = 0, fpsT = 0, fpsMax = 0;
 function frame(now) {
+  if (SETTINGS.fps || fpsEl) { if (!fpsEl) { fpsEl = document.createElement('div'); fpsEl.id = 'fpsBox'; document.body.appendChild(fpsEl); } fpsEl.style.display = SETTINGS.fps ? '' : 'none'; fpsN++; fpsMax = Math.max(fpsMax, now - last); if (now - fpsT > 1000) { fpsEl.textContent = `${Math.round(fpsN * 1000 / (now - fpsT))} FPS・最慢 ${Math.round(fpsMax)}ms・3D ${T3.state === 3 ? ['順暢', '標準', '高'][q3()] : '關'}`; fpsN = 0; fpsT = now; fpsMax = 0; } }
   const raw = (now - last) / 1000, dt = Math.min(0.033, raw); last = now;
   if (G) { const r2 = Math.min(raw, 0.05); if (G.inv > 0) G.inv -= r2; if (G.rgb > 0) G.rgb -= r2; if (G.kick) G.kick.t -= r2; if (G.ko > 0) G.ko -= r2; if (G.weather) stepWeather(r2);
     if (G.decals) { for (const d of G.decals) d.life -= r2; G.decals = G.decals.filter(d => d.life > 0); } }
