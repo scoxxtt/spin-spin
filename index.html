@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>SPIN! SPIN! v0.72.1</title>
+<title>SPIN! SPIN! v0.73.0</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#05050a"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SPIN! SPIN!">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Russo+One&display=swap" rel="stylesheet">
@@ -1144,6 +1144,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
  v0.71.0 tops get an uneven layer of forged blades (12 sets), slimmer faceted bodies, notched crowns; codex cells show the 3D part
  v0.72.0 tops drawn at real-life proportions (arena about 6 tops wide), closer follow camera, angular arena: ramparts, armour wings, faceted keel
  v0.72.1 deeper basin in the middle of every round arena (looks only); props and enemies stand on the sunken floor
+ v0.73.0 living things: six creature enemies, enemy kinds follow the chapter, infected chapters 8-13, void chapters 14-15, living crowns for two factions
  v0.68.0 the rest goes 3D: small tops, versus page, title clash, thick track enemies, solid lettering, perspective card flips, drum stage list
  v0.67.0 solid battle HUD, supply crate opened in 3D on the stage, winner on the podium on the result page
  v0.66.0 3D lobby showroom (SPIN3D.stage), raised buttons / panels / cards, depth: parallax, leaning cards, push-in pages
@@ -1169,7 +1170,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 */
 (() => {
 'use strict';
-const GAME_VERSION = 'v0.72.1';
+const GAME_VERSION = 'v0.73.0';
 document.getElementById('verFoot').textContent = `SPIN! SPIN! ${GAME_VERSION}`; document.title = `SPIN! SPIN! ${GAME_VERSION}`; // tab title always follows the version
 // hidden GM panel: tap the version text 7 times within 3 seconds
 (() => {
@@ -2314,7 +2315,8 @@ function drawTopView(dt) {
   g.save(); g.scale(1, k); drawTop(g, TV.b, TV.ang * WEAPONS[TV.b.w].dir, { spin: 0.4, thick: th }); g.restore();
   g.restore();
 }
-const topOf3 = b => { const id = baseCls(b.c); return { key: b.c + b.w + b.a, side: 0, c: id, boss: b.c !== id, w: b.w, color: CLASSES[b.c].color, glow: ARMORS[b.a].color, img: PORTRAITS[b.c], face: FACE[b.c] || FACE[id] || [128, 100, 74] }; }; // what SPIN3D needs to build a top
+const FACLIFE = { 元森域: 'wild', 異哲團: 'void' }; // factions whose tops are alive
+const topOf3 = b => { const id = baseCls(b.c); return { fac: FACLIFE[CLASSES[id].fac], key: b.c + b.w + b.a, side: 0, c: id, boss: b.c !== id, w: b.w, color: CLASSES[b.c].color, glow: ARMORS[b.a].color, img: PORTRAITS[b.c], face: FACE[b.c] || FACE[id] || [128, 100, 74] }; }; // what SPIN3D needs to build a top
 function drawPreviews(dt) {
   previewAng += dt * 3;
   previews = previews.filter(p => p.g.canvas.isConnected); const vis = previews.filter(p => p.g.canvas.offsetParent);
@@ -7307,7 +7309,10 @@ function drawRim(g, A0, A1) {
 // ---------- props drawing (floor space, squashed by the 2.5D view) ----------
 // v0.35: painted prop sprites (art/props/*.png, cut from two generated sheets); each draw falls back to the old vector art until loaded
 const MOB_SPR = []; for (let i = 0; i < 9; i++) { const im = new Image(); im.onload = () => { MOB_SPR[i] = im; }; im.src = `art/mobs/m${i}.webp`; } // v0.53.3: track enemies are machines / bio-creatures, not tops
-const MOB_SKIN = { guard: [0, 6, 8, 3], rush: [2, 4, 7, 1, 5] }; let mobSkinN = 0;
+// which enemies a chapter shows: machines first, living things creep in, chapters 14-15 belong to the void
+const MOB_ERA = [[2, { guard: [0], rush: [2, 5] }], [5, { guard: [0, 8], rush: [2, 5, 4] }], [10, { guard: [0, 8, 6, 3], rush: [2, 4, 7, 1, 5] }], [13, { guard: [6, 8, 3], rush: [4, 7, 1, 5] }], [99, { guard: [3, 6, 8], rush: [1, 7, 4] }]];
+const lvChap = () => G && G.track && G.track.lv ? +String(G.track.lv.id).split('-')[0] || 1 : 1, mobSkins = k => { const e = MOB_ERA.find(q => lvChap() <= q[0])[1]; return e[k] || e.guard; };
+const t3Theme = () => { if (!G || !G.track) return null; const c = lvChap(), s = c * 31 + 7; return c >= 14 ? { k: 2, n: 1, s } : c >= 8 ? { k: 1, n: (c - 7) / 6, s } : null; }; let mobSkinN = 0;
 const SPR = {}; for (const n of ['boost', 'belt', 'magnet', 'turn', 'switch', 'hole', 'spikes', 'ice', 'chip', 'bumper', 'barrel', 'laser', 'lamp', 'crates', 'drone', 'fw', 'fw_dmg', 'door', 'portal']) { const im = new Image(); im.onload = () => { SPR[n] = im; }; im.src = `art/props/${n}.webp`; }
 function flatImg(g, im, x, y, w, h) { const st = 6, sh = im.height / h; for (let yy = 0; yy < h; yy += st) { const hh = Math.min(st, h - yy); g.drawImage(im, 0, yy * sh, im.width, hh * sh, x, y + yy, w, hh + 0.6); } } // v0.52.1: floor art laid in thin strips so it follows the perspective (a trapezoid)
 function sprStand(g, im, x, y, w, hit) { const h = w * im.height / im.width; upright(g, x, y, () => { if (hit) g.filter = 'brightness(1.9)'; g.drawImage(im, -w / 2, -h, w, h); if (hit) g.filter = 'none'; }); }
@@ -7604,7 +7609,7 @@ function drawTopWorld0(g, t) {
   }
   g.scale(sc, sc);
   if (t.chip && AURA[t.chip.id] && !(t.falling > 0)) { g.save(); AURA[t.chip.id](g, t, G.time); g.restore(); }
-  const msk = t.mob ? (t.mobSkin != null ? t.mobSkin : (t.mobSkin = (MOB_SKIN[t.mob] || MOB_SKIN.guard)[mobSkinN++ % (MOB_SKIN[t.mob] || MOB_SKIN.guard).length])) : -1, mim = msk >= 0 ? MOB_SPR[msk] : null;
+  const msk = t.mob ? (t.mobSkin != null ? t.mobSkin : (t.mobSkin = mobSkins(t.mob)[mobSkinN++ % mobSkins(t.mob).length])) : -1, mim = msk >= 0 ? MOB_SPR[msk] : null;
   if (mim && T3.on) { const vx = t.vx || 0; if (Math.abs(vx) > 20) t.mobFace = vx < 0 ? -1 : 1; }
   else if (mim) { const vx = t.vx || 0; if (Math.abs(vx) > 20) t.mobFace = vx < 0 ? -1 : 1; const bob = Math.sin(G.time * 7 + t.x * 0.05) * 2.5, w = 92, h = w * mim.height / mim.width;
     upright(g, 0, 10 + side * 0.4, () => { if (t.mobFace < 0) g.scale(-1, 1); if (t.flash > 0) g.filter = 'brightness(2)'; g.drawImage(mim, -w / 2, -h + bob, w, h); g.filter = 'none'; }); }
@@ -7799,13 +7804,13 @@ function t3Top(t, i) { const b = t.build, id = baseCls(b.c), w = WEAPONS[b.w], b
   const z = tfZ(t); let h = (z ? (z.z + z.a) / 22.8 : 0) + (t.hopT > 0 ? Math.sin(Math.PI * (1 - t.hopT / 0.38)) * (t.hopH || 12) / 16 : 0), tumble = 0, s = 1; const big = t.rad ? t.rad / TR : 1;
   if (t.falling > 0 && t.ringOut) { const u = 1 - clamp(t.falling, 0, 1); h += Math.sin(Math.PI * Math.min(1, u * 1.15)) * 6 + u * 1.5; tumble = u * 7; s = 1 - u * 0.25; } // knocked over the wall: it really tumbles through the air
   else if (t.falling > 0) { const u = 1 - clamp(t.falling / 0.7, 0, 1); h -= u * u * 5; tumble = u * 1.4; }
-  return { key: t.side + '|' + i + b.c + b.w + b.a, boss: !!t.boss || b.c !== id, fz: z ? z.z / 22.8 : 0, road: !!(z), side: t.side, c: id, w: b.w, color: CLASSES[b.c].color, glow: ARMORS[b.a].color, img: PORTRAITS[b.c], face: FACE[b.c] || FACE[id] || [128, 100, 74], hide: hidden || !portraitOk(b.c), x: t.x, y: t.y, h, ang: t.angle, spin: t.spin, wob: (t.stunT > 0 ? 0.18 : 0) + (t.flash > 0 ? 0.12 : 0), vx: t.vx || 0, vy: t.vy || 0, tumble, burst, s: s * big, shield: t.shieldT > 0,
+  return { fac: FACLIFE[CLASSES[id].fac], key: t.side + '|' + i + b.c + b.w + b.a, boss: !!t.boss || b.c !== id, fz: z ? z.z / 22.8 : 0, road: !!(z), side: t.side, c: id, w: b.w, color: CLASSES[b.c].color, glow: ARMORS[b.a].color, img: PORTRAITS[b.c], face: FACE[b.c] || FACE[id] || [128, 100, 74], hide: hidden || !portraitOk(b.c), x: t.x, y: t.y, h, ang: t.angle, spin: t.spin, wob: (t.stunT > 0 ? 0.18 : 0) + (t.flash > 0 ? 0.12 : 0), vx: t.vx || 0, vy: t.vy || 0, tumble, burst, s: s * big, shield: t.shieldT > 0,
     trail: t.trail, trailCol: t.ex && t.ex.type === 'zoomies' ? '255,159,26' : t.onRing ? '0,240,255' : t.side === 0 ? '0,240,255' : '255,59,92' }; }
 const t3Tops = () => !G.track ? G.tops : [G.tops[0], ...new Set([G.tops[1], G.track.zone === 'gate' ? null : G.track.boss, ...G.track.mobs.filter(m => !m.mob)])].filter((t, i) => t && t !== G.track.ghost && !(t.mob));
 function t3Road(T, im) { let grp = 0, py = null; const cells = T.cells; cells.forEach(c => { if (py != null && Math.abs(c.y - py) > 400) grp++; py = c.y; c.grp = grp; });
   return { CX, CY, y0: T.y0, len: T.len, fun: TRK.FUN, top: TRK.ENT_Y, HW: TRK.HW, gw: T.gw, noBoss: T.noBoss, gaps: T.gaps, signs: T.signs, decks: T.decks, chasms: T.chasms, cells, chase: T.chase, lowg: T.lowg, floorCol: T.floor[0], tubePt, img: { floor: im, top: RAMP_TEX.top, side: RAMP_TEX.side, belt: SPR.belt } }; }
 function t3Live(T, road) { // what moves this frame: gimmicks, painted enemies, BOSS attacks
-  const mobs = T ? [...T.mobs, G.tops[1]].filter((m, i, A) => m && m.mob && !m.dead && A.indexOf(m) === i).map(m => { if (m.mobSkin == null) { const L = MOB_SKIN[m.mob] || MOB_SKIN.guard; m.mobSkin = L[mobSkinN++ % L.length]; } const z = tfZ(m); return { id: m, sk: m.mobSkin, vx: m.vx || 0, vy: m.vy || 0, img: MOB_SPR[m.mobSkin], x: m.x, y: m.y, z: z ? z.z + z.a : 0, face: m.mobFace || 1, flash: m.flash > 0, k: m.falling > 0 ? clamp(m.falling / 0.7, 0.05, 1) : 1 }; }).filter(m => m.img) : [];
+  const mobs = T ? [...T.mobs, G.tops[1]].filter((m, i, A) => m && m.mob && !m.dead && A.indexOf(m) === i).map(m => { if (m.mobSkin == null) { const L = mobSkins(m.mob); m.mobSkin = L[mobSkinN++ % L.length]; } const z = tfZ(m); return { id: m, sk: m.mobSkin, vx: m.vx || 0, vy: m.vy || 0, img: MOB_SPR[m.mobSkin], x: m.x, y: m.y, z: z ? z.z + z.a : 0, face: m.mobFace || 1, flash: m.flash > 0, k: m.falling > 0 ? clamp(m.falling / 0.7, 0.05, 1) : 1 }; }).filter(m => m.img) : [];
   const b = T && T.zone === 'boss' ? T.boss : null;
   return { road, fx: T ? t3Fx(T) : [], py: G.tops[0].y, px: G.tops[0].x, props: PROPS, mobs, chase: road ? T.chase : null, lv: i => deckLv(T.decks[i]), seg: moverSeg, laserOn, tubeOpen, spikesOn: P => spikesOn(P, G.time),
     boss: b && !b.dead ? { shots: T.shots || [], rings: T.rings || [], bolts: T.bolts || [], shield: b.shA != null ? { x: b.x, y: b.y, r: (b.rad || TR) * 1.9 + 10, a: b.shA, off: b.stunT > 0 || b.holdT > 0, hit: b.shHit > 0 } : null } : null }; }
@@ -7850,8 +7855,8 @@ function t3Cine(cam) { const C = CINE, now = performance.now(), dt = clamp((now 
   return { x: lerp(cam.x, C.x - Math.sin(yw) * off, w), y: lerp(cam.y, C.y - Math.cos(yw) * off, w), z }; }
 function t3Frame(cam, sx, sy) { const now = performance.now(), dt = clamp((now - T3.last) / 1000, 0, 0.05); T3.last = now; SPIN3D.quality(q3());
   const T = G.track, bc = bossChap(), road = onTrack(), goal = T && T.gate ? [{ a: T.gate.a, half: T.gate.half, col: '0,240,255', goal: true }] : [];
-  if (T3.trk !== T) { const im = T && FLOOR_TEX[FLOOR_TEX_OF[+T.lv.id.split('-')[0]]]; if (!T) { T3.trk = T; SPIN3D.track(null); } else if (im && RAMP_TEX.top && RAMP_TEX.side) { T3.trk = T; SPIN3D.track(t3Road(T, im)); } } // the whole road is modelled once per stage
-  const key = [GATES.map(q => q.a.toFixed(3) + q.half.toFixed(3) + q.pts + !!q.door), RAILS.length, CORE_Q, !!ARENA_IMG.std, !!ARENA_IMG.boss, bc, !!(bc && bossFloor(bc)), road, goal.length && goal[0].half.toFixed(3), WALL_H, (STAGE.floor || []).join()].join('|'); if (key !== T3.key) { T3.key = key; SPIN3D.arena({ CX, CY, floor: t3Floor(), gates: GATES.concat(goal), rails: RAILS.map(r => r.pts), core: CORE_Q, wallH: WALL_H, road, lit: bc && BOSS_LIT[bc] ? BOSS_LIT[bc].map(c => { const q = c.split(',').map(Number); return q[0] << 16 | q[1] << 8 | q[2]; }) : null }); }
+  if (T3.trk !== T) { const im = T && FLOOR_TEX[FLOOR_TEX_OF[+T.lv.id.split('-')[0]]]; if (!T) { T3.trk = T; SPIN3D.track(null); } else if (im && RAMP_TEX.top && RAMP_TEX.side) { T3.trk = T; SPIN3D.track(Object.assign(t3Road(T, im), { theme: t3Theme() })); } } // the whole road is modelled once per stage
+  const key = [GATES.map(q => q.a.toFixed(3) + q.half.toFixed(3) + q.pts + !!q.door), RAILS.length, CORE_Q, !!ARENA_IMG.std, !!ARENA_IMG.boss, bc, !!(bc && bossFloor(bc)), road, goal.length && goal[0].half.toFixed(3), WALL_H, (STAGE.floor || []).join(), JSON.stringify(t3Theme())].join('|'); if (key !== T3.key) { T3.key = key; SPIN3D.arena({ theme: t3Theme(), CX, CY, floor: t3Floor(), gates: GATES.concat(goal), rails: RAILS.map(r => r.pts), core: CORE_Q, wallH: WALL_H, road, lit: bc && BOSS_LIT[bc] ? BOSS_LIT[bc].map(c => { const q = c.split(',').map(Number); return q[0] << 16 | q[1] << 8 | q[2]; }) : null }); }
   const s = ENV.s, hold = G.tops.filter(t => t.inCore && !t.dead), a = G.tops[0], b = G.tops[1], ch = ENV.cheer, F = G.exFreeze; let focus = null; if (F) { const q = pj(F.top.x, F.top.y, 24); focus = { x: (ENV.l + q[0] / scale * s) / ENV.vw, y: (ENV.t + q[1] / scale * s) / ENV.vh }; }
   SPIN3D.frame({ CX, CY, vw: ENV.vw, vh: ENV.vh, dpr: window.devicePixelRatio || 1, time: G.time, dt, K: VIEW_K, P: PSP.P, zs: cam.z * s, cx: ENV.l + (CX + sx) * s, cy: ENV.t + (VIEW_CY + sy) * s, camx: cam.x, camy: cam.y, yaw: PSP.yaw, tops: t3Tops().map(t3Top), tr: t3Live(T, road), gate: T && T.gate ? { open: T.gate.open, f: clamp(T.gate.hp / T.gate.max, 0, 1), flash: T.gate.flash } : null, noScreens: !!(T && (road || T.noBoss)), zAt: road ? (x, y) => { const d = deckUnder(T, x, y); return d && G.tops[0] && (G.tops[0].lvl || 0) > d.b ? d.h * FLOOR_Z : 0; } : null, particles: G.particles, waves: G.waves, decals: G.decals || [], cheer: ch && ch.t > 0 ? Math.min(1, ch.t) : 0,
     coreOn: hold.length > 0, coreCol: hold.length === 1 ? (hold[0].side === 0 ? '0,240,255' : '255,59,92') : '252,238,10', hit: G.hitStop > 0 && b ? { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, k: 1 } : null, inv: G.inv > 0, rgb: G.rgb > 0 ? Math.min(1, G.rgb / 0.16) : 0, focus,

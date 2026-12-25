@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { makeMobs } from './mobs.js';
+import { makeBio } from './bio.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), FL = 40, WZ = 26; // FL: height of one floor, WZ: road wall height
 export function makeTrack({ bowl, gridFloor, scene, U, paint, steel, neon, inkMat, inkOf, cvTex, add, glowTex, colOf, once, cel, CYAN, PINK }) {
   const u = v => v / U; let CX = 270, CY = 470; const X = x => (x - CX) / U, Z = y => (y - CY) / U;
@@ -88,6 +89,7 @@ export function makeTrack({ bowl, gridFloor, scene, U, paint, steel, neon, inkMa
     for (const r of o.lowg) mesh(new THREE.BoxGeometry(u(HW * 2), u(120), u(r.to - r.from)).translate(0, u(60), Z(Yv((r.from + r.to) / 2))), glowM(0x7a4fff, 0.07), road);
     if (o.cells.length) { const n = o.cells.length, g = new THREE.BoxGeometry(1, 1, 1); cellsI = new THREE.InstancedMesh(g, cel(new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.4, roughness: 0.5 })), n); cellsI.receiveShadow = true; cellsI.frustumCulled = false; cellsI.userData.y = new Float32Array(n); road.add(cellsI); }
     if (o.chase) { chaseM = new THREE.Group(); road.add(chaseM); const W = u(1400), H = u(170); mesh(new THREE.PlaneGeometry(W, H, 60, 1).translate(0, H / 2, 0), once('virus', () => new THREE.ShaderMaterial({ transparent: true, side: THREE.DoubleSide, depthWrite: false, uniforms: { t: { value: 0 } }, vertexShader: 'varying vec2 v; uniform float t; void main(){ v = uv; vec3 p = position; p.y += step(.5,uv.y)*(sin(p.x*7.+t*20.)*.35+sin(p.x*2.3-t*9.)*.4); gl_Position = projectionMatrix*modelViewMatrix*vec4(p,1.); }', fragmentShader: 'varying vec2 v; uniform float t; float h(vec2 p){ return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5); } void main(){ vec2 g = floor(vec2(v.x*150., v.y*18.-t*8.)); float n = h(g+floor(t*12.)); float s = step(.5, fract(v.y*9.-t*2.)); vec3 c = mix(vec3(.55,0.,.1), vec3(1.6,.16,.35), n*.7+s*.3); c += step(.955,n)*1.4 + smoothstep(.9,1.,v.y)*vec3(2.,1.4,1.6); gl_FragColor = vec4(c, .86); }' })), chaseM); mesh(flat(1400, 2600, 3).translate(0, 0, u(1300)), glowM(0xff1040, 0.5), chaseM); for (let i = -1; i < 2; i += 2) mesh(new THREE.PlaneGeometry(u(150), u(44)).translate(u(i * 100), u(92), 0.1), signM('VIRUS', '#ffffff', 256, 64), chaseM); }
+    if (o.theme) dress.road(road, o.theme, { w: u(HW), z0: Z(y0), z1: Z(yF), seed: Math.round(o.len) });
   }
   const beamT = () => once('beam2', () => cvTex(8, 64, q => { const l = q.createLinearGradient(0, 64, 0, 0); l.addColorStop(0, 'rgba(255,255,255,.95)'); l.addColorStop(1, 'rgba(255,255,255,0)'); q.fillStyle = l; q.fillRect(0, 0, 8, 64); }));
 
@@ -138,7 +140,7 @@ export function makeTrack({ bowl, gridFloor, scene, U, paint, steel, neon, inkMa
     for (const [P, L] of live) if (L.s !== stamp) dropProp(P, L); }
 
   // ================= road enemies: real models (mobs.js); the kinds without a model yet are painted cards of thick plate
-  const M3 = makeMobs({ paint, neon, inkMat, inkOf, cvTex, once, cel }), alive = new Map(); let mStamp = 0;
+  const M3 = makeMobs({ paint, neon, inkMat, inkOf, cvTex, once, cel }), alive = new Map(), dress = makeBio({ paint, neon, once, kit: M3.kit }); let mStamp = 0;
   function drawModels(L, time, dt, py, px) { mStamp++; for (const m of L) { let q = alive.get(m.id); if (!q) { const G = new THREE.Group(); q = { G, sk: m.sk, M: M3.take(m.sk) }; G.add(q.M.root); mesh(disc(34, 1.5), once('mobSh', () => new THREE.MeshBasicMaterial({ map: glowTex(), color: 0x000000, transparent: true, opacity: 0.6, depthWrite: false })), G); mesh(tor(40, 2, 2, 40), once('mobRg', () => neon(0xff2a55, 1.6)), G); scene.add(G); alive.set(m.id, q); }
       q.n = mStamp; q.G.position.set(X(m.x), u(m.z) + dipAt(m.x, m.y), Z(m.y)); q.G.scale.setScalar((m.k || 1) * 0.76); const v = Math.hypot(m.vx, m.vy), roll = m.sk === 2; /* the wheel turns where it travels, the others watch the player */
       M3.step(q.M, time, dt, { v, flash: m.flash, dir: roll && v > 40 ? Math.atan2(m.vx, m.vy) : Math.atan2(px - m.x, py - m.y) }); }
@@ -176,7 +178,7 @@ export function makeTrack({ bowl, gridFloor, scene, U, paint, steel, neon, inkMa
 
   const M4 = new THREE.Matrix4(), Vp = new THREE.Vector3(), Vs = new THREE.Vector3(), Q0 = new THREE.Quaternion(), cc = new THREE.Color();
   return {
-    mobs: M3, set(o) { if (o) buildRoad(o); else killRoad(); for (const [P, L] of live) dropProp(P, L); },
+    mobs: M3, dress, set(o) { if (o) buildRoad(o); else killRoad(); for (const [P, L] of live) dropProp(P, L); },
     frame(o) { const f = o.tr, on = !!(road && f && f.road); if (road) road.visible = on;
       props({ ...o, tr: f || { props: [] } }); { const L = f ? f.mobs : []; drawModels(L.filter(m => M3.has(m.sk)), o.time, o.dt || 0.016, f ? f.py : 0, f ? f.px : 0); drawMobs(L.filter(m => !M3.has(m.sk)), o.yaw || 0, o.time); } bossFx(f && f.boss, o.time); drawFx(f && f.fx || [], o.time); if (!on) return; ledT.offset.x = -o.time * 3.4; for (const d of dyn) d(o.time, f);
       if (cellsI) { const Y = cellsI.userData.y; T.cells.forEach((c, i) => { Y[i] = c.st === 2 ? Y[i] - 0.5 * Math.min(1, o.dt * 60) : 0; const j = c.st === 1 ? Math.sin(o.time * 70 + i) * 0.05 : 0; Vp.set(X(c.x) + j, u(-7) + Math.max(-26, Y[i]), Z(c.y)); Vs.set(u(c.sw - 4), u(14), u(c.sl - 4)); cellsI.setMatrixAt(i, M4.compose(Vp, Q0, Vs)); cellsI.setColorAt(i, cc.set(c.st === 1 ? 0xe0405c : 0x5a6794)); }); cellsI.instanceMatrix.needsUpdate = true; if (cellsI.instanceColor) cellsI.instanceColor.needsUpdate = true; }
