@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>SPIN! SPIN! v0.75.2</title>
+<title>SPIN! SPIN! v0.75.3</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#05050a"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SPIN! SPIN!">
 <style>@font-face{font-family:Rajdhani;src:url(art/fonts/rajdhani5.woff2) format("woff2");font-weight:500;font-display:swap}@font-face{font-family:Rajdhani;src:url(art/fonts/rajdhani7.woff2) format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Russo One";src:url(art/fonts/russo.woff2) format("woff2");font-display:swap}</style>
 <style>
@@ -614,7 +614,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 #team .tile{clip-path:none !important;border-style:solid !important;border-color:transparent !important;border-width:.42em .4em .55em !important;border-image:url(art/ui/cardframe_0.webp) 50 50 76 50 stretch !important;padding:.05em .05em .1em !important;background-color:rgba(14,18,40,.95) !important;background-clip:padding-box !important;box-shadow:none !important}
 #team .tile.r1{border-image-source:url(art/ui/cardframe_1.webp) !important}#team .tile.r2{border-image-source:url(art/ui/cardframe_2.webp) !important}#team .tile.r3{border-image-source:url(art/ui/cardframe_3.webp) !important}
 #team .tile::before,#team .tile::after{display:none !important}
-#team .tile .tn{height:1.25em;line-height:1.25em}
+#team .tile .tn{height:2.3em;line-height:1.12}
 /* v0.45 draw page: featured banner, pity counter, odds behind an i button */
 .shopCard{width:92% !important;max-width:26em}
 .gBan{position:relative;width:100%;aspect-ratio:1.15;overflow:hidden;border:3px solid #05060a;margin:.3em 0 .6em;background:#0b0f1e}
@@ -760,7 +760,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 .cxT{border-style:solid !important;border-width:.4em .4em .6em !important;border-image:url(art/ui/cardframe_0.webp) 50 50 76 50 fill stretch !important;background:none !important;padding:0 !important}
 .cxT.no{filter:grayscale(1) brightness(.55)}
 .cxC{position:absolute;left:-6%;top:-.1em;width:112%;aspect-ratio:1;opacity:0;pointer-events:none;transition:opacity .25s;filter:drop-shadow(0 .3em .2em rgba(0,0,0,.6))}.cxT.on .cxC{opacity:1}.cxT.on>img{opacity:.22}
-.cxT.on .cxI{position:relative;z-index:1}.cxT.on .cxI .ico{position:absolute;right:0;bottom:0;width:42%;height:42%;filter:drop-shadow(0 0 2px #05060a)}
+.cx_c .cxT.on>img,.cx_b .cxT.on>img{opacity:1}.cx_c .cxC,.cx_b .cxC{left:auto;right:-7%;top:0;width:56%;margin-top:47%;z-index:1}.cxT.on .cxI{position:relative;z-index:1}.cxT.on .cxI .ico{position:absolute;right:0;bottom:0;width:42%;height:42%;filter:drop-shadow(0 0 2px #05060a)}
 /* ===== v0.56 program-drawn art pass ===== */
 #menuBg{position:fixed;inset:0;display:none;pointer-events:none;overflow:hidden;background:#080420}
 #menuBg.city,#menuBg.lobby,#menuBg.garage{display:block}
@@ -1189,6 +1189,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
  v0.72.1 deeper basin in the middle of every round arena (looks only); props and enemies stand on the sunken floor
  v0.73.0 living things: six creature enemies, enemy kinds follow the chapter, infected chapters 8-13, void chapters 14-15, living crowns for two factions
  v0.75.2 loading bar on the title (start only when everything needed is in), later pictures wait in line, updates fetch changed files only; BOSS comic page removed; countdown / POW / BOSS BATTLE comic words are solid letters with a burst (word3d.js); blades, bodies, shields, horns are curved surfaces; fonts, portraits and icon sheets are own files; tools/loadtest.js measures the load
+ v0.75.3 every character picture is the portrait with depth (liveOf / liveSwap: pages, cards, battle HUD, arena boards), codex cells show the character first; berserker, guardian and hunter pictures back to the crop their depth, face box and BOSS version were made for
  v0.75.1 weapon, gun and glitch sounds in place of the chiming ones, each weapon has its own hit; EX console HUD; title never shows the old flat lettering
  v0.75.0 portraits with depth (js/card3d.js), every EX / chip / BOSS aura as solid pieces (tools/three/fx3.js), 3D result words, 3D weather, flat cel look, recorded sound effects, rendered synthwave soundtrack (tools/music)
  v0.74.0 solid moving logo (logo3d.js), heavy cut lettering and thicker buttons, deep background with a hand-held camera, codex and comics show the battle tops
@@ -1217,7 +1218,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 */
 (() => {
 'use strict';
-const GAME_VERSION = 'v0.75.2';
+const GAME_VERSION = 'v0.75.3';
 document.getElementById('verFoot').textContent = `SPIN! SPIN! ${GAME_VERSION}`; document.title = `SPIN! SPIN! ${GAME_VERSION}`; // tab title always follows the version
 // hidden GM panel: tap the version text 7 times within 3 seconds
 (() => {
@@ -1487,8 +1488,8 @@ function drawFace(g, c, x, y, r, rot) {
   const [fx, fy, fr] = FACE[c] || FACE[baseCls(c)] || [128, 100, 74]; // new cards use a centred face box
   g.save(); g.beginPath(); g.arc(x, y, r, 0, TAU); g.clip();
   if (rot) { g.translate(x, y); g.rotate(rot); g.translate(-x, -y); }
-  g.drawImage(PORTRAITS[c], fx - fr, fy - fr, fr * 2, fr * 2, x - r, y - r, r * 2, r * 2);
-  eyeGlow(g, c, px => x - r + (px - fx + fr) * r / fr, py => y - r + (py - fy + fr) * r / fr, r / fr);
+  const L = liveOf(c), im = L || PORTRAITS[c], u = im.width / 256; g.drawImage(im, (fx - fr) * u, (fy - fr) * u, fr * 2 * u, fr * 2 * u, x - r, y - r, r * 2, r * 2);
+  if (!L) eyeGlow(g, c, px => x - r + (px - fx + fr) * r / fr, py => y - r + (py - fy + fr) * r / fr, r / fr);
   g.restore();
   return true;
 }
@@ -1508,13 +1509,33 @@ function gradePortrait(src) { return new Promise(res => { const im = new Image()
   g.strokeStyle = '#05060a'; g.lineWidth = 6; g.strokeRect(3, 3, N - 6, N - 6);
   res(cv2.toDataURL('image/jpeg', 0.9)); } catch (e) { res(null); } }; im.onerror = () => res(null); im.src = src; }); }
 async function unifyPortraits() { const ids = Object.keys(PORTRAIT_SRC).filter(k => !PORT_FX.done.has(k));
-  for (const k of ids) { const out = await gradePortrait(PORTRAIT_SRC[k]); if (out) { PORTRAIT_SRC[k] = out; PORT_FX.done.add(k); if (PORTRAITS[k]) { const im2 = new Image(); im2.src = out; PORTRAITS[k] = im2; } } }
+  for (const k of ids) { const out = await gradePortrait(PORTRAIT_SRC[k]); if (out) { PORTRAIT_SRC[k] = out; SRC_ID.set(out, k); PORT_FX.done.add(k); if (PORTRAITS[k]) { const im2 = new Image(); im2.src = out; PORTRAITS[k] = im2; } } }
   if (screens.home.classList.contains('show')) renderHome(); else if (screens.team.classList.contains('show')) renderTeam(); }
+// v0.75.3 one place for every character picture: the portrait with depth, leaning by itself (js/card3d.js). Canvas painters ask liveOf(id); every <img> of a portrait
+// on any page is swapped for a canvas that shows the same live picture. Only what is on screen is redrawn, about 15 times a second, a few per frame.
+const SRC_ID = new Map(Object.keys(PORTRAIT_SRC).map(k => [PORTRAIT_SRC[k], k])), LIVE = {}, LIVE_EL = new Set();
+const live3 = () => SETTINGS.v3d && window.CARD3D && !CARD3D.dead;
+function liveOf(c, big) { if (!live3() || !CLASSES[c]) return null; const L = LIVE[c] || (LIVE[c] = { cv: null, at: 0, used: 0, big: 0, ph: (Object.keys(LIVE).length * 2.4) % 6.283, n: 0 }), now = performance.now(); L.used = now; if (big) L.big = now; return L.cv; }
+function liveDraw(c, L, now) { const N = now - L.big < 2000 ? 512 : 256, t = now / 1000, yaw = CARD3D.sway(t + L.ph) + PX.x * 0.12, pit = CARD3D.nod(t + L.ph), b = baseCls(c), q = CARD3D.draw({ key: c, base: b, img: PORTRAITS[c], yaw, pit, bleed: 1, size: N }); L.at = now; if (!q) return false;
+  if (!L.cv || L.cv.width !== N) { L.cv = document.createElement('canvas'); L.cv.width = L.cv.height = N; } const g = L.cv.getContext('2d'); g.drawImage(q, 0, CARD3D.SIZE - N, N, N, 0, 0, N, N); L.n++;
+  if (CLASSES[c].eyes) { const E = CLASSES[c].eyes.map(e => CARD3D.at(b, e[0], e[1], yaw, pit)), u = N / 256; let i = 0, j = 0; eyeGlow(g, c, () => E[i++][0] * u, () => E[j++][1] * u, u); } return true; }
+function liveTick() { requestAnimationFrame(liveTick); if (!live3()) return; const now = performance.now(), fight = T3.on, gap = fight ? 80 : 60;
+  for (const e of LIVE_EL) if (!e.isConnected) { if (now - e.born > 3000) { liveIO.unobserve(e); LIVE_EL.delete(e); } } else if (e.vis) liveOf(e.pid, e.width > 256);
+  let n = 0, fresh = 0; for (const [c, L] of Object.entries(LIVE).filter(([, L]) => now - L.used < 300 && now - L.at > gap).sort((a, b) => a[1].at - b[1].at)) { if (n >= (fight ? 2 : 5) || performance.now() - now > 5) break; if (!portraitOk(c)) continue; if (!CARD3D.has(c) && fresh++) continue; if (liveDraw(c, L, now)) n++; }
+  for (const e of LIVE_EL) { const L = LIVE[e.pid]; if (!e.vis || !L || !L.cv || e.n === L.n) continue; e.n = L.n; e.getContext('2d').drawImage(L.cv, 0, 0, e.width, e.width); } }
+const liveIO = window.IntersectionObserver ? new IntersectionObserver(q => { for (const e of q) e.target.vis = e.isIntersecting; }) : { observe(e) { e.vis = true; }, unobserve() {} };
+function liveSwap(im) { const c = SRC_ID.get(im.getAttribute('src')); if (!c || im.classList.contains('big') || im.classList.contains('dragGhost') || !live3()) return; const e = document.createElement('canvas'), w = im.clientWidth * (devicePixelRatio || 1); for (const a of im.attributes) if (!['src', 'alt', 'draggable'].includes(a.name)) e.setAttribute(a.name, a.value); e.classList.add('p3'); e.pid = c; e.born = performance.now(); e.n = -1; e.vis = false; e.width = e.height = w > 340 ? 512 : 256;
+  const put = () => { if (e.n < 0) e.getContext('2d').drawImage((LIVE[c] && LIVE[c].cv) || PORTRAITS[c], 0, 0, e.width, e.width); }; if (portraitOk(c)) put(); else if (PORTRAITS[c]) PORTRAITS[c].addEventListener('load', put, { once: true }); im.replaceWith(e); LIVE_EL.add(e); liveIO.observe(e); }
+function liveStart() { // page styles written for img also have to reach the canvases that take their place
+  const walk = R => { for (let i = R.cssRules.length - 1; i >= 0; i--) { const r = R.cssRules[i]; if (r.selectorText === undefined) { if (r.cssRules) walk(r); continue; } const S = r.selectorText.split(',').filter(x => /(^|[\s>+~(])img(?![\w-])/.test(x)).map(x => x.replace(/(^|[\s>+~(])img(?![\w-])/g, '$1canvas.p3')); if (S.length) try { R.insertRule(S.join(',') + '{' + r.style.cssText + '}', i + 1); } catch (_) {} } };
+  for (const q of document.styleSheets) try { walk(q); } catch (_) {}
+  const scan = n => { if (n.nodeType !== 1) return; if (n.tagName === 'IMG') liveSwap(n); else if (n.firstElementChild) n.querySelectorAll('img').forEach(liveSwap); };
+  new MutationObserver(q => { for (const m of q) m.addedNodes.forEach(scan); }).observe(document.body, { childList: true, subtree: true }); scan(document.body); liveTick(); }
 function drawPortrait(g, c, x, y, w, h) {
   if (!portraitOk(c)) return false;
-  const im = PORTRAITS[c], k = Math.max(w / 256, h / 256), sw = w / k, sh = h / k;
-  g.drawImage(im, (256 - sw) / 2, Math.max(0, (256 - sh) * 0.3), sw, sh, x, y, w, h);
-  if (CLASSES[c] && CLASSES[c].eyes) { g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); eyeGlow(g, c, px => x + (px - (256 - sw) / 2) * k, py => y + (py - Math.max(0, (256 - sh) * 0.3)) * k, k); g.restore(); }
+  const L = liveOf(c), im = L || PORTRAITS[c], u = im.width / 256, k = Math.max(w / 256, h / 256), sw = w / k, sh = h / k;
+  g.drawImage(im, (256 - sw) / 2 * u, Math.max(0, (256 - sh) * 0.3) * u, sw * u, sh * u, x, y, w, h);
+  if (!L && CLASSES[c] && CLASSES[c].eyes) { g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); eyeGlow(g, c, px => x + (px - (256 - sw) / 2) * k, py => y + (py - Math.max(0, (256 - sh) * 0.3)) * k, k); g.restore(); }
   return true;
 }
 const BUILDS = [
@@ -2850,8 +2871,8 @@ function teamTap(idx) {
     if (!drag || e.pointerId !== drag.id) return;
     if (!drag.ghost) {
       if (len(e.clientX - drag.x0, e.clientY - drag.y0) < 8) return;
-      const r = drag.item.getBoundingClientRect(), img = drag.item.querySelector('img');
-      const gh = document.createElement('img'); gh.src = img.src; gh.className = 'dragGhost';
+      const r = drag.item.getBoundingClientRect(), img = drag.item.querySelector('canvas.p3,img');
+      const gh = document.createElement('img'); gh.src = img.pid ? PORTRAIT_SRC[img.pid] : img.src; gh.className = 'dragGhost';
       gh.style.width = gh.style.height = Math.min(r.width, 110) + 'px'; document.body.appendChild(gh);
       drag.ghost = gh; drag.item.classList.add('dragging'); SFX.init(); SFX.flip();
     }
@@ -4475,7 +4496,7 @@ function paintAssist() {
   const A = assistInfo(0); b.style.display = G.phase === 'final' || !A ? 'none' : 'block'; if (!A) return;
   b.classList.toggle('left', SETTINGS.exSide === 'left');
   const st = G.assist || { t: 0, used: [] }, used = !!st.used[0], ready = !used && st.t >= ASSIST_T && G.phase === 'battle';
-  const img = document.getElementById('assistImg'); if (img.dataset.c !== A.prev.c) { img.src = PORTRAIT_SRC[A.prev.c]; img.dataset.c = A.prev.c; }
+  const img = document.getElementById('assistImg'); if (img.dataset.c !== A.prev.c) { const n = document.createElement('img'); n.id = 'assistImg'; n.dataset.c = A.prev.c; n.src = PORTRAIT_SRC[A.prev.c]; img.replaceWith(n); }
   b.classList.toggle('ready', ready); b.classList.toggle('off', used); b.classList.toggle('wait', !ready && !used);
   b.style.setProperty('--p', (used ? 0 : Math.min(1, st.t / ASSIST_T) * 100) + '%');
   document.getElementById('assistTag').textContent = used ? '已支援' : ready ? (A.link ? '連攜！' : '支援！') : '支援';
@@ -7789,7 +7810,7 @@ function t3Frame(cam, sx, sy) { const now = performance.now(), dt = clamp((now -
   const s = ENV.s, hold = G.tops.filter(t => t.inCore && !t.dead), a = G.tops[0], b = G.tops[1], ch = ENV.cheer, F = G.exFreeze; let focus = null; if (F) { const q = pj(F.top.x, F.top.y, 24); focus = { x: (ENV.l + q[0] / scale * s) / ENV.vw, y: (ENV.t + q[1] / scale * s) / ENV.vh }; }
   SPIN3D.frame({ shout: shout3(), CX, CY, vw: ENV.vw, vh: ENV.vh, dpr: window.devicePixelRatio || 1, time: G.time, dt, K: VIEW_K, P: PSP.P, zs: cam.z * s, cx: ENV.l + (CX + sx) * s, cy: ENV.t + (VIEW_CY + sy) * s, camx: cam.x, camy: cam.y, yaw: PSP.yaw, tops: t3Tops().map(t3Top), tr: t3Live(T, road), gate: T && T.gate ? { open: T.gate.open, f: clamp(T.gate.hp / T.gate.max, 0, 1), flash: T.gate.flash } : null, noScreens: !!(T && (road || T.noBoss)), zAt: road ? (x, y) => { const d = deckUnder(T, x, y); return d && G.tops[0] && (G.tops[0].lvl || 0) > d.b ? d.h * FLOOR_Z : 0; } : null, particles: G.particles, waves: G.waves, decals: G.decals || [], cheer: ch && ch.t > 0 ? Math.min(1, ch.t) : 0,
     coreOn: hold.length > 0, coreCol: hold.length === 1 ? (hold[0].side === 0 ? '0,240,255' : '255,59,92') : '252,238,10', hit: G.hitStop > 0 && b ? { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, k: 1 } : null, inv: G.inv > 0, rgb: G.rgb > 0 ? Math.min(1, G.rgb / 0.16) : 0, focus,
-    board: [0, 1].map(i => ({ name: G.tops[i].build.c, img: PORTRAITS[G.tops[i].build.c], tag: T ? (i ? 'BOSS' : 'YOU') : null, score: T ? '' : G.score ? G.score[i] : 0 })) }); }
+    board: [0, 1].map(i => ({ name: G.tops[i].build.c, img: PORTRAITS[G.tops[i].build.c], live: liveOf(G.tops[i].build.c), ln: (LIVE[G.tops[i].build.c] || {}).n | 0, tag: T ? (i ? 'BOSS' : 'YOU') : null, score: T ? '' : G.score ? G.score[i] : 0 })) }); }
 
 let menuClean = false;
 function render() {
@@ -8042,7 +8063,7 @@ showTitle();
     BOOT.ms = Math.round(Math.max(0, ...Object.values(BOOT.log))); BOOT.done = true; SFX.preload(); if (!skip) { el.classList.add('out'); setTimeout(() => el.remove(), 400); }
     const Q = BOOT.q.sort((a, b) => a[0] - b[0]), next = () => { const q = Q.shift(); if (!q) return; imgReady(q[1]).then(next); q[1].src = q[2]; }; for (let i = 0; i < 5; i++) next();
     if ('serviceWorker' in navigator && location.protocol === 'https:') setTimeout(() => navigator.serviceWorker.register('sw.js').catch(() => {}), 1500); }; step(); }
-setTimeout(unifyPortraits, 300);
+setTimeout(unifyPortraits, 300); liveStart();
 })();
 </script>
 </body>
