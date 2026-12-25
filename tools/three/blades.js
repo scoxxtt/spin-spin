@@ -27,8 +27,10 @@ const SETS = {
   emp: ['#3d7bff', [['bolt', 0, 0.21, 1], ['bolt', 0.23, 0.14, 0.7], ['bolt', 0.39, 0.19, 0.9], ['bolt', 0.6, 0.13, 0.64], ['bolt', 0.75, 0.2, 0.96]]],
 };
 // -> { body (vertex colours), edge (glowing line), ink source }
-export function blades(id, r0 = 1.2, r1 = 1.42, r2 = 2.62) {
-  const [col, set] = SETS[id] || SETS.vibrosword, C = new THREE.Color(col), DK = new THREE.Color('#2b3650'), GM = new THREE.Color('#46556f'), ST = new THREE.Color('#e8f1fa'), SD = new THREE.Color('#93a5bb'), UN = new THREE.Color('#141a26'), P = [], K = [], E = [];
+// plain sets, one per faction, for pages that show a character without a weapon
+Object.assign(SETS, { _iron: ['#ff2a55', [['ram', 0, 0.22, 0.9], ['ram', 0.26, 0.15, 0.7], ['ram', 0.45, 0.22, 0.84], ['ram', 0.72, 0.2, 0.76]]], _wild: ['#59f2a1', [['claw', 0, 0.24, 0.95], ['claw', 0.27, 0.18, 0.74], ['claw', 0.48, 0.23, 0.9], ['claw', 0.75, 0.2, 0.8]]], _hack: ['#00f0ff', [['step', 0, 0.3, 0.92], ['bolt', 0.34, 0.14, 0.7], ['step', 0.51, 0.28, 0.84], ['bolt', 0.83, 0.13, 0.66]]], _philo: ['#b066ff', [['moon', 0, 0.42, 0.95], ['moon', 0.5, 0.42, 0.82]]] });
+export function blades(id, r0 = 1.2, r1 = 1.42, r2 = 2.62, tone) {
+  const [col0, set] = SETS[id] || SETS.vibrosword, col = tone || col0, C = new THREE.Color(col), DK = new THREE.Color('#2b3650'), GM = new THREE.Color('#46556f'), ST = new THREE.Color('#e8f1fa'), SD = new THREE.Color('#93a5bb'), UN = new THREE.Color('#141a26'), P = [], K = [], E = [];
   const tri = (a, b, c, k, L = P) => { L.push(...a, ...b, ...c); if (k) for (let i = 0; i < 3; i++) K.push(k.r, k.g, k.b); }, quad = (a, b, c, d, k, L) => { tri(a, b, c, k, L); tri(a, c, d, k, L); };
   set.forEach(([name, a0, len, size]) => { const o = OUT[name], secs = o.map(([t, r]) => { const R = r1 + (r2 - r1) * r * size, th = q => -(a0 + t * len) * TAU - 0.42 * Math.max(0, q - r1) / (r2 - r1), y = 1.0 + 0.1 * r * size; // tips lag behind the root: a swept blade
       const p = (q, h) => { const a = th(q); return [Math.cos(a) * q, h, Math.sin(a) * q]; }, m = r0 + (R - r0) * 0.5, b = r0 + (R - r0) * 0.8; return [p(r0, y + 0.16), p(m, y + 0.2 + 0.12 * r), p(b, y + 0.13), p(R, y - 0.03), p(b, y - 0.15), p(r0, y - 0.2)]; });
