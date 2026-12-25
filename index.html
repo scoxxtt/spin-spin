@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>SPIN! SPIN! v0.75.4</title>
+<title>SPIN! SPIN! v0.75.5</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#05050a"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SPIN! SPIN!">
 <style>@font-face{font-family:Rajdhani;src:url(art/fonts/rajdhani5.woff2) format("woff2");font-weight:500;font-display:swap}@font-face{font-family:Rajdhani;src:url(art/fonts/rajdhani7.woff2) format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Russo One";src:url(art/fonts/russo.woff2) format("woff2");font-display:swap}</style>
 <style>
@@ -760,7 +760,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 .cxT{border-style:solid !important;border-width:.4em .4em .6em !important;border-image:url(art/ui/cardframe_0.webp) 50 50 76 50 fill stretch !important;background:none !important;padding:0 !important}
 .cxT.no{filter:grayscale(1) brightness(.55)}
 .cxC{position:absolute;left:-6%;top:-.1em;width:112%;aspect-ratio:1;opacity:0;pointer-events:none;transition:opacity .25s;filter:drop-shadow(0 .3em .2em rgba(0,0,0,.6))}.cxT.on .cxC{opacity:1}.cxT.on>img{opacity:.22}
-.cx_c .cxT.on>img,.cx_b .cxT.on>img{opacity:1}.cx_c .cxC,.cx_b .cxC{left:auto;right:-7%;top:0;width:56%;margin-top:47%;z-index:1}.cxT.on .cxI{position:relative;z-index:1}.cxT.on .cxI .ico{position:absolute;right:0;bottom:0;width:42%;height:42%;filter:drop-shadow(0 0 2px #05060a)}
+.cx_c .cxT.on>img,.cx_b .cxT.on>img{opacity:1}.cx_c .cxC,.cx_b .cxC{left:auto;right:-7%;top:0;width:56%;margin-top:47%;z-index:1}.cx_a .cxC{display:none}.cx_w .cxC{left:auto;right:-7%;top:0;width:52%;margin-top:50%;z-index:1}
 /* ===== v0.56 program-drawn art pass ===== */
 #menuBg{position:fixed;inset:0;display:none;pointer-events:none;overflow:hidden;background:#080420}
 #menuBg.city,#menuBg.lobby,#menuBg.garage{display:block}
@@ -863,6 +863,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 /* lobby showroom */
 #home.screen{padding-bottom:2.1em !important}
 #home.d3 .hmBg,#home.d3 .hmPicW,#home.d3 .hmTopV,#home.d3 .hmHero::after{display:none}
+body.w3 #home .hmBg,body.w3 #home .hmPicW,body.w3 #home .hmTopV,body.w3 #home .hmHero::after,body.w3 #home .hmLogoImg,body.w3 #fsStage canvas{visibility:hidden}
 #home.d3 .hmHero{touch-action:none;cursor:grab}
 #home.d3 .hmName{left:.2em !important;top:.4em !important}#home.d3 .hmTeam{left:.1em !important;bottom:.2em !important}
 @media (prefers-reduced-motion:reduce){.screen.enter,#lvPop.show .in,#cxPop.show .in,.pop9.show .in{animation:none}.lean{transform:none !important}}
@@ -914,6 +915,9 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 .mergeBtn{text-shadow:0 .07em 0 #ffb3c4,0 .14em 0 #7d0f27;border-width:1.5px !important;box-shadow:0 .18em 0 #8f1030,0 .28em 0 #05060a,0 0 .7em rgba(255,42,85,.7) !important}
 .qBtn:not(:disabled),.tog.on,.snum{text-shadow:0 .055em 0 rgba(255,255,255,.75)}.qBtn:disabled,.tog:not(.on){text-shadow:0 .07em 0 #1b2136,0 .14em 0 #05060a}
 .slot .chip.w,.slot .chip.a,.slot .chip.c:not(.cp){text-shadow:0 .05em 0 rgba(255,255,255,.45)}.pArrow,.lvPgBtn,.bossTag,.gInfo{text-shadow:0 .07em 0 rgba(0,0,0,.55)}
+.suT{text-shadow:none !important;font-family:Rajdhani,SpinTC,"Noto Sans TC",sans-serif;font-size:2.7em !important;line-height:1.35;overflow:visible}.suN,.rkHd,.coinGot,.fsc{font-family:Rajdhani,SpinTC,"Noto Sans TC",sans-serif;font-weight:900 !important;text-shadow:0 .06em 0 #5a63a8,0 .12em 0 #2e2a80,0 .19em 0 #05060a;text-shadow:0 .06em 0 color-mix(in srgb,currentColor 62%,#1a0a50),0 .12em 0 color-mix(in srgb,currentColor 34%,#12083a),0 .19em 0 #05060a,.06em .06em 0 #05060a,-.05em .04em 0 #05060a}
+.suN{font-size:1.3em !important}.suS i.on{text-shadow:0 .05em 0 #b84a90,0 .1em 0 #6d124c,0 .17em 0 #05060a}
+.tipBubble{clip-path:none !important;border-radius:.35em;font-family:Rajdhani,SpinTC,"Noto Sans TC",sans-serif;font-weight:900 !important;background:linear-gradient(#fff36b,#fcee0a) !important;text-shadow:0 .055em 0 rgba(255,255,255,.75);box-shadow:inset 0 .1em 0 rgba(255,255,255,.75),0 .2em 0 #a88c00,0 .34em 0 #3d2e00,0 .6em .5em rgba(3,2,14,.7) !important}
 #cxPop .big3{width:78%;aspect-ratio:1;display:block;margin:-.4em auto -.2em;touch-action:none;cursor:grab}
 @media (prefers-reduced-motion:reduce){.t3d,.t3d::after{animation:none}}
 </style>
@@ -1204,6 +1208,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
  v0.75.2 loading bar on the title (start only when everything needed is in), later pictures wait in line, updates fetch changed files only; BOSS comic page removed; countdown / POW / BOSS BATTLE comic words are solid letters with a burst (word3d.js); blades, bodies, shields, horns are curved surfaces; fonts, portraits and icon sheets are own files; tools/loadtest.js measures the load
  v0.75.3 every character picture is the portrait with depth (liveOf / liveSwap: pages, cards, battle HUD, arena boards), codex cells show the character first; berserker, guardian and hunter pictures back to the crop their depth, face box and BOSS version were made for
  v0.75.4 pictures that fail on a phone connection are fetched again, the loading bar waits for them and covers every picture of the lobby pages, the offline copy is made last, lost graphics contexts recover; small buttons, list titles and numbers got solid letters
+ v0.75.5 the old flat tops, logo and crate no longer flash while the 3D is being prepared; pop-up words (rank up, toasts, crate, BOSS intro, combo) are solid letters; weapon and armour pictures lean with depth like the characters
  v0.75.1 weapon, gun and glitch sounds in place of the chiming ones, each weapon has its own hit; EX console HUD; title never shows the old flat lettering
  v0.75.0 portraits with depth (js/card3d.js), every EX / chip / BOSS aura as solid pieces (tools/three/fx3.js), 3D result words, 3D weather, flat cel look, recorded sound effects, rendered synthwave soundtrack (tools/music)
  v0.74.0 solid moving logo (logo3d.js), heavy cut lettering and thicker buttons, deep background with a hand-held camera, codex and comics show the battle tops
@@ -1232,7 +1237,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 */
 (() => {
 'use strict';
-const GAME_VERSION = 'v0.75.4';
+const GAME_VERSION = 'v0.75.5';
 document.getElementById('verFoot').textContent = `SPIN! SPIN! ${GAME_VERSION}`; document.title = `SPIN! SPIN! ${GAME_VERSION}`; // tab title always follows the version
 // hidden GM panel: tap the version text 7 times within 3 seconds
 (() => {
@@ -1377,12 +1382,12 @@ const iconIdx = (k, id) => Object.keys(k === 'w' ? WEAPONS : ARMORS).indexOf(id)
 // HTML: a small sprite icon for a weapon (k='w') or armor (k='a')
 function iconHTML(k, id, cls) {
   const n = iconIdx(k, id); if (n < 0) return '';
-  return `<i class="ico ${cls || ''}" style="background-image:url(${ICON_SRC[k]});background-position:${(n % 4) * 100 / 3}% ${Math.floor(n / 4) * 50}%"></i>`;
+  return `<i class="ico ${cls || ''}" data-i3="${k}_${id}" style="background-image:url(${ICON_SRC[k]});background-position:${(n % 4) * 100 / 3}% ${Math.floor(n / 4) * 50}%"></i>`;
 }
 // canvas: draw the icon into a square
 function drawIcon(g, k, id, x, y, sz) {
   const n = iconIdx(k, id), im = ICONS[k]; if (n < 0 || !im.complete || !im.naturalWidth) return false;
-  g.drawImage(im, (n % 4) * 128, Math.floor(n / 4) * 128, 128, 128, x, y, sz, sz); return true;
+  const L = liveOf(k + '_' + id); if (L) g.drawImage(L, x, y, sz, sz); else g.drawImage(im, (n % 4) * 128, Math.floor(n / 4) * 128, 128, 128, x, y, sz, sz); return true;
 }
 function counterMult(att, def) {
   const f = FAMILY[att.s.w.fam], c = def.s.a.cls;
@@ -1534,21 +1539,25 @@ async function unifyPortraits() { const ids = Object.keys(PORTRAIT_SRC).filter(k
 // on any page is swapped for a canvas that shows the same live picture. Only what is on screen is redrawn, about 15 times a second, a few per frame.
 const SRC_ID = new Map(Object.keys(PORTRAIT_SRC).map(k => [PORTRAIT_SRC[k], k])), LIVE = {}, LIVE_EL = new Set();
 const live3 = () => SETTINGS.v3d && window.CARD3D && !CARD3D.dead;
-function liveOf(c, big) { if (!live3() || !CLASSES[c]) return null; const L = LIVE[c] || (LIVE[c] = { cv: null, at: 0, used: 0, big: 0, ph: (Object.keys(LIVE).length * 2.4) % 6.283, n: 0 }), now = performance.now(); L.used = now; if (big) L.big = now; return L.cv; }
-function liveDraw(c, L, now) { const N = now - L.big < 2000 ? 512 : 256, t = now / 1000, yaw = CARD3D.sway(t + L.ph) + PX.x * 0.12, pit = CARD3D.nod(t + L.ph), b = baseCls(c), q = CARD3D.draw({ key: c, base: b, img: PORTRAITS[c], yaw, pit, bleed: 1, size: N }); L.at = now; if (!q) return false;
+// v0.75.5 weapons and armours use the same machine: id 'w_railgun' / 'a_hover', the picture is cut from the icon sheet
+const ICON_PIC = {}, isIco = c => /^[wa]_/.test(c) && !!(c[0] === 'w' ? WEAPONS : ARMORS)[c.slice(2)];
+function iconPic(c) { let q = ICON_PIC[c]; if (q) return q; const k = c[0], im = ICONS[k], n = iconIdx(k, c.slice(2)); if (n < 0 || !im.complete || !im.naturalWidth) return null; q = document.createElement('canvas'); q.width = q.height = 256; const g = q.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(im, (n % 4) * 128 + 0.5, Math.floor(n / 4) * 128 + 0.5, 127, 127, 0, 0, 256, 256); q.complete = true; q.naturalWidth = 256; return ICON_PIC[c] = q; }
+const livePic = c => isIco(c) ? iconPic(c) : portraitOk(c) ? PORTRAITS[c] : null;
+function liveOf(c, big) { if (!live3() || !(CLASSES[c] || isIco(c))) return null; const L = LIVE[c] || (LIVE[c] = { cv: null, at: 0, used: 0, big: 0, ph: (Object.keys(LIVE).length * 2.4) % 6.283, n: 0 }), now = performance.now(); L.used = now; if (big) L.big = now; return L.cv; }
+function liveDraw(c, L, now) { const N = now - L.big < 2000 ? 512 : 256, t = now / 1000, yaw = CARD3D.sway(t + L.ph) + PX.x * 0.12, pit = CARD3D.nod(t + L.ph), b = isIco(c) ? c : baseCls(c), q = CARD3D.draw({ key: c, base: b, img: livePic(c), yaw, pit, bleed: 1, size: N }); L.at = now; if (!q) return false;
   if (!L.cv || L.cv.width !== N) { L.cv = document.createElement('canvas'); L.cv.width = L.cv.height = N; } const g = L.cv.getContext('2d'); g.drawImage(q, 0, CARD3D.SIZE - N, N, N, 0, 0, N, N); L.n++;
-  if (CLASSES[c].eyes) { const E = CLASSES[c].eyes.map(e => CARD3D.at(b, e[0], e[1], yaw, pit)), u = N / 256; let i = 0, j = 0; eyeGlow(g, c, () => E[i++][0] * u, () => E[j++][1] * u, u); } return true; }
+  if (CLASSES[c] && CLASSES[c].eyes) { const E = CLASSES[c].eyes.map(e => CARD3D.at(b, e[0], e[1], yaw, pit)), u = N / 256; let i = 0, j = 0; eyeGlow(g, c, () => E[i++][0] * u, () => E[j++][1] * u, u); } return true; }
 function liveTick() { requestAnimationFrame(liveTick); if (!live3()) return; const now = performance.now(), fight = T3.on, gap = fight ? 80 : 60;
   for (const e of LIVE_EL) if (!e.isConnected) { if (now - e.born > 3000) { liveIO.unobserve(e); LIVE_EL.delete(e); } } else if (e.vis) liveOf(e.pid, e.width > 256);
-  let n = 0, fresh = 0; for (const [c, L] of Object.entries(LIVE).filter(([, L]) => now - L.used < 300 && now - L.at > gap).sort((a, b) => a[1].at - b[1].at)) { if (n >= (fight ? 2 : 5) || performance.now() - now > 5) break; if (!portraitOk(c)) continue; if (!CARD3D.has(c) && fresh++) continue; if (liveDraw(c, L, now)) n++; }
+  let n = 0, fresh = 0; for (const [c, L] of Object.entries(LIVE).filter(([, L]) => now - L.used < 300 && now - L.at > gap).sort((a, b) => a[1].at - b[1].at)) { if (n >= (fight ? 2 : 5) || performance.now() - now > 5) break; if (!livePic(c)) continue; if (!CARD3D.has(c) && fresh++) continue; if (liveDraw(c, L, now)) n++; }
   for (const e of LIVE_EL) { const L = LIVE[e.pid]; if (!e.vis || !L || !L.cv || e.n === L.n) continue; e.n = L.n; e.getContext('2d').drawImage(L.cv, 0, 0, e.width, e.width); } }
 const liveIO = window.IntersectionObserver ? new IntersectionObserver(q => { for (const e of q) e.target.vis = e.isIntersecting; }) : { observe(e) { e.vis = true; }, unobserve() {} };
-function liveSwap(im) { const c = SRC_ID.get(im.getAttribute('src')); if (!c || im.classList.contains('big') || im.classList.contains('dragGhost') || !live3()) return; const e = document.createElement('canvas'), w = im.clientWidth * (devicePixelRatio || 1); for (const a of im.attributes) if (!['src', 'alt', 'draggable'].includes(a.name)) e.setAttribute(a.name, a.value); e.classList.add('p3'); e.pid = c; e.born = performance.now(); e.n = -1; e.vis = false; e.width = e.height = w > 340 ? 512 : 256;
-  const put = () => { if (e.n < 0) e.getContext('2d').drawImage((LIVE[c] && LIVE[c].cv) || PORTRAITS[c], 0, 0, e.width, e.width); }; if (portraitOk(c)) put(); else if (PORTRAITS[c]) PORTRAITS[c].addEventListener('load', put, { once: true }); im.replaceWith(e); LIVE_EL.add(e); liveIO.observe(e); }
+function liveSwap(im) { const c = im.dataset.i3 || SRC_ID.get(im.getAttribute('src')); if (!c || im.classList.contains('big') || im.classList.contains('dragGhost') || !live3()) return; const e = document.createElement('canvas'), w = im.clientWidth * (devicePixelRatio || 1); for (const a of im.attributes) if (!['src', 'alt', 'draggable', im.dataset.i3 ? 'style' : ''].includes(a.name)) e.setAttribute(a.name, a.value); e.classList.add('p3'); e.pid = c; e.born = performance.now(); e.n = -1; e.vis = false; e.width = e.height = w > 340 ? 512 : 256;
+  const put = () => { if (e.n < 0) { const q = (LIVE[c] && LIVE[c].cv) || livePic(c); if (q) e.getContext('2d').drawImage(q, 0, 0, e.width, e.width); } }; if (livePic(c)) put(); else if (im.dataset.i3) ICONS[c[0]].addEventListener('load', put, { once: true }); else if (PORTRAITS[c]) PORTRAITS[c].addEventListener('load', put, { once: true }); im.replaceWith(e); LIVE_EL.add(e); liveIO.observe(e); }
 function liveStart() { // page styles written for img also have to reach the canvases that take their place
   const walk = R => { for (let i = R.cssRules.length - 1; i >= 0; i--) { const r = R.cssRules[i]; if (r.selectorText === undefined) { if (r.cssRules) walk(r); continue; } const S = r.selectorText.split(',').filter(x => /(^|[\s>+~(])img(?![\w-])/.test(x)).map(x => x.replace(/(^|[\s>+~(])img(?![\w-])/g, '$1canvas.p3')); if (S.length) try { R.insertRule(S.join(',') + '{' + r.style.cssText + '}', i + 1); } catch (_) {} } };
   for (const q of document.styleSheets) try { walk(q); } catch (_) {}
-  const scan = n => { if (n.nodeType !== 1) return; if (n.tagName === 'IMG') liveSwap(n); else if (n.firstElementChild) n.querySelectorAll('img').forEach(liveSwap); };
+  const scan = n => { if (n.nodeType !== 1) return; if (n.tagName === 'IMG' || (n.dataset && n.dataset.i3 && n.tagName === 'I')) liveSwap(n); else if (n.firstElementChild) n.querySelectorAll('img,i[data-i3]').forEach(liveSwap); };
   new MutationObserver(q => { for (const m of q) m.addedNodes.forEach(scan); }).observe(document.body, { childList: true, subtree: true }); scan(document.body); liveTick(); }
 function drawPortrait(g, c, x, y, w, h) {
   if (!portraitOk(c)) return false;
@@ -2231,7 +2240,7 @@ function growAll() {
   if (rankTargets().length) return showRankAll(n);
   if (!n) { toast('目前沒有可以升星或升階的零件'); return; }
   SFX.init(); const d = document.createElement('div'); d.className = 'starUp';
-  d.innerHTML = `<div class="suIn" style="--rc:#fcee0a"><div class="suT">一鍵培養！</div><div class="suN">升星 ×${n}</div><div class="suS">${[0, 1, 2].map(i => `<i class="on" style="animation-delay:${0.1 + i * 0.12}s">★</i>`).join('')}</div></div>`;
+  d.innerHTML = `<div class="suIn" style="--rc:#fcee0a"><div class="suT"><span class="t3d" data-t="一鍵培養！">一鍵培養！</span></div><div class="suN">升星 ×${n}</div><div class="suS">${[0, 1, 2].map(i => `<i class="on" style="animation-delay:${0.1 + i * 0.12}s">★</i>`).join('')}</div></div>`;
   document.body.appendChild(d); SFX.reveal(); SFX.ex(); if (navigator.vibrate) navigator.vibrate([20, 40, 30]); const bye = () => { d.classList.add('out'); setTimeout(() => d.remove(), 300); }; d.onclick = bye; setTimeout(bye, 1600);
 }
 function mergeAll() {
@@ -2248,7 +2257,7 @@ function mergeAll() {
   tiles.forEach((t, i) => setTimeout(() => { t.classList.add('starPop'); t.insertAdjacentHTML('beforeend', '<b class="upFx">★UP</b>'); SFX.attach(); }, i * 110));
   setTimeout(() => {
     const d = document.createElement('div'); d.className = 'starUp';
-    d.innerHTML = `<div class="suIn" style="--rc:#fcee0a"><div class="suT">一鍵合成！</div><div class="suN">升星 ×${n}</div><div class="suS">${[0, 1, 2].map(i => `<i class="on" style="animation-delay:${0.1 + i * 0.12}s">★</i>`).join('')}</div></div>`;
+    d.innerHTML = `<div class="suIn" style="--rc:#fcee0a"><div class="suT"><span class="t3d" data-t="一鍵合成！">一鍵合成！</span></div><div class="suN">升星 ×${n}</div><div class="suS">${[0, 1, 2].map(i => `<i class="on" style="animation-delay:${0.1 + i * 0.12}s">★</i>`).join('')}</div></div>`;
     document.body.appendChild(d); SFX.reveal(); SFX.ex(); if (navigator.vibrate) navigator.vibrate([20, 40, 30, 40, 60]);
     const bye = () => { d.classList.add('out'); setTimeout(() => d.remove(), 300); }; d.onclick = bye; setTimeout(bye, 1600);
   }, Math.min(1200, tiles.length * 110 + 250));
@@ -2260,7 +2269,7 @@ function toast(msg) {
 function starUpFx(k, id, rank) {
   const e = INV[k][id], bid = baseOf(k, id), P = KIND[k][bid], d = document.createElement('div'); d.className = 'starUp';
   const pic = k === 'c' ? `<img src="${PORTRAIT_SRC[bid]}">` : iconHTML(k, bid, 'xl');
-  d.innerHTML = `<div class="suIn" style="--rc:${RARITY[e.r].col}">${pic}<div class="suT">${rank ? `升階！${RARITY[e.r].n}卡` : '升星！'}</div><div class="suN">${P.name}</div>
+  d.innerHTML = `<div class="suIn" style="--rc:${RARITY[e.r].col}">${pic}<div class="suT">${(t => `<span class="t3d" data-t="${t}">${t}</span>`)(rank ? `升階！${RARITY[e.r].n}卡` : '升星！')}</div><div class="suN">${P.name}</div>
     <div class="suS">${[0, 1, 2].map(i => `<i style="animation-delay:${0.25 + i * 0.15}s" class="${i < e.s ? 'on' : ''}">★</i>`).join('')}</div></div>`;
   document.body.appendChild(d); SFX.init(); SFX.reveal(); SFX.ex(); if (navigator.vibrate) navigator.vibrate([20, 40, 30]);
   const bye = () => { d.classList.add('out'); setTimeout(() => d.remove(), 300); }; d.onclick = bye; setTimeout(bye, 1800);
@@ -2390,7 +2399,7 @@ function drawTopView(dt) {
   const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W2, H2);
   if (TV.auto && !TV.pts.size) TV.ang += dt * (TV.d3 ? 0.7 : 1.2);
   if (SETTINGS.v3d && !T3.state) t3Load(); if (SETTINGS.v3d && T3.state === 2) t3Init();
-  const d3 = SETTINGS.v3d && T3.state === 3 && portraitOk(TV.b.c); if (d3 !== TV.d3) { TV.d3 = d3; document.getElementById('topView').classList.toggle('v3', d3); return; } // v0.63: the same 3D model as in battle
+  const d3 = SETTINGS.v3d && T3.state === 3 && portraitOk(TV.b.c); if (d3 !== TV.d3) { TV.d3 = d3; document.getElementById('topView').classList.toggle('v3', d3); return; } if (!d3 && wait3()) return; // v0.63: the same 3D model as in battle
   if (d3) { const b = TV.b, id = baseCls(b.c); if (SPIN3D.view({ w: W2, h: H2, dpr, ang: TV.ang, tilt: TV.tilt, zoom: TV.zoom, mode: TV.mode, time: performance.now() / 1000, top: { key: b.c + b.w + b.a, side: 0, c: id, boss: b.c !== id, w: b.w, color: CLASSES[b.c].color, glow: ARMORS[b.a].color, img: PORTRAITS[b.c], face: FACE[b.c] || FACE[id] || [128, 100, 74] } })) { g.drawImage(s3Cv, 0, 0, W2, H2); return; } }
   const k = TV.tilt, R = Math.min(W2, H2) * 0.42 * TV.zoom, sc = R / 50, s2 = Math.sqrt(Math.max(0, 1 - k * k)), th = Math.min(18, 8 * s2 / k);
   const fl = g.createRadialGradient(W2 / 2, H2 * 0.56, 10, W2 / 2, H2 * 0.56, R * 1.6); fl.addColorStop(0, 'rgba(0,240,255,.16)'); fl.addColorStop(1, 'rgba(0,240,255,0)'); g.fillStyle = fl; g.fillRect(0, 0, W2, H2);
@@ -2414,6 +2423,7 @@ function drawPreviews(dt) {
   previews = previews.filter(p => p.g.canvas.isConnected); const vis = previews.filter(p => p.g.canvas.offsetParent);
   if (vis.length && SETTINGS.v3d && !LB.k && !TV.on && !T3.on) { if (!T3.state) t3Load(); if (T3.state === 2) t3Init(); // v0.68: the small tops are the battle models too
     if (T3.state === 3 && SPIN3D.minis && vis.every(p => portraitOk(p.b.c))) { const L = vis.slice(0, 5), cell = 360; if (SPIN3D.minis(L.map(p => ({ top: topOf3(p.b), mode: p.mode, ang: previewAng * 0.55 })), cell)) { L.forEach((p, i) => { p.g.setTransform(1, 0, 0, 1, 0, 0); p.g.clearRect(0, 0, p.size, p.size); p.g.imageSmoothingQuality = 'high'; p.g.drawImage(s3Cv, i * cell, 0, cell, cell, 0, 0, p.size, p.size); }); return; } } }
+  if (wait3()) return; // keep the last 3D picture, or stay empty for a moment
   for (const p of previews) {
     const z = p.size / 2;
     p.g.setTransform(1, 0, 0, 1, 0, 0); p.g.clearRect(0, 0, p.size, p.size);
@@ -2512,7 +2522,7 @@ function showRankAll(starred) {
       list.forEach((t, i) => { if (chosen[i] && fin[i].ok && INV[t.k][t.key] && rankUp(t.k, t.key, fin[i].picks)) done++; });
       infoPop.classList.remove('show'); if (!done) return; save(); renderTeam(); SFX.init(); SFX.reveal(); SFX.ex();
       const d = document.createElement('div'); d.className = 'starUp';
-      d.innerHTML = `<div class="suIn" style="--rc:#ff8fdc"><div class="suT">一鍵升階！</div><div class="suN">升階 ×${done}</div><div class="suS"><i class="on">★</i></div></div>`;
+      d.innerHTML = `<div class="suIn" style="--rc:#ff8fdc"><div class="suT"><span class="t3d" data-t="一鍵升階！">一鍵升階！</span></div><div class="suN">升階 ×${done}</div><div class="suS"><i class="on">★</i></div></div>`;
       document.body.appendChild(d); if (navigator.vibrate) navigator.vibrate([20, 40, 60]); const bye = () => { d.classList.add('out'); setTimeout(() => d.remove(), 300); }; d.onclick = bye; setTimeout(bye, 1600); };
   };
   draw(); infoPop.classList.add('show'); SFX.init(); SFX.flip();
@@ -3224,7 +3234,7 @@ function drawPack(dt) {
   if (PK.st === 'idle') return;
   PK.t += dt; const time = performance.now() / 1000;
   const g = pg; g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, PW, PH);
-  const d3 = screens.gacha.classList.contains('d3'); // the crate itself is on the 3D stage behind this canvas
+  const d3 = screens.gacha.classList.contains('d3') || wait3(); // the crate itself is on the 3D stage behind this canvas
   let veil = '';
   // light rays behind everything
   if (!d3) {
@@ -3237,8 +3247,8 @@ function drawPack(dt) {
   g.restore();
   }
   g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.font = 'italic 900 34px Rajdhani, SpinTC, sans-serif'; g.lineJoin = 'round'; g.lineWidth = 7; g.strokeStyle = '#05060a'; g.strokeText(PK.title, PW / 2 + 3, 73); g.strokeText(PK.title, PW / 2, 70); g.fillStyle = '#05060a'; g.fillText(PK.title, PW / 2 + 3, 73); g.fillStyle = '#fff'; g.fillText(PK.title, PW / 2, 70);
-  const prompt = (txt) => { g.globalAlpha = 0.65 + 0.35 * Math.sin(time * 5); g.fillStyle = '#fcee0a'; g.font = '900 21px Rajdhani, SpinTC, sans-serif'; g.lineJoin = 'round'; g.lineWidth = 6; g.strokeStyle = '#05060a'; g.strokeText(txt, PW / 2, 700); g.fillText(txt, PW / 2, 700); g.globalAlpha = 1; };
+  g.font = 'italic 900 34px Rajdhani, SpinTC, sans-serif'; g.lineJoin = 'round'; g.lineWidth = 7; g.strokeStyle = '#05060a'; solidText(g, PK.title, PW / 2, 70, 34, '#ffffff', '#5a63a8');
+  const prompt = (txt) => { g.globalAlpha = 0.65 + 0.35 * Math.sin(time * 5); g.fillStyle = '#fcee0a'; g.font = '900 21px Rajdhani, SpinTC, sans-serif'; g.lineJoin = 'round'; g.lineWidth = 6; g.strokeStyle = '#05060a'; solidText(g, txt, PW / 2, 700, 21, '#fcee0a', '#8f7800'); g.globalAlpha = 1; };
   if (PK.st === 'drop' || PK.st === 'pack') {
     let cy = 410;
     if (PK.st === 'drop') { const k = Math.min(1, PK.t / 0.7); cy = -300 + (410 + 300) * easeBack(k); if (k >= 1) { PK.st = 'pack'; PK.t = 0; } }
@@ -3251,7 +3261,7 @@ function drawPack(dt) {
       if (T2 > 0.45 && !PK.tz1) { PK.tz1 = 1; PK.flash = 0.45; PK.flashCol = '176,102,255'; SFX.ex(); if (navigator.vibrate) navigator.vibrate(30); }
       if (T2 > 1 && PK.best >= 2 && !PK.tz2) { PK.tz2 = 1; PK.flash = 0.8; PK.flashCol = PK.best >= 3 ? '252,238,10' : '255,42,85'; SFX.burst(); if (navigator.vibrate) navigator.vibrate([40, 50, 70]); }
       const tt = PK.teaseC >= 3 ? 'LEGEND!!!' : PK.teaseC === 2 ? 'SUPER RARE!!' : PK.teaseC === 1 ? 'RARE!' : '...!?', z = 1 + 0.15 * Math.sin(T2 * 18);
-      g.save(); g.translate(PW / 2, 210); g.rotate(-0.08); g.scale(z, z); g.font = 'italic 900 52px Rajdhani, SpinTC, sans-serif'; g.lineWidth = 10; g.strokeStyle = '#05060a'; g.strokeText(tt, 0, 0); g.fillStyle = PK.teaseC ? RARITY[PK.teaseC].col : '#fff'; g.fillText(tt, 0, 0); g.restore();
+      g.save(); g.translate(PW / 2, 210); g.rotate(-0.08); g.scale(z, z); g.font = 'italic 900 52px Rajdhani, SpinTC, sans-serif'; g.lineWidth = 10; g.strokeStyle = '#05060a'; { const c = PK.teaseC ? RARITY[PK.teaseC].col : '#ffffff'; solidText(g, tt, 0, 0, 52, c, sideOf(c)); } g.restore();
       if (T2 > (PK.best >= 2 ? 1.7 : 1.2)) { PK.tease = 0; PK.tz1 = PK.tz2 = 0; PK.st = 'burst'; PK.t = 0; SFX.burst(); SFX.ex(); SFX.rev(0.6, 80, 220, 0.12); packFx(PW / 2, 330, 70, null, 620); } }
     else if (PK.st === 'pack') prompt(`點擊解開鎖扣！（還有 ${3 - PK.taps} 個）`);
   } else if (PK.st === 'burst') {
@@ -3302,14 +3312,14 @@ function drawPack(dt) {
     if (PK.st === 'done') { const sl = cardSlot(PK.cards.length - 1, PK.cards.length), y2 = sl.y + sl.h / 2 + 30; // haul summary
       if (!PK.sum) { const t = { new: 0, mat: 0, star: 0, shard: 0 }; for (const c of PK.cards) for (const k of 'cwa') { const r = c.b.res && c.b.res[k]; if (r === 'new') t.new++; else if (r === 'star' || r === 'up') t.star++; else if (r === 'shard') t.shard++; else if (r) t.mat++; } PK.sum = t; }
       const S = PK.sum, parts = [S.new && `新零件 ×${S.new}`, S.star && `升星 ×${S.star}`, S.mat && `升星素材 ×${S.mat}`, S.shard && `萬能卡 ×${S.shard}`].filter(Boolean);
-      g.font = '900 19px Rajdhani, SpinTC, sans-serif'; g.lineJoin = 'round'; g.lineWidth = 5; g.strokeStyle = '#05060a'; const tx = parts.join('　'); g.strokeText(tx, PW / 2, y2); g.fillStyle = '#fcee0a'; g.fillText(tx, PW / 2, y2);
+      g.font = '900 19px Rajdhani, SpinTC, sans-serif'; g.lineJoin = 'round'; g.lineWidth = 5; g.strokeStyle = '#05060a'; const tx = parts.join('　'); solidText(g, tx, PW / 2, y2, 19, '#fcee0a', '#8f7800');
       g.fillStyle = 'rgba(255,255,255,.65)'; g.font = '14px Rajdhani, sans-serif'; g.fillText('點卡片看零件詳情・零件已放進零件庫', PW / 2, y2 + 26); }
     if (PK.spot) { const sp = PK.spot; sp.t += dt; const c = PK.cards[sp.i], a = Math.min(1, sp.t / 0.25) * Math.min(1, Math.max(0, (2.2 - sp.t) / 0.3)), z = easeBack(Math.min(1, sp.t / 0.35));
       veil = `rgba(5,6,12,${0.72 * a})`; g.save(); g.globalCompositeOperation = 'source-atop'; g.fillStyle = veil; g.fillRect(0, 0, PW, PH); g.restore();
       const tr = Math.max(c.b.r.c, c.b.r.w, c.b.r.a); g.save(); g.globalAlpha = a; g.translate(PW / 2, 400); g.rotate(time * 0.4);
       for (let i = 0; i < 18; i++) { g.fillStyle = i % 2 ? `${RARITY[tr].col}55` : 'rgba(255,255,255,.12)'; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 520, i * TAU / 18, (i + 0.5) * TAU / 18); g.closePath(); g.fill(); } g.restore();
       g.save(); g.globalAlpha = a; drawCard(g, c, { x: PW / 2, y: 400, w: 230 * z, h: 330 * z }, time, 1); { const q = SETTINGS.v3d ? card3(c.b.c, sp.t, { yaw: 0.3 * Math.sin(sp.t * 3.1) }) : null; if (q) { const w = 238 * z; g.drawImage(q, PW / 2 - w / 2, 400 - 92 * z - w / 2, w, w); } }
-      g.font = 'italic 900 46px Rajdhani, SpinTC, sans-serif'; g.lineWidth = 9; g.strokeStyle = '#05060a'; const tt = ['', 'RARE!', 'SUPER RARE!!', 'LEGEND!!!'][tr]; g.strokeText(tt, PW / 2, 175); g.fillStyle = RARITY[tr].col; g.fillText(tt, PW / 2, 175); g.restore();
+      g.font = 'italic 900 46px Rajdhani, SpinTC, sans-serif'; g.lineWidth = 9; g.strokeStyle = '#05060a'; const tt = ['', 'RARE!', 'SUPER RARE!!', 'LEGEND!!!'][tr]; solidText(g, tt, PW / 2, 175, 46, RARITY[tr].col, sideOf(RARITY[tr].col)); g.restore();
       if (sp.t > 2.2) PK.spot = null; }
   }
   if (PK.banner) {
@@ -3317,7 +3327,7 @@ function drawPack(dt) {
     g.save(); g.globalAlpha = a; g.translate(PW / 2 + (1 - sl2) * -PW, 150); g.rotate(-0.06);
     g.fillStyle = '#10101c'; g.fillRect(-PW, -38, PW * 2, 76); g.fillStyle = '#ffd75a'; g.fillRect(-PW, -32, PW * 2, 64);
     g.font = 'italic 900 34px Rajdhani, SpinTC, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.lineWidth = 8; g.strokeStyle = '#10101c'; g.strokeText(b.text, 0, 2); g.fillStyle = '#05060a'; g.fillText(b.text, 3, 4); g.fillStyle = '#ffffff'; g.fillText(b.text, 0, 2);
+    g.lineWidth = 8; g.strokeStyle = '#10101c'; solidText(g, b.text, 0, 0, 34, '#ffffff', '#5a63a8');
     g.restore(); b.t -= dt; if (b.t <= 0) PK.banner = null;
   }
   if ((PK.st === 'cards' || PK.st === 'done') && PK.shake > 0) { PK.shake -= dt; packCv.style.transform = `translate(${rnd(-8, 8) * PK.shake}px,${rnd(-5, 5) * PK.shake}px)`; } else if (packCv.style.transform) packCv.style.transform = '';
@@ -3336,8 +3346,10 @@ function drawPack(dt) {
 // ---------- how-to-play tutorial ----------
 const TA = { w: 'chainaxe', a: 'hover', c: 'assassin' }, TB = { w: 'grenade', a: 'exoskeleton', c: 'guardian' }, TC = { w: 'gatling', a: 'forcefield', c: 'mage' };
 // a top seen from 45 degrees (ground shadow, side drum, squashed face) for menus, tutorial and cards
+// v0.75.5 while the 3D model is on its way nothing is drawn in its place; the old flat top is only for devices without 3D (or when it has not come after 20 s)
+let w3At = 0; const wait3 = () => { if (!SETTINGS.v3d || T3.state < 0) return false; if (T3.state === 3) return true; const now = performance.now(); if (!w3At) w3At = now; return now - w3At < 20000; };
 function drawTop45(g, b, ang, spin) {
-  { const im = spinPic(b, ang); if (im) { g.drawImage(im, -54, -52, 108, 108); return; } }
+  { const im = spinPic(b, ang); if (im) { g.drawImage(im, -54, -52, 108, 108); return; } if (wait3()) return; }
   g.fillStyle = 'rgba(0,0,0,.45)'; g.beginPath(); g.ellipse(4, 20, 32, 11, 0, 0, TAU); g.fill();
   if (topSpr(b)) { g.fillStyle = '#c9d2dc'; g.beginPath(); g.ellipse(0, 17, 4.5, 3, 0, 0, TAU); g.fill(); g.strokeStyle = '#000'; g.lineWidth = 1.5; g.stroke(); g.save(); g.translate(0, 4); g.scale(1, 0.8); drawTop(g, b, ang, { spin: spin == null ? 1 : spin, thick: 9 }); g.restore(); return; }
   g.fillStyle = '#0b0e13'; g.beginPath(); g.ellipse(0, 7, 32, 25, 0, 0, TAU); g.fill(); g.strokeStyle = '#000'; g.lineWidth = 3; g.stroke();
@@ -3415,18 +3427,18 @@ function drawNeonWorld(g, W, H, t, hz, step, px = 0, pz = 0) { // px: sideways l
     const hg = g.createLinearGradient(0, hz, 0, hz + D * 0.16); hg.addColorStop(0, 'rgba(214,110,226,1)'); hg.addColorStop(0.2, 'rgba(120,48,190,.9)'); hg.addColorStop(1, 'rgba(60,24,140,0)'); g.fillStyle = hg; g.fillRect(0, hz, W, D * 0.16); }
   nwNear(g, W, H, t, hz, px); g.restore(); }
 function drawTitle(g, W, H, t) {
-  const d3 = LB.k === 'title'; if (d3) g.clearRect(0, 0, W, H); // the 3D stage behind shows the world and the two tops
+  const d3 = LB.k === 'title', hold = !d3 && wait3(); if (d3) g.clearRect(0, 0, W, H); // the 3D stage behind shows the world and the two tops
   { if (!d3) drawNeonWorld(g, W, H, t, H * 0.47, W * 0.26);
     // two tops crash into each other in the middle, on a loop
     const ph = (t % 1.6) / 1.6, cy = H * 0.68, gap = ph < 0.55 ? (1 - easeOut(ph / 0.55)) * W * 0.32 : ph < 0.7 ? 0 : easeOut((ph - 0.7) / 0.3) * W * 0.16, sc = W / 260;
-    if (ph > 0.53 && ph < 0.8) { const k = (ph - 0.53) / 0.27; g.fillStyle = `rgba(255,255,255,${(d3 ? 0.35 : 0.6) * (1 - k)})`; g.fillRect(0, 0, W, H); if (!d3) { tWave(g, W / 2, cy, k, '252,238,10'); tWave(g, W / 2, cy, k * 0.7, '0,240,255'); }
+    if (!hold && ph > 0.53 && ph < 0.8) { const k = (ph - 0.53) / 0.27; g.fillStyle = `rgba(255,255,255,${(d3 ? 0.35 : 0.6) * (1 - k)})`; g.fillRect(0, 0, W, H); if (!d3) { tWave(g, W / 2, cy, k, '252,238,10'); tWave(g, W / 2, cy, k * 0.7, '0,240,255'); }
       g.save(); g.translate(W / 2, cy - (d3 ? 118 : 70) * sc / 2); g.rotate(-0.12); if (!d3) tLabel(g, 'CLASH!!', 0, 0, '#ffffff', 40 * sc / 2); g.restore(); }
-    if (!d3) tTop(g, TA, W / 2 - 34 * sc / 1.3 - gap, cy, t * 16, sc); if (!d3) tTop(g, TB, W / 2 + 34 * sc / 1.3 + gap, cy, -t * 16, sc);
+    if (!d3 && !hold) tTop(g, TA, W / 2 - 34 * sc / 1.3 - gap, cy, t * 16, sc); if (!d3 && !hold) tTop(g, TB, W / 2 + 34 * sc / 1.3 + gap, cy, -t * 16, sc);
   }
   const vg = g.createLinearGradient(0, H * 0.72, 0, H); vg.addColorStop(0, 'rgba(5,6,10,0)'); vg.addColorStop(1, 'rgba(5,6,10,.85)'); g.fillStyle = vg; g.fillRect(0, H * 0.72, W, H * 0.28);
   let tagY = H * 0.4;
   { const lw = Math.min(W * 0.86, H * 0.42), lh = lw * 0.66; TI_LOGO.x = (W - lw) / 2; TI_LOGO.y = H * 0.05; TI_LOGO.w = lw; TI_LOGO.h = lh; }
-  if (d3) tagY = TI_LOGO.y + TI_LOGO.h + H * 0.03; // the solid logo is part of the 3D scene
+  if (d3 || hold) tagY = TI_LOGO.y + TI_LOGO.h + H * 0.03; // the solid logo is part of the 3D scene
   else if (logoOk) { tiFade = Math.min(1, tiFade + 0.06); g.globalAlpha = tiFade; // the logo bounces on the beat, and a light sweep runs across it every few seconds
     const lw = Math.min(W * 0.8, H * 0.4), lh = lw * LOGO_IMG.height / LOGO_IMG.width, b = 1 + Math.max(0, Math.sin(t * 2.2 * Math.PI)) * 0.025; tagY = H * 0.06 + lh + H * 0.035;
     g.save(); g.translate(W / 2, H * 0.06 + lh / 2); g.scale(b, b); g.drawImage(LOGO_IMG, -lw / 2, -lh / 2, lw, lh);
@@ -3743,7 +3755,7 @@ function cxFill() { const run = ++cxRun, k = cxTab, mode = k === 'b' ? 'c' : k, 
     if (SETTINGS.v3d) { if (!T3.state) t3Load(); if (T3.state === 2) t3Init(); }
     const d3 = SETTINGS.v3d && T3.state === 3 && SPIN3D.minis, L = wait.filter(c => portraitOk(bOf(c.dataset.id).c)).slice(0, 3);
     if (d3 && L.length && !TV.on) { const cell = 360; if (SPIN3D.minis(L.map(c => ({ top: topOf3(bOf(c.dataset.id)), mode, ang: 0.4 })), cell)) L.forEach((c, i) => { const im = document.createElement('canvas'); im.width = im.height = 180; const g = im.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(s3Cv, i * cell, 0, cell, cell, 0, 0, 180, 180); cxPic[mode + c.dataset.id] = im; }); }
-    else if (!SETTINGS.v3d || T3.state < 0 || performance.now() - t0 > 9000) { for (const c of L) { const g = c.getContext('2d'); g.setTransform(180 / 104, 0, 0, 144 / 104, 90, 84); drawPart(g, bOf(c.dataset.id), mode, 0.4, 7); c.parentNode.classList.add('on'); wait.splice(wait.indexOf(c), 1); } }
+    else if (!SETTINGS.v3d || T3.state < 0 || (!wait3() && performance.now() - t0 > 9000)) { for (const c of L) { const g = c.getContext('2d'); g.setTransform(180 / 104, 0, 0, 144 / 104, 90, 84); drawPart(g, bOf(c.dataset.id), mode, 0.4, 7); c.parentNode.classList.add('on'); wait.splice(wait.indexOf(c), 1); } }
     requestAnimationFrame(step); };
   requestAnimationFrame(step); }
 function cxShow(e) {
@@ -3753,7 +3765,7 @@ function cxShow(e) {
   const c0 = collection[0] || {}, cxB = e.has && e.id ? (cxTab === 'w' ? { c: c0.c || 'berserker', w: e.id, a: c0.a || 'hover' } : cxTab === 'a' ? { c: c0.c || 'berserker', w: c0.w || 'vibrosword', a: e.id } : { c: e.id, w: c0.w || 'vibrosword', a: c0.a || 'hover' }) : null, cxM = cxTab === 'b' ? 'c' : cxTab;
   inn.innerHTML = `${pic}<div class="t">${e.has ? e.name : (e.soon ? e.name : '？？？')}</div><div class="tg" style="color:${e.col}">${cxTab === 'c' ? facBadge(e.tag, 1.4) + ' ' : ''}${e.tag}・${e.has ? '已取得' : e.soon ? '即將登場' : '未取得'}</div><div class="d">${e.has ? e.d : e.soon ? e.d : '還沒抽到，打開補給箱收集它！'}</div>`;
   if (cxB && CLASSES[cxB.c] && WEAPONS[cxB.w] && ARMORS[cxB.a]) { const pv = previewCanvas(cxB, 220, cxM); pv.className = 'cxTop'; pv.title = '點一下放大檢視'; pv.onclick = e => { e.stopPropagation(); openTopView(cxB, cxM); }; inn.insertBefore(pv, inn.children[1]); const hz = document.createElement('div'); hz.className = 'cxZoom'; hz.textContent = '⤢ 點一下放大'; hz.onclick = pv.onclick; inn.insertBefore(hz, pv.nextSibling); }
-  if (e.src && e.has && window.CARD3D && SETTINGS.v3d) cxCard(inn.querySelector('.big'), e.id);
+  if (e.has && window.CARD3D && SETTINGS.v3d) { if (e.src) cxCard(inn.querySelector('.big'), e.id); else { const q = inn.querySelector('.bigI'); if (q) cxCard(q, cxTab + '_' + e.id); } }
   pop.classList.add('show'); SFX.flip();
 }
 // v0.75: the big codex portrait leans left and right by itself; drag to turn it
@@ -3780,7 +3792,7 @@ function showLogin() { if (!loginDue() || !screens.home.classList.contains('show
   document.getElementById('loginPop').classList.add('show'); }
 let hmLB = null; const hmLogoBox = () => { const e = document.querySelector('.hmLogoImg'); if (!e) return hmLB; const q = e.getBoundingClientRect(); if (q.width > 8 && (LB.in > 0.6 || !hmLB)) hmLB = { x: q.left - q.width * 0.04, y: q.top - q.height * 0.02, w: q.width * 1.08, h: q.height * 1.04 }; return hmLB && { ...hmLB, t: LB.t }; };
 const LB = { on: false, b: null, ang: 0, t: 0, in: 0, last: 0, m: 0, drag: false }; // v0.66 lobby showroom: the whole window is a 3D scene (SPIN3D.stage), the page floats in front of it
-const card3 = (c, t, o) => window.CARD3D && portraitOk(c) ? CARD3D.draw({ key: c, base: baseCls(c), img: PORTRAITS[c], yaw: CARD3D.sway(t) + PX.x * 0.12, pit: CARD3D.nod(t), ...o }) : null; // v0.75: the portrait with depth, or null while it is not ready
+const card3 = (c, t, o) => window.CARD3D && livePic(c) ? CARD3D.draw({ key: c, base: isIco(c) ? c : baseCls(c), img: livePic(c), yaw: CARD3D.sway(t) + PX.x * 0.12, pit: CARD3D.nod(t), ...o }) : null; // v0.75: the portrait with depth, or null while it is not ready
 // v0.67: the same stage also carries the crate opening and the result screen. One loop decides which page is on it.
 const fsWord = () => { const e = document.getElementById('finalText'), q = e.getBoundingClientRect(); if (q.height < 20) return null; const h = q.height * 1.02, w = FS.story ? q.width : Math.min(innerWidth * 0.94, h * 2.9); return { key: FS.track ? (FS.win ? 'STAGE/CLEAR!|win' : 'GAME/OVER|lose') : FS.win ? 'VICTORY!|win' : 'DEFEAT|lose', x: q.left + q.width / 2 - w / 2, y: q.top + q.height / 2 - h / 2, w, h, t: FS.t }; };
 let FS = null; // result screen: { b: build on the podium, win, foe, fall, story, t }
@@ -3789,7 +3801,7 @@ let FS = null; // result screen: { b: build on the podium, win, foe, fall, story
   const loop = now => { requestAnimationFrame(loop); const dt = Math.min(0.05, (now - LB.last) / 1000); LB.last = now; const vis = k => el[k].classList.contains('show'); const title = document.getElementById('titleScr');
     if (title) el.title = title; let k = title && !title.classList.contains('out') ? 'title' : vis('home') && LB.b ? 'home' : vis('gacha') && PK.st !== 'idle' ? 'gacha' : vis('final') && FS ? 'final' : vis('versus') && aiLineup && aiLineup[0] && vsBox.clientHeight > 84 ? 'versus' : null; cv.style.visibility = vis('final') ? 'hidden' : ''; if (!vis('gacha')) document.getElementById('gVeil').style.display = 'none';
     if (k && SETTINGS.v3d && !T3.state) t3Load(); if (k && SETTINGS.v3d && T3.state === 2) t3Init(); if (k === 'final') FS.t += dt;
-    if (!SETTINGS.v3d || T3.state !== 3 || (k === 'home' && !portraitOk(LB.b.c)) || (k === 'final' && !portraitOk(FS.b.c)) || (k === 'title' && !(portraitOk(TA.c) && portraitOk(TB.c))) || (k === 'versus' && !(portraitOk(collection[0].c) && portraitOk(aiLineup[0].c)))) k = null; LB.k = k; document.body.classList.toggle('titling', k === 'title');
+    if (!SETTINGS.v3d || T3.state !== 3 || (k === 'home' && !portraitOk(LB.b.c)) || (k === 'final' && !portraitOk(FS.b.c)) || (k === 'title' && !(portraitOk(TA.c) && portraitOk(TB.c))) || (k === 'versus' && !(portraitOk(collection[0].c) && portraitOk(aiLineup[0].c)))) k = null; LB.k = k; document.body.classList.toggle('titling', k === 'title'); document.body.classList.toggle('w3', wait3());
     if (k !== was) { if (was) el[was].classList.remove('d3'); if (k) el[k].classList.add('d3'); was = k; LB.in = 0; LB.box = null; LB.on = k === 'home'; mb.classList.toggle('off', !!k); if (k || !T3.on) s3Cv.style.display = k ? 'block' : 'none'; }
     if (!k) return; mb.classList.add('off'); if (TV.on) return; LB.t += dt; LB.in += (1 - LB.in) * (1 - Math.exp(-4.5 * dt)); if (!LB.drag) LB.ang += dt * (k === 'final' ? 2.4 : 0.9);
     if (spinWait.length && !T3.on) spinBatch();
@@ -4377,9 +4389,9 @@ function drawBossCut(bc) {
   g.lineWidth = 9; g.strokeStyle = '#05060a'; g.beginPath(); g.arc(qx, qy, pr + 2, 0, TAU); g.stroke(); g.lineWidth = 5; g.strokeStyle = Math.sin(G.time * 18) > 0 ? '#ff2a55' : '#fcee0a'; g.stroke();
   const [ti, nm] = bc.name.split('・'), tx = px + pr + 18, mw = W - tx - 18;
   g.textAlign = 'left'; g.textBaseline = 'middle'; g.lineJoin = 'round';
-  g.font = 'italic 900 20px Rajdhani, SpinTC, sans-serif'; g.lineWidth = 5; g.strokeStyle = '#05060a'; g.strokeText('⚠ WARNING ⚠', tx, -58, mw); g.fillStyle = '#ff2a55'; g.fillText('⚠ WARNING ⚠', tx, -58, mw);
+  g.font = 'italic 900 20px Rajdhani, SpinTC, sans-serif'; g.lineWidth = 5; g.strokeStyle = '#05060a'; solidText(g, '⚠ WARNING ⚠', tx, -60, 20, '#ff5c7e', '#8f1030', 4, mw);
   g.font = '900 22px Rajdhani, SpinTC, sans-serif'; g.lineWidth = 6; g.strokeStyle = '#ffffff'; g.strokeText(ti || '', tx, -26, mw); g.fillStyle = '#05060a'; g.fillText(ti || '', tx, -26, mw);
-  g.font = 'italic 900 44px Rajdhani, SpinTC, sans-serif'; g.lineWidth = 10; g.strokeStyle = '#05060a'; g.strokeText(nm || ti, tx, 16, mw); g.fillStyle = '#ffffff'; g.fillText(nm || ti, tx, 16, mw);
+  g.font = 'italic 900 44px Rajdhani, SpinTC, sans-serif'; g.lineWidth = 10; g.strokeStyle = '#05060a'; solidText(g, nm || ti, tx, 14, 44, '#ffffff', '#b0203f', 6, mw);
   g.font = '900 15px Rajdhani, SpinTC, sans-serif'; const sub = '招式：' + sigText(bc.c) + (bc.lives > 1 ? `　血條 ×${bc.lives}` : ''); g.lineWidth = 5; g.strokeStyle = '#ffffff'; g.strokeText(sub, tx, 56, mw); g.fillStyle = '#b0003a'; g.fillText(sub, tx, 56, mw);
   g.restore(); g.restore();
 }
@@ -4409,8 +4421,8 @@ function tipCheck() {
 function drawCombo(T) {
   const g = ctx, c = T.combo, k = clamp(T.comboT / 2.6, 0, 1), x = W - 22, y = 300, col = c >= 15 ? '#ff2a55' : c >= 10 ? '#ff4fd8' : c >= 5 ? '#fcee0a' : '#00f0ff';
   g.save(); g.textAlign = 'right'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round'; const sz = 34 + Math.min(18, c);
-  g.font = `italic 900 ${sz}px Rajdhani, SpinTC, sans-serif`; g.lineWidth = 8; g.strokeStyle = '#05060a'; g.strokeText(c + '', x, y); g.fillStyle = col; g.fillText(c + '', x, y);
-  g.font = 'italic 900 15px Rajdhani, SpinTC, sans-serif'; g.lineWidth = 5; g.strokeText('COMBO', x, y + 18); g.fillStyle = '#ffffff'; g.fillText('COMBO', x, y + 18);
+  g.font = `italic 900 ${sz}px Rajdhani, SpinTC, sans-serif`; g.lineWidth = 8; g.strokeStyle = '#05060a'; solidText(g, c + '', x, y, sz, col, sideOf(col), 5);
+  g.font = 'italic 900 15px Rajdhani, SpinTC, sans-serif'; solidText(g, 'COMBO', x, y + 18, 15, '#ffffff', '#5a63a8', 2);
   g.fillStyle = 'rgba(5,6,10,.7)'; g.fillRect(x - 70, y + 25, 70, 6); g.fillStyle = col; g.fillRect(x - 70 * k, y + 25, 70 * k, 6); g.restore();
 }
 function drawChipHud(T) {
@@ -4503,7 +4515,7 @@ function drawAssistCut(ac) {
   g.textAlign = dir > 0 ? 'left' : 'right'; g.textBaseline = 'middle'; g.lineJoin = 'round';
   const big = ac.link ? 'LINK!!' : 'ASSIST!';
   g.font = 'italic 900 44px Rajdhani, SpinTC, sans-serif'; g.lineWidth = 9; g.strokeStyle = '#05060a';
-  g.strokeText(big, tx + 4, -18 + 4, mw); g.fillStyle = '#05060a'; g.fillText(big, tx + 4, -18 + 4, mw); g.strokeText(big, tx, -18, mw); g.fillStyle = '#fff'; g.fillText(big, tx, -18, mw);
+  solidText(g, big, tx, -20, 44, '#ffffff', '#5a63a8', 6, mw);
   g.font = '900 17px Rajdhani, SpinTC, sans-serif'; g.lineWidth = 5; g.strokeStyle = '#fff';
   const nm = CLASSES[ac.cls].name; g.strokeText(nm, tx, 22, mw); g.fillStyle = '#05060a'; g.fillText(nm, tx, 22, mw);
   g.font = '900 14px Rajdhani, SpinTC, sans-serif'; const sub = ac.link ? '連攜進場！傷害 ×1.4' : '前棒支援進場！';
@@ -7031,8 +7043,8 @@ function drawArena(g, time) {
 
 }
 
-function solidText(g, txt, x, y, size, fill, side, depth) { // letters cut from a block: outline, side wall, face
-  const d = depth || Math.max(4, Math.round(size * 0.14)); g.lineJoin = 'round'; g.lineWidth = size * 0.2; g.strokeStyle = '#05060a'; g.strokeText(txt, x + d * 0.5, y + d); g.strokeText(txt, x, y); g.fillStyle = side; for (let i = d; i > 0; i--) g.fillText(txt, x + i * 0.5, y + i); g.fillStyle = fill; g.fillText(txt, x, y); }
+function solidText(g, txt, x, y, size, fill, side, depth, mw) { // letters cut from a block: outline, side wall, face
+  const d = depth || Math.max(4, Math.round(size * 0.14)); g.lineJoin = 'round'; g.lineWidth = size * 0.2; g.strokeStyle = '#05060a'; g.strokeText(txt, x + d * 0.5, y + d, mw); g.strokeText(txt, x, y, mw); g.fillStyle = side; for (let i = d; i > 0; i--) g.fillText(txt, x + i * 0.5, y + i, mw); g.fillStyle = fill; g.fillText(txt, x, y, mw); }
 const sideOf = c => /^#[0-9a-f]{6}$/i.test(c) ? shade(c, -0.55) : '#5a5f78';
 function drawBar(g, x, y, w, h, v, c1, c2) { // a glass tube set into the panel: dark trough, glossy fill, bright tip
   roundRect(g, x - 1.5, y - 1.5, w + 3, h + 3, h / 2 + 1.5); g.fillStyle = '#04050c'; g.fill(); g.strokeStyle = 'rgba(159,200,255,.28)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x + h / 2, y + h + 1.8); g.lineTo(x + w - h / 2, y + h + 1.8); g.stroke();
