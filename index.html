@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>SPIN! SPIN! v0.70.0</title>
+<title>SPIN! SPIN! v0.71.0</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#05050a"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SPIN! SPIN!">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Russo+One&display=swap" rel="stylesheet">
@@ -760,6 +760,8 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 .pfSec{border-bottom:0 !important;color:#fcee0a !important;text-shadow:2px 2px 0 #05060a;padding-left:.2em;background:linear-gradient(90deg,rgba(159,232,255,.25),rgba(255,143,220,0)) !important}
 .cxT{border-style:solid !important;border-width:.4em .4em .6em !important;border-image:url(art/ui/cardframe_0.webp) 50 50 76 50 fill stretch !important;background:none !important;padding:0 !important}
 .cxT.no{filter:grayscale(1) brightness(.55)}
+.cxC{position:absolute;left:-6%;top:-.1em;width:112%;aspect-ratio:1;opacity:0;pointer-events:none;transition:opacity .25s;filter:drop-shadow(0 .3em .2em rgba(0,0,0,.6))}.cxT.on .cxC{opacity:1}.cxT.on>img{opacity:.22}
+.cxT.on .cxI{position:relative;z-index:1}.cxT.on .cxI .ico{position:absolute;right:0;bottom:0;width:42%;height:42%;filter:drop-shadow(0 0 2px #05060a)}
 /* ===== v0.56 program-drawn art pass ===== */
 #menuBg{position:fixed;inset:0;display:none;pointer-events:none;overflow:hidden;background:#080420}
 #menuBg.city,#menuBg.lobby,#menuBg.garage{display:block}
@@ -1139,6 +1141,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
  v0.33.1 Gemini key visual (title) and lobby background, graded to the night palette
  v0.69.0 part balance (armour gap 32-70% -> 43-58%), first-steps guide with staged unlocks, 3-step 3D quality, no hidden drawing behind menus
  v0.70.0 road enemies as moving 3D models, first three kinds (crab walker, spiked wheel, jellyfish drone)
+ v0.71.0 tops get an uneven layer of forged blades (12 sets), slimmer faceted bodies, notched crowns; codex cells show the 3D part
  v0.68.0 the rest goes 3D: small tops, versus page, title clash, thick track enemies, solid lettering, perspective card flips, drum stage list
  v0.67.0 solid battle HUD, supply crate opened in 3D on the stage, winner on the podium on the result page
  v0.66.0 3D lobby showroom (SPIN3D.stage), raised buttons / panels / cards, depth: parallax, leaning cards, push-in pages
@@ -1164,7 +1167,7 @@ img.ore,.hmPill img{width:1.35em;height:1.35em;object-fit:contain;vertical-align
 */
 (() => {
 'use strict';
-const GAME_VERSION = 'v0.70.0';
+const GAME_VERSION = 'v0.71.0';
 document.getElementById('verFoot').textContent = `SPIN! SPIN! ${GAME_VERSION}`; document.title = `SPIN! SPIN! ${GAME_VERSION}`; // tab title always follows the version
 // hidden GM panel: tap the version text 7 times within 3 seconds
 (() => {
@@ -3601,11 +3604,12 @@ function renderCodex() {
   fl.innerHTML = ['all', ...groups].map(g => `<button data-f="${g}" class="${cxFilter === g ? 'on' : ''}">${g === 'all' ? '全部' : g}</button>`).join('');
   fl.querySelectorAll('button').forEach(b => b.onclick = () => { cxFilter = b.dataset.f; renderCodex(); SFX.flip(); });
   if (cxFilter !== 'all' && !groups.includes(cxFilter)) cxFilter = 'all';
-  const tile = (e, i) => `<div class="cxT${e.has ? '' : ' no'}" data-i="${i}" style="border-color:${e.col}">${e.src ? `<img src="${e.src}" draggable="false">` : `<div class="cxI">${e.icon}</div>`}${e.soon ? '<b class="soon">SOON</b>' : ''}<div class="n nm2">${e.has ? nameLines(e.name) : '<i>？？？</i>'}</div></div>`;
+  const tile = (e, i) => `<div class="cxT${e.has ? '' : ' no'}" data-i="${i}" style="border-color:${e.col}">${k === 'w' || k === 'a' ? `<div class="cxI">${e.icon}</div>` : `<img src="${e.src}" draggable="false">`}<canvas class="cxC" width="180" height="180" data-id="${e.id}"></canvas>${e.soon ? '<b class="soon">SOON</b>' : ''}<div class="n nm2">${e.has ? nameLines(e.name) : '<i>？？？</i>'}</div></div>`;
   list.innerHTML = groups.filter(g => cxFilter === 'all' || g === cxFilter).map(g => {
     const items = all.map((e, i) => [e, i]).filter(([e]) => e.tag === g);
     return `<div class="cxHd" style="border-color:${items[0] ? items[0][0].col : '#fff'};color:${items[0] ? items[0][0].col : '#fff'}">${k === 'c' ? facBadge(g) + ' ' : ''}${g}　${items.filter(([e]) => e.has).length}/${items.length}</div><div class="cxGrid">${items.map(([e, i]) => tile(e, i)).join('')}</div>`;
   }).join('');
+  list.className = 'cx_' + k; cxFill();
   list.querySelectorAll('.cxT').forEach(t => {
     let tm = null; const open = () => { tm = null; cxShow(all[+t.dataset.i]); };
     t.onpointerdown = () => { tm = setTimeout(open, 420); };
@@ -3613,6 +3617,19 @@ function renderCodex() {
     t.onpointerleave = t.onpointercancel = () => { if (tm) clearTimeout(tm); tm = null; };
   });
 }
+// v0.71: every codex cell carries its own top part, drawn once from the battle model and kept
+const cxPic = {}; let cxRun = 0;
+function cxFill() { const run = ++cxRun, k = cxTab, mode = k === 'b' ? 'c' : k, list = document.getElementById('codexList'), c0 = collection[0] || {}, t0 = performance.now();
+  const wait = [...list.querySelectorAll('.cxC')], bOf = id => mode === 'w' ? { c: 'berserker', w: id, a: 'hover' } : mode === 'a' ? { c: 'berserker', w: 'vibrosword', a: id } : { c: id, w: 'vibrosword', a: 'hover' };
+  const paste = (cv, im) => { cv.getContext('2d').drawImage(im, 0, 0, 180, 180); cv.parentNode.classList.add('on'); };
+  const step = () => { if (run !== cxRun || !document.getElementById('codex').classList.contains('show')) return;
+    for (let i = wait.length - 1; i >= 0; i--) { const im = cxPic[mode + wait[i].dataset.id]; if (im) { paste(wait[i], im); wait.splice(i, 1); } } if (!wait.length) return;
+    if (SETTINGS.v3d) { if (!T3.state) t3Load(); if (T3.state === 2) t3Init(); }
+    const d3 = SETTINGS.v3d && T3.state === 3 && SPIN3D.minis, L = wait.filter(c => portraitOk(bOf(c.dataset.id).c)).slice(0, 3);
+    if (d3 && L.length && !TV.on) { const cell = 360; if (SPIN3D.minis(L.map(c => ({ top: topOf3(bOf(c.dataset.id)), mode, ang: 0.4 })), cell)) L.forEach((c, i) => { const im = document.createElement('canvas'); im.width = im.height = 180; const g = im.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(s3Cv, i * cell, 0, cell, cell, 0, 0, 180, 180); cxPic[mode + c.dataset.id] = im; }); }
+    else if (!SETTINGS.v3d || T3.state < 0 || performance.now() - t0 > 9000) { for (const c of L) { const g = c.getContext('2d'); g.setTransform(180 / 104, 0, 0, 144 / 104, 90, 84); drawPart(g, bOf(c.dataset.id), mode, 0.4, 7); c.parentNode.classList.add('on'); wait.splice(wait.indexOf(c), 1); } }
+    requestAnimationFrame(step); };
+  requestAnimationFrame(step); }
 function cxShow(e) {
   const pop = document.getElementById('cxPop'), inn = document.getElementById('cxPopIn');
   inn.style.borderColor = e.col;
@@ -8077,7 +8094,7 @@ requestAnimationFrame(frame);
 // installable / offline (PWA): only on a real web host — opening the file directly skips it
 if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 // test hook (used for automated checks; harmless in play)
-window.__topGame = { showChapterComic, traitsOf, FOCUS, FXP, AURA, autoTeam, goLevel, CHIPS, chipText, openChips, showLogin, ACH, teamCode, readTeamCode, meetFriend, setHard: v => { storyHard = v; }, propsNow: () => PROPS, SFX, PK, drawTop, drawTop45, pj, CXv: () => CX, tfAuto, trackAuto, gradePortrait, PSP, pspToWorld, TRK, CHAPTERS, startLevel, applyStage, storyData, openStory, get STAGE() { return STAGE; }, get PROPS() { return PROPS; }, CLASSES, rankUp: (k, key) => rankUp(k, key), get INV() { return INV; }, SETTINGS, buy, PK, addPart, equip, get G() { return G; }, newMatch, doLaunch: (dx, dy, p) => G && G.phase === 'launch' && doLaunch(dx, dy, p), update: dt => G && update(dt), BUILDS, randomTop, railNearest, RAILS, SFX, get collection() { return collection; } };
+window.__topGame = { topOf3, openCodex, showChapterComic, traitsOf, FOCUS, FXP, AURA, autoTeam, goLevel, CHIPS, chipText, openChips, showLogin, ACH, teamCode, readTeamCode, meetFriend, setHard: v => { storyHard = v; }, propsNow: () => PROPS, SFX, PK, drawTop, drawTop45, pj, CXv: () => CX, tfAuto, trackAuto, gradePortrait, PSP, pspToWorld, TRK, CHAPTERS, startLevel, applyStage, storyData, openStory, get STAGE() { return STAGE; }, get PROPS() { return PROPS; }, CLASSES, rankUp: (k, key) => rankUp(k, key), get INV() { return INV; }, SETTINGS, buy, PK, addPart, equip, get G() { return G; }, newMatch, doLaunch: (dx, dy, p) => G && G.phase === 'launch' && doLaunch(dx, dy, p), update: dt => G && update(dt), BUILDS, randomTop, railNearest, RAILS, SFX, get collection() { return collection; } };
 openHome();
 showTitle();
 setTimeout(unifyPortraits, 300);
