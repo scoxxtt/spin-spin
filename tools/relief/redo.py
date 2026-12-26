@@ -3,7 +3,9 @@ import cv2,numpy as np,re,sys,os
 R='/home/claude/spin-spin/'; h=open(R+'index.html',encoding='utf8').read(); F=eval(re.sub(r'(\w+):',r'"\1":',re.search(r'const FACE = (\{.*?\});',h).group(1)))
 g=lambda a,s:cv2.GaussianBlur(np.asarray(a,np.float32),(0,0),s); el=lambda r:cv2.getStructuringElement(2,(2*r+1,2*r+1)); yy,xx=np.mgrid[:256,:256].astype(np.float32)
 HUM='jack erin assassin berserker chrono david dj guardian hunter mage maiden nova raven rex rider theseus undead tesla gomaru tsubame chihaya arashi bokusen miyabi muga'.split(); NOF=['twins','spam']
+ONLY=sys.argv[1:]
 for i,(fx,fy,fr) in F.items():
+    if ONLY and i not in ONLY: continue
     if not os.path.exists('/tmp/dp/da_'+i+'.npz'): print('no',i); continue
     d=np.load('/tmp/dp/da_'+i+'.npz')['d']; d=cv2.resize(((d-d.min())/(d.max()-d.min())).astype(np.float32),(256,256),interpolation=cv2.INTER_AREA)
     A8=cv2.imread('/tmp/dp/depth_old/'+i+'.webp',0)[256:]; k=(A8>127).astype(np.uint8); er=cv2.erode(k,np.ones((5,5),np.uint8)); er=er if er.sum()>500 else k
