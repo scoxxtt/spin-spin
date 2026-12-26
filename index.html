@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>SPIN! SPIN! v0.76.0</title>
+<title>SPIN! SPIN! v0.76.1</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#05050a"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SPIN! SPIN!">
 <style>@font-face{font-family:Rajdhani;src:url(art/fonts/rajdhani5.woff2) format("woff2");font-weight:500;font-display:swap}@font-face{font-family:Rajdhani;src:url(art/fonts/rajdhani7.woff2) format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Russo One";src:url(art/fonts/russo.woff2) format("woff2");font-display:swap}</style>
 <style>
@@ -1228,6 +1228,7 @@ body.inmatch #menuBtn,body.inmatch #topRight{top:.45%}body.inmatch #topRight #ge
  v0.75.7 new how-to-play pages (pop up once, then in settings), buttons can no longer be squeezed or wrapped
  v0.75.8 battle lights, bands and speed lines fill the whole window on any screen shape (VB)
  v0.76.0 ten Sengoku cards (3 per faction + 1 philosopher) with relief portraits and their own 3D crowns; codex list scrolls inside the page
+ v0.76.1 relief of all 37 portraits redone (the head is one round volume, faces no longer skew), pictures stay inside the card frame
  v0.75.1 weapon, gun and glitch sounds in place of the chiming ones, each weapon has its own hit; EX console HUD; title never shows the old flat lettering
  v0.75.0 portraits with depth (js/card3d.js), every EX / chip / BOSS aura as solid pieces (tools/three/fx3.js), 3D result words, 3D weather, flat cel look, recorded sound effects, rendered synthwave soundtrack (tools/music)
  v0.74.0 solid moving logo (logo3d.js), heavy cut lettering and thicker buttons, deep background with a hand-held camera, codex and comics show the battle tops
@@ -1256,7 +1257,7 @@ body.inmatch #menuBtn,body.inmatch #topRight{top:.45%}body.inmatch #topRight #ge
 */
 (() => {
 'use strict';
-const GAME_VERSION = 'v0.76.0';
+const GAME_VERSION = 'v0.76.1';
 document.getElementById('verFoot').textContent = `SPIN! SPIN! ${GAME_VERSION}`; document.title = `SPIN! SPIN! ${GAME_VERSION}`; // tab title always follows the version
 // hidden GM panel: tap the version text 7 times within 3 seconds
 (() => {
