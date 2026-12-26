@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>SPIN! SPIN! v0.76.1</title>
+<title>SPIN! SPIN! v0.77.0</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#05050a"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SPIN! SPIN!">
 <style>@font-face{font-family:Rajdhani;src:url(art/fonts/rajdhani5.woff2) format("woff2");font-weight:500;font-display:swap}@font-face{font-family:Rajdhani;src:url(art/fonts/rajdhani7.woff2) format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Russo One";src:url(art/fonts/russo.woff2) format("woff2");font-display:swap}</style>
 <style>
@@ -303,6 +303,10 @@ h1{font-style:italic;text-shadow:-2px -2px 0 #05060a,2px -2px 0 #05060a,-2px 2px
 .cxT.no img,.cxT.no .cxI{filter:grayscale(1) brightness(.3) contrast(1.3)}
 .cxT.no{border-color:rgba(255,255,255,.18)!important}.cxT.no .n{color:#6d7888}
 .cxT .soon{position:absolute;top:.15em;right:.15em;font-size:.45em;background:#ff2a55;color:#fff;padding:0 .3em;font-weight:900}
+#cloudBox{position:fixed;inset:0;z-index:9500;display:none;align-items:center;justify-content:center;background:rgba(3,5,12,.88);font-size:clamp(14px,2.1vh,19px)}#cloudBox.show{display:flex}
+#cloudBox .sbIn{width:min(86vw,24em);box-sizing:border-box;padding:1.2em;color:#e9f2ff;text-align:center}#cloudBox .clT{font-weight:900;font-size:1.35em;color:#fcee0a;font-family:Rajdhani,SpinTC,sans-serif}#cloudBox .clS,#cloudBox .clW{text-wrap:balance}#cloudBox .clS{font-size:.92em;line-height:1.6;color:#dbe6f5;margin:.5em 0}#cloudBox .clS b{color:#fcee0a}#cloudBox .clW{font-size:.85em;line-height:1.55;color:#ff9db0;margin:.5em 0}
+#cloudBox .clC{font:900 1.72em/1.2 Rajdhani,sans-serif;letter-spacing:.06em;white-space:nowrap;color:#00f0ff;background:#05060a;border:2px solid #00f0ff;padding:.4em .2em;margin:.4em 0;user-select:text;-webkit-user-select:text}#cloudBox input{width:100%;box-sizing:border-box;font:900 1.4em/1.2 Rajdhani,sans-serif;letter-spacing:.06em;text-align:center;text-transform:uppercase;color:#00f0ff;background:#05060a;border:2px solid #00f0ff;padding:.45em .2em;margin:.3em 0;outline:none}
+#cloudBox .clB{display:flex;gap:.6em;margin-top:.8em}#cloudBox .clB .btn{flex:1 1 0;margin:0;min-width:0;font-size:1.02em;padding:.7em .2em;white-space:nowrap}
 #saveBox{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.85);z-index:96}#saveBox.show{display:flex}
 #saveBox .sbIn{width:86%;background:#0b0f14;border:2px solid #00f0ff;padding:1em;color:#e9f2ff}#saveBox .sbT{font-weight:900;font-size:1.2em;color:#fcee0a}#saveBox .sbS{font-size:.85em;opacity:.8;margin:.4em 0}
 #saveBox textarea{width:100%;height:9em;box-sizing:border-box;background:#05060a;color:#7fdfff;border:1px solid #2a3a4a;font-size:.72em;word-break:break-all}#saveBox .sbBtns{display:flex;gap:.5em;justify-content:flex-end;margin-top:.5em}
@@ -973,7 +977,7 @@ body.inmatch #menuBtn,body.inmatch #topRight{top:.45%}body.inmatch #topRight #ge
         <div class="stPg on" data-pg="cam"><div class="opt"><span>透視效果<small class="optS">（近大遠小，越斜越明顯；手機太卡可關掉）</small></span><button class="tog" data-k="persp"></button></div><div class="opt"><span>視角自動傾斜<small class="optS">（拉近變斜、拉遠回正圓）</small></span><button class="tog" data-k="autoTilt"></button></div><div class="opt"><span>動態運鏡<small class="optS">（鏡頭跟著陀螺，重擊時推近；3D 時 EX 和擊倒會繞著陀螺轉；背景輕微手持晃動）</small></span><button class="tog" data-k="camFollow"></button></div><div class="opt"><span>視角傾斜（基準）<small class="optS">（對戰中雙指上下滑也能調）</small></span><input type="range" id="viewKIn" min="0" max="100" class="vRange"></div><div class="opt"><span>場地縮放<small class="optS">（雙指捏合／滾輪）</small></span><input type="range" id="viewZIn" min="0" max="100" class="vRange"></div><div class="opt"><span>視角<small class="optS">（3D 對戰：雙指左右滑或轉動＝旋轉場地；電腦按住滑鼠右鍵拖曳）</small></span><button class="sbtn" id="viewReset">重設視角</button></div></div>
         <div class="stPg" data-pg="look"><div class="opt"><span>3D 對戰畫面<small class="optS">（所有對戰與章節賽道；手機太卡可關掉）</small></span><button class="tog" data-k="v3d"></button></div><div class="opt"><span>3D 畫質<small class="optS">（手機會卡或發燙選「順暢」）</small></span><div class="seg"><button data-q3="0">順暢</button><button data-q3="1">標準</button><button data-q3="2">高</button></div></div><div class="opt"><span>頭上血條</span><button class="tog" data-k="hpPct"></button></div><div class="opt"><span>EX 按鈕位置</span><div class="seg"><button data-ex="left">左下</button><button data-ex="right">右下</button></div></div></div>
         <div class="stPg" data-pg="snd"><div class="opt"><span>背景音樂</span><button class="tog" data-k="music"></button></div><div class="opt"><span>音效</span><button class="tog" data-k="sfx"></button></div></div>
-        <div class="stPg" data-pg="etc"><div class="opt setBtns"><button class="sbtn" id="tutBtn">玩法介紹</button><button class="sbtn" id="codexBtn">圖鑑</button><button class="sbtn" id="saveOutBtn">匯出存檔</button><button class="sbtn" id="saveInBtn">匯入存檔</button><button class="sbtn warn" id="resetBtn">重置進度</button></div></div>
+        <div class="stPg" data-pg="etc"><div class="opt setBtns"><button class="sbtn" id="tutBtn">玩法介紹</button><button class="sbtn" id="codexBtn">圖鑑</button><button class="sbtn" id="clGetBtn" hidden>取得繼承碼</button><button class="sbtn" id="clPutBtn" hidden>輸入繼承碼</button><button class="sbtn" id="saveOutBtn">匯出存檔</button><button class="sbtn" id="saveInBtn">匯入存檔</button><button class="sbtn warn" id="resetBtn">重置進度</button></div></div>
       </div>
       <button class="btn" id="setClose">關閉</button>
     </div>
@@ -1229,6 +1233,7 @@ body.inmatch #menuBtn,body.inmatch #topRight{top:.45%}body.inmatch #topRight #ge
  v0.75.8 battle lights, bands and speed lines fill the whole window on any screen shape (VB)
  v0.76.0 ten Sengoku cards (3 per faction + 1 philosopher) with relief portraits and their own 3D crowns; codex list scrolls inside the page
  v0.76.1 relief of all 37 portraits redone (the head is one round volume, faces no longer skew), pictures stay inside the card frame
+ v0.77.0 cloud save with a one-time 12-character transfer code, one device at a time (CL, server/save-worker.js)
  v0.75.1 weapon, gun and glitch sounds in place of the chiming ones, each weapon has its own hit; EX console HUD; title never shows the old flat lettering
  v0.75.0 portraits with depth (js/card3d.js), every EX / chip / BOSS aura as solid pieces (tools/three/fx3.js), 3D result words, 3D weather, flat cel look, recorded sound effects, rendered synthwave soundtrack (tools/music)
  v0.74.0 solid moving logo (logo3d.js), heavy cut lettering and thicker buttons, deep background with a hand-held camera, codex and comics show the battle tops
@@ -1257,7 +1262,7 @@ body.inmatch #menuBtn,body.inmatch #topRight{top:.45%}body.inmatch #topRight #ge
 */
 (() => {
 'use strict';
-const GAME_VERSION = 'v0.76.1';
+const GAME_VERSION = 'v0.77.0';
 document.getElementById('verFoot').textContent = `SPIN! SPIN! ${GAME_VERSION}`; document.title = `SPIN! SPIN! ${GAME_VERSION}`; // tab title always follows the version
 // hidden GM panel: tap the version text 7 times within 3 seconds
 (() => {
@@ -2051,7 +2056,8 @@ const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 const BASIC_CLASSES = Object.keys(CLASSES).filter(k => !CLASSES[k].hidden);
 const randomTop = () => ({ w: pick(Object.keys(WEAPONS)), a: pick(Object.keys(ARMORS)), c: pick(BASIC_CLASSES) });
 function loadJSON(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
-function saveJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+let saveOff = false; // set while a save from the cloud is being put in place, so the running game cannot write over it
+function saveJSON(k, v) { if (saveOff) return; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 // ===== parts inventory =====
 // Classes, weapons and armors are owned separately: INV[k][id] = { r: rarity 0-3, s: stars 0-3, p: copies toward next star, isNew }.
 // The lineup (collection) is 3 builds {c, w, a} that point into the inventory; a part can sit in only one slot.
@@ -2379,7 +2385,8 @@ let swapSel = null; // {i, k} chip picked in a lineup slot
 let teamSel = null; // lineup slot picked by tapping (tap another to swap order)
 let invSel = null;  // {k, id} part picked in the inventory
 let invTab = 'c';
-const save = () => { INV.team = collection; saveJSON('topInv', INV); saveJSON('topWins', wins); };
+const save = () => { INV.team = collection; saveJSON('topInv', INV); saveJSON('topWins', wins); CL.dirty = true; };
+const CL = { dirty: true };
 
 const screens = ['home', 'team', 'versus', 'gacha', 'final', 'comic', 'codex', 'quest', 'story'].reduce((o, id) => (o[id] = document.getElementById(id), o), {});
 function show(id) { { const m = document.getElementById('menuBg'); if (m) m.className = id === 'home' || id === 'comic' || id === 'gacha' || id === 'final' ? 'lobby' : id === 'team' ? 'garage' : ['story', 'quest', 'versus', 'codex'].includes(id) ? 'city' : ''; } // v0.56: painted backdrop fills the whole window behind the menu pages
@@ -4166,7 +4173,7 @@ function ask(text, yes) {
   document.getElementById('askNo').onclick = () => box.classList.remove('show');
   document.getElementById('askYes').onclick = () => { box.classList.remove('show'); yes(); };
 }
-document.getElementById('resetBtn').onclick = () => { settingsOpen = false; settingsEl.classList.remove('show'); ask('確定要清空零件庫、金幣和勝場，<br>重新開始嗎？<br><small style="opacity:.7">玩家名稱會保留</small>', resetAll); };
+document.getElementById('resetBtn').onclick = () => { settingsOpen = false; settingsEl.classList.remove('show'); ask('確定要清空零件庫、金幣和勝場，<br>重新開始嗎？<br><small style="opacity:.7">玩家名稱會保留' + (CL.d.id ? '，雲端備份也會一起重置' : '') + '</small>', resetAll); };
 // save export / import: every localStorage key starting with "top" packed into one code the player can copy to another phone
 function saveExport() { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith('top')) o[k] = localStorage.getItem(k); }
   return 'SPIN1:' + btoa(unescape(encodeURIComponent(JSON.stringify(o)))); }
@@ -4184,6 +4191,47 @@ function saveBox(mode) {
 document.getElementById('saveOutBtn').onclick = () => saveBox('out');
 document.getElementById('saveInBtn').onclick = () => saveBox('in');
 document.getElementById('sbClose').onclick = () => document.getElementById('saveBox').classList.remove('show');
+// ---------- v0.77 cloud save: a 12-character transfer code, no account (server/save-worker.js on Cloudflare) ----------
+// The save belongs to one device at a time. spinCloud = { id, tk (this device's key), code, at, moved }. Until the first code is asked for nothing leaves the phone.
+const CLOUD = window.SPIN_CLOUD || 'https://spin-save.scoxxtt.workers.dev/';
+Object.assign(CL, { d: loadJSON('spinCloud', null) || {}, last: 0, sent: '', busy: false, on: false, box: document.createElement('div') }); CL.box.id = 'cloudBox'; document.body.appendChild(CL.box);
+const clKey = () => [...crypto.getRandomValues(new Uint8Array(24))].map(b => b.toString(16).padStart(2, '0')).join(''), clKeep = () => { try { localStorage.setItem('spinCloud', JSON.stringify(CL.d)); } catch (e) {} }, clShow = c => (c || '').replace(/(.{4})(?=.)/g, '$1-');
+const clData = () => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith('top')) o[k] = localStorage.getItem(k); } return JSON.stringify(o, Object.keys(o).sort()); };
+const clMeta = () => { let lv = ''; for (const ch of CHAPTERS) for (const l of ch.levels) if (lvStars(l.id)[0]) lv = l.id; return { name: (INV.profile || {}).name || '玩家', coins: INV.coins, lv, cards: new Set(Object.values(INV.c).map(e => e.id)).size }; };
+async function clCall(o, keep) { const c = new AbortController(), t = setTimeout(() => c.abort(), 12000); try { const r = await fetch(CLOUD, { method: 'POST', body: JSON.stringify(o), signal: c.signal, keepalive: !!keep }); return [r.status, await r.json()]; } catch (e) { return [0, {}]; } finally { clearTimeout(t); } }
+const clWhy = s => s === 429 ? '輸入錯誤太多次，請等 10 分鐘再試。' : s === 404 ? '這組繼承碼不能用：可能打錯了、已經用過，或已換成新的碼。' : s === 0 ? '連不上網路，請確認連線後再試一次。' : '雲端存檔暫時沒有回應，請稍後再試。';
+function clUI(t, body, btns) { const B = CL.box; B.innerHTML = `<div class="sbIn"><div class="clT">${t}</div>${body}<div class="clB"></div></div>`; const w = B.querySelector('.clB'); for (const [n, f, main] of btns) { const b = document.createElement('button'); b.className = 'btn' + (main ? '' : ' ghost'); b.textContent = n; b.onclick = () => { SFX.flip && SFX.flip(); f(b); }; w.appendChild(b); } B.classList.add('show'); }
+const clHide = () => { CL.box.classList.remove('show'); if (CL.d.moved) clMoved(); }, clSet = () => { settingsOpen = false; settingsEl.classList.remove('show'); };
+async function clPush(keep) { // quiet backup; the game never waits for it
+  if (!CL.d.id || CL.d.moved || CL.busy || saveOff) return; const data = clData(); CL.dirty = false; if (data === CL.sent) return; CL.busy = true; CL.last = Date.now();
+  const [s, r] = await clCall({ do: 'push', id: CL.d.id, tk: CL.d.tk, data, meta: clMeta() }, keep && data.length < 60000); CL.busy = false;
+  if (s === 200) { CL.sent = data; CL.d.at = r.at; clKeep(); } else if (s === 409) { CL.d.moved = 1; clKeep(); clMoved(); } else CL.dirty = true; }
+async function clGet(fresh) { clSet(); save();
+  if (CL.d.code && !fresh) { clPush(); return clCode(); }
+  clUI('取得繼承碼', '<div class="clS">正在把進度存到雲端…</div>', []); if (!CL.d.id) { CL.d = { id: clKey(), tk: clKey() }; clKeep(); }
+  const data = clData(), [s, r] = await clCall({ do: 'code', id: CL.d.id, tk: CL.d.tk, data, meta: clMeta() });
+  if (s === 200) { Object.assign(CL.d, { code: r.code, at: r.at }); CL.sent = data; clKeep(); return clCode(); } if (s === 409) { CL.d.moved = 1; clKeep(); return clMoved(); }
+  clUI('取得繼承碼', `<div class="clS">${s === 404 || s === 400 ? clWhy(500) : s === 429 ? '今天取得太多次了，請明天再試。' : clWhy(s)}</div>`, [['關閉', clHide], ['再試一次', () => clGet(fresh), 1]]); }
+function clCode() { const at = CL.d.at ? new Date(CL.d.at) : null, p = n => String(n).padStart(2, '0');
+  clUI('你的繼承碼', `<div class="clC">${clShow(CL.d.code)}</div><div class="clS">截圖或抄下來。換手機時，在新手機的<b>設定 → 其他 → 輸入繼承碼</b>輸入，就能接回進度。<br>之後的進度會自動備份${at ? `（上次 ${at.getMonth() + 1}/${at.getDate()} ${p(at.getHours())}:${p(at.getMinutes())}）` : ''}</div><div class="clW">不要給別人看：先輸入的人會接走存檔。用過一次就失效，接回後這台裝置就不能再玩這份進度。</div>`,
+    [['關閉', clHide], ['複製', b => { const T = clShow(CL.d.code), done = () => { b.textContent = '已複製！'; }, old = () => { const g = getSelection(), R = document.createRange(); R.selectNodeContents(CL.box.querySelector('.clC')); g.removeAllRanges(); g.addRange(R); document.execCommand('copy'); done(); }; try { navigator.clipboard.writeText(T).then(done, old); } catch (e) { old(); } }, 1]]);
+  const n = document.createElement('button'); n.className = 'sbtn'; n.style.marginTop = '.9em'; n.textContent = '換一組新的碼'; n.onclick = () => clUI('換新的繼承碼？', '<div class="clS">舊的碼會馬上失效。</div>', [['取消', clCode], ['換新的', () => clGet(true), 1]]); CL.box.querySelector('.sbIn').appendChild(n); }
+function clPut(msg, val) { clSet();
+  clUI('輸入繼承碼', `<div class="clS">輸入舊手機上的 12 碼，英文大小寫都可以。</div><input id="clIn" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX">${msg ? `<div class="clW">${msg}</div>` : ''}`, [['關閉', clHide], ['下一步', () => look(), 1]]);
+  const I = document.getElementById('clIn'); I.value = val || ''; I.oninput = () => { const v = I.value.toUpperCase().replace(/[^0-9A-Z]/g, '').slice(0, 12); if (I.selectionStart === I.value.length) I.value = clShow(v); }; I.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') look(); }; if (!msg) setTimeout(() => I.focus(), 60);
+  const look = async () => { const v = I.value.toUpperCase().replace(/[^0-9A-Z]/g, ''); if (v.length !== 12) return clPut('繼承碼是 12 碼，請再確認一次。', I.value); if (v === CL.d.code && !CL.d.moved) return clPut('這是這台裝置自己的繼承碼，請到新手機上輸入。', I.value);
+    clUI('輸入繼承碼', '<div class="clS">正在找存檔…</div>', []); const [s, r] = await clCall({ do: 'look', code: v, ...(CL.d.take && CL.d.take.code === v ? { tk: CL.d.take.tk } : {}) }); if (s !== 200) return clPut(clWhy(s), clShow(v)); const m = r.meta || {}, e = x => String(x == null ? '' : x).replace(/[<>&"]/g, '');
+    clUI('找到存檔', `<div class="clS"><b>${e(m.name) || '玩家'}</b><br>金幣 ${e(m.coins) || 0}・角色 ${e(m.cards) || 0} 位<br>關卡進度 ${m.lv ? '已過 ' + e(m.lv) : '還沒開始'}</div><div class="clW">接回後，這台裝置現在的進度會被換掉，不能復原。舊裝置也不能再玩這份進度。</div>`, [['取消', clHide], ['接回進度', () => clTake(v), 1]]); }; }
+async function clTake(v) { clUI('接回進度', '<div class="clS">正在接回，請不要關閉畫面…</div>', []); const tk = CL.d.take && CL.d.take.code === v ? CL.d.take.tk : clKey(); CL.d.take = { code: v, tk }; clKeep(); // kept first: if the answer gets lost the same key may ask again
+    const [s, r] = await clCall({ do: 'take', code: v, tk }); let o = null; if (s === 200) try { o = JSON.parse(r.data); if (!o.topInv) o = null; } catch (e) {}
+    if (!o) { if (s === 404) { delete CL.d.take; clKeep(); } return clUI('還沒接回', `<div class="clS">${clWhy(s)}</div>`, s === 404 ? [['關閉', clHide]] : [['關閉', clHide], ['再試一次', () => clTake(v), 1]]); }
+    saveOff = true; const had = Object.keys(localStorage).filter(k => k.startsWith('top')); for (const k of had) if (!(k in o)) localStorage.removeItem(k); for (const k in o) if (k.startsWith('top')) localStorage.setItem(k, o[k]); CL.d = { id: r.id, tk, at: r.at }; clKeep();
+    clUI('接回成功！', '<div class="clS">進度已經回來了。原本的繼承碼已失效，下次換手機前，記得再取得一組新的。</div>', [['開始玩', () => location.reload(), 1]]); }
+function clMoved() { clSet(); clUI('存檔已移到新裝置', '<div class="clS">這份進度已經用繼承碼接到另一台裝置，這裡不能再繼續玩。<br>想拿回來，請在另一台裝置取得新的繼承碼，再到這裡輸入。</div>', [['重新開始', () => clUI('從頭開始？', '<div class="clS">這台裝置會開一份全新的進度，另一台裝置上的存檔不受影響。</div>', [['取消', clMoved], ['確定', () => { saveOff = true; for (const k of Object.keys(localStorage)) if (/^top(Inv|Wins)$/.test(k)) localStorage.removeItem(k); localStorage.removeItem('spinCloud'); location.reload(); }, 1]])], ['輸入繼承碼', () => clPut(), 1]]); }
+const clLive = () => { CL.on = true; for (const [k, v] of [['clGetBtn', 0], ['clPutBtn', 0], ['saveOutBtn', 1], ['saveInBtn', 1]]) document.getElementById(k).hidden = !!v; };
+document.getElementById('clGetBtn').onclick = () => clGet(); document.getElementById('clPutBtn').onclick = () => clPut();
+if (CL.d.take) { const c = CL.d.take.code; setTimeout(() => clUI('接回還沒完成', '<div class="clS">上次接回進度時斷線了，現在可以繼續。</div>', [['稍後', clHide], ['繼續接回', () => clTake(c), 1]]), 300); } else if (CL.d.moved) setTimeout(clMoved, 300); if (CL.d.id) clLive(); else if (location.protocol.startsWith('http')) setTimeout(() => fetch(CLOUD).then(r => r.json()).then(r => { if (r.ok) clLive(); }).catch(() => {}), 2500); // the buttons appear once the cloud side is running
+setTimeout(() => clPush(), 1200); setInterval(() => { if (CL.dirty && Date.now() - CL.last > 45000 && !document.hidden) clPush(); }, 5000); document.addEventListener('visibilitychange', () => { if (document.hidden && CL.dirty) clPush(true); });
 function resetAll() { INV = { c: {}, w: {}, a: {}, coins: 0, shards: 0, pity: { r: 0, y: 0 }, day: '', team: [], profile: INV.profile, stats: { matches: 0, wins: 0, losses: 0, streak: 0, best: 0, coins: 0, draws: 0, use: {} } }; collection = []; wins = 0; save(); openTeam(); }
 document.getElementById('drawBtn').onclick = () => { stopNext(); buy(1); };
 document.getElementById('retryBtn').onclick = () => { stopNext(); if (storyCtx) return startLevel(storyCtx); rematch(); renderVersus(); show('versus'); };
