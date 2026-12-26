@@ -1,6 +1,6 @@
 // v0.60 chapter comics: three panels before each chapter. k = panel kind: place (scenery + narration), trio (that chapter's BOSSes, controlled), split (one character: before | after), boss (one BOSS talks), hero (the player's own character answers), host (red eyes in the dark)
 window.SPIN_STORY = {
-  1: [['place', '霓虹城・地下陀螺聯賽\n新人選拔夜'], ['split', 'rex', '比賽才開始，\n有人駭進了賽場。', '我的手……停不下來！'], ['hero', '選手一個個失控。\n只剩你還清醒。', '用陀螺把他們撞醒！']],
+  1: [['place', '雲城・地下陀螺聯賽\n新人選拔夜'], ['split', 'rex', '比賽才開始，\n有人駭進了賽場。', '我的手……停不下來！'], ['hero', '選手一個個失控。\n只剩你還清醒。', '用陀螺把他們撞醒！']],
   2: [['place', '控制訊號，\n來自城市的資料區。'], ['boss', 'spam', '那裡的東西都壞了。', '恭喜您！中毒了！'], ['hero', '地板結冰，牆會擋路，\n空間還破了洞。', '那就撞出一條路。']],
   3: [['place', '訊號逃出城外，\n躲進荒野中繼站。'], ['trio', '荒野的朋友們，\n也沒能逃過。', '沙……沙沙……'], ['hero', '風很大。\n路邊全是炸藥桶。', '小心，別回頭。']],
   4: [['place', '發射訊號的機器，\n全是鐵心重工製造的。'], ['boss', 'tesla', '誰下的訂單？\n沒有人記得。', '產量……不得中斷。'], ['hero', '磁鐵、雷射、火焰，\n整座工廠都在加班。', '我來幫你們下班。']],

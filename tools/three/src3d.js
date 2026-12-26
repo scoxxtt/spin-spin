@@ -12,6 +12,7 @@ import { makeWord, makeShout } from './word3d.js';
 import { makeLogo } from './logo3d.js';
 import { blades } from './blades.js';
 import { makeTrack } from './track.js';
+import { makeCity } from './city3d.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), rnd = (a, b) => a + Math.random() * (b - a), lerp = (a, b, k) => a + (b - a) * k;
 const U = 22.8, R = 10, BR = 6.2, BD = 0.82, INK = 0x05060a, CYAN = 0x35b8ff, PINK = 0xff5cc8; // U: game pixels per unit; R arena, BR basin radius, BD basin depth
 const TOP_K = 0.68; // tops in battle: arena is about 6.3 tops wide, like a real stadium (their hit circle never changed)
@@ -29,7 +30,7 @@ function cel(m) { m.onBeforeCompile = sh => { sh.uniforms.toon = TOON; sh.fragme
   if (toon > .5) { vec3 V = normalize(vViewPosition), N = normal, alb = max(vec3(0.), mix(vec3(dot(diffuseColor.rgb, vec3(.3,.59,.11))), diffuseColor.rgb, 1.25)); float il = dot(tnI, vec3(.34)), nv = clamp(dot(N, V), 0., 1.);
     vec3 hue = tnI / max(max(max(tnI.r, tnI.g), tnI.b), 1e-3); float t = smoothstep(.285, .325, il), t2 = smoothstep(.62, .66, il), sp = 0.;
     #if NUM_DIR_LIGHTS > 0
-      sp = smoothstep(.955, .965, dot(N, normalize(directionalLights[0].direction + V))) * t;
+      sp = smoothstep(.955, .965, dot(N, normalize(directionalLights[0].direction + V))) * t * step(roughness, .9);
     #endif
     vec3 rr = reflect(-V, N); float fl = smoothstep(.0, .04, .10 - abs(rr.y - .58)) * metalness; // one hard flash on metal
     float rim = smoothstep(.74, .80, 1. - nv) * (1. - .75 * t); vec3 rc = mix(vec3(.25,.72,1.), vec3(1.,.36,.78), smoothstep(-.3, .3, N.x));
@@ -87,7 +88,7 @@ function drawTops(o) { stamp++; const T = o.time;
   for (const p of o.tops) { let t = tops[p.key]; if (!t) t = tops[p.key] = makeTop(p); t.stamp = stamp; if (t.img !== p.img && p.img.complete) { t.img = t.f.image = p.img; t.f.needsUpdate = true; }
     t.root.visible = !p.hide; t.trail.visible = !p.hide; if (p.hide) continue; const x = (p.x - CX) / U, z = (p.y - CY) / U, r = Math.hypot(x, z), fl = r > R ? 0 : bowl(r), y = fl + p.h, vx = p.vx / U, vz = p.vy / U;
     t.root.position.set(x, y, z); const sp = clamp(p.spin, 0, 1), lean = p.stop ? 0 : 0.02 + (1 - sp) * 0.2 + p.wob, ph = T * (9 - 4 * sp) + p.side * 2, k = 1 - Math.exp(-9 * o.dt); t.lx = lerp(t.lx, clamp(vz * 0.018, -0.3, 0.3) + Math.sin(ph) * lean, k); t.lz = lerp(t.lz, clamp(-vx * 0.018, -0.3, 0.3) + Math.cos(ph) * lean, k);
-    t.pic.rotation.y = o.yaw || 0; t.tilt.rotation.set(t.lx + p.tumble * 0.8, 0, t.lz + p.tumble); t.spin.rotation.y = -p.ang; t.blur.rotation.y = p.ang * 0.31; t.blur.material.opacity = 0.42 * sp; const hf = p.h - (p.fz || 0); t.pool.position.y = 0.06 - hf; t.pool.material.opacity = 0.42 * clamp(1 - hf / 5, 0, 1); t.pool.visible = r < R + 1 || !!p.road; t.root.scale.setScalar((p.s || 1) * TOP_K);
+    t.pic.rotation.y = o.yaw || 0; t.tilt.rotation.set(t.lx + (p.pitch || 0) + p.tumble * 0.8, 0, t.lz + p.tumble); t.spin.rotation.y = -p.ang; t.blur.rotation.y = p.ang * 0.31; t.blur.material.opacity = 0.42 * sp; const hf = p.h - (p.fz || 0); t.pool.position.y = 0.06 - hf; t.pool.material.opacity = 0.42 * clamp(1 - hf / 5, 0, 1); t.pool.visible = r < R + 1 || !!p.road; t.root.scale.setScalar((p.s || 1) * TOP_K);
     { const b = p.burst || 0, fly = (g, vx, vy, vz, rx, rz) => { if (!b) { if (g.userData.b) { g.position.set(0, 0, 0); g.rotation.set(0, 0, 0); g.userData.b = 0; } return; } g.userData.b = 1; g.position.set(vx * b, Math.max(-1.1, vy * b - 7 * b * b), vz * b); g.rotation.set(rx * b, 0, rz * b); }; // broken: crown, ring and body part ways
       fly(t.cg, 2.6, 8.5, 0.8, 5, 7); fly(t.pg, 0.4, 9.5, -0.6, 0.6, 0.4); fly(t.rg, -3.2, 5.5, 1.6, 4, -6); fly(t.bg, 0.8, 3, -2.4, -7, 3); if (b) { t.blur.visible = t.pool.visible = false; t.trail.visible = false; } else t.blur.visible = true; }
     t.shield.visible = !!p.shield && !p.burst; t.shield.material.uniforms.t.value = T;
@@ -289,7 +290,14 @@ function stage(o) { if (dead) return false; const w = Math.round(o.w), h = Math.
     const now = performance.now(); if (!S.at) { S.at = now; const rt = renderer.getRenderTarget(); renderer.setRenderTarget(S.comp.renderTarget1); renderer.compile(S.sc, S.cam); renderer.compile(S.lg.sc, S.lg.cam); renderer.setRenderTarget(rt); }
     if (now - S.at < 20000 && renderer.info.programs.some(q => !q.isReady())) return true; S.hot = Math.round(performance.now() - S.at) + 1; }
   S.comp.render(0.016); return true; }
+// v0.79 the 雲城 map behind the chapter page
+let Cy = null;
+function city(o) { if (dead) return null; const w = Math.round(o.w), h = Math.round(o.h), pr = Math.min(o.dpr, [1, 1.5, 2][hiQ]);
+  if (!Cy) { Cy = makeCity({ cel, paint, neon, inkOf, inkMat, glowTex, add, cvTex }); Cy.sc.environment = scene.environment; Cy.sc.environmentIntensity = 0.5; }
+  if (W !== -4) { W = -4; renderer.setPixelRatio(pr); renderer.setSize(w, h, false); }
+  if (Cy.w !== w || Cy.h !== h || Cy.pr !== pr || Cy.q !== hiQ) { Cy.w = w; Cy.h = h; Cy.pr = pr; Cy.q = hiQ; renderer.setPixelRatio(pr); renderer.setSize(w, h, false); if (Cy.comp) { Cy.comp.renderTarget1.dispose(); Cy.comp.renderTarget2.dispose(); Cy.comp.passes.forEach(q => q.dispose && q.dispose()); } Cy.comp = new EffectComposer(renderer, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: [0, 2, 4][hiQ] })); Cy.comp.addPass(new RenderPass(Cy.sc, Cy.cam)); const b = new UnrealBloomPass(new THREE.Vector2(w, h), 0.42, 0.4, 0.95); Cy.comp.addPass(b); Cy.comp.addPass(solidOut()); Cy.comp.setPixelRatio(pr); Cy.comp.setSize(w, h); b.setSize(w * pr / 2, h * pr / 2); }
+  gridU.t.value = o.time % 1000; const P = Cy.step(o, calm ? [0, 0, 0] : hand(o.time)); gridU.hz.value = -0.35; Cy.comp.render(0.016); return P; }
 window.SPIN3D = {
   init(canvas, lost) { try { build(canvas); } catch (e) { console.warn('3D off:', e.message); dead = true; return false; } canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); dead = true; lost(); }); return true; },
-  arena(o) { CX = o.CX; CY = o.CY; arena(o); }, view, stage, minis, hot: () => S ? S.hot | 0 : 0, canShout: w => !!shout && shout.ok(w), toon(n) { TOON.value = n; }, calm(b) { calm = b; }, track(o) { trk.set(o); }, frame, quality(h) { if (h !== hiQ) { hiQ = h; W = 0; } }, warm(L) { for (const o of L) { part('ring', o.w); part('crown', o.c); } }, part, dbg: () => ({ trk, THREE: { Scene: THREE.Scene, PerspectiveCamera: THREE.PerspectiveCamera, DirectionalLight: THREE.DirectionalLight }, scene, cam, renderer, tops, bowl, U }),
+  arena(o) { CX = o.CX; CY = o.CY; arena(o); }, view, stage, city, minis, hot: () => S ? S.hot | 0 : 0, canShout: w => !!shout && shout.ok(w), toon(n) { TOON.value = n; }, calm(b) { calm = b; }, track(o) { trk.set(o); }, frame, quality(h) { if (h !== hiQ) { hiQ = h; W = 0; } }, warm(L) { for (const o of L) { part('ring', o.w); part('crown', o.c); } }, part, dbg: () => ({ trk, THREE: { Scene: THREE.Scene, PerspectiveCamera: THREE.PerspectiveCamera, DirectionalLight: THREE.DirectionalLight }, scene, cam, renderer, tops, bowl, U }),
 };
