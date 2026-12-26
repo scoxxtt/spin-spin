@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>SPIN! SPIN! v0.75.8</title>
+<title>SPIN! SPIN! v0.76.0</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#05050a"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SPIN! SPIN!">
 <style>@font-face{font-family:Rajdhani;src:url(art/fonts/rajdhani5.woff2) format("woff2");font-weight:500;font-display:swap}@font-face{font-family:Rajdhani;src:url(art/fonts/rajdhani7.woff2) format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Russo One";src:url(art/fonts/russo.woff2) format("woff2");font-display:swap}</style>
 <style>
@@ -324,7 +324,7 @@ h1{font-style:italic;text-shadow:-2px -2px 0 #05060a,2px -2px 0 #05060a,-2px 2px
 #cxPop .d{font-size:.8em;line-height:1.6;text-align:left;color:#cfd8e6}#cxPop .d b{color:#fcee0a}
 #codex.screen{justify-content:flex-start}
 .codexTabs{margin:.2em 0 .5em}
-#codexList{width:100%;display:flex;flex-direction:column;gap:.45em}
+#codexList{width:100%;display:flex;flex-direction:column;gap:.45em;flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:.1em 0 .6em}#codexList>*{flex:none}#codex.screen{overflow:hidden}#codex>*:not(#codexList){flex:none}#codex #codexBack{margin-top:.5em}
 .cxRow{display:flex;gap:.6em;align-items:flex-start;background:rgba(0,240,255,.06);border:1px solid rgba(0,240,255,.3);border-left:4px solid #00f0ff;padding:.5em;text-align:left}
 .cxRow.no{opacity:.55}
 .cxRow img,.cxRow .cxIco{width:4.6em;height:4.6em;flex:none;object-fit:cover;border:2px solid #05060a}
@@ -1227,6 +1227,7 @@ body.inmatch #menuBtn,body.inmatch #topRight{top:.45%}body.inmatch #topRight #ge
  v0.75.6 the PERFECT hint over the countdown is gone, floating words in battle are short cues and last equally long at any speed, LEAVE / PAUSE no longer touch the names
  v0.75.7 new how-to-play pages (pop up once, then in settings), buttons can no longer be squeezed or wrapped
  v0.75.8 battle lights, bands and speed lines fill the whole window on any screen shape (VB)
+ v0.76.0 ten Sengoku cards (3 per faction + 1 philosopher) with relief portraits and their own 3D crowns; codex list scrolls inside the page
  v0.75.1 weapon, gun and glitch sounds in place of the chiming ones, each weapon has its own hit; EX console HUD; title never shows the old flat lettering
  v0.75.0 portraits with depth (js/card3d.js), every EX / chip / BOSS aura as solid pieces (tools/three/fx3.js), 3D result words, 3D weather, flat cel look, recorded sound effects, rendered synthwave soundtrack (tools/music)
  v0.74.0 solid moving logo (logo3d.js), heavy cut lettering and thicker buttons, deep background with a hand-held camera, codex and comics show the battle tops
@@ -1255,7 +1256,7 @@ body.inmatch #menuBtn,body.inmatch #topRight{top:.45%}body.inmatch #topRight #ge
 */
 (() => {
 'use strict';
-const GAME_VERSION = 'v0.75.8';
+const GAME_VERSION = 'v0.76.0';
 document.getElementById('verFoot').textContent = `SPIN! SPIN! ${GAME_VERSION}`; document.title = `SPIN! SPIN! ${GAME_VERSION}`; // tab title always follows the version
 // hidden GM panel: tap the version text 7 times within 3 seconds
 (() => {
@@ -1438,7 +1439,18 @@ const CLASSES = {
   maiden:  { name: '鐵聖母・瑪登', ch: '聖', color: '#d8b46a', speed: 1.0, decay: 0.85, hp: 1.4, gain: 1.05, ex: 'grab', exDmg: 12, exName: '鐵之擁抱', exDesc: '抓住對手 1.5 秒並造成傷害', fac: '異哲團', philo: true, lore: '哥德式鐵像化身，沉默而堅固。' },
   theseus: { name: '忒修斯', ch: '忒', color: '#ffb36b', speed: 1.1, decay: 0.95, hp: 1.2, gain: 1.1, ex: 'heal', exName: '重組', exDesc: '換上新零件，血量回滿（第二次起回三成）', fac: '異哲團', philo: true, lore: '全身零件都換過的戰士：他還是原本的他嗎？' },
   proteus: { name: '擬態體・普羅透斯', ch: '擬', color: '#ff7ad9', speed: 1.15, decay: 0.95, hp: 1.15, gain: 1.15, ex: 'copy', exName: '擬態', exDesc: '模仿對手，使出對手的 EX', fac: '異哲團', philo: true, lore: '液態金屬加霓虹凝膠，能變成任何對手。' },
-  host:    { name: '寄生胚・宿主', ch: '胚', color: '#b066ff', speed: 1.12, decay: 0.95, hp: 1.2, gain: 1.15, ex: 'parasite', exName: '孵化', exDesc: '在對手身上種下 3 層寄生，持續掉血', fac: '異哲團', philo: true, lore: '發光種子孵化中的蛋型機體，帶著小無人機。' },
+  host:    { name: '寄生胚・宿主', ch: '胚', color: '#b066ff', speed: 1.12, decay: 0.95, hp: 1.2, gain: 1.15, ex: 'parasite', exName: '孵化', exDesc: '在對手身上種下 3 層寄生，6 秒內防禦大降', fac: '異哲團', philo: true, lore: '發光種子孵化中的蛋型機體，帶著小無人機。' },
+  // ---- v0.76 Sengoku cards. EX moves borrow existing kinds for now (exTx = the word that floats up)
+  himaru:  { name: '鐵砲狸・火丸', ch: '砲', color: '#ff8a3d', speed: 0.98, decay: 0.98, hp: 1.06, gain: 1.1, ex: 'dash', exName: '三段擊', exDesc: '借著砲火的後座力連撞三次，傷害一次比一次高', fac: '鐵心幫', tier: 1, lore: '抱著改造火繩砲的狸貓，點火之後自己也會跟著飛出去。' },
+  gomaru:  { name: '赤鬼武者・剛丸', ch: '鬼', color: '#ff3b4f', speed: 0.9, decay: 0.88, hp: 1.06, gain: 1, ex: 'shield', exName: '鬼怒', exDesc: '鬼氣護體 3 秒，把撞上來的對手彈開', fac: '鐵心幫', tier: 2, pull: 1.3, lore: '全身換成紅甲義體的武者。戴上鬼面之後，一步也不退。' },
+  tsubame: { name: '機關忍者・鐵燕', ch: '忍', color: '#ff5c7e', speed: 1.18, decay: 1.0, hp: 0.98, gain: 1.1, ex: 'mark', exName: '千手苦無', exDesc: '苦無釘住對手：5 秒增傷，並封鎖對手 EX', fac: '鐵心幫', tier: 3, homing: true, lore: '背後藏著四隻機關手臂的女忍者，你永遠數不清她手上有幾把苦無。' },
+  arin:    { name: '稻荷狐・阿燐', ch: '狐', color: '#ffb347', speed: 1.16, decay: 0.98, hp: 1.12, gain: 1.2, ex: 'parasite', exTx: '狐火 ×3', exName: '狐火', exDesc: '在對手身上點起 3 朵狐火，6 秒內防禦大降', fac: '元森域', tier: 1, lore: '戴著武士盔的白狐，牠笑的時候，就是有人要著火了。' },
+  chihaya: { name: '破魔巫女・千早', ch: '巫', color: '#fcee0a', speed: 1.02, decay: 0.94, hp: 1.18, gain: 1.15, ex: 'sling', exName: '破魔矢', exDesc: '對手剩越多血傷害越高，並往出口射飛', fac: '元森域', tier: 2, lore: '用注連繩長弓鎮壓失控機械的巫女。箭只射一次，也只需要一次。' },
+  arashi:  { name: '天狗山伏・嵐', ch: '嵐', color: '#ffd23f', speed: 1.18, decay: 0.98, hp: 1.07, gain: 1.1, ex: 'pull', exName: '神風', exDesc: '揮扇颳起強風，把對手吹向最近的出口', fac: '元森域', tier: 3, lore: '在山裡長大的天狗弟子，羽扇一揮，連招牌都會飛走。' },
+  teitei:  { name: '付喪燈籠・提提', ch: '燈', color: '#4ff5ff', speed: 1.08, decay: 0.98, hp: 1.22, gain: 1.35, ex: 'drain', exName: '熄燈', exDesc: '清空對手的 EX，並偷走一半', fac: '虛駭組', tier: 1, lore: '被丟進網路一百年的燈籠變成的妖怪，最喜歡把別人的燈弄熄。' },
+  bokusen: { name: '幻影軍師・墨染', ch: '軍', color: '#29d7ff', speed: 1.04, decay: 0.95, hp: 1.26, gain: 1.3, ex: 'slow', exP: 2, exTx: '天守結界', exName: '天守結界', exDesc: '用全息城池困住對手，2 秒幾乎停住', fac: '虛駭組', tier: 2, lore: '搖著全息軍扇的青年軍師。你走的每一步，他三步前就算好了。' },
+  miyabi:  { name: '歌舞幻姬・雅', ch: '雅', color: '#ff7ad9', speed: 1.2, decay: 0.98, hp: 0.9, gain: 1.2, ex: 'shadow', exName: '百花繚亂', exDesc: '化成花瓣殘影，瞬移到對手背後往出口撞', fac: '虛駭組', tier: 3, lore: '只存在於全息舞台的歌舞伎偶像，謝幕時對手已經不在場上。' },
+  muga:    { name: '空鎧將軍・無我', ch: '空', color: '#b98cff', speed: 1.02, decay: 0.86, hp: 1.3, gain: 1.1, ex: 'warp', exName: '無我之境', exDesc: '把對手推進虛空，強制彈開並暈眩', fac: '異哲團', philo: true, lore: '會動的華麗鎧甲，裡面沒有人。沒有身體，「我」還在嗎？' },
   undead:    { name: '不死者', ch: '死', color: '#9aa3ad', speed: 0.95, decay: 0.75, hp: 1.0, gain: 1, ex: 'revive', exName: '亡者回魂', exDesc: '被動：首次爆甲以兩成半血復活' },
 };
 // factions of the starting classes and the cat; new cards carry their own
@@ -1453,9 +1465,9 @@ const PORTRAIT_SRC = {};
 // part icon sprites: 4 x 3 grid of 128px tiles, in WEAPONS / ARMORS key order
 const ICON_SRC = { w: 'art/ui/ic_w.webp', a: 'art/ui/ic_a.webp' };
 
-const FACE = { rex: [141, 126, 65], jack: [113, 99, 64], spam: [94, 162, 94], twins: [138, 141, 94], chrono: [126, 152, 55], cactus: [119, 118, 97], dj: [192, 105, 59], mechcat: [124, 123, 100], rider: [124, 100, 55], octo: [134, 122, 99], tesla: [148, 110, 61], theseus: [111, 135, 52], david: [144, 105, 58], host: [116, 100, 100], berserker: [150, 135, 63], guardian: [127, 84, 57], assassin: [126, 112, 66], mage: [122, 111, 61], hunter: [128, 149, 70], undead: [125, 136, 81], rat: [100, 156, 100], nova: [122, 137, 74], raven: [76, 113, 58], sheep: [108, 156, 100], maiden: [104, 133, 74], proteus: [128, 132, 100], erin: [129, 112, 62] }; // v0.54.3: centred on each portrait's eyes (from the pupil marks), mouth included
+const FACE = { rex: [141, 126, 65], jack: [113, 99, 64], spam: [94, 162, 94], twins: [138, 141, 94], chrono: [126, 152, 55], cactus: [119, 118, 97], dj: [192, 105, 59], mechcat: [124, 123, 100], rider: [124, 100, 55], octo: [134, 122, 99], tesla: [148, 110, 61], theseus: [111, 135, 52], david: [144, 105, 58], host: [116, 100, 100], berserker: [150, 135, 63], guardian: [127, 84, 57], assassin: [126, 112, 66], mage: [122, 111, 61], hunter: [128, 149, 70], undead: [125, 136, 81], rat: [100, 156, 100], nova: [122, 137, 74], raven: [76, 113, 58], sheep: [108, 156, 100], maiden: [104, 133, 74], proteus: [128, 132, 100], erin: [129, 112, 62], gomaru: [128, 140, 56], tsubame: [148, 140, 58], himaru: [133, 133, 72], chihaya: [136, 125, 56], arashi: [108, 150, 58], arin: [104, 147, 76], bokusen: [150, 112, 56], miyabi: [140, 146, 62], teitei: [126, 130, 96], muga: [129, 147, 62] }; // v0.54.3: centred on each portrait's eyes (from the pupil marks), mouth included
 const PORTRAITS = {}; for (const k of ['w', 'a']) lateImg(ICONS[k], ICON_SRC[k], 0);
-for (const id of ['berserker', 'guardian', 'assassin', 'mage', 'hunter', 'undead', 'mechcat', 'rat', 'rex', 'octo', 'rider', 'tesla', 'cactus', 'erin', 'jack', 'dj', 'spam', 'nova', 'raven', 'twins', 'chrono', 'david', 'sheep', 'maiden', 'theseus', 'proteus', 'host']) PORTRAIT_SRC[id] = `art/portraits/${id}.webp`;
+for (const id of ['berserker', 'guardian', 'assassin', 'mage', 'hunter', 'undead', 'mechcat', 'rat', 'rex', 'octo', 'rider', 'tesla', 'cactus', 'erin', 'jack', 'dj', 'spam', 'nova', 'raven', 'twins', 'chrono', 'david', 'sheep', 'maiden', 'theseus', 'proteus', 'host', 'gomaru', 'tsubame', 'himaru', 'chihaya', 'arashi', 'arin', 'bokusen', 'miyabi', 'teitei', 'muga']) PORTRAIT_SRC[id] = `art/portraits/${id}.webp`;
 // BOSS versions of existing characters ("controlled": black forehead, red eyes — art/portraits/boss_*.jpg, made by a script from the normal portrait).
 // They are added non-enumerable so the codex, gacha pools and random line-ups never see them. eyes = pupil centres on the 256px portrait (for the live glow).
 // sig = signature move in the BOSS arena: quake3 連環重砸, bounty 全場通緝, wall 盾牆＋連續衝鋒, popups 彈窗洗版, twin 分身＋駭入, timestop 時間停止,
@@ -1891,7 +1903,7 @@ function bladeEdge(g, shape) {
   else if (shape === 'knob') { g.arc(26.5, 0, 6.3, Math.PI * 1.1, Math.PI * 1.9); }
 }
 // v0.38 pilot: painted tops = crown (character card) over weapon ring (weapon); the armor shows as the glow underneath
-const TOP_SPR = { c: {}, w: {} }; for (const k of ['berserker', 'guardian', 'hunter', 'assassin', 'mage', 'mechcat', 'rat', 'rex', 'octo', 'rider', 'tesla', 'cactus', 'erin', 'jack', 'dj', 'spam', 'nova', 'raven', 'twins', 'chrono', 'david', 'sheep', 'maiden', 'theseus', 'proteus', 'host', 'undead']) { const im = new Image(); im.onload = () => { TOP_SPR.c[k] = im; }; lateImg(im, `art/tops/c_${k}.webp`, 6); }
+const TOP_SPR = { c: {}, w: {} }; for (const k of ['berserker', 'guardian', 'hunter', 'assassin', 'mage', 'mechcat', 'rat', 'rex', 'octo', 'rider', 'tesla', 'cactus', 'erin', 'jack', 'dj', 'spam', 'nova', 'raven', 'twins', 'chrono', 'david', 'sheep', 'maiden', 'theseus', 'proteus', 'host', 'undead', 'gomaru', 'tsubame', 'himaru', 'chihaya', 'arashi', 'arin', 'bokusen', 'miyabi', 'teitei', 'muga']) { const im = new Image(); im.onload = () => { TOP_SPR.c[k] = im; }; lateImg(im, `art/tops/c_${k}.webp`, 6); }
 for (const k of ['chainaxe', 'grenade', 'gatling', 'vibrosword', 'plasmascythe', 'hydrohammer', 'shotgun', 'railgun', 'smartpistol', 'missilepod', 'flamer', 'emp']) { const im = new Image(); im.onload = () => { TOP_SPR.w[k] = im; }; lateImg(im, `art/tops/w_${k}.webp`, 6); }
 const SIL = new Map();
 function silOf(im, col) { // the part's silhouette in one flat colour (cached): used to extrude its own shape into a solid edge
@@ -3641,7 +3653,7 @@ const kinds = k => new Set(Object.keys(INV[k]).map(x => baseOf(k, x))).size, STt
 const ACH = [['win', n => `贏得 ${n} 場`, () => STt('wins'), [10, 50, 200]], ['streak', n => `最高連勝 ${n} 場`, () => STt('best'), [3, 7, 15]], ['clear', n => `過關 ${n} 個關卡`, () => clearSum(STo().lv), [10, 50, 150]], ['star', n => `拿到 ${n} 顆關卡星星`, () => starSum(STo().lv), [30, 150, 450]],
   ['hard', n => `過關 ${n} 個 HARD 關卡`, () => clearSum(STo().hard), [5, 30, 100]], ['chip', n => `取得 ${n} 片專武`, () => Object.keys(INV.chips || {}).length, [3, 12, 27]], ['chip5', n => `把 ${n} 片專武升到滿級`, () => Object.values(INV.chips || {}).filter(c => c.lv >= 5).length, [1, 5, 15]],
   ['kill', n => `打爆 ${n} 個途中敵人`, () => STt('kills'), [50, 300, 1500]], ['trap', n => `用機關擊殺 ${n} 個敵人`, () => STt('trap'), [10, 60, 300]], ['combo', n => `單關 COMBO 達到 ${n}`, () => STt('combo'), [15, 30, 50]], ['ex', n => `使用 EX ${n} 次`, () => STt('ex'), [50, 300, 1000]], ['perfect', n => `PERFECT 發射 ${n} 次`, () => STt('perfect'), [5, 30, 100]],
-  ['data', n => `撿到 ${n} 個資料晶片`, () => bits(STo().chip), [30, 150, 450]], ['card', n => `收集 ${n} 位角色`, () => kinds('c'), [12, 20, 27]], ['part', n => `收集 ${n} 種武器與鎧甲`, () => kinds('w') + kinds('a'), [10, 18, 24]], ['gold', n => `擁有 ${n} 張金色角色卡`, () => Object.values(INV.c).filter(e => e.r >= 3).length, [1, 5, 15]],
+  ['data', n => `撿到 ${n} 個資料晶片`, () => bits(STo().chip), [30, 150, 450]], ['card', n => `收集 ${n} 位角色`, () => kinds('c'), [12, 20, 37]], ['part', n => `收集 ${n} 種武器與鎧甲`, () => kinds('w') + kinds('a'), [10, 18, 24]], ['gold', n => `擁有 ${n} 張金色角色卡`, () => Object.values(INV.c).filter(e => e.r >= 3).length, [1, 5, 15]],
   ['draw', n => `開 ${n} 次補給箱`, () => STt('draws'), [20, 100, 500]], ['friend', n => `好友對戰贏 ${n} 場`, () => STt('friend'), [1, 5, 20]], ['login', n => `累積登入 ${n} 天`, () => (INV.login || {}).n || 0, [7, 30, 100]]];
 const ACH_REW = [500, 1500, 'k10'], achStep = id => (INV.ach || {})[id] || 0, achReady = a => { const n = achStep(a[0]); return n < 3 && a[2]() >= a[3][n]; };
 function achClaim(a) { INV.ach = INV.ach || {}; const r = ACH_REW[achStep(a[0])]; INV.ach[a[0]] = achStep(a[0]) + 1; if (r === 'k10') INV.shards = (INV.shards || 0) + 10; else INV.coins += r; return r; }
@@ -3805,7 +3817,7 @@ function cxCard(im, id) { if (!im) return; const c = document.createElement('can
   c.onpointerdown = e => { drag = { x: e.clientX, y: yaw }; moved = 0; try { c.setPointerCapture(e.pointerId); } catch (_) {} }; c.onpointermove = e => { if (!drag) return; moved = Math.max(moved, Math.abs(e.clientX - drag.x)); drag.w = clamp(drag.y + (e.clientX - drag.x) * 0.005, -0.42, 0.42); }; c.onpointerup = c.onpointercancel = () => { drag = null; }; c.onclick = e => { if (moved > 8) e.stopPropagation(); };
   const step = now => { if (!im.isConnected && !c.isConnected) return; if (!pop.classList.contains('show') && now - t0 > 400) return; if (!TV.on) { const t = (now - t0) / 1000, want = drag && drag.w != null ? drag.w : CARD3D.sway(t); yaw += (want - yaw) * (drag ? 0.4 : 0.12); const q = card3(id, t, { yaw, pit: CARD3D.nod(t) }); if (q) { g.clearRect(0, 0, 640, 640); g.drawImage(q, 0, 0); if (!was) { was = 1; im.replaceWith(c); } } } requestAnimationFrame(step); }; requestAnimationFrame(step); }
 document.getElementById('cxPop').onclick = () => document.getElementById('cxPop').classList.remove('show');
-document.querySelectorAll('#codexTabs button').forEach(b => b.onclick = () => { cxTab = b.dataset.t; cxFilter = 'all'; renderCodex(); SFX.flip(); });
+document.querySelectorAll('#codexTabs button').forEach(b => b.onclick = () => { cxTab = b.dataset.t; document.getElementById('codexList').scrollTop = 0; cxFilter = 'all'; renderCodex(); SFX.flip(); });
 document.getElementById('codexBack').onclick = () => { const f = cxBack || openTeam; cxBack = null; f(); };
 document.getElementById('codexBtn').onclick = () => { settingsOpen = false; settingsEl.classList.remove('show'); openCodex(openTeam); };
 document.getElementById('codexOpen').onclick = () => { SFX.init(); openCodex(openTeam); };
@@ -5091,11 +5103,11 @@ function useEx(t) {
       G.ripples = G.ripples || []; G.ripples.push({ x: foe.x, y: foe.y, t: 0.6 }); sparks(foe.x, foe.y, 24, '#7fdfff', 300); break; }
     case 'drain': { const got = foe.energy; foe.energy = 0; t.energy = Math.min(99, got * 0.5); addText(foe.x, foe.y - 50, 'EX 歸零', '#00f0ff', 16); sparks(foe.x, foe.y, 18, '#29e0d0', 220); break; }
     case 'slow': { foe.vx *= 0.15; foe.vy *= 0.15; foe.stunT = t.s.c.exP || 1.5; foe.hitT = foe.stunT; detach(foe, foe.stunT);
-      G.ripples = G.ripples || []; G.ripples.push({ x: foe.x, y: foe.y, t: 0.6 }); addText(foe.x, foe.y - 50, '時間停止', '#7fdfff', 16); break; }
+      G.ripples = G.ripples || []; G.ripples.push({ x: foe.x, y: foe.y, t: 0.6 }); addText(foe.x, foe.y - 50, t.s.c.exTx || '時間停止', '#7fdfff', 16); break; }
     case 'heal': { const amt = t.healed ? t.s.maxHp * 0.3 : t.s.maxHp; t.hp = Math.min(t.s.maxHp, t.hp + amt); t.healed = true; sparks(t.x, t.y, 24, '#59f2a1', 220); addText(t.x, t.y - 50, '重組！', '#59f2a1', 18); break; }
     case 'sling': { const d = gateDir(); hurt(foe.hp * 0.22 + 6); foe.vx += d.x * 620 / Math.sqrt(foe.s.mass); foe.vy += d.y * 620 / Math.sqrt(foe.s.mass); detach(foe, 1);
       comicPop(foe.x, foe.y - 50, 'SMASH!!', 38, '#ffffff', '#b066ff', 0.8); break; }
-    case 'parasite': foe.poison = 3; foe.poisonT = 6; addText(foe.x, foe.y - 50, '寄生 ×3', '#b066ff', 16); sparks(foe.x, foe.y, 16, '#b066ff', 200); break;
+    case 'parasite': foe.poison = 3; foe.poisonT = 6; addText(foe.x, foe.y - 50, t.s.c.exTx || '寄生 ×3', t.s.c.exTx ? '#ffb347' : '#b066ff', 16); sparks(foe.x, foe.y, 16, t.s.c.exTx ? '#ff8a1f' : '#b066ff', 200); break;
     case 'dash': t.ex = { type: 'dash', n: 0, t: 0 }; break;
     case 'shield': t.shieldT = 3; sparks(t.x, t.y, 20, '#8fd0ff', 200); break;
     case 'shadow': {
