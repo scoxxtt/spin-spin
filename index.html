@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>SPIN! SPIN! v0.78.1</title>
+<title>SPIN! SPIN! v0.78.2</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#05050a"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SPIN! SPIN!">
 <style>@font-face{font-family:Rajdhani;src:url(art/fonts/rajdhani5.woff2) format("woff2");font-weight:500;font-display:swap}@font-face{font-family:Rajdhani;src:url(art/fonts/rajdhani7.woff2) format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Russo One";src:url(art/fonts/russo.woff2) format("woff2");font-display:swap}</style>
 <style>
@@ -1228,6 +1228,7 @@ body.inmatch #menuBtn,body.inmatch #topRight{top:.45%}body.inmatch #topRight #ge
  v0.77.0 cloud save with a one-time 12-character transfer code, one device at a time (CL, server/save-worker.js)
  v0.78.0 ten Sengoku EX moves of their own (XK / XK3), CPU uses every EX, 彈彈 portrait recropped
  v0.78.1 faster start: 3D views keep their composer when they swap the canvas, the bar waits only for owned characters; GM panel tidied, refreshes the page behind it
+ v0.78.2 phones: all title shaders are built side by side without blocking, no per-shader error check, small top pictures wait until the bar is done; a slow start shows where the time went
  v0.75.1 weapon, gun and glitch sounds in place of the chiming ones, each weapon has its own hit; EX console HUD; title never shows the old flat lettering
  v0.75.0 portraits with depth (js/card3d.js), every EX / chip / BOSS aura as solid pieces (tools/three/fx3.js), 3D result words, 3D weather, flat cel look, recorded sound effects, rendered synthwave soundtrack (tools/music)
  v0.74.0 solid moving logo (logo3d.js), heavy cut lettering and thicker buttons, deep background with a hand-held camera, codex and comics show the battle tops
@@ -1256,7 +1257,7 @@ body.inmatch #menuBtn,body.inmatch #topRight{top:.45%}body.inmatch #topRight #ge
 */
 (() => {
 'use strict';
-const GAME_VERSION = 'v0.78.1';
+const GAME_VERSION = 'v0.78.2';
 document.getElementById('verFoot').textContent = `SPIN! SPIN! ${GAME_VERSION}`; document.title = `SPIN! SPIN! ${GAME_VERSION}`; // tab title always follows the version
 // hidden GM panel: tap the version text 7 times within 3 seconds
 (() => {
@@ -3494,7 +3495,7 @@ function drawTitle(g, W, H, t) {
     g.restore(); }
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `900 ${W * 0.05}px SpinTC, "Noto Sans TC", sans-serif`; if (d3 || logoOk) solidText(g, '轉起來，撞上去！', W / 2, tagY, W * 0.05, '#ffffff', '#5b6fd8');
   const bl = Math.sin(t * 4), ts = W * 0.082 * (1 + 0.03 * bl); if (BOOT.done) { g.globalAlpha = 0.94 + 0.06 * bl; g.font = `italic 900 ${ts}px Rajdhani, sans-serif`; solidText(g, 'TAP TO START', W / 2, H * 0.87 - 3 * bl, ts, '#fcee0a', '#b01f5e'); } g.globalAlpha = 1;
-  g.font = `700 ${W * 0.028}px Rajdhani, sans-serif`; g.fillStyle = 'rgba(255,255,255,.55)'; g.fillText('SPIN! SPIN! ' + GAME_VERSION + (BOOT.ms ? `・讀取 ${(BOOT.ms / 1000).toFixed(1)} 秒` : ''), W / 2, H * 0.955);
+  g.font = `700 ${W * 0.028}px Rajdhani, sans-serif`; g.fillStyle = 'rgba(255,255,255,.55)'; g.fillText('SPIN! SPIN! ' + GAME_VERSION + (BOOT.ms ? `・讀取 ${(BOOT.ms / 1000).toFixed(1)} 秒` : ''), W / 2, H * 0.955); if (BOOT.done && BOOT.why) g.fillText(BOOT.why, W / 2, H * 0.978);
 }
 // v0.66 depth: PX eases toward the finger / mouse and moves the far layers; a pressed card leans toward the finger with a moving shine; scrolling and page changes push the grid
 const PX = { x: 0, y: 0, tx: 0, ty: 0, z: 0, v: 0, hx: 0, hy: 0 }; // hx, hy: the hand holding the camera
@@ -3849,7 +3850,7 @@ let FS = null; // result screen: { b: build on the podium, win, foe, fall, story
     if (!SETTINGS.v3d || T3.state !== 3 || (k === 'home' && !portraitOk(LB.b.c)) || (k === 'final' && !portraitOk(FS.b.c)) || (k === 'title' && !(portraitOk(TA.c) && portraitOk(TB.c))) || (k === 'versus' && !(portraitOk(collection[0].c) && portraitOk(aiLineup[0].c)))) k = null; LB.k = k; document.body.classList.toggle('titling', k === 'title'); document.body.classList.toggle('w3', wait3());
     if (k !== was) { if (was) el[was].classList.remove('d3'); if (k) el[k].classList.add('d3'); was = k; LB.in = 0; LB.box = null; LB.on = k === 'home'; mb.classList.toggle('off', !!k); if (k || !T3.on) s3Cv.style.display = k ? 'block' : 'none'; }
     if (!k) return; mb.classList.add('off'); if (TV.on) return; LB.t += dt; LB.in += (1 - LB.in) * (1 - Math.exp(-4.5 * dt)); if (!LB.drag) LB.ang += dt * (k === 'final' ? 2.4 : 0.9);
-    if (spinWait.length && !T3.on) spinBatch();
+    if (spinWait.length && !T3.on && BOOT.done) spinBatch(); // small pictures for the pages: after the loading bar
     if (k === 'title') { const W2 = innerWidth, H2 = innerHeight; SPIN3D.quality(q3()); SPIN3D.stage({ w: W2, h: H2, dpr: devicePixelRatio || 1, time: LB.t, dt, in: 1, ang: 0, px: PX.x, py: PX.y, box: { x: 0, y: H2 * 0.46, w: W2, h: H2 * 0.4 }, fit: { w: 9.2, h: 5.4, ty: 0.9 }, shout: (() => { const ph = (titleT % 1.6) / 1.6, u = (ph - 0.53) / 0.3; if (u < 0 || u > 1) return []; const e = u * 0.48; return [{ word: 'CLASH!!', x: W2 / 2, y: H2 * 0.515, size: W2 * 0.13, fill: '#fcee0a', back: '#ff2a55', rot: -0.1, age: e, seed: Math.floor(titleT / 1.6), pop: Math.max(0.02, (e < 0.1 ? 0.4 + 6 * e : e < 0.18 ? 1.25 - (e - 0.1) * 3 : 1) * Math.min(1, (1 - u) / 0.25)) }]; })(), logo: { ...TI_LOGO, t: titleT }, duel: { t: titleT, a: topOf(TA), b: { ...topOf(TB), side: 1 } } }); return; }
     const ref = k === 'versus' ? vsBox : document.getElementById(k === 'home' ? 'hmHero' : k === 'gacha' ? 'packCv' : 'fsStage'); if (!ref) return; const q = ref.getBoundingClientRect(), same = LB.vw === innerWidth && LB.vh === innerHeight; if (q.width < 8 || q.height < 8) return; // not laid out yet
     if (!(el[k].classList.contains('enter') && LB.in < 0.6 && LB.box && same)) { LB.box = k === 'gacha' ? { x: q.left, y: q.top + q.height * 0.24, w: q.width, h: q.height * 0.5 } : { x: q.left, y: q.top, w: q.width, h: q.height }; LB.vw = innerWidth; LB.vh = innerHeight; } // while a page flies in keep the last place
@@ -8253,9 +8254,10 @@ showTitle();
   for (const k of NEED) PORTRAITS[k].src = PORTRAIT_SRC[k]; BOOT.q = BOOT.q.filter(q => { for (const k of NEED) if (q[1] === PORTRAITS[k]) return false; return true; }); for (const k of ALLC) if (!NEED.has(k)) lateImg(new Image(), `art/depth/${k}.webp`, 1);
   A(['ui', 3, Promise.all(ui.map(k => loadPic(`art/ui/${k}.webp`)))]); { const own = /ui\/(ic_|pf_|cardframe)|logo/, rest = []; for (const q of BOOT.q) if (own.test(q[2])) { q[1].src = q[2]; A([q[2], 0.3, imgReady(q[1])]); } else rest.push(q); BOOT.q = rest; for (const q of rest) if (/crate|cardback/.test(q[2])) q[0] = 0; } A(['page', 1, Promise.all([...document.images].filter(im => /art\//.test(im.getAttribute('src') || '')).map(imgReady))]); A(['depth', 1, Promise.all([...NEED].map(k => loadPic(`art/depth/${k}.webp`)))]); A(['faces', 3, Promise.all([...NEED].map(k => imgReady(PORTRAITS[k])))]); A(['arena', 1, Promise.all(['art/arena_std.webp', 'art/props/ramp_top.webp', 'art/props/ramp_side.webp', 'art/depth/' + baseCls(collection[0] ? collection[0].c : 'berserker') + '.webp'].map(loadPic))]);
   A(['font', 1, document.fonts && document.fonts.load ? Promise.all(['900 24px SpinTC', '700 24px Rajdhani', '500 24px Rajdhani', '24px "Russo One"'].map(f => document.fonts.load(f, f.includes('SpinTC') ? '陀螺' : 'SPIN'))) : 0]);
-  A(['3d', 3, new Promise(r => { let n = 0; const c = () => { if (!SETTINGS.v3d || T3.state < 0 || (skip ? T3.state >= 2 : T3.state === 3 && LB.k === 'title' && ++n > 1)) return r(); setTimeout(c, 60); }; c(); })]);
+  A(['3d', 3, new Promise(r => { let n = 0; const c = () => { if (!SETTINGS.v3d || T3.state < 0 || (skip ? T3.state >= 2 : T3.state === 3 && LB.k === 'title' && SPIN3D.hot() && ++n > 1)) return r(); setTimeout(c, 60); }; c(); })]);
   let f = 0; const t1 = performance.now(), step = () => { const g = BOOT.f; f += (g - f) * 0.25; if (g >= 1 && f > 0.985) f = 1; if (!skip) { bar.style.width = (8 + f * 92).toFixed(1) + '%'; num.textContent = Math.round(8 + f * 92) + '%'; } if (f < 1 && performance.now() - t1 < 60000) return setTimeout(step, 33);
-    BOOT.ms = Math.round(Math.max(0, ...Object.values(BOOT.log))); BOOT.done = true; SFX.preload(); if (!skip) { el.classList.add('out'); setTimeout(() => el.remove(), 400); }
+    BOOT.ms = Math.round(Math.max(0, ...Object.values(BOOT.log))); BOOT.done = true; if (BOOT.ms > 6000) { const n = performance.getEntriesByType('navigation')[0], q = v => (v / 1000).toFixed(1), L = BOOT.log, pic = Math.max(0, ...Object.keys(L).filter(k => k !== '3d').map(k => L[k])); BOOT.why = `網頁 ${q(n ? n.responseEnd : 0)}・圖片 ${q(pic)}・3D ${q(L['3d'] || 0)}（效果 ${q(window.SPIN3D ? SPIN3D.hot() : 0)}）・重抓 ${BOOT.retry | 0}`; } // slow start: say which part it was
+    SFX.preload(); if (!skip) { el.classList.add('out'); setTimeout(() => el.remove(), 400); }
     const Q = BOOT.q.sort((a, b) => a[0] - b[0]), keep = () => { if ('serviceWorker' in navigator && (location.protocol === 'https:' || /[?&]sw\b/.test(location.search))) setTimeout(() => navigator.serviceWorker.register('sw.js').catch(() => {}), 1500); }; let run = 8; const next = () => { const q = Q.shift(); if (!q) { if (!--run) keep(); return; } q[1].src = q[2]; imgReady(q[1]).then(next); }; for (let i = 0; i < 8; i++) next(); // the offline copy is made last, so it never competes with pictures on screen
      }; step(); }
 setTimeout(unifyPortraits, 300); liveStart();
