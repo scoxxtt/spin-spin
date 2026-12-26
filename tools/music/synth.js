@@ -14,6 +14,7 @@
     ch1: P(108, 57, [0, 5, 2, 6], {}), ch2: P(110, 59, [0, 2, 5, 6], { bell: 1 }), ch3: P(106, 55, [0, 6, 5, 6], { bass: 'eight' }), ch4: P(118, 52, [0, 0, 5, 6], { drum: 'four', bass: 'gallop' }), ch5: P(108, 54, [0, 5, 3, 4], { bell: 1 }),
     ch6: P(114, 49, [0, 3, 5, 6], { drum: 'four' }), ch7: P(98, 56, [5, 6, 0, 2], { bell: 1, bass: 'eight' }), ch8: P(116, 53, [0, 6, 5, 4], { drum: 'four' }), ch9: P(112, 58, [0, 2, 6, 5], { bright: 1.15 }), ch10: P(122, 50, [0, 5, 3, 6], { drum: 'four', bass: 'gallop', vol: 0.6 }),
     ch11: P(110, 55, [5, 6, 0, 0], { bell: 1 }), ch12: P(118, 52, [0, 5, 0, 6], { drum: 'four', bass: 'gallop' }), ch13: P(104, 57, [0, 2, 6, 3], { bell: 1 }), ch14: P(96, 54, [0, 5, 2, 4], { bell: 1, bass: 'eight' }), ch15: P(126, 50, [0, 5, 6, 4], { drum: 'four', bass: 'gallop', bright: 1.25, vol: 0.62 }),
+    ch16: P(120, 55, [0, 5, 0, 4], { drum: 'four', bass: 'gallop', bright: 1.15, vol: 0.6 }),
   };
   const deg = (T, d, oct) => T.key + MINOR[((d % 7) + 7) % 7] + 12 * (Math.floor(d / 7) + (oct || 0));
   // a tune per track: 8 bars, phrases A A' B A''. Strong beats land on chord notes, the steps between them walk; the last note of each half rings out

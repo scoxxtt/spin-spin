@@ -83,6 +83,10 @@ const AR = {
     tiles(g, 234, 300, 11, ['#4a2a5c', '#3e224e'], {}); tiles(g, 180, 234, 13, ['#371c49', '#432556'], { off: 0.4 }); dsc(g, 0, 180, '#25102f', 5); for (let i = 0; i < 60; i++) { const [x, y] = pol(rb(96, 172), rb(0, T)); cir(g, x, y, rb(4, 12), '#3d1c4e', 3); }
     E(g, 9, i => { const s = i % 2 ? 1 : -1, p = [[298, 14 * s], [246, -46 * s, 206, 4], [168, 50 * s, 132, 6], [104, -22 * s, 78, 0]]; line(g, p, 22, '#8a2a7a', 6); line(g, p.map(q => q.map((v, k) => k % 2 ? v - 5 : v)), 7, '#ff8fdc'); for (const [x, y] of [[250, -14 * s], [170, 18 * s]]) { glow(g, '#ff6fd0', 12, () => cir(g, x, y, 8, '#ffe3f7', 4)); } });
     neon(g, '#ff6fd0', 4, circ(g, 182), 16); dsc(g, 0, 88, '#5c1c56', 6); E(g, 10, () => line(g, [[36, 0], [84, 10]], 4, '#c0489f')); P(g, [[-72, 0], [0, -62, 72, 0], [0, 62, -72, 0]], '#fff0fb', 7); cir(g, 0, 0, 30, '#ff2a8a', 6); P(g, [[0, -26], [8, 0], [0, 26], [-8, 0]], INK, 0); cir(g, 11, -11, 6, '#fff', 0); },
+  16(g) { // the keep: the same plated neon floor, with a castle seen from above in the middle
+    tiles(g, 236, 300, 16, ['#4a3358', '#3e2a4c'], {}); tiles(g, 172, 236, 12, ['#3a2748', '#44304f'], { off: 0.5 }); dsc(g, 0, 172, '#2a1a38', 5); neon(g, '#ff6fd0', 4, circ(g, 236), 14); neon(g, '#35d6ff', 3, circ(g, 172), 12);
+    E(g, 8, i => { cir(g, 204, 0, 15, '#5a2440', 4); neon(g, i % 2 ? '#ffd27a' : '#ff6fd0', 3, circ(g, 9, 204, 0), 10); });
+    for (let k = 0; k < 4; k++) { const r = 128 - k * 30; g.save(); g.rotate(k % 2 ? T / 8 : 0); const p = []; for (let i = 0; i < 4; i++) { const a = i * T / 4 + T / 8; p.push(pol(r * 1.16, a)); p.push([pol(r * 0.66, a + T / 8)[0], pol(r * 0.66, a + T / 8)[1]]); } P(g, p, ['#5c4a86', '#4a3a72', '#6a5698', '#ffc83a'][k], 5); g.restore(); } cir(g, 0, 0, 15, '#ff2a8a', 5); },
 };
 function drawArenaFloor(g, n) { _s = 1000 + n * 77; g.fillStyle = '#05060a'; g.fillRect(-320, -320, 640, 640); AR[n](g); ringPath(g, 298, 330, 0, T); g.fillStyle = '#14161d'; g.fill(); }
 if (typeof window !== 'undefined') Object.assign(window, { drawArenaFloor, ARENA_IDS: Object.keys(AR).map(Number) });

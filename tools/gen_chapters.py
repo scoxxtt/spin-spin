@@ -104,11 +104,14 @@ def seg_lift(y, c):     # a lift across the whole road: drive on while it is dow
 def seg_sweeper(y, c):  return S([dict(type='boost', x=0, y=y + 40), dict(type='mover', x=0, y=y + 300, len=330, move='spin', speed=0.09, skin='sweep', sig='MEGA SWEEPER')], sign=('MEGA SWEEPER', '#ff2a55'), used=560)
 def seg_laserwave(y, c): return S([dict(type='laser', x=(0.21 if k % 2 else -0.21), y=y + 100 + k * 90, len=300, on=0.9, off=1.5, phase=round(k * 0.6, 1), **({'sig': 'LASER WAVE'} if k == 0 else {})) for k in range(4)], sign=('LASER WAVE', '#ff2a55'), used=500)
 def seg_magcar(y, c):   return S([dict(type='magnet', x=0, y=y + 240, r=150, slide=1.4, span=0.55, sig='MAG CRUSHER'), dict(type='spikes', x=0, y=y + 240, r=34, on=9, off=0, slide=1.4, span=0.55)], sign=('MAG CRUSHER', '#00f0ff'), used=480)
+# v0.81 chapter 16: a castle gate to ram (fire wall in a gate frame) and a stretch raked by fire arrows
+def seg_castlegate(y, c): return S([dict(type='boost', x=0, y=y + 30), dict(type='boost', x=0, y=y + 160), dict(type='crack', x=0, y=y + 330, len=380, rot=3, hp=36, skin='castle')], sign=('CASTLE GATE', '#fcee0a'), used=440)
+def seg_arrows(y, c): return S([dict(type='boost', x=0, y=y + 60)], sign=('FIRE ARROWS', '#ff2a55'), used=720, show=[dict(k='arrows', y=y + 240 + 150 * k, side=(1 if (y // 10 + k) % 2 else -1)) for k in range(3)])
 SEGS = {k[4:]: v for k, v in globals().items() if k.startswith('seg_')}
 PN = dict(bumpers='彈力柱', wind='強風', barrels='炸藥桶＋防火牆', firewall='防火牆', magnet='磁鐵', laser='雷射', spinner='旋轉擋板', ice='冰面', portal='傳送門', spikes='地刺', gap='缺口', slide='推板',
-          ramp='跳台', deck='高台 2F', deck2='高台 3F', deck3='高台 4F', belt='輸送帶', tube='蟲洞管道', rail='滑軌', bridge='獨木橋', jumpgap='跳台飛越深淵', railgap='滑軌跨越深淵', turn='旋轉圓盤', switch='開關門',
+          ramp='跳台', deck='高台 2F', deck2='高台 3F', deck3='高台 4F', castlegate='城門', arrows='火箭雨', belt='輸送帶', tube='蟲洞管道', rail='滑軌', bridge='獨木橋', jumpgap='跳台飛越深淵', railgap='滑軌跨越深淵', turn='旋轉圓盤', switch='開關門',
           branch='分岔路', crumble='崩塌地板', lift='升降台', dark='黑暗區', lowg='低重力', chase='病毒牆')
-EXPL = dict(sweeper='招牌機關「巨型掃臂」：一支橫跨整條路的旋轉長臂，看準它轉開的空檔衝過去，被掃到會被甩飛。', laserwave='招牌機關「雷射波」：四道雷射依序亮起像一波浪，跟著熄滅的節奏一道一道穿過去。', magcar='招牌機關「磁力粉碎車」：會左右來回移動的磁鐵車，中間有地刺，靠太近會被吸進去，趁它移到另一邊再過。', ramp='第一次出現跳台：夠快衝上去就會飛起來，越過前面的障礙。', bumpers='彈力柱會把你大力彈開，可以借力轉彎。', deck='第一次出現高台：從斜坡開上 2F，邊緣會掉回下一層，不會死但會頓一下。',
+EXPL = dict(castlegate='第一次出現城門：踩滿兩段加速帶，用力撞開它。', arrows='第一次出現火箭雨：地上亮紅光的那半邊會落下火箭，馬上換到另一邊。', sweeper='招牌機關「巨型掃臂」：一支橫跨整條路的旋轉長臂，看準它轉開的空檔衝過去，被掃到會被甩飛。', laserwave='招牌機關「雷射波」：四道雷射依序亮起像一波浪，跟著熄滅的節奏一道一道穿過去。', magcar='招牌機關「磁力粉碎車」：會左右來回移動的磁鐵車，中間有地刺，靠太近會被吸進去，趁它移到另一邊再過。', ramp='第一次出現跳台：夠快衝上去就會飛起來，越過前面的障礙。', bumpers='彈力柱會把你大力彈開，可以借力轉彎。', deck='第一次出現高台：從斜坡開上 2F，邊緣會掉回下一層，不會死但會頓一下。',
             spikes='地刺一亮一滅，踩在上面轉速會一直掉。', belt='第一次出現輸送帶：會一路把你往箭頭方向送。', spinner='旋轉擋板被掃到會被打飛，等它轉過去再衝。',
             ice='第一次出現冰面：在上面拖曳幾乎沒用，進去前先對好方向。', tube='第一次出現蟲洞管道：鑽進粉紅色洞口，會從管子一路被送到很前面。', bridge='第一次出現深淵：沒有地板的地方只能走獨木橋，掉下去算一條命。',
             portal='第一次出現傳送門：衝進 WARP 門會從 EXIT 門出來。', firewall='第一次出現防火牆：有血條的灰牆，用力撞破才過得去。', gap='第一次出現牆的缺口：缺口那一側沒有牆，衝出去就出界。',
@@ -119,7 +122,7 @@ EXPL = dict(sweeper='招牌機關「巨型掃臂」：一支橫跨整條路的�
             chase='第一次出現病毒牆：紅色的牆從後面追上來，被追到就損失一隻陀螺，一路往前衝！')
 CHASM_SEGS = {'bridge', 'jumpgap', 'railgap'}
 def track(c, plan, mobs_n, mods, mobLv=None, floor=None, mobs_pool=None):
-    y = 330; props = [dict(type='boost', x=0, y=280)]; gaps = []; signs = [dict(y=60, txt='START')]; slots = []; ng = 0; ex = dict(decks=[], chasms=[], crumble=[]); starts = []
+    y = 330; props = [dict(type='boost', x=0, y=280)]; gaps = []; signs = [dict(y=60, txt='START')]; slots = []; ng = 0; ex = dict(decks=[], chasms=[], crumble=[], show=[]); starts = []
     for k in plan:
         if k == 'gap':
             if ng >= c['gmax']: k = 'bumpers'
@@ -181,17 +184,18 @@ FEAT = {
  13: dict(new=['wind', 'bridge', 'turn', 'spikes'], nseg=11, chase=[7], dark=[], lowg=[]),
  14: dict(new=['deck3', 'tube', 'ice', 'rail'], nseg=11, chase=[7], dark=[], lowg=[1, 3, 5, 7, 9]),
  15: dict(new=['switch', 'railgap', 'deck3', 'crumble'], nseg=11, chase=[5, 7], dark=[3, 8], lowg=[6]),
+ 16: dict(new=['castlegate', 'arrows', 'deck3'], nseg=11, chase=[], dark=[3, 6], lowg=[]),
 }
 SEEN = []           # every mechanic, in the order it first shows up in the game
 INTRO_AT = [0, 1, 2, 3, 5, 6]
-CAPS = dict(magnet=1, barrels=2, switch=1, lift=1, deck=2, deck2=1, deck3=1, tube=2, crumble=2, bridge=2, jumpgap=2, railgap=1, firewall=2, branch=1)
+CAPS = dict(magnet=1, barrels=2, switch=1, lift=1, deck=2, deck2=1, deck3=1, tube=2, crumble=2, bridge=2, jumpgap=2, railgap=1, firewall=2, branch=1, castlegate=1, arrows=1)
 def plan_for(c, i, isb):
     F = FEAT[c['no']]; n = c['no']
     known = list(dict.fromkeys(SEEN))  # everything from earlier chapters / levels
     intro = [k for j, k in enumerate(F['new']) if j < len(INTRO_AT) and INTRO_AT[j] <= i]
     theme = list(dict.fromkeys(F['new'][:len(intro)] + [k for k in F['new'] if k in known]))
     pool = [k for k in known if k not in ('chase', 'dark', 'lowg', 'sweeper', 'laserwave', 'magcar')] + F.get('base', [])
-    cnt = F['nseg'] - (2 if isb else 0) + (1 if i == 7 else 0)
+    cnt = F['nseg'] - (3 if n == 16 and i < 8 else 2 if isb else 0) + (1 if i == 7 else 0)
     must = F['new'][INTRO_AT.index(i)] if i in INTRO_AT and INTRO_AT.index(i) < len(F['new']) else (R.choice(theme) if theme else None)
     plan = [must] if must else []
     tries = 0
@@ -204,7 +208,7 @@ def plan_for(c, i, isb):
     if i in FEAT[n]['chase']: # chase levels are run levels: nothing that makes you stop and ram
         plan = [p if p not in ('firewall', 'barrels', 'switch', 'lift', 'branch') else R.choice(['ramp', 'boost', 'bridge' if n > 1 else 'deck']) for p in plan]
     R.shuffle(plan)
-    BLOCK = ('firewall', 'barrels', 'switch', 'lift', 'branch')
+    BLOCK = ('castlegate', 'firewall', 'barrels', 'switch', 'lift', 'branch')
     j = 0
     while j < len(plan) - 1: # never make the player stop right after collapsing floor / a chasm (a knock-back would drop them in)
         if plan[j] in ('crumble',) + tuple(CHASM_SEGS) and plan[j + 1] not in ('boost', 'ramp'): plan.insert(j + 1, 'boost') # nothing that bounces you back right after a drop
@@ -214,7 +218,7 @@ def plan_for(c, i, isb):
     return plan
 STAR_KILLS = lambda st, nm, chase: [s if s[0] != 'kills' else (['lives', 3] if chase else ['kills', min(s[1], max(2, nm - 1))]) for s in st]
 def level(c, i, L, base=None):
-    n = c['no']; lid = f'{n}-{i + 1}'; isb = i + 1 in (5, 9, 10)
+    n = c['no']; lid = f'{n}-{i + 1}'; isb = i + 1 in (5, 9, 10) or n == 16  # chapter 16: a BOSS in every stage
     plan = plan_for(c, i, isb)
     if n >= 2 and i in (3, 6) and i not in FEAT[n]['chase']: plan.insert(len(plan) // 2, ['sweeper', 'laserwave', 'magcar'][n % 3])  # v0.54: signature set piece
     F = FEAT[n]; mods = [m for m in ('dark', 'lowg', 'chase') if i in F[m]]
@@ -231,7 +235,7 @@ def level(c, i, L, base=None):
     else: out['desc'] = L[1] + '　' + tut + '機關：' + '、'.join(feats[:6]) + '。'
     out['track'] = tr
     if base and isb: out['boss'] = base['boss']
-    elif isb: out['boss'] = boss_lv(c, c['bosses'][[5, 9, 10].index(i + 1)], i)
+    elif isb: out['boss'] = boss_lv(c, c['bosses'][i if n == 16 else [5, 9, 10].index(i + 1)], i)
     elif base: out['goal'] = base['goal']
     else: out['goal'] = goal(c, i)
     k3 = len(tr['mobs']); chase = 'chase' in mods
@@ -296,6 +300,20 @@ CH = [
       mobs=[W('host', 'plasmascythe', 'plasmaplate'), W('jack', 'railgun', 'opticamo'), W('erin', 'shotgun', 'reactive'), W('berserker', 'chainaxe', 'powerarmor'), W('tesla', 'emp', 'forcefield'), W('raven', 'vibrosword', 'afterimage')],
       segs=['portal', 'laser', 'magnet', 'wind', 'barrels', 'ice', 'gap', 'spinner', 'spikes', 'bumpers', 'slide'], must=[['portal', 'magnet'], ['laser', 'wind'], ['barrels', 'ice'], ['gap', 'laser']],
       bosses=[dict(name='亡命獵手・傑克', c='boss_jack2', w='railgun', a='opticamo', lv=0.92, hp=1.7), dict(name='碎盾狂嵐・艾琳', c='boss_erin2', w='shotgun', a='reactive', lv=0.88, hp=1.5), dict(name='殘響之王・宿主', c='boss_host3', w='plasmascythe', a='plasmaplate', lv=0.94, hp=0.55, lives=3, size=1.8)]),
+ dict(no=16, id='c16', name='第十六章・天守閣', desc='殘響消失的那一夜，雲城正中央升起了一座沒有人蓋過的城。十位戰國選手被困在裡面，一層一層守著路。', bonus=dict(coins=120000, box='purple'),
+      floor=['#5a2440', '#40182e', '#280e1d'], mob=0.95, door=245, wave=3.4, crack=60, skin='fire', gmax=1, nseg=8, coin=4800,
+      mobs=[W('gomaru', 'chainaxe', 'powerarmor'), W('himaru', 'shotgun', 'carbonvest'), W('tsubame', 'gatling', 'opticamo'), W('arashi', 'vibrosword', 'hover'), W('miyabi', 'railgun', 'opticamo'), W('teitei', 'emp', 'deflector')],
+      segs=[], must=[],
+      bosses=[dict(name='亂砲狸・火丸', c='boss_himaru', w='shotgun', a='carbonvest', lv=0.86, hp=1.25, lives=1, size=1.5),
+              dict(name='滅燈妖・提提', c='boss_teitei', w='emp', a='deflector', lv=0.86, hp=1.3, lives=1, size=1.5),
+              dict(name='妖火狐・阿燐', c='boss_arin', w='plasmascythe', a='afterimage', lv=0.87, hp=1.3, lives=1, size=1.5),
+              dict(name='無影機關・鐵燕', c='boss_tsubame', w='gatling', a='opticamo', lv=0.88, hp=1.35, lives=1, size=1.5),
+              dict(name='墮神巫女・千早', c='boss_chihaya', w='railgun', a='forcefield', lv=0.88, hp=1.4, lives=1, size=1.55),
+              dict(name='狂風天狗・嵐', c='boss_arashi', w='chainaxe', a='hover', lv=0.88, hp=1.4, lives=1, size=1.55),
+              dict(name='百面幻姬・雅', c='boss_miyabi', w='vibrosword', a='opticamo', lv=0.89, hp=1.4, lives=1, size=1.55),
+              dict(name='赤怒惡鬼・剛丸', c='boss_gomaru', w='hydrohammer', a='powerarmor', lv=0.88, hp=1.4, lives=1, size=1.65),
+              dict(name='奪城軍師・墨染', c='boss_bokusen', w='smartpistol', a='forcefield', lv=0.9, hp=1.55, lives=1, size=1.55),
+              dict(name='天守之主・無我', c='boss_muga', w='plasmascythe', a='titanium', lv=0.92, hp=0.62, lives=3, size=1.75)]),
 ]
 NAMES = {
  6: [('封包隧道', '暗網的入口。傳送門的出口剛好在雷射後面。'), ('防毒網', '一層層雷射柵欄擋住去路，抓空檔或鑽缺口。'), ('冰封資料庫', '冷卻系統過載，整條路都結冰了。'), ('迴圈陷阱', '傳送門和雷射交錯，走錯會繞回原地。'),
@@ -349,6 +367,16 @@ NAMES = {
       ('倒數歸零', '核心開始崩壞，賽道越來越危險。'), ('全員回聲', '所有被控制過的選手都在這裡。'), ('最後的防線', '全遊戲最難的賽道，過了這裡就是最後兩個 BOSS。'),
       ('狂嵐盾陣', 'BOSS 是再次被控制的艾琳：狂暴衝鋒、聖域護盾、連環重砸。護盾期間別硬撞。建議金卡 3 星。'),
       ('殘響之王', '最終關。BOSS 是宿主最後的回聲「殘響之王」（三條血）：前面所有 BOSS 的招式它都會用。三隻陀螺都要強。建議金卡 3 星。')],
+ 16: [('城下砲町', 'BOSS 是被控制的火丸：「三段擊」連開三砲，最後一砲會把你轟向出口。頭上出現紅色準星時就橫向閃開。'),
+      ('百燈小路', 'BOSS 是被控制的提提：「熄燈」會讓你暈眩、暫時存不了 EX。有 EX 就先用掉，別等它吹熄。'),
+      ('千狐鳥居', 'BOSS 是被控制的阿燐：「狐火」有五團火繞著牠轉，碰到就燒。等火團用完再靠近。'),
+      ('忍者屋敷', 'BOSS 是被控制的鐵燕：「千手苦無」會追著你跑，最後一發把你釘住。繞圈跑可以甩掉。'),
+      ('破魔神社', 'BOSS 是被控制的千早：「破魔矢」射穿護盾，還會讓你暫時不能回血。別依賴護盾。'),
+      ('天狗風谷', 'BOSS 是被控制的嵐：「神風」會把你一直往出口吹。往場地中間跑，別貼牆。'),
+      ('幻夜花街', 'BOSS 是被控制的雅：「百花繚亂」有兩個分身輪流衝，本尊最後才來。'),
+      ('赤鬼城門', 'BOSS 是被控制的剛丸：「鬼怒」時打它只會越存越痛，先停手拉開距離，等它爆完再打。'),
+      ('結界迴廊', 'BOSS 是被控制的墨染：「天守結界」把你關進全息城裡，撞到城牆就受傷。被關住時放慢，別亂衝。'),
+      ('天守閣頂', '最終關。BOSS 是被控制的無我（三條血）：「無我之境」會讓攻擊全部穿過，下一次撞擊傷害加倍。它還會用其他九人的招式。')],
 }
 # chapters 1-5: names, BOSSes, goals, stars and rewards come from tools/base_1_5.json; these are the new road flavour lines
 FLAVOR = {
@@ -386,5 +414,7 @@ def main():
     if '--print' in sys.argv: print(txt); return
     f = os.path.join(HERE, '..', 'js', 'chapters.js'); h = open(f, encoding='utf8').read()
     import re; txt = re.sub(r'建議[^。\']*。', '', txt)  # v0.53.5: no tier recommendations in the stage text (difficulty is now eased per chapter)
+    if '--only16' in sys.argv:
+        t16 = txt[txt.index("  { id: 'c16'"):]; j = h.index('\n];\n', h.index("{ id: 'c1'")); k = h.find("  { id: 'c16'"); a = h[:k].rstrip('\n') if k > 0 else h[:j]; open(f, 'w', encoding='utf8').write(a + '\n' + t16.rstrip(',') + h[j:]); print('chapter 16 written'); return
     i = h.index("  { id: 'c1'"); j = h.index('\n];\n', i); open(f, 'w', encoding='utf8').write(h[:i] + txt + h[j:]); print('chapters 1-15 written to js/chapters.js')
 main()
