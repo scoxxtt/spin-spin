@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>SPIN! SPIN! v0.78.0</title>
+<title>SPIN! SPIN! v0.78.1</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#05050a"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SPIN! SPIN!">
 <style>@font-face{font-family:Rajdhani;src:url(art/fonts/rajdhani5.woff2) format("woff2");font-weight:500;font-display:swap}@font-face{font-family:Rajdhani;src:url(art/fonts/rajdhani7.woff2) format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Russo One";src:url(art/fonts/russo.woff2) format("woff2");font-display:swap}</style>
 <style>
@@ -68,7 +68,7 @@ h1{font-size:1.9em;margin:.3em 0 .1em;letter-spacing:.08em;background:linear-gra
 .gMore{margin:0;font-size:.8em;padding:.55em .7em;line-height:1.2}.gMore small{display:block;font-size:.75em}
 .gMore:disabled{opacity:.35}
 
-.tipBubble{position:fixed;left:50%;top:38%;transform:translateX(-50%);z-index:55;background:#fcee0a;color:#10101c;font-weight:700;font-size:.9em;padding:.7em 1em;box-shadow:0 0 0 2px #10101c,0 0 24px rgba(252,238,10,.6);clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);animation:popIn .25s ease-out;white-space:nowrap}
+.tipBubble{position:fixed;left:50%;top:38%;transform:translateX(-50%);z-index:9600;background:#fcee0a;color:#10101c;font-weight:700;font-size:.9em;padding:.7em 1em;box-shadow:0 0 0 2px #10101c,0 0 24px rgba(252,238,10,.6);clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);animation:popIn .25s ease-out;white-space:nowrap}
 .tipBubble.out{opacity:0;transition:opacity .3s}
 .tipBubble{pointer-events:none}
 #infoPop{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(3,5,10,.72);padding:1em}
@@ -153,13 +153,12 @@ h1{background:none;color:#fcee0a;-webkit-text-fill-color:#fcee0a;font-family:Raj
 #exBtn{text-shadow:2px 2px 0 #05060a}
 #exBtn.ready{text-shadow:none}
 .hint,.rules,.tutText,.ipRow .d,.ipRow .k,.ipClose,.tipBubble{font-style:normal}
-#gmPanel{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:rgba(3,5,10,.8)}
+#gmPanel{position:fixed;inset:0;z-index:8900;display:none;align-items:center;justify-content:center;background:rgba(3,5,10,.8)}
 #gmPanel.show{display:flex}
-#gmPanel .gmIn{width:min(92vw,380px);max-height:90vh;overflow-y:auto;background:#141a24;border:3px solid #ff2a55;padding:.8em;display:flex;flex-direction:column;gap:.35em}
-#gmPanel .gmG{font-size:.75em;color:#ff7ad9;font-weight:900;margin-top:.3em}
-#gmPanel .gmRow{display:flex;gap:.35em}#gmPanel .gmRow .btn{flex:1;margin:0;font-size:.78em;padding:.5em .3em}
-#gmPanel h3{margin:0 0 .3em;color:#ff2a55;font-style:italic;font-weight:900;text-shadow:2px 2px 0 #05060a}
-#gmPanel .btn{margin:0;font-size:.85em;padding:.5em 1em}
+#gmPanel .gmIn{width:min(92vw,25em);max-height:97vh;padding:.1em .4em .3em !important}#gmPanel h2{text-align:center;margin:0;font-size:1.2em}
+#gmPanel .gmBody{overflow-y:auto;min-height:0;padding:0 .1em .4em}#gmPanel .gmG{font-size:.8em;color:#ff9fe0;font-weight:900;margin:.35em 0 .2em}
+#gmPanel .gmRow{display:grid;grid-template-columns:1fr 1fr;gap:.3em .45em}#gmPanel .gmRow .sbtn{min-width:0;width:100%;margin:0;font-size:.85em;padding:.5em .2em;white-space:nowrap}#gmPanel .gmRow .sbtn:last-child:nth-child(odd){grid-column:1/-1}
+#gmPanel .gmIn>.btn{flex:none;margin:.35em auto 0;padding:.45em 2em;font-size:1em}
 .screen{background:radial-gradient(rgba(0,240,255,.10) 1.1px,transparent 1.6px) 0 0/10px 10px,radial-gradient(ellipse at 50% 12%,rgba(0,240,255,.14) 0%,#07090c 62%)}
 h1{font-style:italic;text-shadow:-2px -2px 0 #05060a,2px -2px 0 #05060a,-2px 2px 0 #05060a,2px 2px 0 #05060a,0 2px 0 #05060a,3px 4px 0 #05060a,4px 6px 0 #05060a;transform:skew(-6deg)}
 .btn{box-shadow:inset 0 0 0 3px #05060a;font-style:normal;font-weight:900}
@@ -939,7 +938,7 @@ body.inmatch #menuBtn,body.inmatch #topRight{top:.45%}body.inmatch #topRight #ge
 #cxPop .big3{width:78%;aspect-ratio:1;display:block;margin:-.4em auto -.2em;touch-action:none;cursor:grab}
 @media (prefers-reduced-motion:reduce){.t3d,.t3d::after{animation:none}}
 </style>
-<link rel="preload" href="art/fonts/title.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="js/spin3d.js" as="script"><link rel="preload" href="art/fonts/title.woff2" as="font" type="font/woff2" crossorigin>
 <style>html,body{background:#0b0634}#boot{position:fixed;left:50%;bottom:9.5%;transform:translateX(-50%);width:min(78vw,46vh);z-index:9500;pointer-events:none;transition:opacity .35s;color:#fcee0a;font:italic 900 clamp(15px,2.4vh,22px)/1 Rajdhani,"Arial Black",sans-serif;text-shadow:0 2px 0 #05060a}
 #boot .bt{display:flex;justify-content:space-between;padding:0 .3em .4em}#boot .bb{height:1.35em;padding:.24em .3em;box-sizing:border-box;background:linear-gradient(#181e40,#08091a);border:2px solid #35d8ff;clip-path:polygon(.55em 0,100% 0,100% calc(100% - .55em),calc(100% - .55em) 100%,0 100%,0 .55em);overflow:hidden}
 #boot .bb i{display:block;height:100%;width:8%;background:repeating-linear-gradient(115deg,transparent 0 .72em,rgba(5,6,20,.85) .72em .9em),linear-gradient(90deg,#4fd0ff,#ff7ad0);transition:width .12s linear}#boot.out{opacity:0}</style>
@@ -1066,21 +1065,14 @@ body.inmatch #menuBtn,body.inmatch #topRight{top:.45%}body.inmatch #topRight #ge
   <div id="shop"></div>
   <div class="k shopNote">抽卡只會抽到白卡 85%・紫卡 15%（同一抽的角色卡、武器、鎧甲同色）<br>白卡：起始角色 50%，其餘平均分給三大陣營・紫卡：<b style="color:#fcee0a">一半是本日 PICK UP 角色</b>，另一半三大陣營各 30%、異哲團 10%（PICK UP 每天換一位異哲團角色）<br>保底：10連抽+1 必出 1 紫・連續 10 抽沒出紫，第 10 抽必紫<br>紅、金品階要靠升階：3★ 後自己挑 2 張同陣營、同品階的 3★ 卡當素材</div>
   <div class="ipClose">點其他地方關閉</div></div></div>
-<div id="gmPanel"><div class="gmIn"><h3>GM 測試模式</h3>
-  <div class="gmG">資源</div>
-  <div class="gmRow"><button class="btn" data-gm="coin">金幣 +10000</button><button class="btn" data-gm="shard">萬能卡 +50</button></div>
-  <div class="gmG">收集與培養</div>
-  <div class="gmRow"><button class="btn" data-gm="cards">取得全部角色卡</button><button class="btn" data-gm="parts">取得全部武器鎧甲</button></div>
-  <div class="gmRow"><button class="btn" data-gm="mat">全部 +3 素材</button><button class="btn" data-gm="star3">全部升到 3★</button></div>
-  <div class="gmRow"><button class="btn" data-gm="fodder">補齊升階材料</button><button class="btn" data-gm="cat">取得機甲貓咪</button></div>
-  <div class="gmG">抽卡</div>
-  <div class="gmRow"><button class="btn" data-gm="pyel">下次必出紫</button><button class="btn" data-gm="story">章節全部解鎖</button></div>
-  <div class="gmRow"><button class="btn" data-gm="story3">章節全三星（開 HARD）</button><button class="btn" data-gm="chips">專武全取得＋碎片</button></div>
-  <div class="gmG">任務與獎勵</div>
-  <div class="gmRow"><button class="btn" data-gm="quest">任務全部完成</button><button class="btn" data-gm="vault">保險箱填滿</button></div>
-  <div class="gmRow"><button class="btn" data-gm="gift">重置新手禮</button><button class="btn" data-gm="win">對戰：立即勝利</button></div>
-  <div class="gmRow"><button class="btn" data-gm="fps">顯示／關閉 FPS</button><button class="btn" data-gm="guide">重看新手引導</button></div>
-  <button class="btn ghost" data-gm="close">關閉</button></div></div>
+<div id="gmPanel"><div class="spanel gmIn"><h2><span class="t3d" data-t="GM 測試模式">GM 測試模式</span></h2><div class="gmBody">
+  <div class="gmG">資源</div><div class="gmRow"><button class="sbtn" data-gm="coin">金幣 +10000</button><button class="sbtn" data-gm="shard">萬能卡 +50</button></div>
+  <div class="gmG">角色與裝備</div><div class="gmRow"><button class="sbtn" data-gm="cards">全部角色卡</button><button class="sbtn" data-gm="parts">全部武器鎧甲</button><button class="sbtn" data-gm="mat">升星素材 +3</button><button class="sbtn" data-gm="star3">全部升到 3★</button><button class="sbtn" data-gm="fodder">補齊升階材料</button><button class="sbtn" data-gm="chips">專武＋碎片</button></div>
+  <div class="gmG">抽卡</div><div class="gmRow"><button class="sbtn" data-gm="pyel">下次必出紫卡</button><button class="sbtn" data-gm="gift">重送新手禮</button></div>
+  <div class="gmG">章節</div><div class="gmRow"><button class="sbtn" data-gm="story">全部關卡解鎖</button><button class="sbtn" data-gm="story3">全三星開 HARD</button></div>
+  <div class="gmG">任務</div><div class="gmRow"><button class="sbtn" data-gm="quest">任務全部完成</button><button class="sbtn" data-gm="vault">保險箱填滿</button></div>
+  <div class="gmG">對戰與檢查</div><div class="gmRow"><button class="sbtn" data-gm="win">這場直接獲勝</button><button class="sbtn" data-gm="guide">重看新手引導</button><button class="sbtn" data-gm="fps">FPS 顯示：關</button></div>
+  </div><button class="btn" data-gm="close">關閉</button></div></div>
 <script src="js/assets.js"></script>
 <script src="js/chapters.js"></script>
 <script src="js/story.js"></script>
@@ -1235,6 +1227,7 @@ body.inmatch #menuBtn,body.inmatch #topRight{top:.45%}body.inmatch #topRight #ge
  v0.76.1 relief of all 37 portraits redone (the head is one round volume, faces no longer skew), pictures stay inside the card frame
  v0.77.0 cloud save with a one-time 12-character transfer code, one device at a time (CL, server/save-worker.js)
  v0.78.0 ten Sengoku EX moves of their own (XK / XK3), CPU uses every EX, 彈彈 portrait recropped
+ v0.78.1 faster start: 3D views keep their composer when they swap the canvas, the bar waits only for owned characters; GM panel tidied, refreshes the page behind it
  v0.75.1 weapon, gun and glitch sounds in place of the chiming ones, each weapon has its own hit; EX console HUD; title never shows the old flat lettering
  v0.75.0 portraits with depth (js/card3d.js), every EX / chip / BOSS aura as solid pieces (tools/three/fx3.js), 3D result words, 3D weather, flat cel look, recorded sound effects, rendered synthwave soundtrack (tools/music)
  v0.74.0 solid moving logo (logo3d.js), heavy cut lettering and thicker buttons, deep background with a hand-held camera, codex and comics show the battle tops
@@ -1263,15 +1256,15 @@ body.inmatch #menuBtn,body.inmatch #topRight{top:.45%}body.inmatch #topRight #ge
 */
 (() => {
 'use strict';
-const GAME_VERSION = 'v0.78.0';
+const GAME_VERSION = 'v0.78.1';
 document.getElementById('verFoot').textContent = `SPIN! SPIN! ${GAME_VERSION}`; document.title = `SPIN! SPIN! ${GAME_VERSION}`; // tab title always follows the version
 // hidden GM panel: tap the version text 7 times within 3 seconds
 (() => {
   const vf = document.getElementById('verFoot'); vf.style.pointerEvents = 'auto'; vf.style.left = '30%'; vf.style.right = '30%'; vf.style.padding = '.6em 0';
-  let taps = [];
+  let taps = []; const paintFps = () => { document.querySelector('[data-gm=fps]').textContent = 'FPS 顯示：' + (SETTINGS.fps ? '開' : '關'); };
   vf.addEventListener('click', () => {
     const now = Date.now(); taps = taps.filter(t => now - t < 3000); taps.push(now);
-    if (taps.length >= 7) { taps = []; document.getElementById('gmPanel').classList.add('show'); }
+    if (taps.length >= 7) { taps = []; paintFps(); document.getElementById('gmPanel').classList.add('show'); }
   });
   document.getElementById('gmPanel').addEventListener('click', e => {
     const b = e.target.closest('[data-gm]'); if (!b && e.target.id !== 'gmPanel') return;
@@ -1281,7 +1274,6 @@ document.getElementById('verFoot').textContent = `SPIN! SPIN! ${GAME_VERSION}`; 
     else if (k === 'chips') { INV.chips = INV.chips || {}; for (const id in CHIPS) { const o = INV.chips[id] = INV.chips[id] || { lv: 1, sh: 0 }; if (o.lv < 5) o.sh += 75; } INV.coins += 50000; msg('專武全取得＋碎片 75'); }
     else if (k === 'story3') { const S = storyData(); for (const l of allLevels()) S.lv[l.id] = l.stars.map(() => 1); save(); msg('全部三星，HARD 全開'); }
     else if (k === 'shard') { INV.shards += 50; msg('萬能卡 +50'); }
-    else if (k === 'cat') { addPart('c', 'mechcat', 0, 0); msg('已取得機甲貓咪'); }
     else if (k === 'cards') { for (const id in CLASSES) if (!Object.values(INV.c).some(e => e.id === id)) addPart('c', id, CLASSES[id].philo ? 1 : 0, 0); msg('已取得全部角色卡'); }
     else if (k === 'parts') { for (const k2 of 'wa') for (const id in KIND[k2]) if (!Object.values(INV[k2]).some(e => e.id === id)) addPart(k2, id, 0, 0); msg('已取得全部武器鎧甲'); }
     else if (k === 'star3') { for (const k2 of 'cwa') for (const id in INV[k2]) { INV[k2][id].s = 3; INV[k2][id].n = 0; } msg('全部零件 3★（可測試升階）'); }
@@ -1296,14 +1288,14 @@ document.getElementById('verFoot').textContent = `SPIN! SPIN! ${GAME_VERSION}`; 
       msg(`已補 ${n} 份升階材料`); }
     else if (k === 'quest') { const q = questState(); for (const [kq, , t] of DQ) q.d[kq] = Math.max(q.d[kq] || 0, t); for (const [kq, , t] of WQ) q.w[kq] = Math.max(q.w[kq] || 0, t); q.dayDone = 1; msg('每日／每週任務全部完成'); }
     else if (k === 'vault') { const v = vaultState().v; v.from = Date.now() - VAULT_CAP / VAULT_RATE * 1000; v.last = 0; msg('保險箱已填滿'); }
-    else if (k === 'fps') { SETTINGS.fps = !SETTINGS.fps; saveJSON('topSettings', SETTINGS); msg(SETTINGS.fps ? '左上角會顯示每秒張數' : '已關閉'); }
+    else if (k === 'fps') { SETTINGS.fps = !SETTINGS.fps; saveJSON('topSettings', SETTINGS); paintFps(); msg(SETTINGS.fps ? '左上角會顯示每秒張數' : '已關閉'); }
     else if (k === 'guide') { INV.guide = 2; save(); msg('關閉這個視窗後，會從「換隊伍」開始引導'); }
     else if (k === 'gift') { INV.gift1 = 0; msg('下一場打完會再送新手禮'); }
     else if (k === 'win') { if (G && G.phase !== 'final') { G.score = [9, 0]; document.getElementById('gmPanel').classList.remove('show'); finish(); return; } msg('目前不在對戰中'); }
     else if (k === 'mat') { for (const k2 of 'cwa') for (const id in INV[k2]) if (INV[k2][id].s < 3) INV[k2][id].n += 3; msg('全部零件 +3 素材（可測試升星）'); }
     else if (k === 'pyel') { INV.pity.r = 9; msg('下一次付費抽必出紫色'); }
     if (k !== 'close' && typeof paintQuestDot === 'function') paintQuestDot();
-    if (k !== 'close') { save(); if (screens.team.classList.contains('show')) renderTeam(); }
+    if (k !== 'close') { save(); for (const [n, f] of [['home', renderHome], ['team', renderTeam], ['gacha', renderShop], ['quest', renderQuest], ['story', renderStory], ['codex', renderCodex]]) if (screens[n].classList.contains('show') && !(n === 'gacha' && PK.st !== 'idle')) f(); }
     else document.getElementById('gmPanel').classList.remove('show');
   });
 })();
@@ -1541,7 +1533,7 @@ function eyeGlow(g, c, mx, my, k) {
     g.fillStyle = `rgba(255,60,70,${0.5 * pu})`; g.beginPath(); g.ellipse(x, y, 30 * k * pu, 2.2 * k, 0, 0, TAU); g.fill(); }
   g.restore();
 }
-for (const k in PORTRAIT_SRC) { const im = new Image(); if (k.startsWith('boss_')) lateImg(im, PORTRAIT_SRC[k], 2); else im.src = PORTRAIT_SRC[k]; PORTRAITS[k] = im; }
+for (const k in PORTRAIT_SRC) { const im = new Image(); lateImg(im, PORTRAIT_SRC[k], k.startsWith('boss_') ? 2 : 0); PORTRAITS[k] = im; }
 const portraitOk = c => PORTRAITS[c] && PORTRAITS[c].complete && PORTRAITS[c].naturalWidth > 0;
 // draw a class face into a circle of radius r centred on (x, y)
 function drawFace(g, c, x, y, r, rot) {
@@ -7824,7 +7816,7 @@ function t3Init() { T3.state = SPIN3D.init(s3Cv, () => { T3.state = -1; T3.on = 
 function t3Ready() { // is this frame drawn in 3D?
   const want = SETTINGS.v3d && !TV.on && G && G.tops && !document.querySelector('.screen.show'); if (want && !T3.state) t3Load();
   if (want && T3.state === 2) t3Init();
-  const on = !!want && T3.state === 3; if (on !== T3.on) { T3.on = on; s3Cv.style.display = on ? 'block' : 'none'; envCv.style.visibility = on ? 'hidden' : ''; if (!on) arenaCache = null; }
+  const on = !!want && T3.state === 3; if (on !== T3.on) { T3.on = on; s3Cv.style.display = on || LB.k ? 'block' : 'none'; /* a showroom page may already be using it */ envCv.style.visibility = on ? 'hidden' : ''; if (!on) arenaCache = null; }
   return on; }
 function t3Floor() { const N = 1024, c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d'), k = N / 2 / AX; g.setTransform(k, 0, 0, k, N / 2 - CX * k, N / 2 - CY * k); drawArenaStatic(g, true, true);
   for (const gt of GATES) { if (gt.door) continue; const r0 = AX * (gt.pts === 3 ? 0.74 : 0.8); g.save(); g.beginPath(); g.moveTo(CX, CY); g.arc(CX, CY, AX, gt.a - gt.half, gt.a + gt.half); g.closePath(); g.clip(); const q = g.createRadialGradient(CX, CY, AX * 0.62, CX, CY, AX); q.addColorStop(0, `rgba(${gt.col},0)`); q.addColorStop(1, `rgba(${gt.col},.75)`); g.fillStyle = q; g.fillRect(0, 0, W, H); g.restore();
@@ -8256,12 +8248,15 @@ showTitle();
   const el = document.getElementById('boot'), bar = el.querySelector('i'), num = el.querySelector('b'), skip = navigator.webdriver || /[?&]notitle/.test(location.search); if (skip) el.remove(); else el.classList.add('on');
   const A = n => BOOT.add(...n), ui = ['tgOff', 'tgOn', 'tgRed', 'exRing', 'btnN', 'btnY', 'btnR', 'chframe', 'panel', 'pad', 'pill', 'header', 'heroframe', 'lvframe', 'tabOn', 'tabOff', 'icHome', 'icTeam', 'icFlag', 'icBox', 'icQuest', 'icUser', 'icCoin', 'icCard', 'vs', 'asRing', 'fac_iron', 'fac_wild', 'fac_hack', 'fac_philo', 'arrL', 'arrR', 'cardframe_0', 'cardframe_1', 'cardframe_2', 'cardframe_3'];
   for (const im of document.images) if (im.complete && !im.naturalWidth) picAgain(im); // the ones in the page itself may have failed before this script ran
-  A(['ui', 3, Promise.all(ui.map(k => loadPic(`art/ui/${k}.webp`)))]); { const own = /ui\/(ic_|pf_|crate|card)|logo/, rest = []; for (const q of BOOT.q) if (own.test(q[2])) { q[1].src = q[2]; A([q[2], 0.3, imgReady(q[1])]); } else rest.push(q); BOOT.q = rest; } A(['page', 1, Promise.all([...document.images].filter(im => /art\//.test(im.getAttribute('src') || '')).map(imgReady))]); A(['depth', 1, Promise.all(Object.keys(PORTRAITS).filter(k => !k.startsWith('boss_')).map(k => loadPic(`art/depth/${k}.webp`)))]); A(['faces', 3, Promise.all(Object.keys(PORTRAITS).filter(k => !k.startsWith('boss_')).map(k => imgReady(PORTRAITS[k])))]); A(['arena', 1, Promise.all(['art/arena_std.webp', 'art/props/ramp_top.webp', 'art/props/ramp_side.webp', 'art/depth/' + baseCls(collection[0] ? collection[0].c : 'berserker') + '.webp'].map(loadPic))]);
+  // v0.78.1: the bar waits only for the characters this player can see right away; the others are fetched first thing after it
+  const ALLC = Object.keys(PORTRAITS).filter(k => !k.startsWith('boss_')), NEED = new Set([...Object.values(INV.c).map(e => e.id), ...collection.map(b => baseCls(b.c)), myAva(), pickUpOf(), TA.c, TB.c, 'berserker'].filter(k => ALLC.includes(k)));
+  for (const k of NEED) PORTRAITS[k].src = PORTRAIT_SRC[k]; BOOT.q = BOOT.q.filter(q => { for (const k of NEED) if (q[1] === PORTRAITS[k]) return false; return true; }); for (const k of ALLC) if (!NEED.has(k)) lateImg(new Image(), `art/depth/${k}.webp`, 1);
+  A(['ui', 3, Promise.all(ui.map(k => loadPic(`art/ui/${k}.webp`)))]); { const own = /ui\/(ic_|pf_|cardframe)|logo/, rest = []; for (const q of BOOT.q) if (own.test(q[2])) { q[1].src = q[2]; A([q[2], 0.3, imgReady(q[1])]); } else rest.push(q); BOOT.q = rest; for (const q of rest) if (/crate|cardback/.test(q[2])) q[0] = 0; } A(['page', 1, Promise.all([...document.images].filter(im => /art\//.test(im.getAttribute('src') || '')).map(imgReady))]); A(['depth', 1, Promise.all([...NEED].map(k => loadPic(`art/depth/${k}.webp`)))]); A(['faces', 3, Promise.all([...NEED].map(k => imgReady(PORTRAITS[k])))]); A(['arena', 1, Promise.all(['art/arena_std.webp', 'art/props/ramp_top.webp', 'art/props/ramp_side.webp', 'art/depth/' + baseCls(collection[0] ? collection[0].c : 'berserker') + '.webp'].map(loadPic))]);
   A(['font', 1, document.fonts && document.fonts.load ? Promise.all(['900 24px SpinTC', '700 24px Rajdhani', '500 24px Rajdhani', '24px "Russo One"'].map(f => document.fonts.load(f, f.includes('SpinTC') ? '陀螺' : 'SPIN'))) : 0]);
-  A(['3d', 3, new Promise(r => { let n = 0; const c = () => { if (!SETTINGS.v3d || T3.state < 0 || (skip ? T3.state >= 2 : T3.state === 3 && LB.k === 'title' && ++n > 3)) return r(); setTimeout(c, 60); }; c(); })]);
+  A(['3d', 3, new Promise(r => { let n = 0; const c = () => { if (!SETTINGS.v3d || T3.state < 0 || (skip ? T3.state >= 2 : T3.state === 3 && LB.k === 'title' && ++n > 1)) return r(); setTimeout(c, 60); }; c(); })]);
   let f = 0; const t1 = performance.now(), step = () => { const g = BOOT.f; f += (g - f) * 0.25; if (g >= 1 && f > 0.985) f = 1; if (!skip) { bar.style.width = (8 + f * 92).toFixed(1) + '%'; num.textContent = Math.round(8 + f * 92) + '%'; } if (f < 1 && performance.now() - t1 < 60000) return setTimeout(step, 33);
     BOOT.ms = Math.round(Math.max(0, ...Object.values(BOOT.log))); BOOT.done = true; SFX.preload(); if (!skip) { el.classList.add('out'); setTimeout(() => el.remove(), 400); }
-    const Q = BOOT.q.sort((a, b) => a[0] - b[0]), keep = () => { if ('serviceWorker' in navigator && (location.protocol === 'https:' || /[?&]sw\b/.test(location.search))) setTimeout(() => navigator.serviceWorker.register('sw.js').catch(() => {}), 1500); }; let run = 5; const next = () => { const q = Q.shift(); if (!q) { if (!--run) keep(); return; } q[1].src = q[2]; imgReady(q[1]).then(next); }; for (let i = 0; i < 5; i++) next(); // the offline copy is made last, so it never competes with pictures on screen
+    const Q = BOOT.q.sort((a, b) => a[0] - b[0]), keep = () => { if ('serviceWorker' in navigator && (location.protocol === 'https:' || /[?&]sw\b/.test(location.search))) setTimeout(() => navigator.serviceWorker.register('sw.js').catch(() => {}), 1500); }; let run = 8; const next = () => { const q = Q.shift(); if (!q) { if (!--run) keep(); return; } q[1].src = q[2]; imgReady(q[1]).then(next); }; for (let i = 0; i < 8; i++) next(); // the offline copy is made last, so it never competes with pictures on screen
      }; step(); }
 setTimeout(unifyPortraits, 300); liveStart();
 })();
