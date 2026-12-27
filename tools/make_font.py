@@ -6,7 +6,7 @@ rd=lambda f:open(R+f,encoding='utf8').read()
 P=r'[\u3000-\u9fff\uff00-\uffef・★▶◆✕❚⚙↻⤢🔒]'
 h=rd('src/index.html'); core=re.sub(r'/\* SPIN! SPIN! \(formerly.*?\*/','',h,flags=re.S); core=re.sub(r'(?m)(?<=[;})\],\s])// [^\n`]*$','',core); core=core.replace(re.search(r"const FONT2 = '(.)'",core)[0],'')
 a=set(re.findall(P,core))|set(map(chr,range(32,127)))
-b=set(re.findall(P,''.join(rd(f) for f in ['js/chapters.js','js/special.js','js/story.js','js/manga.js'])))-a
+b=set(re.findall(P,''.join(rd(f) for f in ['js/chapters.js','js/special.js','js/story.js','js/arena.js','js/manga.js'])))-a
 os.makedirs(R+'art/fonts',exist_ok=True)
 for c,f in ((a,'title'),(b,'title2')):
     open('/tmp/chars.txt','w').write(''.join(sorted(c))); o=R+f'art/fonts/{f}.woff2'

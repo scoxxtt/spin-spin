@@ -14,6 +14,10 @@ const setup = db => ready || (ready = db.batch([
   db.prepare('CREATE INDEX IF NOT EXISTS codes_save ON codes (save)'),
   db.prepare('CREATE TABLE IF NOT EXISTS tries (k TEXT PRIMARY KEY, n INTEGER, t INTEGER)'),
   db.prepare('CREATE TABLE IF NOT EXISTS players (id TEXT PRIMARY KEY, d0 INTEGER, at INTEGER, lv TEXT, li INTEGER, mob INTEGER, place TEXT, me INTEGER DEFAULT 0)'),
+  db.prepare('CREATE TABLE IF NOT EXISTS arena (id TEXT PRIMARY KEY, nm TEXT, team TEXT, s INTEGER, mon INTEGER, gm INTEGER, at INTEGER)'),
+  db.prepare('CREATE INDEX IF NOT EXISTS arena_s ON arena (s)'),
+  db.prepare('CREATE TABLE IF NOT EXISTS rooms (c TEXT PRIMARY KEY, id TEXT, nm TEXT, team TEXT, at INTEGER)'),
+  db.prepare('CREATE INDEX IF NOT EXISTS rooms_id ON rooms (id)'),
   db.prepare('CREATE TABLE IF NOT EXISTS visits (day INTEGER, id TEXT, n INTEGER, b INTEGER, PRIMARY KEY (day, id))'),
 ]).catch(e => { ready = null; throw e; }));
 // true while this caller may go on; every call with add counts one
@@ -42,7 +46,39 @@ async function count(q, db, place) {
   const place2 = await all('SELECT place AS k, COUNT(*) AS n FROM players WHERE me = 0 GROUP BY place ORDER BY n DESC, k LIMIT 5'), last = await all('SELECT at, lv, mob, place FROM players WHERE me = 0 ORDER BY at DESC LIMIT 5');
   return [200, { day: D, days, mine: mine.n, dev: dev.n, all: tot.n, mob: tot.mob, played: pl.n, place: place2, last }];
 }
+// ---- 競技場：玩家同意公開後才存名字、隊伍、分數。鑰匙只存指紋；分數一次最多加 45，一天最多加 14 次；用過 GM 的存檔不列名；45 天沒玩就不再出現
+const nmOf = v => String(v || '').replace(/[<>&"'`\u0000-\u001f\u200b-\u200f\u202a-\u202e]/g, '').trim().slice(0, 12) || '玩家', teamOk = t => typeof t === 'string' && /^SPINT1:[A-Za-z0-9+/=]{20,1200}$/.test(t);
+const monOf = t => { const d = new Date(t + 288e5); return d.getUTCFullYear() * 12 + d.getUTCMonth(); };
+async function arena(q, db, ip) {
+  if (!isKey(q.a)) return [400, { err: 'bad' }]; const id = await hash('arena' + q.a), now = Date.now(), mon = monOf(now);
+  if (q.do === 'adel') { await db.prepare('DELETE FROM arena WHERE id = ?').bind(id).run(); return [200, { ok: 1 }]; }
+  if (q.do === 'aset') {
+    const nm = nmOf(q.nm), team = q.team; if (!teamOk(team)) return [400, { err: 'bad' }];
+    const row = await db.prepare('SELECT s FROM arena WHERE id = ?').bind(id).first(); let s = int(q.s, 4000);
+    if (!row) { if (!await allow(db, 'anew:' + ip, 20, 864e5, true)) return [429, { err: 'busy' }]; s = Math.min(s, 1500); }
+    else if (s > row.s) s = await allow(db, 'aup:' + id.slice(0, 24), 14, 864e5, true) ? Math.min(s, row.s + 45) : row.s;
+    await db.prepare('INSERT INTO arena (id, nm, team, s, mon, gm, at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7) ON CONFLICT(id) DO UPDATE SET nm = ?2, team = ?3, s = ?4, mon = ?5, gm = MAX(gm, ?6), at = ?7').bind(id, nm, team, s, mon, q.gm ? 1 : 0, now).run(); return [200, { s }]; }
+  const s = int(q.s, 4000), old = now - 45 * 864e5, cut = L => L.results.map(x => ({ id: x.id.slice(0, 10), nm: x.nm, team: x.team, s: x.s }));
+  const near = await db.prepare('SELECT id, nm, team, s FROM arena WHERE id <> ? AND at > ? ORDER BY ABS(s - ?) LIMIT 12').bind(id, old, s).all(), top = await db.prepare('SELECT id, nm, team, s FROM arena WHERE id <> ? AND mon = ? AND gm = 0 ORDER BY s DESC LIMIT 50').bind(id, mon).all();
+  const up = await db.prepare('SELECT COUNT(*) AS n FROM arena WHERE id <> ? AND mon = ? AND gm = 0 AND s > ?').bind(id, mon, s).first(); return [200, { near: cut(near), top: cut(top), above: up.n }];
+}
+// ---- 好友對戰號碼：系統發沒人在用的 3 碼（900 組都有人用才發 4 碼），24 小時沒更新就收回；同一台裝置固定同一個號碼
+const ROOM = 864e5;
+async function room(q, db, ip) {
+  const now = Date.now();
+  if (q.do === 'rget') { if (!await allow(db, 'room:' + ip, 40, 6e5, true)) return [429, { err: 'busy' }]; const r = await db.prepare('SELECT nm, team FROM rooms WHERE c = ? AND at > ?').bind(String(q.c || ''), now - ROOM).first(); return r ? [200, { nm: r.nm, team: r.team }] : [404, { err: 'code' }]; }
+  if (!isKey(q.a) || !teamOk(q.team)) return [400, { err: 'bad' }]; const id = await hash('arena' + q.a), nm = nmOf(q.nm);
+  const mine = await db.prepare('SELECT c FROM rooms WHERE id = ? AND at > ?').bind(id, now - ROOM).first();
+  if (mine) { const r = await db.prepare('UPDATE rooms SET nm = ?, team = ?, at = ? WHERE c = ? AND id = ?').bind(nm, q.team, now, mine.c, id).run(); if (r.meta.changes) return [200, { c: mine.c }]; }
+  if (!await allow(db, 'rnew:' + ip, 20, 864e5, true)) return [429, { err: 'busy' }];
+  await db.prepare('DELETE FROM rooms WHERE at <= ?').bind(now - ROOM).run(); const used = new Set((await db.prepare('SELECT c FROM rooms').all()).results.map(x => x.c));
+  for (let k = 0; k < 6; k++) { const n3 = 900 - [...used].filter(c => c.length === 3).length, base = n3 > 0 ? 100 : 1000, span = n3 > 0 ? 900 : 9000; let v = Math.floor(Math.random() * span), i = 0; while (i < span && used.has(String(base + v))) { v = (v + 1) % span; i++; } if (i >= span) break;
+    const c = String(base + v), r = await db.prepare('INSERT INTO rooms (c, id, nm, team, at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(c) DO NOTHING').bind(c, id, nm, q.team, now).run(); if (r.meta.changes) return [200, { c }]; used.add(c); }
+  return [429, { err: 'busy' }];
+}
 async function act(q, db, ip, place) {
+  if (q.do === 'rput' || q.do === 'rget') return room(q, db, ip);
+  if (q.do === 'aset' || q.do === 'aget' || q.do === 'adel') return arena(q, db, ip);
   if (q.do === 'hit' || q.do === 'me' || q.do === 'stats') return count(q, db, place);
   const now = Date.now();
   if (q.do === 'push' || q.do === 'code') {
@@ -81,7 +117,7 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...H, 'Access-Control-Allow-Methods': 'POST, GET', 'Access-Control-Allow-Headers': 'Content-Type' } });
     if (!env.DB) return out(500, { ok: false, msg: '還沒綁定資料庫：請到 Bindings 加入 D1，Variable name 填 DB' });
     try { await setup(env.DB);
-      if (req.method === 'GET') return out(200, { ok: true, app: 'spin-save', msg: '雲端存檔運作中', stats: 1 });
+      if (req.method === 'GET') return out(200, { ok: true, app: 'spin-save', msg: '雲端存檔運作中', stats: 1, arena: 1, room: 1 });
       if (req.method !== 'POST' || !okOrigin(o)) return out(403, { err: 'origin' });
       const t = await req.text(); if (t.length > MAX * 1.5) return out(413, { err: 'size' });
       let q; try { q = JSON.parse(t); } catch (_) { return out(400, { err: 'bad' }); }
