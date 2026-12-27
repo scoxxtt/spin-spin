@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>SPIN! SPIN! v0.84.0</title>
+<title>SPIN! SPIN! v0.84.1</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#05050a"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SPIN! SPIN!">
 <style>@font-face{font-family:Rajdhani;src:url(art/fonts/rajdhani5.woff2) format("woff2");font-weight:500;font-display:swap}@font-face{font-family:Rajdhani;src:url(art/fonts/rajdhani7.woff2) format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Russo One";src:url(art/fonts/russo.woff2) format("woff2");font-display:swap}</style>
 <style>
@@ -954,6 +954,7 @@ body.inmatch #menuBtn,body.inmatch #topRight{top:.45%}body.inmatch #topRight #ge
 <style>html,body{background:#0b0634}#boot{position:fixed;left:50%;bottom:9.5%;transform:translateX(-50%);width:min(78vw,46vh);z-index:9500;pointer-events:none;transition:opacity .35s;color:#fcee0a;font:italic 900 clamp(15px,2.4vh,22px)/1 Rajdhani,"Arial Black",sans-serif;text-shadow:0 2px 0 #05060a}
 #boot .bt{display:flex;justify-content:space-between;padding:0 .3em .4em}#boot .bb{height:1.35em;padding:.24em .3em;box-sizing:border-box;background:linear-gradient(#181e40,#08091a);border:2px solid #35d8ff;clip-path:polygon(.55em 0,100% 0,100% calc(100% - .55em),calc(100% - .55em) 100%,0 100%,0 .55em);overflow:hidden}
 #boot .bb i{display:block;height:100%;width:8%;background:repeating-linear-gradient(115deg,transparent 0 .72em,rgba(5,6,20,.85) .72em .9em),linear-gradient(90deg,#4fd0ff,#ff7ad0);transition:width .12s linear}#boot.out{opacity:0}/* v0.84 arena */
+.fmSeg{flex:none;justify-content:center;margin:0 0 .5em}#versus .fmSeg{margin-bottom:.35em}
 .frRow input.frNum{font:italic 900 2em Rajdhani,sans-serif;text-align:center;letter-spacing:.25em;text-indent:.25em;color:#fcee0a;padding:.1em}
 
 #arena.screen{justify-content:flex-start;overflow:hidden;padding-bottom:2.1em !important}
@@ -1015,9 +1016,10 @@ body.inmatch #menuBtn,body.inmatch #topRight{top:.45%}body.inmatch #topRight #ge
 
   <div id="versus" class="screen">
     <h1><span class="t3d" data-t="對手陣容">對手陣容</span></h1>
+    <div class="seg fmSeg"><button data-m="ar">競技場</button><button data-m="cpu">電腦練習</button><button data-m="fr">好友對戰</button></div>
     <div class="sub" id="vsWho"></div>
     <div class="diffBox"><span>對手強度</span><div class="seg diffSeg" id="diffSeg"><button data-d="easy">簡單</button><button data-d="normal">普通</button><button data-d="hard">困難</button><button data-d="hell">地獄</button></div><div class="diffInfo" id="diffInfo"></div></div>
-    <div class="frBar"><span id="frTxt"></span><button class="sbtn" id="arOpen">競技場</button><button class="sbtn" id="frOpen">好友對戰</button><button class="sbtn" id="frOff">換回電腦</button></div>
+    <div class="frBar"><span id="frTxt"></span><button class="sbtn" id="frOff">換回電腦</button></div>
     <div id="vsList"></div>
     <div id="vsStage"></div>
     <div class="pairBtns vsBtns"><button class="btn ghost" id="backBtn">調整陣容</button><button class="btn ghost" id="rerollBtn">↻ 換對手</button><button class="btn" id="fightBtn">開戰</button></div>
@@ -1025,6 +1027,7 @@ body.inmatch #menuBtn,body.inmatch #topRight{top:.45%}body.inmatch #topRight #ge
 
   <div id="arena" class="screen">
     <h1><span class="t3d" data-t="競技場">競技場</span></h1>
+    <div class="seg fmSeg"><button data-m="ar">競技場</button><button data-m="cpu">電腦練習</button><button data-m="fr">好友對戰</button></div>
     <div class="vault arTop" id="arTop"></div>
     <div class="seg" id="arTabs"><button data-r="f" class="on">挑戰</button><button data-r="r">排行榜</button></div>
     <div id="arList"></div>
@@ -1274,6 +1277,7 @@ body.inmatch #menuBtn,body.inmatch #topRight{top:.45%}body.inmatch #topRight #ge
  v0.83.0 chapter manga: 2-3 pages per chapter, each with its own cut and staging (js/story.js script, js/manga.js drawing, art/manga pictures taken from the game's own 3D)
  v0.83.1 faster first start: src/index.html is the source now and tools/build.py squeezes it into index.html; battle-only pictures and the characters used only in chapter texts load after the bar; manga key panels shake the page, every chapter has its own background noise
  v0.84.0 arena (free battle): climb against saved teams, 100 house teams in js/arena.js, monthly season, ranking; real players' teams through the cloud (aset / aget / adel); friend battles use a 3-digit number handed out by the cloud (rput / rget)
+ v0.84.1 free battle opens on the arena; top row: arena / practice against the computer / friend
  v0.75.1 weapon, gun and glitch sounds in place of the chiming ones, each weapon has its own hit; EX console HUD; title never shows the old flat lettering
  v0.75.0 portraits with depth (js/card3d.js), every EX / chip / BOSS aura as solid pieces (tools/three/fx3.js), 3D result words, 3D weather, flat cel look, recorded sound effects, rendered synthwave soundtrack (tools/music)
  v0.74.0 solid moving logo (logo3d.js), heavy cut lettering and thicker buttons, deep background with a hand-held camera, codex and comics show the battle tops
@@ -1302,7 +1306,7 @@ body.inmatch #menuBtn,body.inmatch #topRight{top:.45%}body.inmatch #topRight #ge
 */
 (() => {
 'use strict';
-const GAME_VERSION = 'v0.84.0';
+const GAME_VERSION = 'v0.84.1';
 const FONT2 = '沼'; // made by tools/make_font.py: a character that lives in title2.woff2
 document.getElementById('verFoot').textContent = `SPIN! SPIN! ${GAME_VERSION}`; document.title = `SPIN! SPIN! ${GAME_VERSION}`; // tab title always follows the version
 // hidden GM panel: tap the version text 7 times within 3 seconds
@@ -2433,6 +2437,7 @@ function arRoll() { arPick = AR().foes(arState().s, arReal.near, arPick.map(x =>
 function arRank() { const o = arState(); return 1 + AR().bots.filter(b => b.s > o.s).length + (arReal.on ? arReal.above == null ? arReal.top.filter(x => x.s > o.s).length : arReal.above : 0); }
 function openArena() { friendCtx = null; const had = G; openTeam(); arState(); if (!arPick.length || had) arRoll(); arPaint(); show('arena'); if (Date.now() - arAt > 5000) { arAt = Date.now(); arLoad(); } }
 function arPaint() {
+  paintMode();
   const o = arState(), A = AR(), t = A.tier(o.s), nx = A.next(o.s), left = AR_MAX - o.n, face = (c, n) => `<img class="face sm" src="${PORTRAIT_SRC[c]}" alt="">`, d = new Date(Date.now() + 288e5), days = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate() - d.getUTCDate() + 1;
   document.getElementById('arTop').innerHTML = `<div class="arHd" style="--tc:${t[2]}"><span class="arTier">${t[1]}</span><span class="arSc">${o.s}<small>分</small></span><span class="arRk">第 ${arRank()} 名</span></div><div class="vbar"><i style="width:${nx ? clamp((o.s - (t[0] || 900)) / (nx[0] - (t[0] || 900)) * 100, 3, 100) : 100}%"></i></div><div class="arIn"><span>${nx ? `再 ${nx[0] - o.s} 分升${nx[1]}` : '最高段位'}</span><span>今天算分 ${left}／${AR_MAX} 場</span><span>本季剩 ${days} 天</span></div>`;
   document.querySelectorAll('#arTabs button').forEach(b => b.classList.toggle('on', b.dataset.r === arTab)); const L = document.getElementById('arList');
@@ -2443,7 +2448,7 @@ function arPaint() {
   document.getElementById('arRoll').style.visibility = arTab === 'f' ? '' : 'hidden';
   L.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { const x = arPick[+b.dataset.f]; SFX.init(); meetFriend({ name: x.name, team: x.team, ar: x }); }); }
 function arStart(x) { const o = arState(), q = AR().odds(o.s, x.s), rated = o.n < AR_MAX; x.run = { from: o.s, win: q.win, loss: q.loss, rated }; if (rated) { o.n++; o.l++; o.s = Math.max(0, o.s - q.loss); } save(); } // the loss is booked at the start and given back on a win, so walking out counts as a loss
-function arResult(x, win) { const r = x.run, o = arState(); if (!r) return ''; x.run = null; if (r.rated && win) { o.l = Math.max(0, o.l - 1); o.w++; o.s = r.from + r.win; o.top = Math.max(o.top, o.s); } if (r.rated) { arPick = []; setTimeout(arSend, 300); const t0 = AR().tier(r.from), t = AR().tier(o.s); return `<div class="arFin">競技場 ${r.from} → ${o.s} 分（${o.s - r.from >= 0 ? '+' : '−'}${Math.abs(o.s - r.from)}）${t[0] > t0[0] ? `　升上${t[1]}段！` : ''}</div>`; } return '<div class="arFin">今天的算分場次用完了，這場是練習</div>'; }
+function arResult(x, win) { const r = x.run, o = arState(); if (!r) return ''; x.run = null; x.wasRated = r.rated; if (r.rated && win) { o.l = Math.max(0, o.l - 1); o.w++; o.s = r.from + r.win; o.top = Math.max(o.top, o.s); } if (r.rated) { arPick = []; setTimeout(arSend, 300); const t0 = AR().tier(r.from), t = AR().tier(o.s); return `<div class="arFin">競技場 ${r.from} → ${o.s} 分（${o.s - r.from >= 0 ? '+' : '−'}${Math.abs(o.s - r.from)}）${t[0] > t0[0] ? `　升上${t[1]}段！` : ''}</div>${o.n >= AR_MAX ? '<div>今天 10 場算分都打完了</div>' : ''}`; } return '<div class="arFin">今天的算分場次用完了，這場是練習</div>'; }
 const leaveAsk = () => `要離開目前的戰鬥嗎？<br><small style="opacity:.75">${G && G.friend && G.friend.ar && G.friend.ar.run && G.friend.ar.run.rated ? '競技場中途離開算輸' : '這一場的進度不會保留'}</small>`;
 function meetFriend(F) { friendCtx = F; aiName = F.name; aiLineup = F.team.map(b => ({ ...b })); document.getElementById('frPop').classList.remove('show'); renderVersus(); show('versus'); }
 function openFriend() {
@@ -3063,9 +3068,12 @@ function teamTap(idx) {
   window.addEventListener('pointerup', end); window.addEventListener('pointercancel', end);
 })();
 
+// v0.84.1: free battle opens on the arena; the top row switches to practice against the computer or a friend's team
+let freeMode = 'ar'; const paintMode = () => document.querySelectorAll('.fmSeg button').forEach(b => b.classList.toggle('on', b.dataset.m === freeMode));
+function openFree(m) { if (m) freeMode = m; if (freeMode === 'ar') return openArena(); friendCtx = null; newOpponent(); renderVersus(); show('versus'); }
 function renderVersus() {
-  paintDiff(); const FR = !!friendCtx; document.querySelector('#versus .diffBox').style.display = FR ? 'none' : ''; document.getElementById('rerollBtn').style.display = FR ? 'none' : ''; document.getElementById('frOff').style.display = FR ? '' : 'none';
-  document.getElementById('frTxt').textContent = FR ? friendCtx.ar ? `競技場・${friendCtx.ar.s} 分` : `好友對戰：${friendCtx.name}（金幣 ×0.6）` : ''; { const a = !!(friendCtx && friendCtx.ar); document.getElementById('frOpen').style.display = a ? 'none' : ''; document.getElementById('arOpen').style.display = FR ? 'none' : ''; document.getElementById('frOff').textContent = a ? '換對手' : '換回電腦'; }
+  paintDiff(); const FR = !!friendCtx; document.querySelector('#versus .diffBox').style.display = FR ? 'none' : ''; document.getElementById('rerollBtn').style.display = FR ? 'none' : ''; document.getElementById('frOff').parentNode.style.display = FR ? '' : 'none'; document.querySelector('#versus .fmSeg').style.display = FR ? 'none' : ''; paintMode();
+  document.getElementById('frTxt').textContent = FR ? friendCtx.ar ? `競技場・${friendCtx.ar.s} 分` : `好友對戰：${friendCtx.name}（金幣 ×0.6）` : ''; document.getElementById('frOff').textContent = friendCtx && friendCtx.ar ? '換對手' : '返回';
   const list = document.getElementById('vsList'); list.innerHTML = '';
   for (let i = 0; i < 3; i++) {
     const me = collection[i], ai = aiLineup[i];
@@ -3951,7 +3959,7 @@ function renderHome() {
     he.onpointerdown = e => { d = { x: e.clientX, y: e.clientY, m: 0 }; LB.drag = LB.on; if (LB.on) he.setPointerCapture(e.pointerId); }; he.onpointermove = e => { if (!d) return; d.m = Math.max(d.m, Math.hypot(e.clientX - d.x, e.clientY - d.y)); if (LB.on) { LB.ang += (e.clientX - (d.lx == null ? d.x : d.lx)) * 0.014; d.lx = e.clientX; } }; he.onpointerup = he.onpointercancel = () => { LB.drag = false; LB.m = d ? d.m : 0; d = null; };
     he.onclick = e => { if (LB.m > 8) return; const q = he.getBoundingClientRect(), fx = (e.clientX - q.left) / q.width, fy = (e.clientY - q.top) / q.height; if (LB.on && fy > 0.6 && fy < 0.95 && Math.abs(fx - 0.5) < 0.3 && !e.target.closest('.hmTeam')) return openTopView(LB.b); openTeam(); }; }
   document.getElementById('hmStory').onclick = document.getElementById('hmGoStory').onclick = () => { swapSel = null; openStory(); };
-  document.getElementById('hmFree').onclick = () => { friendCtx = null; openTeam(); document.getElementById('startBtn').click(); };
+  document.getElementById('hmFree').onclick = () => { SFX.init(); friendCtx = null; openTeam(); openFree('ar'); };
 }
 function openTeam() {
   G = null; swapSel = null; storyCtx = null; applyStage(null); document.getElementById('lvPop').classList.remove('show');
@@ -3969,7 +3977,7 @@ function openTeam() {
   }, 600);
 }
 document.getElementById('startBtn').onclick = () => {
-  SFX.init(); swapSel = null;
+  SFX.init(); swapSel = null; if (!friendCtx && freeMode === 'ar') return openArena();
   rematch();
   renderVersus(); show('versus');
 };
@@ -3996,10 +4004,10 @@ function fight() {
   G.aiSkill = D.skill + Math.min(0.08, wins * 0.01); G.diff = SETTINGS.diff || 'normal';
 }
 document.getElementById('fightBtn').onclick = fight;
-document.getElementById('frOpen').onclick = () => { SFX.init(); openFriend(); };
-document.getElementById('arOpen').onclick = () => { SFX.init(); openArena(); }; document.getElementById('arBack').onclick = () => { newOpponent(); renderVersus(); show('versus'); }; document.getElementById('arRoll').onclick = () => { SFX.init(); arRoll(); arPaint(); };
+document.querySelectorAll('.fmSeg button').forEach(b => b.onclick = () => { SFX.init(); if (b.dataset.m === 'fr') openFriend(); else if (b.dataset.m !== freeMode) openFree(b.dataset.m); });
+document.getElementById('arBack').onclick = () => openHome(); document.getElementById('arRoll').onclick = () => { SFX.init(); arRoll(); arPaint(); };
 document.querySelectorAll('#arTabs button').forEach(b => b.onclick = () => { SFX.init(); arTab = b.dataset.r; document.getElementById('arList').scrollTop = 0; arPaint(); });
-document.getElementById('frOff').onclick = () => { if (friendCtx && friendCtx.ar) return openArena(); newOpponent(); renderVersus(); };
+document.getElementById('frOff').onclick = () => { openFree(friendCtx && friendCtx.ar ? 'ar' : ''); };
 document.getElementById('frPop').addEventListener('click', e => { if (e.target.id === 'frPop') e.target.classList.remove('show'); });
 
 // ===================================================================================
@@ -4231,19 +4239,22 @@ document.getElementById('storyOpen').onclick = () => { SFX.init(); swapSel = nul
 document.getElementById('storyBack').onclick = openTeam;
 // auto next match: a short countdown on the result screen, then a new opponent straight away
 let nextTimer = null;
+// v0.84.1: the arena keeps its own switch, so practice left on auto never spends ranked matches
+const inAr = () => !!(friendCtx && friendCtx.ar), autoKey = () => inAr() ? 'autoAr' : 'autoNext', arDone = () => friendCtx.ar.wasRated && arState().n >= AR_MAX;
+function arNext() { const o = arState(); if (!arPick.length) arRoll(); const x = arPick.slice().sort((p, q) => Math.abs(p.s - o.s) - Math.abs(q.s - o.s))[0]; arRoll(); friendCtx = { name: x.name, team: x.team, ar: { ...x } }; aiName = x.name; aiLineup = x.team.map(b => ({ ...b })); fight(); }
 function stopNext() { if (nextTimer) clearInterval(nextTimer); nextTimer = null; document.getElementById('nextCount').textContent = ''; }
 function armNext() {
-  stopNext(); if (!SETTINGS.autoNext || storyCtx || (friendCtx && friendCtx.ar)) return;
-  let n = 4; const el = document.getElementById('nextCount'); el.textContent = `${n} 秒後自動開始下一局`;
+  stopNext(); if (!SETTINGS[autoKey()] || storyCtx || (inAr() && arDone())) return;
+  let n = 4; const el = document.getElementById('nextCount'); el.textContent = `${n} 秒後自動${inAr() ? '挑戰下一位' : '開始下一局'}`;
   nextTimer = setInterval(() => {
     n--; if (!screens.final.classList.contains('show')) return stopNext();
-    if (n <= 0) { stopNext(); rematch(); fight(); }
-    else el.textContent = `${n} 秒後自動開始下一局`;
+    if (n <= 0) { stopNext(); if (inAr()) return arNext(); rematch(); fight(); }
+    else el.textContent = `${n} 秒後自動${inAr() ? '挑戰下一位' : '開始下一局'}`;
   }, 1000);
 }
-function paintNext() { const b = document.getElementById('autoNextBtn'); b.classList.toggle('on', !!SETTINGS.autoNext); b.querySelector('i').textContent = SETTINGS.autoNext ? 'ON' : 'OFF'; }
-document.getElementById('nextBtn').onclick = () => { stopNext(); if (storyCtx) { const nx = storyNext; return nx ? goLevel(nx) : openStory(); } if (friendCtx && friendCtx.ar) return openArena(); rematch(); fight(); };
-document.getElementById('autoNextBtn').onclick = () => { SETTINGS.autoNext = !SETTINGS.autoNext; saveJSON('topSettings', SETTINGS); paintNext(); armNext(); SFX.attach(); };
+function paintNext() { const b = document.getElementById('autoNextBtn'), v = !!SETTINGS[autoKey()]; b.classList.toggle('on', v); b.querySelector('i').textContent = v ? 'ON' : 'OFF'; }
+document.getElementById('nextBtn').onclick = () => { stopNext(); if (storyCtx) { const nx = storyNext; return nx ? goLevel(nx) : openStory(); } if (inAr()) return arNext(); rematch(); fight(); };
+document.getElementById('autoNextBtn').onclick = () => { SETTINGS[autoKey()] = !SETTINGS[autoKey()]; saveJSON('topSettings', SETTINGS); paintNext(); armNext(); SFX.attach(); };
 { const gp = document.getElementById('giftPop'), close = () => gp.classList.remove('show');
   document.getElementById('giftNo').onclick = close;
   document.getElementById('gift1').onclick = () => { close(); stopNext(); buy(1); };
@@ -4339,7 +4350,7 @@ setTimeout(() => clPush(), 1200); setInterval(() => { if (CL.dirty && Date.now()
 function resetAll() { INV = { c: {}, w: {}, a: {}, coins: 0, shards: 0, pity: { r: 0, y: 0 }, day: '', team: [], profile: INV.profile, stats: { matches: 0, wins: 0, losses: 0, streak: 0, best: 0, coins: 0, draws: 0, use: {} } }; collection = []; wins = 0; save(); openTeam(); }
 document.getElementById('drawBtn').onclick = () => { stopNext(); buy(1); };
 document.getElementById('retryBtn').onclick = () => { stopNext(); if (storyCtx) return startLevel(storyCtx); rematch(); renderVersus(); show('versus'); };
-document.getElementById('toTeamBtn').onclick = () => { stopNext(); if (storyCtx) openStory(); else openTeam(); };
+document.getElementById('toTeamBtn').onclick = () => { stopNext(); if (storyCtx) openStory(); else if (inAr()) openArena(); else openTeam(); };
 
 // ---------- sound: recorded one-shots (art/audio/sfx.mp3, built by tools/music/sfx.py) and rendered music loops (tools/music) ----------
 // voices load late on some phones: ask early so an English voice is ready by the first match
@@ -7010,7 +7021,7 @@ function finish() {
   const db = document.getElementById('drawBtn'); db.innerHTML = `立即單抽（${ORE}${PRICE1}）`; db.style.display = INV.coins >= PRICE1 ? '' : 'none';
   const rb = document.getElementById('retryBtn'); rb.style.display = ''; rb.textContent = G.friend ? '再跟這位好友打一場' : win ? '再戰一場（換新對手）' : '再挑戰（換新對手）'; document.getElementById('toTeamBtn').textContent = '回到陣容';
   document.getElementById('toTeamBtn').style.display = '';
-  document.getElementById('nextBtn').textContent = '開始下一局 ▶'; document.getElementById('autoNextBtn').style.display = ''; document.getElementById('toTeamBtn').style.gridColumn = AF ? '1 / -1' : ''; if (AF) { rb.style.display = 'none'; document.getElementById('nextBtn').textContent = '回到競技場 ▶'; document.getElementById('autoNextBtn').style.display = 'none'; }
+  document.getElementById('nextBtn').textContent = '開始下一局 ▶'; document.getElementById('autoNextBtn').style.display = ''; document.getElementById('toTeamBtn').style.gridColumn = AF ? '1 / -1' : ''; if (AF) { rb.style.display = 'none'; document.getElementById('nextBtn').textContent = arState().n >= AR_MAX ? '練習下一位 ▶' : '下一位對手 ▶'; } document.getElementById('toTeamBtn').textContent = AF ? '回到競技場' : '回到陣容';
   { const fl = (win || !!G.track), t = fl ? G.tops[0] : G.tops[1], b = { c: t.build.c, w: t.build.w, a: t.build.a }; FS = { b, win, fall: !win && !!G.track, track: !!G.track, story: !!G.level, t: 0 }; const st = document.getElementById('fsStage'); st.innerHTML = ''; st.appendChild(previewCanvas(b, 300)); } // the winner on the podium; a failed stage shows your fallen top
   document.getElementById('final').classList.toggle('story', !!G.level); document.getElementById('final').classList.remove('nonext');
   if (G.level) storyFinal(win);
