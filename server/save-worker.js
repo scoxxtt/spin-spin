@@ -13,6 +13,8 @@ const setup = db => ready || (ready = db.batch([
   db.prepare('CREATE TABLE IF NOT EXISTS codes (code TEXT PRIMARY KEY, save TEXT NOT NULL, usedby TEXT, at INTEGER)'),
   db.prepare('CREATE INDEX IF NOT EXISTS codes_save ON codes (save)'),
   db.prepare('CREATE TABLE IF NOT EXISTS tries (k TEXT PRIMARY KEY, n INTEGER, t INTEGER)'),
+  db.prepare('CREATE TABLE IF NOT EXISTS players (id TEXT PRIMARY KEY, d0 INTEGER, at INTEGER, lv TEXT, li INTEGER, mob INTEGER, place TEXT, me INTEGER DEFAULT 0)'),
+  db.prepare('CREATE TABLE IF NOT EXISTS visits (day INTEGER, id TEXT, n INTEGER, b INTEGER, PRIMARY KEY (day, id))'),
 ]).catch(e => { ready = null; throw e; }));
 // true while this caller may go on; every call with add counts one
 async function allow(db, k, max, span, add) {
@@ -21,7 +23,27 @@ async function allow(db, k, max, span, add) {
   if (add) await db.prepare('INSERT INTO tries (k, n, t) VALUES (?1, 1, ?2) ON CONFLICT(k) DO UPDATE SET n = CASE WHEN ?2 - t < ?3 THEN n + 1 ELSE 1 END, t = CASE WHEN ?2 - t < ?3 THEN t ELSE ?2 END').bind(k, now, span).run();
   return true;
 }
-async function act(q, db, ip) {
+// ---- 人數統計：每台裝置一個隨機編號，不記名字、不存 IP；地點只留國家與城市。day＝台灣日期的天數
+const dayOf = t => Math.floor((t + 288e5) / 864e5), int = (v, max) => Math.max(0, Math.min(max, Math.floor(+v) || 0));
+async function count(q, db, place) {
+  if (!isKey(q.p)) return [400, { err: 'bad' }]; const now = Date.now(), D = dayOf(now);
+  const add = async () => { if (await db.prepare('SELECT id FROM players WHERE id = ?').bind(q.p).first()) return true; if (!await allow(db, 'players', 3000, 864e5, true)) return false; await db.prepare('INSERT INTO players (id, d0, at, lv, li, mob, place, me) VALUES (?, ?, ?, ?, 0, ?, ?, 0) ON CONFLICT(id) DO NOTHING').bind(q.p, D, now, '', q.m ? 1 : 0, place).run(); return true; };
+  if (q.do === 'hit') {
+    if (!await add()) return [429, { err: 'busy' }]; const lv = /^\d{1,2}-\d{1,2}$/.test(q.lv || '') ? q.lv : '', [a, b] = lv ? lv.split('-') : [0, 0], li = a * 100 + +b;
+    await db.batch([db.prepare('UPDATE players SET at = ?1, mob = ?2, place = ?3, lv = CASE WHEN ?5 > li THEN ?4 ELSE lv END, li = MAX(li, ?5) WHERE id = ?6').bind(now, q.m ? 1 : 0, place, lv, li, q.p),
+      db.prepare('INSERT INTO visits (day, id, n, b) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(day, id) DO UPDATE SET n = MIN(n + ?3, 999), b = MIN(b + ?4, 9999)').bind(D, q.p, q.s ? 1 : 0, int(q.b, 500))]);
+    return [200, { ok: 1 }]; }
+  if (q.do === 'me') { if (!await add()) return [429, { err: 'busy' }]; await db.prepare('UPDATE players SET me = ? WHERE id = ?').bind(q.on ? 1 : 0, q.p).run(); return [200, { me: q.on ? 1 : 0 }]; }
+  const me = await db.prepare('SELECT me FROM players WHERE id = ?').bind(q.p).first(); if (!me || !me.me) return [403, { err: 'notme' }];
+  const all = async (sql, ...a) => (await db.prepare(sql).bind(...a).all()).results, one = (sql, ...a) => db.prepare(sql).bind(...a).first();
+  const days = await all('SELECT v.day AS d, COUNT(*) AS n, SUM(p.d0 = v.day) AS nw, SUM(v.b > 0) AS pl FROM visits v JOIN players p ON p.id = v.id WHERE p.me = 0 AND v.day > ? GROUP BY v.day ORDER BY v.day DESC', D - 7);
+  const mine = await one('SELECT COALESCE(SUM(v.n), 0) AS n FROM visits v JOIN players p ON p.id = v.id WHERE p.me = 1 AND v.day = ?', D), dev = await one('SELECT COUNT(*) AS n FROM players WHERE me = 1');
+  const tot = await one('SELECT COUNT(*) AS n, COALESCE(SUM(mob), 0) AS mob FROM players WHERE me = 0'), pl = await one('SELECT COUNT(DISTINCT v.id) AS n FROM visits v JOIN players p ON p.id = v.id WHERE p.me = 0 AND v.b > 0');
+  const place2 = await all('SELECT place AS k, COUNT(*) AS n FROM players WHERE me = 0 GROUP BY place ORDER BY n DESC, k LIMIT 5'), last = await all('SELECT at, lv, mob, place FROM players WHERE me = 0 ORDER BY at DESC LIMIT 5');
+  return [200, { day: D, days, mine: mine.n, dev: dev.n, all: tot.n, mob: tot.mob, played: pl.n, place: place2, last }];
+}
+async function act(q, db, ip, place) {
+  if (q.do === 'hit' || q.do === 'me' || q.do === 'stats') return count(q, db, place);
   const now = Date.now();
   if (q.do === 'push' || q.do === 'code') {
     if (!isKey(q.id) || !isKey(q.tk)) return [400, { err: 'bad' }];
@@ -59,11 +81,11 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...H, 'Access-Control-Allow-Methods': 'POST, GET', 'Access-Control-Allow-Headers': 'Content-Type' } });
     if (!env.DB) return out(500, { ok: false, msg: '還沒綁定資料庫：請到 Bindings 加入 D1，Variable name 填 DB' });
     try { await setup(env.DB);
-      if (req.method === 'GET') return out(200, { ok: true, app: 'spin-save', msg: '雲端存檔運作中' });
+      if (req.method === 'GET') return out(200, { ok: true, app: 'spin-save', msg: '雲端存檔運作中', stats: 1 });
       if (req.method !== 'POST' || !okOrigin(o)) return out(403, { err: 'origin' });
       const t = await req.text(); if (t.length > MAX * 1.5) return out(413, { err: 'size' });
       let q; try { q = JSON.parse(t); } catch (_) { return out(400, { err: 'bad' }); }
-      const [s, b] = await act(q, env.DB, (await hash('spin' + (req.headers.get('CF-Connecting-IP') || ''))).slice(0, 24)); return out(s, b);
+      const [s, b] = await act(q, env.DB, (await hash('spin' + (req.headers.get('CF-Connecting-IP') || ''))).slice(0, 24), [(req.cf || {}).country || '', (req.cf || {}).city || ''].join('|').slice(0, 60)); return out(s, b);
     } catch (e) { return out(500, { err: 'server' }); }
   },
 };

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>SPIN! SPIN! v0.81.0</title>
+<title>SPIN! SPIN! v0.82.0</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#05050a"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SPIN! SPIN!">
 <style>@font-face{font-family:Rajdhani;src:url(art/fonts/rajdhani5.woff2) format("woff2");font-weight:500;font-display:swap}@font-face{font-family:Rajdhani;src:url(art/fonts/rajdhani7.woff2) format("woff2");font-weight:700;font-display:swap}@font-face{font-family:"Russo One";src:url(art/fonts/russo.woff2) format("woff2");font-display:swap}</style>
 <style>
@@ -158,6 +158,7 @@ h1{background:none;color:#fcee0a;-webkit-text-fill-color:#fcee0a;font-family:Raj
 #gmPanel .gmIn{width:min(92vw,25em);max-height:97vh;padding:.1em .4em .3em !important}#gmPanel h2{text-align:center;margin:0;font-size:1.2em}
 #gmPanel .gmBody{overflow-y:auto;min-height:0;padding:0 .1em .4em}#gmPanel .gmG{font-size:.8em;color:#ff9fe0;font-weight:900;margin:.35em 0 .2em}
 #gmPanel .gmRow{display:grid;grid-template-columns:1fr 1fr;gap:.3em .45em}#gmPanel .gmRow .sbtn{min-width:0;width:100%;margin:0;font-size:.85em;padding:.5em .2em;white-space:nowrap}#gmPanel .gmRow .sbtn:last-child:nth-child(odd){grid-column:1/-1}
+#gmPanel .gmSt{font-size:.8em;line-height:1.55;color:#dfe8ff;background:rgba(0,240,255,.07);border:1px solid rgba(0,240,255,.3);border-radius:.4em;padding:.45em .7em;margin-top:.35em}#gmPanel .gmSt b{color:#fcee0a}#gmPanel .gmSt .r{display:flex;justify-content:space-between;gap:.6em}#gmPanel .gmSt .r span{white-space:nowrap}#gmPanel .gmSt .h{color:#7fdfff;font-weight:900;margin-top:.4em}
 #gmPanel .gmIn>.btn{flex:none;margin:.35em auto 0;padding:.45em 2em;font-size:1em}
 .screen{background:radial-gradient(rgba(0,240,255,.10) 1.1px,transparent 1.6px) 0 0/10px 10px,radial-gradient(ellipse at 50% 12%,rgba(0,240,255,.14) 0%,#07090c 62%)}
 h1{font-style:italic;text-shadow:-2px -2px 0 #05060a,2px -2px 0 #05060a,-2px 2px 0 #05060a,2px 2px 0 #05060a,0 2px 0 #05060a,3px 4px 0 #05060a,4px 6px 0 #05060a;transform:skew(-6deg)}
@@ -1077,6 +1078,7 @@ body.inmatch #menuBtn,body.inmatch #topRight{top:.45%}body.inmatch #topRight #ge
   <div class="k shopNote">抽卡只會抽到白卡 85%・紫卡 15%（同一抽的角色卡、武器、鎧甲同色）<br>白卡：起始角色 50%，其餘平均分給三大陣營・紫卡：<b style="color:#fcee0a">一半是本日 PICK UP 角色</b>，另一半三大陣營各 30%、異哲團 10%（PICK UP 每天換一位異哲團角色）<br>保底：10連抽+1 必出 1 紫・連續 10 抽沒出紫，第 10 抽必紫<br>紅、金品階要靠升階：3★ 後自己挑 2 張同陣營、同品階的 3★ 卡當素材</div>
   <div class="ipClose">點其他地方關閉</div></div></div>
 <div id="gmPanel"><div class="spanel gmIn"><h2><span class="t3d" data-t="GM 測試模式">GM 測試模式</span></h2><div class="gmBody">
+  <div class="gmG">玩家人數</div><div class="gmRow"><button class="sbtn" data-gm="mine">這台是我的：否</button><button class="sbtn" data-gm="stat">更新人數</button></div><div class="gmSt" id="gmStat"></div>
   <div class="gmG">資源</div><div class="gmRow"><button class="sbtn" data-gm="coin">金幣 +10000</button><button class="sbtn" data-gm="shard">萬能卡 +50</button></div>
   <div class="gmG">角色與裝備</div><div class="gmRow"><button class="sbtn" data-gm="cards">全部角色卡</button><button class="sbtn" data-gm="parts">全部武器鎧甲</button><button class="sbtn" data-gm="mat">升星素材 +3</button><button class="sbtn" data-gm="star3">全部升到 3★</button><button class="sbtn" data-gm="fodder">補齊升階材料</button><button class="sbtn" data-gm="chips">專武＋碎片</button></div>
   <div class="gmG">抽卡</div><div class="gmRow"><button class="sbtn" data-gm="pyel">下次必出紫卡</button><button class="sbtn" data-gm="gift">重送新手禮</button></div>
@@ -1244,6 +1246,7 @@ body.inmatch #menuBtn,body.inmatch #topRight{top:.45%}body.inmatch #topRight #ge
  v0.79.0 雲城 HunSiang: the chapters are six districts of a floating city (3D map, tools/three/city3d.js); special stages js/special.js: beast chase, falling skyline, 360 loops, zero-G, giant, blackout
  v0.80.0 districts follow the story order and difficulty (map clockwise 1-6 with recommended cards); the set pieces now run through all 15 chapters (SPIN_MIX in js/special.js), growing by tier; special stages tuned to their district
  v0.81.0 chapter 16 in the middle of the map (ten Sengoku BOSSes, one a stage; castle gates, fire arrows), their ten signature weapons, roadside scenery for every chapter (tools/three/scene3d.js), 3D BOSS entrances (BIN) and moves (sig3), difficulty pass over all 160 stages
+ v0.82.0 visitor count (GM panel): one random number per device, the director's own devices left out; server/save-worker.js actions hit / me / stats
  v0.75.1 weapon, gun and glitch sounds in place of the chiming ones, each weapon has its own hit; EX console HUD; title never shows the old flat lettering
  v0.75.0 portraits with depth (js/card3d.js), every EX / chip / BOSS aura as solid pieces (tools/three/fx3.js), 3D result words, 3D weather, flat cel look, recorded sound effects, rendered synthwave soundtrack (tools/music)
  v0.74.0 solid moving logo (logo3d.js), heavy cut lettering and thicker buttons, deep background with a hand-held camera, codex and comics show the battle tops
@@ -1272,7 +1275,7 @@ body.inmatch #menuBtn,body.inmatch #topRight{top:.45%}body.inmatch #topRight #ge
 */
 (() => {
 'use strict';
-const GAME_VERSION = 'v0.81.0';
+const GAME_VERSION = 'v0.82.0';
 document.getElementById('verFoot').textContent = `SPIN! SPIN! ${GAME_VERSION}`; document.title = `SPIN! SPIN! ${GAME_VERSION}`; // tab title always follows the version
 // hidden GM panel: tap the version text 7 times within 3 seconds
 (() => {
@@ -1280,11 +1283,12 @@ document.getElementById('verFoot').textContent = `SPIN! SPIN! ${GAME_VERSION}`; 
   let taps = []; const paintFps = () => { document.querySelector('[data-gm=fps]').textContent = 'FPS 顯示：' + (SETTINGS.fps ? '開' : '關'); };
   vf.addEventListener('click', () => {
     const now = Date.now(); taps = taps.filter(t => now - t < 3000); taps.push(now);
-    if (taps.length >= 7) { taps = []; paintFps(); document.getElementById('gmPanel').classList.add('show'); }
+    if (taps.length >= 7) { taps = []; paintFps(); document.getElementById('gmPanel').classList.add('show'); vsShow(); }
   });
   document.getElementById('gmPanel').addEventListener('click', e => {
     const b = e.target.closest('[data-gm]'); if (!b && e.target.id !== 'gmPanel') return;
     const k = b ? b.dataset.gm : 'close', msg = m => toast('GM：' + m);
+    if (k === 'mine') { vsMine(); return; } if (k === 'stat') { vsShow(); return; }
     if (k === 'coin') { INV.coins += 10000; msg('金幣 +10000'); }
     else if (k === 'story') { const S = storyData(); for (const l of allLevels()) if (!lvCleared(l.id)) S.lv[l.id] = l.stars.map((_, i) => i ? 0 : 1); save(); msg('章節全部解鎖'); }
     else if (k === 'chips') { INV.chips = INV.chips || {}; for (const id in CHIPS) { const o = INV.chips[id] = INV.chips[id] || { lv: 1, sh: 0 }; if (o.lv < 5) o.sh += 75; } INV.coins += 50000; msg('專武全取得＋碎片 75'); }
@@ -4275,6 +4279,22 @@ async function clTake(v) { clUI('接回進度', '<div class="clS">正在接回�
     if (!o) { if (s === 404) { delete CL.d.take; clKeep(); } return clUI('還沒接回', `<div class="clS">${clWhy(s)}</div>`, s === 404 ? [['關閉', clHide]] : [['關閉', clHide], ['再試一次', () => clTake(v), 1]]); }
     saveOff = true; const had = Object.keys(localStorage).filter(k => k.startsWith('top')); for (const k of had) if (!(k in o)) localStorage.removeItem(k); for (const k in o) if (k.startsWith('top')) localStorage.setItem(k, o[k]); CL.d = { id: r.id, tk, at: r.at }; clKeep();
     clUI('接回成功！', '<div class="clS">進度已經回來了。原本的繼承碼已失效，下次換手機前，記得再取得一組新的。</div>', [['開始玩', () => location.reload(), 1]]); }
+// ---------- v0.82 visitor count: one random number per device, no name, no IP. The director's own devices are marked in the GM panel and left out ----------
+const VS = { d: loadJSON('spinVisit', null) || {}, m0: null, on: !navigator.webdriver && location.protocol === 'https:' || !!window.SPIN_CLOUD };
+const vsKeep = () => { try { localStorage.setItem('spinVisit', JSON.stringify(VS.d)); } catch (e) {} }, vsMob = () => matchMedia('(pointer: coarse)').matches ? 1 : 0;
+if (!VS.d.p) { VS.d.p = clKey(); vsKeep(); }
+function vsHit(start) { if (!VS.on) return; const n = (INV.stats || {}).matches || 0, b = VS.m0 == null ? 0 : Math.max(0, n - VS.m0); if (!start && !b) return; VS.m0 = n; clCall({ do: 'hit', p: VS.d.p, s: start ? 1 : 0, b, m: vsMob(), lv: clMeta().lv }, true); }
+setTimeout(() => vsHit(1), 1500); document.addEventListener('visibilitychange', () => { if (document.hidden) vsHit(0); }); addEventListener('pagehide', () => vsHit(0));
+const vsPlace = k => { const [c, t] = String(k || '').split('|'); let n = c; try { if (c) n = new Intl.DisplayNames(['zh-Hant'], { type: 'region' }).of(c); } catch (e) {} return [n, t].filter(Boolean).join(' ') || '不明'; }, vsEsc = t => String(t).replace(/[<>&"]/g, '');
+function vsPaint(html) { document.querySelector('[data-gm=mine]').textContent = '這台是我的：' + (VS.d.me ? '是' : '否'); document.getElementById('gmStat').innerHTML = html; }
+async function vsMine() { const on = VS.d.me ? 0 : 1; vsPaint('處理中…'); const [s, r] = await clCall({ do: 'me', p: VS.d.p, on }); if (s === 200) { VS.d.me = r.me; vsKeep(); vsShow(); } else vsPaint(s === 400 ? '雲端還沒更新，人數功能尚未開通。' : '連不上雲端，請稍後再試。'); }
+async function vsShow() { if (!VS.d.me) return vsPaint('先按「這台是我的」，這台就不算玩家，也才看得到人數。'); vsPaint('讀取中…'); const [s, r] = await clCall({ do: 'stats', p: VS.d.p });
+  if (s === 403) { VS.d.me = 0; vsKeep(); return vsShow(); } if (s !== 200) return vsPaint(s === 400 ? '雲端還沒更新，人數功能尚未開通。' : '連不上雲端，請稍後再試。');
+  const row = (a, b) => `<div class="r"><span>${a}</span><span>${b}</span></div>`, date = d => { const t = new Date(d * 864e5); return `${t.getUTCMonth() + 1}/${t.getUTCDate()}`; }, by = {}; for (const x of r.days) by[x.d] = x; const T = by[r.day] || { n: 0, nw: 0, pl: 0 };
+  const ago = t => { const m = Math.max(0, Math.round((Date.now() - t) / 6e4)); return m < 60 ? m + ' 分鐘前' : m < 1440 ? Math.floor(m / 60) + ' 小時前' : Math.floor(m / 1440) + ' 天前'; };
+  vsPaint(row('今天其他玩家', `<b>${T.n}</b> 人（新 ${T.nw}・回來 ${T.n - T.nw}）`) + row('今天有開打', `${T.pl} 人`) + row('累計其他玩家', `<b>${r.all}</b> 人（有開打 ${r.played}）`) + row('手機／電腦', `${r.mob}／${r.all - r.mob}`) + row(`我（${r.dev} 台裝置）`, `今天開 ${r.mine} 次`)
+    + '<div class="h">最近 7 天</div>' + [0, 1, 2, 3, 4, 5, 6].map(i => { const x = by[r.day - i] || { n: 0, nw: 0 }; return row(date(r.day - i), `${x.n} 人（新 ${x.nw}）`); }).join('')
+    + (r.all ? '<div class="h">地區</div>' + r.place.map(x => row(vsEsc(vsPlace(x.k)), `${x.n} 人`)).join('') + '<div class="h">最近來的</div>' + r.last.map(x => row(`${ago(x.at)}・${x.mob ? '手機' : '電腦'}`, x.lv ? `打到 ${vsEsc(x.lv)}` : '還沒過關')).join('') : '')); }
 function clMoved() { clSet(); clUI('存檔已移到新裝置', '<div class="clS">這份進度已經用繼承碼接到另一台裝置，這裡不能再繼續玩。<br>想拿回來，請在另一台裝置取得新的繼承碼，再到這裡輸入。</div>', [['重新開始', () => clUI('從頭開始？', '<div class="clS">這台裝置會開一份全新的進度，另一台裝置上的存檔不受影響。</div>', [['取消', clMoved], ['確定', () => { saveOff = true; for (const k of Object.keys(localStorage)) if (/^top(Inv|Wins)$/.test(k)) localStorage.removeItem(k); localStorage.removeItem('spinCloud'); location.reload(); }, 1]])], ['輸入繼承碼', () => clPut(), 1]]); }
 const clLive = () => { CL.on = true; for (const [k, v] of [['clGetBtn', 0], ['clPutBtn', 0], ['saveOutBtn', 1], ['saveInBtn', 1]]) document.getElementById(k).hidden = !!v; };
 document.getElementById('clGetBtn').onclick = () => clGet(); document.getElementById('clPutBtn').onclick = () => clPut();
