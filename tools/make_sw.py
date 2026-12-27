@@ -1,7 +1,7 @@
 # Rebuilds sw.js: list of offline files with a fingerprint each, so an update downloads only what changed. Run after every version bump or new picture.
 import os, re, hashlib, json
 root = os.path.join(os.path.dirname(__file__), '..'); os.chdir(root)
-v = re.search(r"const GAME_VERSION = '([^']+)'", open('index.html', encoding='utf8').read()).group(1)
+v = re.search(r"const GAME_VERSION = '([^']+)'", open('src/index.html', encoding='utf8').read()).group(1)
 arts = sorted(os.path.join(dp, f).replace(os.sep, '/') for dp, dn, fn in os.walk('art') for f in fn if not dp.endswith('manga') and f.endswith(('.jpg', '.png', '.webp', '.woff2')))
 arts += ['art/audio/sfx.mp3', 'art/audio/m_menu.mp3', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png']
 code = ['./', 'index.html', 'js/assets.js', 'js/chapters.js', 'js/special.js', 'js/story.js', 'js/manga.js', 'js/spin3d.js', 'js/card3d.js', 'js/sfxmap.js', 'manifest.webmanifest']
